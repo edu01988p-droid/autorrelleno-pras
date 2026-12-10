@@ -1,0 +1,1207 @@
+{
+  "templates": [
+    {
+      "id": "faringo_nino",
+      "label": "Faringoamigdalitis aguda - niño",
+      "area": "medicina",
+      "categoria": "Morbilidad",
+      "subcategoria": "Faringoamigdalitis",
+      "stepDelay": 1000,
+      "vigilar": [
+        {
+          "selector": "input[type='radio']",
+          "texto": "NO",
+          "contexto": "control de rutina",
+          "luegoTexto": "Guardar"
+        },
+        {
+          "fieldId": "tratamiento_aceptar_antecedentes"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "asignad",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "asignad",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "ya ha sido",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "ya ha sido",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "agregad",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "agregad",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "registrad",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "registrad",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "ya existe",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "ya existe",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "ya se encuentra",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "ya se encuentra",
+          "seccion": "Examen físico",
+          "saltarHasta": "confirmar_examen_fisico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "ya existe",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "ya existe",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "ya se encuentra",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "ya se encuentra",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "ya ha sido",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "ya ha sido",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "duplicad",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "duplicad",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "ya esta registrad",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "ya esta registrad",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "OK",
+          "contexto": "ya está registrad",
+          "seccion": "Diagnóstico"
+        },
+        {
+          "selector": "button",
+          "texto": "Aceptar",
+          "contexto": "ya está registrad",
+          "seccion": "Diagnóstico"
+        }
+      ],
+      "steps": [
+        {
+          "type": "field",
+          "fieldId": "no_aplica",
+          "value": true
+        },
+        {
+          "type": "field",
+          "fieldId": "tipoatencion",
+          "valueText": "Intramural",
+          "editable": "tipo_de_atencion",
+          "textlist": "tipoatencion"
+        },
+        {
+          "type": "field",
+          "fieldId": "lugaratencion",
+          "valueText": "Establecimiento de Salud",
+          "editable": "lugar_de_atencion",
+          "textlist": "lugaratencion"
+        },
+        {
+          "type": "click",
+          "fieldId": "panel_motivo"
+        },
+        {
+          "type": "field",
+          "fieldId": "motivo",
+          "clear": true,
+          "valueText": "DOLOR DE GARGANTA Y FIEBRE",
+          "uppercase": true,
+          "editable": "motivo_de_atencion"
+        },
+        {
+          "type": "click",
+          "fieldId": "enfermedad_actual",
+          "hard": true
+        },
+        {
+          "type": "field",
+          "fieldId": "enfermedad_actual",
+          "clear": true,
+          "valueText": "MADRE REFIERE QUE EL NIÑO/A PRESENTA CUADRO CLÍNICO DE 2 DÍAS DE EVOLUCIÓN CARACTERIZADO POR DOLOR DE GARGANTA, ALZA TÉRMICA NO CUANTIFICADA Y DISMINUCIÓN DEL APETITO. NIEGA TOS, DIFICULTAD RESPIRATORIA, VÓMITOS Y DIARREA. TOLERA LÍQUIDOS. TAMIZAJE DE VIOLENCIA: NEGATIVO.",
+          "uppercase": true,
+          "editable": "enfermedad_actual"
+        },
+        {
+          "type": "click",
+          "fieldId": "motivo",
+          "hard": true
+        },
+        {
+          "type": "click",
+          "fieldId": "panel_revision_organos"
+        },
+        {
+          "type": "click",
+          "fieldId": "revision_sin_patologia"
+        },
+        {
+          "type": "click",
+          "fieldId": "panel_examen_fisico"
+        },
+        {
+          "type": "field",
+          "fieldId": "tipo_examen_fisico",
+          "valueText": "EXAMEN FÍSICO FRONTAL"
+        },
+        {
+          "type": "click",
+          "fieldId": "cabeza"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "CABEZA NORMOCEFÁLICA; OJOS SIN ALTERACIONES; OÍDOS: MEMBRANAS TIMPÁNICAS ÍNTEGRAS; NARIZ SIN RINORREA; OROFARINGE: ERITEMATOSA, AMÍGDALAS HIPERTRÓFICAS CON EXUDADO BLANQUECINO.",
+          "uppercase": true,
+          "editable": "examen_fisico_frontal_cabeza"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "click",
+          "fieldId": "cuello"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "CUELLO MÓVIL, ADENOPATÍAS CERVICALES ANTERIORES DOLOROSAS A LA PALPACIÓN, SIN RIGIDEZ.",
+          "uppercase": true,
+          "editable": "examen_fisico_frontal_cuello"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "click",
+          "fieldId": "torax"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "TÓRAX SIMÉTRICO, EXPANSIBILIDAD CONSERVADA, SIN TIRAJES; MURMULLO VESICULAR CONSERVADO EN AMBOS CAMPOS PULMONARES, SIN RUIDOS SOBREAÑADIDOS; RUIDOS CARDÍACOS RÍTMICOS, SIN SOPLOS.",
+          "uppercase": true,
+          "editable": "examen_fisico_frontal_torax"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "click",
+          "fieldId": "abdomen"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "ABDOMEN BLANDO, DEPRESIBLE, NO DOLOROSO A LA PALPACIÓN, RUIDOS HIDROAÉREOS PRESENTES.",
+          "uppercase": true,
+          "editable": "examen_fisico_frontal_abdomen"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "click",
+          "fieldId": "pelvis"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "GENITALES EXTERNOS ACORDES A LA EDAD, REFERIDO POR EL REPRESENTANTE.",
+          "uppercase": true,
+          "editable": "examen_fisico_frontal_pelvis"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "click",
+          "fieldId": "extremidades_in"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "EXTREMIDADES INFERIORES SIMÉTRICAS, SIN EDEMA, PULSOS DISTALES PRESENTES.",
+          "uppercase": true,
+          "editable": "examen_fisico_frontal_extremidades_in"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "click",
+          "fieldId": "extremidades_sup"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "EXTREMIDADES SUPERIORES SIMÉTRICAS, LLENADO CAPILAR MENOR A 2 SEGUNDOS.",
+          "uppercase": true,
+          "editable": "examen_fisico_frontal_extremidades_sup"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "field",
+          "fieldId": "tipo_examen_fisico",
+          "valueText": "EXAMEN FÍSICO POSTERIOR"
+        },
+        {
+          "type": "click",
+          "fieldId": "columna_vetebral"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "COLUMNA VERTEBRAL ALINEADA, SIN DOLOR A LA PALPACIÓN.",
+          "uppercase": true,
+          "editable": "examen_fisico_posterior_columna_vetebral"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "field",
+          "fieldId": "tipo_examen_fisico",
+          "valueText": "EXAMEN GENERAL"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "NIÑO/A EN BUEN ESTADO GENERAL, ACTIVO, REACTIVO, HIDRATADO.",
+          "uppercase": true,
+          "editable": "examen_general"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "field",
+          "fieldId": "tipo_examen_fisico",
+          "valueText": "EXAMEN NEUROLÓGICO"
+        },
+        {
+          "type": "field",
+          "fieldId": "texto_examen_fisico",
+          "clear": true,
+          "valueText": "ACTIVO, REACTIVO AL ENTORNO, SIN SIGNOS MENÍNGEOS, TONO Y FUERZA CONSERVADOS PARA LA EDAD.",
+          "uppercase": true,
+          "editable": "examen_neurologico"
+        },
+        {
+          "type": "field",
+          "fieldId": "check_examen_fisico_sinpatologia",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_examen_fisico"
+        },
+        {
+          "type": "click",
+          "fieldId": "panel_diagnostico"
+        },
+        {
+          "type": "click",
+          "fieldId": "cie_codigo_texto"
+        },
+        {
+          "type": "field",
+          "fieldId": "cie_codigo_texto",
+          "clear": true,
+          "valueText": "J039"
+        },
+        {
+          "type": "click",
+          "fieldId": "cie_codigo_texto"
+        },
+        {
+          "type": "key",
+          "fieldId": "cie_codigo_texto",
+          "key": "Enter",
+          "delay": 200
+        },
+        {
+          "type": "sleep",
+          "ms": 700
+        },
+        {
+          "type": "key",
+          "fieldId": "cie_codigo_texto",
+          "key": "Enter",
+          "delay": 200
+        },
+        {
+          "type": "sleep",
+          "ms": 400
+        },
+        {
+          "type": "field",
+          "fieldId": "diagnostico_condicion",
+          "clear": true,
+          "valueText": "Definitivo Inicial"
+        },
+        {
+          "type": "field",
+          "fieldId": "diagnostico_cronologia",
+          "clear": true,
+          "valueText": "Primera"
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_diagnostico"
+        },
+        {
+          "type": "sleep",
+          "ms": 400
+        },
+        {
+          "type": "click",
+          "fieldId": "cie_codigo_texto"
+        },
+        {
+          "type": "field",
+          "fieldId": "cie_codigo_texto",
+          "clear": true,
+          "valueText": "Z001"
+        },
+        {
+          "type": "click",
+          "fieldId": "cie_codigo_texto"
+        },
+        {
+          "type": "key",
+          "fieldId": "cie_codigo_texto",
+          "key": "Enter",
+          "delay": 200
+        },
+        {
+          "type": "sleep",
+          "ms": 700
+        },
+        {
+          "type": "key",
+          "fieldId": "cie_codigo_texto",
+          "key": "Enter",
+          "delay": 200
+        },
+        {
+          "type": "sleep",
+          "ms": 400
+        },
+        {
+          "type": "field",
+          "fieldId": "diagnostico_condicion",
+          "clear": true,
+          "valueText": "Definitivo Inicial"
+        },
+        {
+          "type": "field",
+          "fieldId": "diagnostico_cronologia",
+          "clear": true,
+          "valueText": "Subsecuente"
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_diagnostico"
+        },
+        {
+          "type": "sleep",
+          "ms": 400
+        },
+        {
+          "type": "click",
+          "fieldId": "cie_codigo_texto"
+        },
+        {
+          "type": "field",
+          "fieldId": "cie_codigo_texto",
+          "clear": true,
+          "valueText": "Z713"
+        },
+        {
+          "type": "click",
+          "fieldId": "cie_codigo_texto"
+        },
+        {
+          "type": "key",
+          "fieldId": "cie_codigo_texto",
+          "key": "Enter",
+          "delay": 200
+        },
+        {
+          "type": "sleep",
+          "ms": 700
+        },
+        {
+          "type": "key",
+          "fieldId": "cie_codigo_texto",
+          "key": "Enter",
+          "delay": 200
+        },
+        {
+          "type": "sleep",
+          "ms": 400
+        },
+        {
+          "type": "field",
+          "fieldId": "diagnostico_condicion",
+          "clear": true,
+          "valueText": "Definitivo Inicial"
+        },
+        {
+          "type": "field",
+          "fieldId": "diagnostico_cronologia",
+          "clear": true,
+          "valueText": "Subsecuente"
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_diagnostico"
+        },
+        {
+          "type": "sleep",
+          "ms": 400
+        },
+        {
+          "type": "click",
+          "fieldId": "panel_tratamiento",
+          "hard": true
+        },
+        {
+          "type": "click",
+          "fieldId": "tab_receta"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_estado_paciente",
+          "valueText": "Agudo"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_especialidad_medica",
+          "valueText": "Medicina General",
+          "editable": "Especialidad",
+          "textlist": "especialidad_medica"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_diagnostico_search",
+          "clear": true,
+          "value": "J039"
+        },
+        {
+          "type": "key",
+          "fieldId": "receta_diagnostico_search",
+          "key": "Enter",
+          "pressMs": 20
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_medicamento_texto",
+          "clear": true,
+          "valueText": "AMOXICILINA - LIQUIDO ORAL - 250",
+          "editable": "medicamento_busqueda"
+        },
+        {
+          "type": "key",
+          "fieldId": "receta_medicamento_texto",
+          "key": "Backspace",
+          "pressMs": 20
+        },
+        {
+          "type": "key",
+          "fieldId": "receta_medicamento_texto",
+          "key": "Enter",
+          "pressMs": 30
+        },
+        {
+          "type": "event",
+          "fieldId": "receta_fila_primera",
+          "eventName": "dblclick",
+          "esperaMax": 6000
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_dosis",
+          "clear": true,
+          "valueText": "{{dosis_amox|Dosis de amoxicilina en mg cada 12 h (25 mg/kg)}}",
+          "editable": "dosis"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_medida",
+          "valueText": "Miligramo"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_frecuencia_dosis",
+          "valueText": "Cada 12 Horas",
+          "editable": "frecuencia",
+          "textlist": "receta_frecuencia"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_via_administracion",
+          "valueText": "ORAL"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_dias_tratamiento",
+          "clear": true,
+          "valueText": "10",
+          "editable": "dias_de_tratamiento"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_cantidad",
+          "clear": true,
+          "valueText": "{{frascos_amox|Frascos de amoxicilina}}",
+          "editable": "cantidad"
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_receta"
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_receta_final"
+        },
+        {
+          "type": "sleep",
+          "ms": 1500
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_estado_paciente",
+          "valueText": "Agudo"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_especialidad_medica",
+          "valueText": "Medicina General",
+          "editable": "Especialidad",
+          "textlist": "especialidad_medica"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_diagnostico_search",
+          "clear": true,
+          "value": "J039"
+        },
+        {
+          "type": "key",
+          "fieldId": "receta_diagnostico_search",
+          "key": "Enter",
+          "pressMs": 20
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_medicamento_texto",
+          "clear": true,
+          "valueText": "PARACETAMOL - LIQUIDO ORAL - 120",
+          "editable": "medicamento_busqueda"
+        },
+        {
+          "type": "key",
+          "fieldId": "receta_medicamento_texto",
+          "key": "Backspace",
+          "pressMs": 20
+        },
+        {
+          "type": "key",
+          "fieldId": "receta_medicamento_texto",
+          "key": "Enter",
+          "pressMs": 30
+        },
+        {
+          "type": "event",
+          "fieldId": "receta_fila_primera",
+          "eventName": "dblclick",
+          "esperaMax": 6000
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_dosis",
+          "clear": true,
+          "valueText": "{{dosis_mg|Dosis de paracetamol en mg (15 mg/kg)}}",
+          "editable": "dosis"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_medida",
+          "valueText": "Miligramo"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_frecuencia_dosis",
+          "valueText": "Cada 6 Horas",
+          "editable": "frecuencia",
+          "textlist": "receta_frecuencia"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_via_administracion",
+          "valueText": "ORAL"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_dias_tratamiento",
+          "clear": true,
+          "valueText": "3",
+          "editable": "dias_de_tratamiento"
+        },
+        {
+          "type": "field",
+          "fieldId": "receta_cantidad",
+          "clear": true,
+          "valueText": "1",
+          "editable": "cantidad"
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_receta"
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_receta_final"
+        },
+        {
+          "type": "click",
+          "fieldId": "tab_tnf",
+          "delay": 1500
+        },
+        {
+          "type": "click",
+          "fieldId": "radio_indicaciones",
+          "delay": 1500
+        },
+        {
+          "type": "click",
+          "fieldId": "indicaciones_boton"
+        },
+        {
+          "type": "click",
+          "fieldId": "generales_plan_terapeutico_boton"
+        },
+        {
+          "type": "field",
+          "fieldId": "indicaciones_no_farmacologicas_texto",
+          "valueText": "OFRECER LÍQUIDOS FRECUENTES Y ALIMENTOS BLANDOS. MEDIOS FÍSICOS PARA LA FIEBRE. CUMPLIR LOS 10 DÍAS DE ANTIBIÓTICO. ACUDIR DE INMEDIATO ANTE SIGNOS DE ALARMA: NO PUEDE BEBER O LACTAR, VOMITA TODO, CONVULSIONES, DECAIMIENTO O SOMNOLENCIA, RESPIRACIÓN RÁPIDA O DIFICULTAD PARA RESPIRAR, FIEBRE PERSISTENTE.",
+          "uppercase": true,
+          "editable": "indicaciones_no_farmacologicas"
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_tnf"
+        },
+        {
+          "type": "click",
+          "fieldId": "radio_recomendaciones",
+          "delay": 1500
+        },
+        {
+          "type": "click",
+          "fieldId": "rec_alimentacion",
+          "hard": true
+        },
+        {
+          "type": "click",
+          "fieldId": "rec_higiene",
+          "hard": true
+        },
+        {
+          "type": "field",
+          "fieldId": "rec_alimentacion",
+          "value": true
+        },
+        {
+          "type": "field",
+          "fieldId": "rec_higiene",
+          "value": true
+        },
+        {
+          "type": "click",
+          "fieldId": "confirmar_tnf"
+        },
+        {
+          "type": "click",
+          "fieldId": "panel_evolucion"
+        },
+        {
+          "type": "field",
+          "fieldId": "evolucion_texto",
+          "clear": true,
+          "valueText": "NIÑO/A CON CUADRO CLÍNICO COMPATIBLE CON FARINGOAMIGDALITIS AGUDA DE PROBABLE ETIOLOGÍA BACTERIANA, SIN SIGNOS DE DESHIDRATACIÓN NI DIFICULTAD RESPIRATORIA. SE INDICA AMOXICILINA A DOSIS SEGÚN PESO POR 10 DÍAS Y PARACETAMOL. SE EXPLICAN SIGNOS DE ALARMA AL REPRESENTANTE. CONTROL EN 48 A 72 HORAS.",
+          "uppercase": true,
+          "editable": "evolucion"
+        },
+        {
+          "type": "click",
+          "fieldId": "panel_motivo"
+        },
+        {
+          "type": "click",
+          "fieldId": "panel_evolucion"
+        }
+      ]
+    }
+  ],
+  "variables": [
+    "CIE10",
+    "estado_paciente",
+    "paracetamol",
+    "especialidad",
+    "cie_embarazo",
+    "tension_sistolica",
+    "tension_diastolica",
+    "temperatura",
+    "frecuencia_cardiaca",
+    "frecuencia_respiratoria",
+    "saturacion_oxigeno",
+    "peso",
+    "talla",
+    "perimetro_abdominal",
+    "glucosa",
+    "hemoglobina",
+    "riesgo_cardiovascular"
+  ],
+  "textlist": {
+    "tipoatencion": [
+      "Intramural",
+      "Extramural"
+    ],
+    "lugaratencion": [
+      "Establecimiento de Salud",
+      "Triaje respiratorio",
+      "Comunidad",
+      "Centros Educativos",
+      "Domicilio",
+      "Albergues creados por desastres",
+      "Albergues para refugiados",
+      "Albergues",
+      "Centros de Desarrollo Infantil - CDI",
+      "Creciendo con nuestros hijos CNH",
+      "Calle",
+      "Centros de educación inicial",
+      "Escuelas, interculturales familiares comunitarias",
+      "Emergencia ambulatoria",
+      "Centro de rehabilitación / carcelario",
+      "Grupos laborales (fábricas y empresas)",
+      "Centros de recuperación de adicciones",
+      "Atención por medios telemáticos",
+      "Centro de Atención Temporal",
+      "Centro Gerontológico",
+      "Seguimiento en domicilio COVID-19",
+      "Seguimiento telefónico COVID-19",
+      "Otros",
+      "Brigada Externa"
+    ],
+    "diagnostico_condicion": [
+      "Presuntivo",
+      "Definitivo Inicial",
+      "Definitivo Inicial Confirmado por Laboratorio",
+      "Definitivo Control"
+    ],
+    "diagnostico_cronologia": [
+      "Primera",
+      "Subsecuente"
+    ],
+    "receta_medida": [
+      "Microgramo",
+      "Miligramo",
+      "Gramo",
+      "Kilogramo",
+      "Unidades Internacionales",
+      "Microlitro",
+      "Mililitro",
+      "Litro",
+      "Ingreso Manual",
+      "Porcentaje",
+      "Unidades",
+      "Miliequivalentes"
+    ],
+    "receta_frecuencia": [
+      "Cada 4 Horas",
+      "Cada 6 Horas",
+      "Cada 8 Horas",
+      "Cada 12 Horas",
+      "Cada 24 Horas",
+      "En Este Momento",
+      "Por Razones Necesarias",
+      "Otra"
+    ],
+    "receta_via_administracion": [
+      "ORAL",
+      "INHALATORIA",
+      "PARENTERAL",
+      "INTRATRAQUEAL",
+      "RECTAL",
+      "VAGINAL",
+      "INTRAUTERINA",
+      "INTRAVESICAL",
+      "OCULAR",
+      "ORAL/VAGINAL",
+      "OTRO",
+      "PARENETERAL (INTRAVENOSA)",
+      "PARENTERAL (INTRAMUSCULAR)",
+      "PARENTERAL (INTRAVENOSO/INTRAMUSCULAR)",
+      "PARENTERAL (INTRAVENOSO/INTRAMUSCULAR/SUBCUTÁNEO)",
+      "PARENTERAL (SUBCUTÁNEA)",
+      "TÓPICO"
+    ],
+    "receta_estado_paciente": [
+      "Agudo",
+      "Crónico"
+    ],
+    "dosis_paracetamol_solido": [
+      "500",
+      "1000",
+      "1500",
+      "2000"
+    ],
+    "cie_embarazo": [
+      "Z340",
+      "Z348",
+      "Z349",
+      "Z350",
+      "Z351",
+      "Z352",
+      "Z353",
+      "Z354",
+      "Z355",
+      "Z356",
+      "Z357",
+      "Z358",
+      "Z359"
+    ],
+    "especialidad_medica": [
+      "Alergología",
+      "Anestesiología",
+      "Cardiología Hemodinamista",
+      "Cardiología",
+      "Cirugía Cardiovascular",
+      "Cirugía digestiva",
+      "Cirugía general",
+      "Cirugía Oncológica",
+      "Cirugía plástica",
+      "Cirugía torácica",
+      "Cirugía vascular",
+      "Coloproctología",
+      "Cuidados Intensivos",
+      "Cuidados Paliativos",
+      "Dermatología",
+      "Diabetología",
+      "Emergencia",
+      "Endocrinología",
+      "Enfermería",
+      "Fisiatría",
+      "Gastroenterología",
+      "Genética clínica",
+      "Geriatría",
+      "Ginecología",
+      "Hematología",
+      "Hemato-oncología pediátrica",
+      "Imagen",
+      "Infectología",
+      "Internación",
+      "Laboratorio clínico",
+      "Medicina Familiar y Comunitaria",
+      "Medicina General",
+      "Medicina Interna",
+      "Nefrología",
+      "Neonatología",
+      "Neumología",
+      "Neurocirugía",
+      "Neurología",
+      "Nutrición médica",
+      "Obstetricia",
+      "Odontología",
+      "Odontopediatría",
+      "Oftalmología",
+      "Oncología",
+      "Otorrinolaringología",
+      "Pediatría",
+      "Psicología",
+      "Psiquiatría",
+      "Reumatología",
+      "Salud mental",
+      "Traumatología",
+      "Urología"
+    ]
+  },
+  "selectorMapping": {
+    "common": {
+      "panel_lugar_atencion": "#btnIntraextramural",
+      "panel_motivo": "#btnMotivo",
+      "panel_signos_vitales": "#btnsignos_vitales",
+      "panel_revision_organos": "#btnrevision_organos",
+      "panel_examen_fisico": "#btnexamen_fisico",
+      "panel_diagnostico": "#btndiagnostico",
+      "panel_tratamiento": "#plantratamiento",
+      "panel_evolucion": "#btnevolucion",
+      "tipoatencion": "#intraextramural_cttipoatencion",
+      "lugaratencion": "#intraextramural_ctlugaratencion",
+      "no_aplica": "#checknoaplica",
+      "motivo": "#motivoatencion_descripcion",
+      "enfermedad_actual": "#enfermedadactual_descripcion",
+      "signos_sistolica": "#signo_438",
+      "signos_diastolica": "#signo_439",
+      "signos_temperatura": "#signo_452",
+      "signos_cardiaca": "#signo_445",
+      "signos_respiratoria": "#signo_446",
+      "signos_saturacion": "#signo_460",
+      "signos_peso": "#signo_461",
+      "signos_talla": "#signo_462",
+      "signos_perimetro_abdominal": "#signo_464",
+      "signos_glucosa": "#signo_996",
+      "signos_hemoglobina": "#signo_1157",
+      "signos_riesgo_cardiovascular": "#signo_6093",
+      "signos_confirmar": "#btn_confirmar_signosvitales",
+      "revision_sin_patologia": "#revisionOrganos input.sp_all",
+      "tipo_examen_fisico": "#tipoExamenFisico",
+      "cabeza": "#region_403",
+      "cuello": "#region_404",
+      "torax": "#region_405",
+      "abdomen": "#region_406",
+      "pelvis": "#region_407",
+      "columna_vetebral": "#region_408",
+      "columna_vertebral": "#region_408",
+      "extremidades_sup": "#region_409",
+      "extremidades_in": "#region_410",
+      "check_examen_fisico_sinpatologia": "#efsp_all",
+      "texto_examen_fisico": "textarea.examenfisicaobs",
+      "confirmar_examen_fisico": "#btnconfirmarExamen",
+      "cie_codigo_texto": "#diagnosticoatencion_codigocie",
+      "diagnostico_condicion": "#diagnosticoatencion_ctcondiciondiagnostico",
+      "diagnostico_cronologia": "#diagnosticoatencion_ctcronologiadiagnostico",
+      "tratamiento_aceptar_antecedentes": "#acceptButton",
+      "tab_receta": "a[data-toggle='tab'][href='#tab-receta']",
+      "tab_orden": "a[data-toggle='tab'][href='#tab-ordenmedica']",
+      "tab_tnf": "a[data-toggle='tab'][href='#tab-tra-no-farmacologico']",
+      "receta_estado_paciente": "#receta_ctestadopaciente",
+      "receta_especialidad_medica": "#receta_cttiposervicio",
+      "receta_diagnostico_select": "#receta_diagnostico",
+      "receta_diagnostico_chosen": "#receta_diagnostico_chosen",
+      "receta_diagnostico_search": "#receta_diagnostico_chosen .search-field input",
+      "receta_medicamento_texto": "#recetadetalle_nombremedicamento",
+      "receta_fila_primera": ".jBox-wrapper #tabla_navigate > tbody > tr:not(.footable-empty), .jBox-content #tabla_navigate > tbody > tr:not(.footable-empty), #tabla_navigate > tbody > tr:not(.footable-empty)",
+      "receta_dosis": "#recetadetalle_dosis",
+      "receta_medida": "#recetadetalle_unidadadministracion",
+      "receta_frecuencia_dosis": "#recetadetalle_frecuenciadosis",
+      "receta_via_administracion": "#recetadetalle_viaadmmed",
+      "receta_dias_tratamiento": "#recetadetalle_duracion",
+      "receta_cantidad": "#recetadetalle_cantidad",
+      "receta_frecuencia_otra": "#recetadetalle_otrafrecuencia",
+      "radio_indicaciones": "input.ace[name='tratamientonofarm'][value='1177']",
+      "radio_recomendaciones": "input.ace[name='tratamientonofarm'][value='1183']",
+      "rec_alimentacion": "#checkbox_6777",
+      "rec_act_fisica": "#checkbox_6778",
+      "rec_higiene": "#checkbox_6779",
+      "rec_prevencion_ets": "#checkbox_6780",
+      "rec_salud_mental": "#checkbox_6781",
+      "rec_salud_oral": "#checkbox_6782",
+      "rec_salud_sexual": "#checkbox_6783",
+      "rec_higiene_menos_6_meses": "#checkbox_6767",
+      "rec_lactancia_menos_6_meses": "#checkbox_6768",
+      "rec_higiene_6_24_meses": "#checkbox_6769",
+      "rec_lactancia_6_24_meses": "#checkbox_6770",
+      "rec_alimentacion_24_59_meses": "#checkbox_6771",
+      "rec_actividad_fisica_24_59_meses": "#checkbox_6772",
+      "rec_fortalecimiento_pantallas_24_59_meses": "#checkbox_6773",
+      "rec_salud_mental_sueno_24_59_meses": "#checkbox_6774",
+      "rec_cepillado_dental_24_59_meses": "#checkbox_6775",
+      "rec_higiene_24_59_meses": "#checkbox_6776",
+      "rec_planificacion": "#checkbox_6799",
+      "confirmar_tnf": "#tab-tra-no-farmacologico button[onclick*='savetratamientonof']",
+      "confirmar_diagnostico": "#button_diagnosticos",
+      "confirmar_receta": "#btnconfirmarreceta",
+      "confirmar_receta_final": ".bootbox-confirm.in .modal-footer [data-bb-handler='confirm']",
+      "evolucion_texto": "#evolucion_descripcion",
+      "cancelar_cie": "i.ace-icon.fa.fa-times.green",
+      "indicaciones_no_farmacologicas_texto": "#tratamientonofarm_descripcion",
+      "indicaciones_boton": "#listcategoria .btn.btn-primary[data-toggle='dropdown']",
+      "generales_plan_terapeutico_boton": "#listcategoria .dropdown-menu a[data-value='1178']",
+      "control_rutina_si": "input#SI.optradio2[name='respuestaAlerta'][type='radio'][value^='SI']",
+      "control_rutina_no": "input#NO.optradio2[name='respuestaAlerta'][type='radio'][value^='NO']",
+      "control_rutina_guardar": "div.modal-footer button.btn.btn-sm.btn-primary, .modal-footer button.btn.btn-sm.btn-primary",
+      "panel_examen_fisico_estogmatognatico": "#btnexamenfisicoestomatognatico",
+      "examen_fisico_estogmatognatico_sin_patologia": "#efr_spall",
+      "examen_fisico_confirmar_examen_oral": "#btnconfirmarExamenOral",
+      "examen_fisico_confirmar": ".bootbox-confirm.in .modal-footer [data-bb-handler='confirm']",
+      "panel_odontograma": "#tabodontograma",
+      "odontrograma_boton_diagnostico": "#btndiagnostico",
+      "odontograma_confirmar": "button[onclick='sendOdontograma()']",
+      "odontograma_confirmar_final": ".bootbox-confirm.in .modal-footer [data-bb-handler='confirm']",
+      "odontograma_inicial": "#myTabOdontograma a[href='#odoninicial']",
+      "odontograma_procedimientos": "#myTabOdontograma a[href='#odonprocedimiento']",
+      "indicadores_salud_bucal": "#myTabOdontograma a[href='#indicadorbucal']",
+      "diagnostico_cerrar": "button.btn.btn-sm[data-dismiss='modal']",
+      "odontograma_diagnostico_texto": "#procedimientoodontograma_diagnosticoatencion",
+      "odontograma_procedimiento_texto": "#procedimientoodontograma_ctdetservicio_chosen",
+      "odontograma_procedimiento_search": "#procedimientoodontograma_ctdetservicio_chosen .search-field input",
+      "control_rutina_guardar_modal": ".modal.in .modal-footer .btn-primary"
+    }
+  }
+}
