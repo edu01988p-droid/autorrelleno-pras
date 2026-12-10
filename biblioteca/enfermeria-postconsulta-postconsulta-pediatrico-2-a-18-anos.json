@@ -1,0 +1,44 @@
+{
+  "templates": [
+    {
+      "id": "enf_post_pediátrico_2_a_18_años",
+      "label": "Postconsulta - Pediátrico 2 a 18 años",
+      "stepDelay": 1000,
+      "area": "enfermeria",
+      "steps": [
+        {
+          "etiqueta": "Confirmar",
+          "selector": "#btn_confirmar_signosvitales",
+          "type": "click"
+        },
+        {
+          "etiqueta": "Actividades",
+          "selector": "#btnActividades",
+          "type": "click"
+        },
+        {
+          "etiqueta": "data[cttratamiento][]",
+          "selector": "#nofarmrecomendaciones_id",
+          "type": "field",
+          "value": true
+        },
+        {
+          "clear": true,
+          "editable": "observacion",
+          "etiqueta": "Observación",
+          "selector": "#observacion_id",
+          "type": "field",
+          "uppercase": true,
+          "valueText": "PACIENTE SALE DE CONSULTA, SE LE BRINDA ASESORÍA A LA MADRE SOBRE ALIMENTACIÓN SALUDABLE Y BALANCEADA, CONSUMO DE AGUA SEGURA, HIGIENE PERSONAL DIARIA, ASEO BUCAL, REALIZAR ACTIVIDAD FÍSICA PARA FORTALECIMIENTO MUSCULAR, SE ENTREGA Y SE EDUCA SOBRE TRATAMIENTO FARMACOLÓGICO PRESCRITO, SE AGENDA Y SE EDUCA SOBRE LA CORRECTA TOMA DE MUESTRAS PARA EXÁMENES DE LABORATORIO. SE RECOMIENDA ACUDIR A CONTROLES SUBSECUENTES."
+        },
+        {
+          "etiqueta": "Guardar",
+          "selector": "#formTotal > div > div > button",
+          "type": "click"
+        }
+      ],
+      "categoria": "Postconsulta",
+      "subcategoria": "Pediátrico"
+    }
+  ]
+}

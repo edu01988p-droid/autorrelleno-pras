@@ -1,0 +1,44 @@
+{
+  "templates": [
+    {
+      "id": "enf_post_odontología",
+      "label": "Postconsulta - Odontología",
+      "stepDelay": 1000,
+      "area": "enfermeria",
+      "steps": [
+        {
+          "etiqueta": "Confirmar",
+          "selector": "#btn_confirmar_signosvitales",
+          "type": "click"
+        },
+        {
+          "etiqueta": "Actividades",
+          "selector": "#btnActividades",
+          "type": "click"
+        },
+        {
+          "etiqueta": "data[cttratamiento][]",
+          "selector": "#nofarmrecomendaciones_id",
+          "type": "field",
+          "value": true
+        },
+        {
+          "clear": true,
+          "editable": "observacion",
+          "etiqueta": "Observación",
+          "selector": "#observacion_id",
+          "type": "field",
+          "uppercase": true,
+          "valueText": "PACIENTE SALE DE CONSULTA, SE LE BRINDA ASESORÍA INTEGRAL POR PARTE DE ENFERMERÍA SOBRE ALIMENTACIÓN SALUDABLE Y BALANCEADA SEGÚN SU ESTADO CLÍNICO, CONSUMO DE AGUA SEGURA E HIGIENE PERSONAL DIARIA CON ÉNFASIS EN TÉCNICAS DE ASEO BUCAL PARA LA PREVENCIÓN DE INFECCIONES. SE FOMENTA LA REALIZACIÓN DE ACTIVIDAD FÍSICA PARA EL FORTALECIMIENTO MUSCULAR Y MEJORA DE LA SALUD SISTÉMICA, SE ENTREGA Y SE EDUCA DETALLADAMENTE SOBRE LA ADHERENCIA AL TRATAMIENTO FARMACOLÓGICO PRESCRITO EXPLICANDO HORARIOS Y DOSIS, SE AGENDA Y SE CAPACITA SOBRE LA CORRECTA PREPARACIÓN Y TOMA DE MUESTRAS PARA EXÁMENES DE LABORATORIO, Y SE RECOMIENDA E IMPULSA LA ASISTENCIA A CONTROLES SUBSECUENTES PARA GARANTIZAR LA CONTINUIDAD DEL CUIDADO Y LA EVOLUCIÓN SATISFACTORIA DEL PACIENTE."
+        },
+        {
+          "etiqueta": "Guardar",
+          "selector": "#formTotal > div > div > button",
+          "type": "click"
+        }
+      ],
+      "categoria": "Postconsulta",
+      "subcategoria": "Odontología"
+    }
+  ]
+}

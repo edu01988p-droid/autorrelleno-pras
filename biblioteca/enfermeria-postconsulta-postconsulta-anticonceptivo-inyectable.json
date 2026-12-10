@@ -1,0 +1,44 @@
+{
+  "templates": [
+    {
+      "id": "enf_post_anticonceptivo_inyectable",
+      "label": "Postconsulta - Anticonceptivo inyectable",
+      "stepDelay": 1000,
+      "area": "enfermeria",
+      "steps": [
+        {
+          "etiqueta": "Confirmar",
+          "selector": "#btn_confirmar_signosvitales",
+          "type": "click"
+        },
+        {
+          "etiqueta": "Actividades",
+          "selector": "#btnActividades",
+          "type": "click"
+        },
+        {
+          "etiqueta": "data[cttratamiento][]",
+          "selector": "#nofarmrecomendaciones_id",
+          "type": "field",
+          "value": true
+        },
+        {
+          "clear": true,
+          "editable": "observacion",
+          "etiqueta": "Observación",
+          "selector": "#observacion_id",
+          "type": "field",
+          "uppercase": true,
+          "valueText": "SE ADMINISTRA MÉTODO ANTICONCEPTIVO INYECTABLE INTRAMUSCULAR."
+        },
+        {
+          "etiqueta": "Guardar",
+          "selector": "#formTotal > div > div > button",
+          "type": "click"
+        }
+      ],
+      "categoria": "Postconsulta",
+      "subcategoria": "Anticonceptivos"
+    }
+  ]
+}

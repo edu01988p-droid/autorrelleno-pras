@@ -1,0 +1,44 @@
+{
+  "templates": [
+    {
+      "id": "enf_post_gestante",
+      "label": "Postconsulta - Gestante",
+      "stepDelay": 1000,
+      "area": "enfermeria",
+      "steps": [
+        {
+          "etiqueta": "Confirmar",
+          "selector": "#btn_confirmar_signosvitales",
+          "type": "click"
+        },
+        {
+          "etiqueta": "Actividades",
+          "selector": "#btnActividades",
+          "type": "click"
+        },
+        {
+          "etiqueta": "data[cttratamiento][]",
+          "selector": "#nofarmrecomendaciones_id",
+          "type": "field",
+          "value": true
+        },
+        {
+          "clear": true,
+          "editable": "observacion",
+          "etiqueta": "Observación",
+          "selector": "#observacion_id",
+          "type": "field",
+          "uppercase": true,
+          "valueText": "PACIENTE SALE DE CONSULTA, SE LE BRINDA ASESORÍA SOBRE ALIMENTACIÓN SALUDABLE Y BALANCEADA PARA UNA CORRECTA GANANCIA DE PESO, CONSUMO DE AGUA SEGURA, LACTANCIA MATERNA EXCLUSIVA DURANTE LOS PRIMEROS 6 MESES DE VIDA, HIGIENE PERSONAL DIARIA, ASEO BUCAL, REALIZAR ACTIVIDAD FÍSICA PARA FORTALECIMIENTO MUSCULAR, SE ENTREGA Y SE EDUCA SOBRE TRATAMIENTO FARMACOLÓGICO PRESCRITO, SE AGENDA Y SE EDUCA SOBRE LA CORRECTA TOMA DE MUESTRAS PARA EXÁMENES DE LABORATORIO. SE RECOMIENDA ASISTIR A CENTRO DE SALUD EN CASO DE SIGNOS DE ALARMA Y CONTROLES SUBSECUENTES."
+        },
+        {
+          "etiqueta": "Guardar",
+          "selector": "#formTotal > div > div > button",
+          "type": "click"
+        }
+      ],
+      "categoria": "Postconsulta",
+      "subcategoria": "Gestante"
+    }
+  ]
+}
