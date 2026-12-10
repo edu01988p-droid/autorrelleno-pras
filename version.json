@@ -1,11 +1,12 @@
 {
-  "version": "5.2",
+  "version": "5.4",
   "fecha": "10 dic 2026",
   "descarga": "https://edu01988p-droid.github.io/autorrelleno-pras/#instalar",
   "novedades": [
-    "Nueva área de Enfermería: postconsultas y entrega de anticonceptivos (3 llenados cuentan como 1)",
-    "Tutorial guiado la primera vez que abres la app (también en ⚙️ Ajustes → Ver tutorial)",
-    "Más de 80 plantillas: morbilidades frecuentes, crónicos, posparto y planificación familiar",
-    "Videos paso a paso de instalación en la página"
+    "45 calculadoras: dosis pediátrica con presentaciones del MSP y botón para agregarla a la receta, Score MAMÁ 2025, edad gestacional, preeclampsia y más",
+    "Paquete priorizado y Esquema Nacional de Vacunación 2026 para niños y embarazadas",
+    "Mis atenciones: cuántos llenados hiciste hoy, en la semana y en el mes",
+    "Invita y gana: tú y tu colega reciben 1 semana de Premium",
+    "Calculadoras favoritas y diseño más limpio"
   ]
 }

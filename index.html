@@ -67,10 +67,13 @@
  <p class="sub">Pensada por un médico de atención primaria para el día a día en el PRAS.</p>
  <div class="grid3">
   <div class="card"><div class="ico">⚡</div><h3>Llenado automático</h3><p>Motivo, enfermedad actual, examen físico, CIE-10, tratamiento, recomendaciones y evolución con un clic, con barra de progreso y botón para pausar o saltar.</p></div>
-  <div class="card"><div class="ico">📚</div><h3>Biblioteca de plantillas</h3><p>Más de 80 plantillas organizadas por categoría, según normativa MSP. Se agregan y actualizan con un clic, gratis para todos.</p></div>
-  <div class="card"><div class="ico">💊</div><h3>Prescripciones</h3><p>Antihipertensivos, metformina, suplementos para niños y embarazadas, con aviso del CIE que debe estar registrado.</p></div>
+  <div class="card"><div class="ico">📚</div><h3>Biblioteca de plantillas</h3><p>Más de 100 plantillas organizadas por categoría, según normativa MSP. Se agregan y actualizan con un clic, gratis para todos.</p></div>
+  <div class="card"><div class="ico">💊</div><h3>Prescripciones</h3><p>Antihipertensivos, metformina, suplementos y más. Antes de prescribir te pregunta si es agudo o crónico y el CIE que quieres usar.</p></div>
   <div class="card"><div class="ico">●</div><h3>Grabador</h3><p>Graba tu propia forma de llenar una atención y conviértela en plantilla, sin programar.</p></div>
   <div class="card"><div class="ico">/</div><h3>Frases rápidas</h3><p>Escribe <code>/pulmonar</code> y se reemplaza por el texto completo en cualquier casilla del PRAS.</p></div>
+  <div class="card"><div class="ico">🧮</div><h3>45 calculadoras</h3><p>Dosis pediátrica con las presentaciones del MSP y botón para <b>agregarla a la receta del PRAS</b>, Score MAMÁ 2025, edad gestacional, preeclampsia, IMC, TFG, Glasgow, enfermería y odontología.</p></div>
+  <div class="card"><div class="ico">💉</div><h3>Paquete priorizado y vacunas</h3><p>Qué le toca a cada niño según su edad y a cada embarazada según el trimestre, con el Esquema Nacional de Vacunación 2026 (hexavalente, Tdap, VSR).</p></div>
+  <div class="card"><div class="ico">📊</div><h3>Mis atenciones</h3><p>Cuántos llenados hiciste hoy, en la semana y en el mes, por área y plantilla, con resumen listo para copiar en tu informe.</p></div>
   <div class="card"><div class="ico">🦷</div><h3>Medicina y odontología</h3><p>Apartados separados para cada servicio, con modo claro y oscuro y panel lateral.</p></div>
  </div>
 </div></section>
@@ -78,7 +81,10 @@
 <section style="padding-top:0"><div class="env">
  <div class="capturas">
   <figure><img src="img/biblioteca.png" alt="Biblioteca de plantillas"><figcaption>Biblioteca de plantillas</figcaption></figure>
-  <figure><img src="img/prescripciones.png" alt="Prescripciones con aviso de CIE"><figcaption>Prescripciones con aviso de CIE</figcaption></figure>
+  <figure><img src="img/calculadoras.png" alt="Calculadoras"><figcaption>Calculadoras</figcaption></figure>
+  <figure><img src="img/dosis.png" alt="Dosis pediátrica y agregar a la receta"><figcaption>Dosis y agregar a la receta</figcaption></figure>
+  <figure><img src="img/vacunas.png" alt="Esquema de vacunación"><figcaption>Esquema de vacunación 2026</figcaption></figure>
+  <figure><img src="img/invita.png" alt="Invita y gana Premium"><figcaption>Invita y gana Premium</figcaption></figure>
   <figure><img src="img/enfermeria.png" alt="Área de Enfermería"><figcaption>Área de Enfermería</figcaption></figure>
  </div>
 </div></section>
@@ -122,14 +128,14 @@
  <p class="sub">Videos cortos de cada función. Más trucos en nuestro <a href="https://www.tiktok.com/@autollenado.pras" target="_blank" rel="noopener">TikTok @autollenado.pras</a>. Dentro de la extensión también tienes un tutorial guiado (⚙️ Ajustes → 🎓 Ver tutorial).</p>
  <div class="card">
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="uPasos"></div>
-  <video id="uVid" controls muted playsinline preload="metadata" style="width:100%;border-radius:12px;background:#0b1e33;aspect-ratio:16/9"></video>
+  <video id="uVid" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#0b1e33;aspect-ratio:16/9"></video>
  </div>
 <div class="card" style="margin-top:18px">
   <h3 style="margin-top:0">📥 ¿Cómo agrego las plantillas a la extensión?</h3>
   <p><b>Opción 1 · Desde la Biblioteca (recomendada):</b> abre la extensión → pestaña <b>📚 Biblioteca</b> → pulsa <b>＋ Agregar / actualizar todas</b> (o busca una y pulsa <b>＋</b>). Vuelve a <b>Plantillas</b>: aparecen ordenadas por área y categoría. Cuando publicamos plantillas nuevas, aparecen aquí solas, sin reinstalar.</p>
   <p style="margin-bottom:0"><b>Opción 2 · Desde archivo:</b> descarga <a href="descargas/PLANTILLAS.zip">PLANTILLAS.zip</a> y descomprímelo → en la extensión pulsa <b>＋ Cargar plantillas</b> → entra a la carpeta que quieras, selecciona los archivos <b>.json</b> (Ctrl + A) y pulsa <b>Abrir</b>. Repite con cada carpeta.</p>
  </div>
- <script>(function(){const P=["1. Aplicar una plantilla","2. Prescripciones","3. Enfermería","4. Biblioteca","5. Frases rápidas","6. Grabar plantilla","7. Ajustes y tutorial","8. Cuenta y Premium","9. Reportar un error"];
+ <script>(function(){const P=["1. Aplicar una plantilla","2. Prescripciones","3. Enfermería","4. Biblioteca","5. Frases rápidas","6. Grabar plantilla","7. Ajustes y tutorial","8. Cuenta y Premium","9. Sugerencias y errores","10. Calculadoras","11. Paquete priorizado y vacunas","12. Mis atenciones e Invita y gana"];
   let a=1;const v=document.getElementById("uVid"),c=document.getElementById("uPasos");
   function ir(){v.src="videos/uso/"+a+".mp4";c.innerHTML=P.map((t,i)=>`<button type="button" class="vbt ${i+1==a?"on":""}" data-u="${i+1}">${t}</button>`).join("");}
   c.onclick=e=>{const b=e.target.closest("[data-u]");if(b){a=+b.dataset.u;ir();v.play().catch(()=>{});}};ir();})();</script>
@@ -140,18 +146,19 @@
  <p class="sub">Todos los planes requieren una cuenta, que funciona en un dispositivo a la vez.</p>
  <div class="planes">
   <div class="plan"><h3>Gratis</h3><div class="precio">$0</div><div class="det">Para probar</div>
-   <ul><li>5 llenados cada 8 horas</li><li>En Enfermería, 3 llenados cuentan como 1</li><li>Biblioteca completa</li><li>3 cambios de dispositivo al mes</li></ul></div>
+   <ul><li>5 llenados cada 8 horas</li><li>En Enfermería, 3 llenados cuentan como 1</li><li>Biblioteca completa</li><li>Calculadoras: 5 cálculos al día (paquete priorizado y vacunas sin límite)</li><li>3 cambios de dispositivo al mes</li></ul></div>
   <div class="plan"><h3>Mensual</h3><div class="precio">$5,99</div><div class="det">1 mes</div>
-   <ul><li>Llenados ilimitados</li><li>Frases ilimitadas</li><li>Cambios de dispositivo ilimitados</li><li>Pago con PayPal: activación inmediata</li></ul></div>
+   <ul><li>Llenados ilimitados</li><li>Frases y calculadoras ilimitadas</li><li>Cambios de dispositivo ilimitados</li><li>Pago con PayPal: activación inmediata</li></ul></div>
   <div class="plan dest"><h3>Trimestral</h3><div class="precio">$14,99</div><div class="det">3 meses · $5,00/mes<br>ahorras 17 %</div>
    <ul><li>Todo lo de Premium</li></ul></div>
-  <div class="plan"><h3>Anual</h3><div class="precio">$49,99</div><div class="det">12 meses · $4,17/mes<br>ahorras 30 %</div>
+  <div class="plan"><h3>Anual</h3><div class="precio">$39,99</div><div class="det">12 meses · $3,33/mes<br>ahorras 44 %</div>
    <ul><li>Todo lo de Premium</li></ul></div>
  </div>
  <div class="pagos" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px">
   <div class="card" style="border:2px solid #0891B2"><h3 style="margin-top:0">💳 PayPal o tarjeta · activación inmediata</h3><p>Desde la extensión pulsa <b>👑 Hazte Premium</b>, elige tu plan y paga con <b>PayPal o tarjeta de débito/crédito</b>. Tu Premium se activa <b>al instante y de forma automática</b>, sin enviar comprobantes.</p></div>
   <div class="card"><h3 style="margin-top:0">🏦 Transferencia o DeUna</h3><p>También puedes pagar por transferencia o DeUna desde la extensión. Envías por WhatsApp la foto del comprobante con el correo de tu cuenta y la activamos manualmente.</p></div>
  </div>
+ <div class="card" style="margin-top:16px;border:2px dashed #7DD3FC"><h3 style="margin-top:0">🎁 Invita y gana: 1 semana de Premium gratis</h3><p style="margin-bottom:0">En la extensión pulsa <b>🎁 Invita y gana</b> y comparte tu código. Cuando tu colega cree su cuenta con tu código y haga sus primeros 5 llenados, <b>los dos reciben 1 semana de Premium</b>. Puedes ganar hasta 10 semanas al mes.</p></div>
 </div></section>
 
 <section id="ayuda"><div class="env">
@@ -161,6 +168,9 @@
  <details><summary>¿Envía datos de mis pacientes a algún servidor?</summary><p>No. La extensión llena el formulario en tu navegador. Al servidor solo van los datos de tu cuenta (correo, nombre, dispositivo y número de usos). Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
  <details><summary>¿Puedo usar mi cuenta en dos computadoras?</summary><p>En una a la vez. Si inicias en otra, la anterior se desactiva. El plan gratis permite 3 cambios de dispositivo al mes; Premium, ilimitados.</p></details>
  <details><summary>Se quedó trabado en un paso</summary><p>Usa <b>⏭ Saltar</b> en la barra de progreso. Si se repite, pulsa <b>🐞 Reportar error</b> en la extensión.</p></details>
+ <details><summary>¿Cómo funciona “Invita y gana”?</summary><p>Cada cuenta tiene un código de 6 letras. Tu colega lo escribe al crear su cuenta (o en <b>🎁 Invita y gana</b> durante sus primeros 14 días). Cuando completa 5 llenados, los dos ganan 1 semana de Premium, que se suma a la que ya tengan. No vale usar tu propio código ni el mismo equipo.</p></details>
+ <details><summary>¿Las calculadoras reemplazan la guía clínica?</summary><p>No. Son herramientas de apoyo con dosis y escalas de uso habitual; verifica siempre con la GPC, el vademécum y tu criterio. El botón <b>Agregar al tratamiento</b> llena la receta con el CIE que ya registraste en la atención.</p></details>
+ <details><summary>¿Dónde se guardan los datos de “Mis atenciones”?</summary><p>Solo en tu navegador. No se envían a ningún servidor ni incluyen datos de pacientes: solo cuántas plantillas aplicaste, de qué área y cuáles.</p></details>
  <details><summary>¿Está afiliada al MSP?</summary><p>No. AutoRelleno PRAS es un proyecto independiente, no está afiliado, autorizado ni respaldado por el Ministerio de Salud Pública ni por el PRAS.</p></details>
  <div class="aviso" style="margin-top:20px">⚕️ <b>Herramienta de agilización.</b> No reemplaza el criterio médico: el profesional es responsable de revisar, corregir y validar toda la información antes de guardarla.</div>
 </div></section>

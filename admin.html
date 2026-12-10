@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Buzón · AutoRelleno PRAS</title>
+<style>
+ body{font:15px system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#F1F7FA;color:#0F2B3A}
+ header{background:linear-gradient(120deg,#0369A1,#0891B2 60%,#06B6D4);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+ header img{width:32px;border-radius:8px} header h1{font-size:18px;margin:0;flex:1}
+ main{max-width:860px;margin:18px auto;padding:0 14px}
+ .caja{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px}
+ input,select{font:inherit;padding:9px 10px;border:1px solid #CBD5E1;border-radius:9px}
+ button{font:inherit;border:0;border-radius:9px;padding:8px 12px;background:#0891B2;color:#fff;cursor:pointer}
+ button.sec{background:#E0F2FE;color:#075985}
+ .g{color:#64748B} .m{border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin:8px 0}
+ .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ pre{white-space:pre-wrap;font-size:12px;background:#F8FAFC;padding:8px;border-radius:8px}
+</style></head>
+<body>
+<header><img src="img/logo.png" alt=""><h1>Buzón de sugerencias y errores</h1><span id="yo" class="g" style="color:#E0F2FE"></span><button class="sec" id="salir" hidden>Salir</button></header>
+<main>
+ <div class="caja" id="login">
+  <b>Solo administrador</b>
+  <p class="g">Entra con la misma cuenta de administrador que usas en la extensión.</p>
+  <div class="fila"><input id="email" type="email" placeholder="Correo" style="flex:1;min-width:200px"><input id="clave" type="password" placeholder="Contraseña" style="flex:1;min-width:160px"><button id="entrar">Entrar</button></div>
+  <div id="lmsg" class="g" style="margin-top:8px"></div>
+ </div>
+ <div class="caja" id="panel" hidden>
+  <div class="fila"><b style="flex:1">📨 Mensajes <span id="cuenta" class="g"></span></b>
+   <select id="tipo"><option value="">Todos</option><option value="sugerencia">💡 Sugerencias</option><option value="error">🐞 Errores</option></select>
+   <label class="g"><input type="checkbox" id="nuevos" checked> Solo sin leer</label><button class="sec" id="recargar">↻</button></div>
+  <div id="lista" style="margin-top:8px"></div>
+ </div>
+</main>
+<script>
+(() => {
+  const URL0 = "https://vvmyvaxudplwkcdzphll.supabase.co", KEY = "sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC"; // clave pública (no es secreta)
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const leer = () => { try { return JSON.parse(sessionStorage.getItem("arAdmin") || "null"); } catch (e) { return null; } };
+  const guardar = (s) => { try { s ? sessionStorage.setItem("arAdmin", JSON.stringify(s)) : sessionStorage.removeItem("arAdmin"); } catch (e) {} };
+  async function pedir(ruta, cuerpo, token) {
+    const r = await fetch(URL0 + ruta, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) }, body: JSON.stringify(cuerpo || {}) });
+    const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
+    if (!r.ok) throw new Error((d && (d.message || d.error_description || d.msg)) || ("Error " + r.status));
+    return d;
+  }
+  async function token() {
+    let s = leer(); if (!s) return null;
+    if (Date.now() / 1000 > (s.expires_at || 0) - 60) {
+      try { const d = await pedir("/auth/v1/token?grant_type=refresh_token", { refresh_token: s.refresh_token }); s = { ...d, expires_at: Math.floor(Date.now() / 1000) + d.expires_in }; guardar(s); }
+      catch (e) { guardar(null); return null; }
+    }
+    return s.access_token;
+  }
+  const rpc = async (n, a) => { const t = await token(); if (!t) throw new Error("Sesión vencida: vuelve a entrar."); return pedir("/rest/v1/rpc/" + n, a, t); };
+  async function mostrar() {
+    const ok = !!leer(); $("login").hidden = ok; $("panel").hidden = !ok; $("salir").hidden = !ok;
+    if (ok) { $("yo").textContent = (leer().user || {}).email || ""; cargar(); }
+  }
+  async function cargar() {
+    const box = $("lista"); box.innerHTML = '<div class="g">Cargando…</div>';
+    let l;
+    try { l = await rpc("admin_mensajes", { p_tipo: $("tipo").value, p_solo_nuevos: $("nuevos").checked }); }
+    catch (e) { box.innerHTML = `<div class="g">⚠️ ${esc(/no_admin/.test(e.message) ? "Esta cuenta no es de administrador." : e.message)}</div>`; return; }
+    $("cuenta").textContent = `· ${l.length}${$("nuevos").checked ? " sin leer" : ""}`;
+    if (!l.length) { box.innerHTML = '<div class="g">No hay mensajes.</div>'; return; }
+    box.innerHTML = "";
+    for (const m of l) {
+      const d = document.createElement("div"); d.className = "m";
+      d.style.cssText = m.leido ? "opacity:.6" : `border-left:4px solid ${m.tipo === "error" ? "#DC2626" : "#0891B2"}`;
+      d.innerHTML = `<div class="fila"><b>${m.tipo === "error" ? "🐞 Error" : "💡 Sugerencia"}</b><span class="g" style="flex:1">${esc(m.nombre)} ${esc(m.email)} · v${esc(m.version || "-")} · ${new Date(m.creado).toLocaleString("es-EC")}</span>
+        <button class="sec" data-c>📋</button><button class="sec" data-l>${m.leido ? "Sin leer" : "✓ Leído"}</button></div>
+        <div style="white-space:pre-wrap;margin-top:6px">${esc(m.texto)}</div>${m.info ? `<details><summary class="g">Información técnica</summary><pre>${esc(m.info)}</pre></details>` : ""}`;
+      d.querySelector("[data-l]").onclick = async () => { try { await rpc("admin_mensaje_leido", { p_id: m.id, p_leido: !m.leido }); cargar(); } catch (e) { alert(e.message); } };
+      d.querySelector("[data-c]").onclick = async () => { try { await navigator.clipboard.writeText(`${m.tipo.toUpperCase()} · ${m.email}\n${m.texto}`); } catch (e) {} };
+      box.append(d);
+    }
+  }
+  $("entrar").onclick = async () => {
+    $("lmsg").textContent = "Un momento…";
+    try { const d = await pedir("/auth/v1/token?grant_type=password", { email: $("email").value.trim(), password: $("clave").value });
+      guardar({ ...d, expires_at: Math.floor(Date.now() / 1000) + d.expires_in }); $("clave").value = ""; $("lmsg").textContent = ""; mostrar(); }
+    catch (e) { $("lmsg").textContent = "⚠️ " + (/Invalid login/i.test(e.message) ? "Correo o contraseña incorrectos." : e.message); }
+  };
+  $("clave").onkeydown = (e) => { if (e.key === "Enter") $("entrar").click(); };
+  $("salir").onclick = () => { guardar(null); mostrar(); };
+  $("recargar").onclick = cargar; $("tipo").onchange = cargar; $("nuevos").onchange = cargar;
+  mostrar();
+})();
+</script>
+</body></html>
