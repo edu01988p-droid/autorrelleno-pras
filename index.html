@@ -50,14 +50,14 @@
 </head>
 <body>
 <header class="top"><div class="env"><img src="img/logo.png" alt=""><b>AutoRelleno PRAS</b>
- <nav><a href="#funciones">Funciones</a><a href="#planes">Planes</a><a href="#instalar">Instalar</a><a href="#ayuda">Ayuda</a></nav></div></header>
+ <nav><a href="#funciones">Funciones</a><a href="#instalar">Instalar</a><a href="#planes">Planes</a><a href="#ayuda">Ayuda</a></nav></div></header>
 
 <div class="hero"><div class="env">
  <div>
   <span class="chip">🚧 Versión beta · para profesionales de salud del MSP</span>
   <h1>Llena el PRAS en segundos, no en minutos.</h1>
   <p>Extensión para Chrome y Brave que completa la atención con plantillas revisadas: niño sano, adolescentes, gestantes, control médico, morbilidad, recetas y odontología. Tú revisas y validas.</p>
-  <div class="acciones"><a class="boton" href="#instalar">Instalar gratis</a><a class="boton sec" href="#planes">Ver planes</a></div>
+  <div class="acciones"><a class="boton" href="descargas/AutoRellenoPRAS.zip">⬇️ Descargar AutoRelleno PRAS</a><a class="boton sec" href="#planes">Ver planes</a></div>
  </div>
  <img class="logo" src="img/logo-512.png" alt="Logo AutoRelleno PRAS">
 </div></div>
@@ -83,6 +83,40 @@
  </div>
 </div></section>
 
+
+
+<section id="instalar"><div class="env">
+ <h2>Cómo instalar</h2>
+ <p class="sub">Pronto estará en la tienda oficial de Chrome. Mientras tanto, instálala así (2 minutos): funciona en Chrome, Brave y Edge.</p>
+ <p>Después de instalarla: fija el ícono con la 🧩, abre la extensión, <b>crea tu cuenta</b> y entra a <b>📚 Biblioteca → Agregar todas</b>. En el PRAS elige la plantilla y pulsa <b>▶ Aplicar</b>. <b>Revisa todo antes de guardar.</b></p>
+ <details open style="margin-top:18px"><summary>Instalación paso a paso</summary>
+ <p class="sub" style="margin-top:12px">Se instala en modo desarrollador (2 minutos). Esta forma no se actualiza sola.</p>
+ <div class="pasos">
+  <div class="paso"><b>Descarga la extensión</b> y descomprímela en una carpeta que no vayas a borrar, por ejemplo <code>Documentos/AutoRellenoPRAS</code>.<br><a class="boton" style="margin-top:10px" href="descargas/AutoRellenoPRAS.zip" id="descarga">⬇️ Descargar AutoRelleno PRAS</a> <span id="verActual" style="color:var(--muted);font-size:14px"></span></div>
+  <div class="paso">En Chrome o Brave abre <code>chrome://extensions</code> (en Brave <code>brave://extensions</code>) y activa <b>Modo de desarrollador</b> (arriba a la derecha).</div>
+  <div class="paso">Pulsa <b>Cargar extensión sin empaquetar</b> y elige la carpeta. Fija el ícono con la 🧩 para tenerlo a mano.</div>
+  <div class="paso">Abre la extensión, <b>crea tu cuenta</b> y entra a <b>📚 Biblioteca → Agregar todas</b>.</div>
+  <div class="paso">En el PRAS abre la atención, elige la plantilla y pulsa <b>▶ Aplicar</b>. <b>Revisa todo antes de guardar.</b></div>
+ </div>
+
+ <div class="card" style="margin-top:18px">
+  <b>🎬 Videos paso a paso</b>
+  <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap" id="vNav"><button type="button" class="vbt on" data-n="chrome">Google Chrome</button><button type="button" class="vbt" data-n="brave">Brave</button></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="vPasos"></div>
+  <video id="vid" controls muted playsinline preload="metadata" style="width:100%;border-radius:12px;background:#0b1e33;aspect-ratio:16/9"></video>
+  <style>.vbt{border:1px solid #cbd5e1;background:#fff;color:#12303F;padding:7px 14px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer}.vbt.on{background:#0369A1;border-color:#0369A1;color:#fff}</style>
+  <script>(function(){const P=[["paso1","1. Descargar y descomprimir"],["paso2","2. Abrir extensiones"],["paso3","3. Modo desarrollador"],["paso4","4. Cargar la carpeta"],["paso5","5. Fijar el ícono"],["paso6","6. Crear cuenta"],["paso7","7. Biblioteca"],["paso8","8. Aplicar plantilla"],["actualizar","Cómo actualizar"]];
+   let nv="chrome",pa="paso1";const v=document.getElementById("vid"),cp=document.getElementById("vPasos");
+   function ir(){v.src="videos/"+nv+"/"+pa+".mp4";cp.innerHTML=P.map(([k,t])=>`<button type="button" class="vbt ${k==pa?"on":""}" data-p="${k}">${t}</button>`).join("");}
+   cp.onclick=e=>{const b=e.target.closest("[data-p]");if(b){pa=b.dataset.p;ir();v.play().catch(()=>{});}};
+   document.getElementById("vNav").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;nv=b.dataset.n;document.querySelectorAll("#vNav .vbt").forEach(x=>x.classList.toggle("on",x==b));ir();};
+   ir();})();</script>
+ </div>
+ <p style="margin-top:18px"><b>Para actualizar:</b> descarga la nueva versión y descomprímela <b>encima</b> de la misma carpeta, luego pulsa ↻ en la extensión. No la quites, o perderás tus plantillas.</p>
+ </details>
+ <div id="novedades" class="card" style="margin-top:18px" hidden></div>
+</div></section>
+
 <section id="planes" style="background:#fff"><div class="env">
  <h2>Planes</h2>
  <p class="sub">Todos los planes requieren una cuenta, que funciona en un dispositivo a la vez.</p>
@@ -99,21 +133,7 @@
  <p class="sub" style="margin-top:22px">Pago por transferencia o DeUna desde la extensión (botón <b>👑 Hazte Premium</b>). Envías por WhatsApp la foto del comprobante junto con el correo de tu cuenta y la activamos.</p>
 </div></section>
 
-<section id="instalar"><div class="env">
- <h2>Cómo instalar</h2>
- <p class="sub">Mientras se publica en la tienda de Chrome, se instala en modo desarrollador (2 minutos).</p>
- <div class="pasos">
-  <div class="paso"><b>Descarga la extensión</b> y descomprímela en una carpeta que no vayas a borrar, por ejemplo <code>Documentos/AutoRellenoPRAS</code>.<br><a class="boton" style="margin-top:10px" href="descargas/AutoRellenoPRAS.zip" id="descarga">⬇️ Descargar AutoRelleno PRAS</a> <span id="verActual" style="color:var(--muted);font-size:14px"></span></div>
-  <div class="paso">En Chrome o Brave abre <code>chrome://extensions</code> (en Brave <code>brave://extensions</code>) y activa <b>Modo de desarrollador</b> (arriba a la derecha).</div>
-  <div class="paso">Pulsa <b>Cargar descomprimida</b> y elige la carpeta. Fija el ícono con la 🧩 para tenerlo a mano.</div>
-  <div class="paso">Abre la extensión, <b>crea tu cuenta</b> y entra a <b>📚 Biblioteca → Agregar todas</b>.</div>
-  <div class="paso">En el PRAS abre la atención, elige la plantilla y pulsa <b>▶ Aplicar</b>. <b>Revisa todo antes de guardar.</b></div>
- </div>
- <p style="margin-top:18px"><b>Para actualizar:</b> descarga la nueva versión y descomprímela <b>encima</b> de la misma carpeta, luego pulsa ↻ en la extensión. No la quites, o perderás tus plantillas.</p>
- <div id="novedades" class="card" style="margin-top:18px" hidden></div>
-</div></section>
-
-<section id="ayuda" style="background:#fff"><div class="env">
+<section id="ayuda"><div class="env">
  <h2>Preguntas frecuentes</h2>
  <details><summary>¿Reemplaza mi criterio médico?</summary><p>No. Es una herramienta de agilización. Los textos son una base: debes adaptarlos a lo que realmente encontraste en cada paciente y validar todo antes de guardar.</p></details>
  <details><summary>¿Envía datos de mis pacientes a algún servidor?</summary><p>No. La extensión llena el formulario en tu navegador. Al servidor solo van los datos de tu cuenta (correo, nombre, dispositivo y número de usos). Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
