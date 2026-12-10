@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cuenta · AutoRelleno PRAS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=5.4">
+<style>
+body{background:var(--papel)}
+.marco{max-width:1080px;margin:0 auto;padding:56px 24px 80px}
+.acceso{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:56px;align-items:center;min-height:calc(100vh - 220px)}
+.acceso h1{font-size:clamp(36px,5vw,54px)}
+.acceso .lead{margin-top:16px}
+.beneficios{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.beneficios li{padding-left:28px;position:relative}
+.beneficios li::before{content:"";position:absolute;left:3px;top:7px;width:13px;height:7px;border-left:2.5px solid var(--menta);border-bottom:2.5px solid var(--menta);transform:rotate(-45deg)}
+.tarjeta{background:#fff;border-radius:var(--r-l);padding:30px;box-shadow:var(--sombra);border:1px solid var(--linea)}
+.segm.ancho{display:flex;margin-bottom:22px}.segm.ancho button{flex:1;text-align:center}
+.campo{display:block;margin-bottom:14px}
+.campo span{display:block;font-size:14px;font-weight:600;color:var(--tinta);margin-bottom:6px}
+.campo input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;color:var(--tinta)}
+.campo input:focus{outline:none;border-color:var(--azul2);box-shadow:0 0 0 4px #E0F2FE}
+.campo small{display:block;color:var(--tenue);font-size:13px;margin-top:5px}
+.btn.lleno{width:100%;justify-content:center}
+.google{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;padding:12px;border-radius:999px;border:1.5px solid var(--linea);background:#fff;font:600 16px "Figtree",sans-serif;color:var(--tinta);cursor:pointer}
+.google:hover{border-color:#B8CBDA}
+.o{display:flex;align-items:center;gap:12px;color:var(--tenue);font-size:13px;margin:18px 0}
+.o::before,.o::after{content:"";flex:1;height:1px;background:var(--linea)}
+.msg{min-height:22px;font-size:14.5px;margin-top:12px;color:var(--texto)}
+.msg.mal{color:#B42318}.msg.bien{color:#067647}
+.enlace{all:unset;cursor:pointer;color:var(--azul);font-size:14px;font-weight:600}
+.enlace:hover{text-decoration:underline}
+
+.panel-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.panel-top h1{font-size:clamp(32px,4vw,46px)}
+.estado{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:56px}
+.estado .tarjeta h3{font-size:16px;color:var(--tenue);font-family:"Figtree",sans-serif;font-weight:600;letter-spacing:0}
+.grande{font:800 34px/1.1 "Bricolage Grotesque",sans-serif;color:var(--tinta);margin:8px 0 6px;letter-spacing:-.02em}
+.etiq{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.etiq.pre{background:var(--sol);color:#5A3E00}.etiq.gra{background:#E9F3FA;color:var(--azul)}
+.codigo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.aviso-pago{border-radius:16px;padding:16px 20px;margin-bottom:28px;font-weight:500}
+.aviso-pago.bien{background:#ECFDF3;color:#05603A;border:1px solid #ABEFC6}
+.aviso-pago.mal{background:#FFFAEB;color:#7A4B00;border:1px solid #FEDF89}
+#pagar h2{margin-bottom:8px}
+.elige{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opcion{all:unset;cursor:pointer;position:relative;background:#fff;border:2px solid var(--linea);border-radius:var(--r-l);padding:24px}
+.opcion:hover{border-color:#B8CBDA}
+.opcion[aria-checked="true"]{border-color:var(--tinta);box-shadow:0 0 0 4px #E3EDF5}
+.opcion h3{font-size:18px}
+.opcion .precio{font:800 40px/1 "Bricolage Grotesque",sans-serif;color:var(--tinta);margin:14px 0 4px;letter-spacing:-.03em}
+.opcion .antes{text-decoration:line-through;color:var(--tenue);font-size:15px;margin-left:6px;font-family:"Figtree",sans-serif;font-weight:500;letter-spacing:0}
+.opcion .det{font-size:14px;color:var(--tenue)}
+.opcion .insignia{position:absolute;top:-13px;left:22px;background:var(--sol);color:#5A3E00;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.pagar-fila{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pp{background:#FFC439;color:#111827;font-weight:700}
+.pp:hover{transform:translateY(-1px)}
+.caja-pago{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;margin-top:26px}
+.pasos-pago{list-style:none;margin:0;padding:0;counter-reset:pp}
+.pasos-pago>li{counter-increment:pp;position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--r-m);padding:22px 22px 22px 70px;margin-bottom:14px}
+.pasos-pago>li::before{content:counter(pp);position:absolute;left:22px;top:20px;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.pasos-pago>li.hecho::before{content:"✓";background:var(--menta)}
+.pasos-pago h3{font-size:18px;margin:4px 0 10px}
+.pasos-pago .elige{margin:16px 0 0}
+.pasos-pago .opcion{padding:20px}
+.pasos-pago .opcion .precio{font-size:32px}
+.resumen{position:sticky;top:96px;background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);padding:26px;box-shadow:var(--sombra)}
+.resumen h3{font-size:20px;margin-bottom:14px}
+.resumen .fila{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--linea)}
+.resumen .menos{color:#067647;font-weight:600}
+.resumen .total{border-bottom:0;font:800 22px "Bricolage Grotesque",sans-serif;color:var(--tinta);padding-top:14px}
+.mini{font-size:13.5px;color:var(--tenue);margin:6px 0 18px}
+.seguro{margin:16px 0 0;text-align:center}
+.oculto{display:none!important}
+@media (max-width:900px){.acceso,.estado,.elige,.caja-pago{grid-template-columns:1fr}.resumen{position:static}.acceso{min-height:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="env">
+ <a class="marca" href="index.html"><img src="img/logo.png" alt="">AutoRelleno PRAS</a>
+ <nav aria-label="Secciones"><a href="index.html#funciones">Funciones</a><a href="index.html#usar">Cómo usar</a><a href="index.html#instalar">Instalar</a><a href="index.html#planes">Planes</a></nav>
+ <button class="btn sec chico oculto" id="salir" type="button">Cerrar sesión</button>
+</div></header>
+
+<main class="marco">
+
+<!-- ===== Sin sesión ===== -->
+<div class="acceso" id="vAcceso">
+ <div>
+  <h1>Tu cuenta de AutoRelleno PRAS</h1>
+  <p class="lead">Es la misma cuenta que usas en la extensión. Entra para ver tu plan, pagar Premium y compartir tu código de invitación.</p>
+  <div class="caja oculto" id="compraPend" style="margin-top:22px"></div>
+  <ul class="beneficios">
+   <li>Paga con PayPal o tarjeta y Premium se activa al instante</li>
+   <li>Revisa hasta cuándo tienes Premium</li>
+   <li>Comparte tu código: tu colega tiene $2 de descuento</li>
+  </ul>
+ </div>
+ <div class="tarjeta">
+  <div class="segm ancho" role="tablist"><button type="button" id="tEntrar" aria-pressed="true">Iniciar sesión</button><button type="button" id="tCrear" aria-pressed="false">Crear cuenta</button></div>
+  <button class="google" type="button" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</button>
+  <div class="o">o con tu correo</div>
+  <form id="fAcceso" novalidate>
+   <label class="campo oculto" id="cNombre"><span>Nombre y apellido</span><input id="nombre" autocomplete="name"></label>
+   <label class="campo"><span>Correo</span><input id="email" type="email" autocomplete="email" required></label>
+   <label class="campo" id="cClave"><span>Contraseña</span><input id="clave" type="password" autocomplete="current-password" minlength="6" required><small class="oculto" id="ayClave">Mínimo 6 caracteres.</small></label>
+   <label class="campo oculto" id="cCodigo"><span>Código de invitación (opcional)</span><input id="codigo" maxlength="6" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em"><small>Si un colega te invitó, tienes $2 de descuento en tu primera compra.</small></label>
+   <button class="btn pri lleno" type="submit" id="enviar">Iniciar sesión</button>
+  </form>
+  <div style="margin-top:14px"><button class="enlace" type="button" id="olvide">¿Olvidaste tu contraseña?</button></div>
+  <div class="msg" id="msg" role="status"></div>
+ </div>
+</div>
+
+<!-- ===== Nueva contraseña (al volver del correo) ===== -->
+<div class="acceso oculto" id="vNueva">
+ <div><h1>Crea una contraseña nueva</h1><p class="lead">Úsala para entrar en la página y en la extensión.</p></div>
+ <form class="tarjeta" id="fNueva">
+  <label class="campo"><span>Contraseña nueva</span><input id="nueva" type="password" autocomplete="new-password" minlength="6" required><small>Mínimo 6 caracteres.</small></label>
+  <button class="btn pri lleno" type="submit">Guardar contraseña</button>
+  <div class="msg" id="msgN" role="status"></div>
+ </form>
+</div>
+
+<!-- ===== Con sesión ===== -->
+<div class="oculto" id="vPanel">
+ <div class="panel-top"><div><p style="margin:0 0 6px;color:var(--tenue)" id="yoEmail"></p><h1 id="hola">Hola</h1></div><a class="btn sec" href="index.html#instalar">Instalar la extensión</a></div>
+ <div class="aviso-pago oculto" id="avisoPago" role="status"></div>
+ <div class="estado">
+  <div class="tarjeta"><h3>Tu plan</h3><div class="grande" id="plan">…</div><p style="margin:0" id="planDet"></p></div>
+  <div class="tarjeta"><h3>Invita y gana</h3>
+   <p style="margin:8px 0 0" id="refTxt">Comparte tu código. Tu colega tiene $2 de descuento en su primera compra y, cuando compra, tú ganas 1 semana de Premium (hasta 4).</p>
+   <div class="codigo"><span class="cod" id="miCodigo">······</span><button class="btn sec chico" type="button" id="copiar">Copiar enlace</button></div>
+   <p class="msg" id="refEst" style="margin:8px 0 0"></p>
+  </div>
+ </div>
+
+ <section id="pagar" style="padding:0">
+  <h2>Hazte Premium</h2>
+  <p class="lead" id="pagarSub">Llenados, frases y calculadoras sin límite. Se suma a la fecha que ya tengas.</p>
+  <div class="caja-pago">
+   <div>
+    <ol class="pasos-pago">
+     <li class="hecho"><h3>Tu cuenta</h3><p id="pasoCuenta">—</p></li>
+     <li><h3>Elige tu plan</h3><div class="elige" role="radiogroup" aria-label="Plan" id="elige"></div></li>
+     <li><h3>Método de pago</h3>
+      <div class="segm ancho" id="metodo" role="group" aria-label="Método de pago"><button type="button" data-m="pp" aria-pressed="true">PayPal o tarjeta</button><button type="button" data-m="tr" aria-pressed="false">Transferencia o DeUna</button></div>
+      <div id="mPP"><p style="margin:0">Te llevamos a PayPal. Puedes pagar con tu cuenta PayPal o con <b>tarjeta de débito o crédito</b> sin crear cuenta. Al terminar vuelves aquí y Premium queda activo al instante.</p></div>
+      <div id="mTR" class="oculto"><p style="margin:0">Abre la extensión → <b>Hazte Premium → Transferencia o DeUna</b>. Ahí ves los datos de pago. Envía la foto del comprobante con el correo <b id="trCorreo"></b> y lo activamos a mano, normalmente el mismo día.</p></div>
+     </li>
+    </ol>
+   </div>
+   <aside class="resumen" aria-label="Resumen de compra">
+    <h3>Resumen</h3>
+    <div class="fila"><span id="rPlan">Premium trimestral</span><span id="rPrecio">$14,99</span></div>
+    <div class="fila oculto" id="rDescFila"><span>Descuento por invitación</span><span class="menos">−$2,00</span></div>
+    <div class="fila total"><span>Total</span><span id="rTotal">$14,99</span></div>
+    <p class="mini" id="rDet">3 meses de acceso completo. Pago único, sin renovación automática.</p>
+    <button class="btn pp lleno" type="button" id="pagarBtn">Pagar con PayPal o tarjeta</button>
+    <button class="enlace" type="button" id="yaPague" style="display:block;margin:14px auto 0">Ya pagué, revisar mi pago</button>
+    <div class="msg" id="msgPago" role="status"></div>
+    <p class="mini seguro">Pago procesado por PayPal. No guardamos datos de tu tarjeta.</p>
+   </aside>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer><div class="env"><div class="legal" style="margin-top:0">AutoRelleno PRAS es un proyecto independiente, sin afiliación con el MSP ni con el PRAS. · <a href="privacidad.html">Política de privacidad</a></div></div></footer>
+
+<script>
+(() => {
+ const URL0 = "https://vvmyvaxudplwkcdzphll.supabase.co", KEY = "sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC"; // clave pública (no es secreta)
+ const AQUI = location.origin + location.pathname;
+ const PLANES = [
+  { id: "mensual", nombre: "Mensual", precio: 5.99, det: "1 mes" },
+  { id: "trimestral", nombre: "Trimestral", precio: 14.99, det: "3 meses · ≈ $5,00 / mes", insignia: "Ahorra 17 %" },
+  { id: "anual", nombre: "Anual", precio: 39.99, det: "12 meses · ≈ $3,33 / mes", insignia: "Ahorra 44 %" }];
+ const $ = (id) => document.getElementById(id);
+ const ver = (el, si) => el.classList.toggle("oculto", !si);
+ const dinero = (n) => "$" + n.toFixed(2).replace(".", ",");
+ const S = "arWeb";
+ const leer = () => { try { return JSON.parse(localStorage.getItem(S) || "null"); } catch (e) { return null; } };
+ const guardar = (s) => { try { s ? localStorage.setItem(S, JSON.stringify(s)) : localStorage.removeItem(S); } catch (e) {} };
+ const conVence = (d) => ({ ...d, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + Number(d.expires_in || 3600) });
+
+ async function pedir(ruta, cuerpo, token, metodo) {
+  const r = await fetch(URL0 + ruta, { method: metodo || (cuerpo === undefined ? "GET" : "POST"),
+   headers: { apikey: KEY, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
+   body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo) });
+  const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) { const e = new Error((d && (d.message || d.error_description || d.msg || d.error)) || ("Error " + r.status)); e.status = r.status; throw e; }
+  return d;
+ }
+ async function token() {
+  let s = leer(); if (!s) return null;
+  if (Date.now() / 1000 > (s.expires_at || 0) - 60) {
+   try { s = conVence(await pedir("/auth/v1/token?grant_type=refresh_token", { refresh_token: s.refresh_token })); guardar(s); }
+   catch (e) { guardar(null); return null; }
+  }
+  return s.access_token;
+ }
+ async function rpc(n, a) { const t = await token(); if (!t) throw new Error("Tu sesión venció: vuelve a entrar."); return pedir("/rest/v1/rpc/" + n, a || {}, t); }
+ async function funcion(accion, cuerpo) {
+  const t = await token(); if (!t) throw new Error("Tu sesión venció: vuelve a entrar.");
+  const r = await fetch(`${URL0}/functions/v1/paypal?accion=${accion}`, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify(cuerpo || {}) });
+  const d = await r.json().catch(() => ({})); if (!r.ok || d.error) throw new Error(d.error || ("Error " + r.status)); return d;
+ }
+ const traducir = (m) => /Invalid login/i.test(m) ? "Correo o contraseña incorrectos."
+  : /Email not confirmed/i.test(m) ? "Confirma tu correo: te enviamos un enlace al registrarte."
+  : /already registered|already been registered/i.test(m) ? "Ese correo ya tiene cuenta. Inicia sesión."
+  : /Password should be/i.test(m) ? "La contraseña debe tener al menos 6 caracteres."
+  : /provider is not enabled|Unsupported provider/i.test(m) ? "El inicio con Google aún no está activado. Usa tu correo."
+  : /codigo_no_existe/.test(m) ? "Ese código de invitación no existe."
+  : /codigo_propio/.test(m) ? "No puedes usar tu propio código."
+  : /ya_referido/.test(m) ? "Ya usaste un código de invitación."
+  : /cuenta_antigua/.test(m) ? "El código solo se puede usar en los primeros 14 días de la cuenta."
+  : m;
+ const decir = (el, t, tipo) => { el.textContent = t || ""; el.className = "msg" + (tipo ? " " + tipo : ""); };
+
+ // ---------- Volver de Google / correo (tokens en el #) ----------
+ const h = new URLSearchParams(location.hash.slice(1));
+ let recuperando = false;
+ if (h.get("access_token")) {
+  guardar(conVence({ access_token: h.get("access_token"), refresh_token: h.get("refresh_token"), expires_in: h.get("expires_in"), expires_at: Number(h.get("expires_at")) || 0 }));
+  recuperando = h.get("type") === "recovery";
+  history.replaceState(null, "", AQUI + location.search);
+ } else if (h.get("error_description")) {
+  setTimeout(() => decir($("msg"), traducir(h.get("error_description").replace(/\+/g, " ")), "mal"));
+  history.replaceState(null, "", AQUI + location.search);
+ }
+ const q = new URLSearchParams(location.search);
+ if (q.get("ref")) { try { localStorage.setItem("arRef", q.get("ref").toUpperCase().slice(0, 6)); } catch (e) {} }
+ let planElegido = PLANES.some(p => p.id === q.get("plan")) ? q.get("plan") : "trimestral";
+ const quiereCrear = location.hash === "#crear" || !!q.get("ref");
+
+ // ---------- Acceso ----------
+ let modo = "entrar";
+ function ponerModo(m) {
+  modo = m;
+  $("tEntrar").setAttribute("aria-pressed", m === "entrar"); $("tCrear").setAttribute("aria-pressed", m === "crear");
+  ver($("cNombre"), m === "crear"); ver($("cCodigo"), m === "crear"); ver($("ayClave"), m === "crear"); ver($("olvide"), m === "entrar");
+  $("clave").autocomplete = m === "crear" ? "new-password" : "current-password";
+  $("enviar").textContent = m === "crear" ? "Crear cuenta" : "Iniciar sesión";
+  decir($("msg"), "");
+ }
+ $("tEntrar").onclick = () => ponerModo("entrar"); $("tCrear").onclick = () => ponerModo("crear");
+ try { $("codigo").value = localStorage.getItem("arRef") || ""; } catch (e) {}
+
+ $("fAcceso").onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim(), clave = $("clave").value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return decir($("msg"), "Escribe un correo válido.", "mal");
+  if (clave.length < 6) return decir($("msg"), "La contraseña debe tener al menos 6 caracteres.", "mal");
+  $("enviar").disabled = true; decir($("msg"), "Un momento…");
+  try {
+   if (modo === "crear") {
+    const cod = $("codigo").value.trim().toUpperCase();
+    try { cod ? localStorage.setItem("arRef", cod) : localStorage.removeItem("arRef"); } catch (e) {}
+    const d = await pedir("/auth/v1/signup?redirect_to=" + encodeURIComponent(AQUI), { email, password: clave, data: { nombre: $("nombre").value.trim() } });
+    if (d && d.access_token) { guardar(conVence(d)); }
+    else { decir($("msg"), "Listo. Te enviamos un correo para confirmar tu cuenta; abre el enlace y vuelve aquí.", "bien"); return; }
+   } else {
+    guardar(conVence(await pedir("/auth/v1/token?grant_type=password", { email, password: clave })));
+   }
+   $("clave").value = ""; mostrar();
+  } catch (err) { decir($("msg"), traducir(err.message), "mal"); }
+  finally { $("enviar").disabled = false; }
+ };
+ $("gBtn").onclick = () => {
+  try { if (modo === "crear" && $("codigo").value.trim()) localStorage.setItem("arRef", $("codigo").value.trim().toUpperCase()); } catch (e) {}
+  location.href = `${URL0}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(AQUI + location.search)}`;
+ };
+ $("olvide").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return decir($("msg"), "Escribe tu correo arriba y vuelve a pulsar “¿Olvidaste tu contraseña?”.", "mal");
+  try { await pedir("/auth/v1/recover?redirect_to=" + encodeURIComponent(AQUI), { email }); decir($("msg"), "Te enviamos un correo con el enlace para crear una contraseña nueva.", "bien"); }
+  catch (err) { decir($("msg"), traducir(err.message), "mal"); }
+ };
+ $("fNueva").onsubmit = async (e) => {
+  e.preventDefault();
+  const c = $("nueva").value; if (c.length < 6) return decir($("msgN"), "Mínimo 6 caracteres.", "mal");
+  try { await pedir("/auth/v1/user", { password: c }, await token(), "PUT"); recuperando = false; decir($("msgN"), "Contraseña guardada.", "bien"); setTimeout(mostrar, 900); }
+  catch (err) { decir($("msgN"), traducir(err.message), "mal"); }
+ };
+ $("salir").onclick = async () => { const s = leer(); guardar(null); try { if (s) await pedir("/auth/v1/logout", {}, s.access_token); } catch (e) {} mostrar(); };
+
+ // ---------- Panel ----------
+ let descuento = 0;
+ function pintarPlanes() {
+  $("elige").innerHTML = PLANES.map(p => {
+   const final = Math.max(0.5, p.precio - descuento);
+   return `<button type="button" class="opcion" role="radio" aria-checked="${p.id === planElegido}" data-p="${p.id}">${p.insignia ? `<span class="insignia">${p.insignia}</span>` : ""}<h3>${p.nombre}</h3><div class="precio">${dinero(final)}${descuento ? `<span class="antes">${dinero(p.precio)}</span>` : ""}</div><div class="det">${p.det}</div></button>`;
+  }).join("");
+  pintarResumen();
+ }
+ $("elige").onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) { planElegido = b.dataset.p; pintarPlanes(); } };
+ function pintarResumen() {
+  const p = PLANES.find(x => x.id === planElegido), final = Math.max(0.5, p.precio - descuento);
+  $("rPlan").textContent = "Premium " + p.nombre.toLowerCase(); $("rPrecio").textContent = dinero(p.precio);
+  ver($("rDescFila"), descuento > 0); $("rTotal").textContent = dinero(final);
+  $("rDet").textContent = p.det.split(" · ")[0] + " de acceso completo. Pago único, sin renovación automática.";
+ }
+ $("metodo").onclick = (e) => { const b = e.target.closest("[data-m]"); if (!b) return;
+  document.querySelectorAll("#metodo button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const pp = b.dataset.m === "pp"; ver($("mPP"), pp); ver($("mTR"), !pp); ver($("pagarBtn"), pp); ver($("yaPague"), pp); };
+
+ async function cargarPanel() {
+  const s = leer(), u = (s && s.user) || {};
+  $("yoEmail").textContent = u.email || "";
+  // perfil (la política permite leer solo el propio)
+  try {
+   const t = await token(); if (!t) return mostrar();
+   if (!u.id) { const yo = await pedir("/auth/v1/user", undefined, t); s.user = yo; guardar(s); }
+   const id = leer().user.id, email = leer().user.email;
+   $("yoEmail").textContent = email || ""; $("pasoCuenta").textContent = email || ""; $("trCorreo").textContent = email || "de tu cuenta";
+   const [p] = await pedir(`/rest/v1/perfiles?id=eq.${id}&select=nombre,email,premium_hasta,permanente`, undefined, t);
+   const nombre = (p && p.nombre) || ((leer().user.user_metadata || {}).full_name) || "";
+   $("hola").textContent = nombre ? "Hola, " + nombre.split(" ")[0] : "Hola";
+   const hasta = p && p.premium_hasta ? new Date(p.premium_hasta) : null;
+   const prem = p && (p.permanente || (hasta && hasta > new Date()));
+   $("plan").innerHTML = prem ? 'Premium <span class="etiq pre">Activo</span>' : 'Gratis <span class="etiq gra">5 llenados cada 8 h</span>';
+   $("planDet").textContent = p && p.permanente ? "Premium sin fecha de vencimiento." : prem ? "Vence el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + ". Si compras otro plan, se suma a esta fecha."
+    : hasta ? "Tu Premium venció el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + "." : "Pasa a Premium para usarla sin límites.";
+   $("pagarSub").textContent = prem ? "Renueva cuando quieras: los días se suman a tu fecha actual." : "Llenados, frases y calculadoras sin límite. Se activa al instante.";
+  } catch (err) { if (err.status === 401) { guardar(null); return mostrar(); } $("plan").textContent = "—"; $("planDet").textContent = traducir(err.message); }
+  // código de invitación pendiente
+  let pend = ""; try { pend = localStorage.getItem("arRef") || ""; } catch (e) {}
+  if (pend) {
+   try { await rpc("usar_codigo", { p_codigo: pend, p_dispositivo: "web" }); decir($("refEst"), "Código de invitación aplicado: tienes $2 de descuento.", "bien"); }
+   catch (err) { if (!/ya_referido|cuenta_antigua/.test(err.message)) decir($("refEst"), traducir(err.message), "mal"); }
+   try { localStorage.removeItem("arRef"); } catch (e) {}
+  }
+  try {
+   const r = await rpc("mis_referidos");
+   $("miCodigo").textContent = r.codigo;
+   descuento = Number(r.descuento || 0);
+   if (r.premiados) $("refTxt").textContent = `Has ganado ${r.premiados} de 4 semanas de Premium con tus invitados. Tu colega tiene $2 de descuento en su primera compra.`;
+   if (descuento) decir($("refEst"), "Tienes $2 de descuento en tu primera compra.", "bien");
+  } catch (e) { $("miCodigo").textContent = "—"; }
+  pintarPlanes();
+ }
+ $("copiar").onclick = async () => {
+  const c = $("miCodigo").textContent.trim(); if (!/^[A-Z0-9]{6}$/.test(c)) return;
+  const texto = `Te invito a AutoRelleno PRAS: llena el PRAS en segundos. Crea tu cuenta con mi código ${c} y tienes $2 de descuento: ${AQUI}?ref=${c}`;
+  try { await navigator.clipboard.writeText(texto); $("copiar").textContent = "Enlace copiado"; setTimeout(() => $("copiar").textContent = "Copiar enlace", 2000); } catch (e) { prompt("Copia este texto:", texto); }
+ };
+ $("pagarBtn").onclick = async () => {
+  $("pagarBtn").disabled = true; decir($("msgPago"), "Abriendo PayPal…");
+  try { const r = await funcion("crear", { plan: planElegido, volver: AQUI }); if (!r.url) throw new Error("PayPal no devolvió el enlace de pago."); location.href = r.url; }
+  catch (err) { decir($("msgPago"), traducir(err.message), "mal"); $("pagarBtn").disabled = false; }
+ };
+ $("yaPague").onclick = async () => {
+  decir($("msgPago"), "Revisando tu pago…");
+  try { const r = await funcion("verificar", {}); if (r.activado) { decir($("msgPago"), "Pago confirmado: tu Premium ya está activo.", "bien"); cargarPanel(); } else decir($("msgPago"), "Aún no vemos un pago aprobado. Si acabas de pagar, espera un minuto y vuelve a revisar." + (r.detalle ? " (" + r.detalle + ")" : ""), "mal"); }
+  catch (err) { decir($("msgPago"), traducir(err.message), "mal"); }
+ };
+ // Vuelta de PayPal: ?estado=pagada|cancelado|…
+ const est = q.get("estado");
+ if (est) {
+  const a = $("avisoPago"); ver(a, true);
+  if (est === "pagada") { a.className = "aviso-pago bien"; a.textContent = "Pago recibido. Tu Premium ya está activo" + (q.get("hasta") ? " hasta el " + new Date(q.get("hasta")).toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) : "") + ". En la extensión pulsa ↻ o vuelve a abrirla para verlo."; }
+  else if (est === "cancelado") { a.className = "aviso-pago mal"; a.textContent = "Cancelaste el pago. No se hizo ningún cobro."; }
+  else { a.className = "aviso-pago mal"; a.textContent = "Tu pago todavía no se confirma. Si ya pagaste, pulsa “Ya pagué, revisar mi pago”." + (q.get("detalle") ? " Detalle: " + q.get("detalle") : ""); }
+  history.replaceState(null, "", AQUI);
+ }
+
+ function mostrar() {
+  const s = leer();
+  ver($("vNueva"), !!s && recuperando);
+  ver($("vAcceso"), !s);
+  ver($("vPanel"), !!s && !recuperando);
+  ver($("salir"), !!s);
+  if (s && !recuperando) { cargarPanel(); if (location.hash === "#pagar") setTimeout(() => $("pagar").scrollIntoView(), 300); }
+ }
+ if (q.get("plan") && !leer()) { const p = PLANES.find(x => x.id === planElegido); $("compraPend").innerHTML = `Elegiste <b>Premium ${p.nombre.toLowerCase()} · ${dinero(p.precio)}</b>. Inicia sesión o crea tu cuenta para pagarlo; es la misma cuenta de la extensión.`; ver($("compraPend"), true); }
+ ponerModo(quiereCrear ? "crear" : "entrar");
+ pintarPlanes();
+ mostrar();
+})();
+</script>
+</body>
+</html>
