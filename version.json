@@ -1,12 +1,11 @@
 {
-  "version": "5.0",
+  "version": "5.2",
   "fecha": "10 dic 2026",
-  "descarga": "",
+  "descarga": "https://edu01988p-droid.github.io/autorrelleno-pras/#instalar",
   "novedades": [
-    "Cuentas con inicio de sesión y un dispositivo a la vez",
-    "Planes Premium mensual, trimestral y anual con pago por transferencia o DeUna",
-    "Biblioteca de plantillas con más de 50 plantillas revisadas",
-    "Apartado de Prescripciones con aviso del CIE requerido",
-    "Botón para reportar errores"
+    "Nueva área de Enfermería: postconsultas y entrega de anticonceptivos (3 llenados cuentan como 1)",
+    "Tutorial guiado la primera vez que abres la app (también en ⚙️ Ajustes → Ver tutorial)",
+    "Más de 80 plantillas: morbilidades frecuentes, crónicos, posparto y planificación familiar",
+    "Videos paso a paso de instalación en la página"
   ]
 }
