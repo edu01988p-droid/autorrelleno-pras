@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoRelleno PRAS · Agiliza tus registros en el PRAS</title>
+<meta name="description" content="Extensión para Chrome y Brave que llena el PRAS del MSP a partir de plantillas revisadas. Herramienta de agilización: no reemplaza el criterio médico.">
+<link rel="icon" href="img/logo.png">
+<style>
+ :root{--pri:#0891B2;--pri-d:#0E7490;--osc:#0B3D5C;--txt:#12303F;--muted:#5B7380;--fondo:#F2F8FA;--card:#fff;--acc:#FBBF24}
+ *{box-sizing:border-box} html{scroll-behavior:smooth}
+ body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--fondo)}
+ a{color:var(--pri-d)} img{max-width:100%}
+ .env{max-width:1080px;margin:0 auto;padding:0 20px}
+ header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #E2EEF2}
+ header.top .env{display:flex;align-items:center;gap:12px;height:62px}
+ header.top img{width:36px;height:36px} header.top b{font-size:18px;flex:1}
+ header.top nav a{margin-left:18px;text-decoration:none;color:var(--txt);font-weight:500;font-size:15px}
+ .boton{display:inline-block;padding:12px 22px;border-radius:12px;background:linear-gradient(120deg,#0369A1,#0891B2 60%,#06B6D4);color:#fff!important;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(8,145,178,.3)}
+ .boton.sec{background:#fff;color:var(--pri-d)!important;box-shadow:none;border:1.5px solid #BAE6FD}
+ .hero{background:linear-gradient(135deg,#0B3D5C 0%,#0369A1 45%,#0891B2 75%,#22D3EE 100%);color:#fff;padding:70px 0 80px}
+ .hero .env{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+ .hero h1{font-size:44px;line-height:1.1;margin:0 0 14px} .hero p{font-size:19px;opacity:.95;margin:0 0 26px}
+ .hero .acciones{display:flex;gap:12px;flex-wrap:wrap}
+ .hero .logo{justify-self:center;width:240px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
+ .chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:30px;font-size:13px;margin-bottom:14px}
+ section{padding:64px 0} h2{font-size:32px;margin:0 0 10px;color:var(--osc)} .sub{color:var(--muted);font-size:17px;margin:0 0 32px}
+ .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+ .card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(11,61,92,.06);border:1px solid #E5F0F4}
+ .card .ico{font-size:28px} .card h3{margin:8px 0 6px;font-size:18px} .card p{margin:0;color:var(--muted);font-size:15px}
+ .capturas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+ .capturas figure{margin:0;background:#fff;border-radius:16px;padding:10px;box-shadow:0 6px 24px rgba(11,61,92,.1)}
+ .capturas img{border-radius:10px;display:block} .capturas figcaption{text-align:center;color:var(--muted);font-size:14px;padding:8px 0 2px}
+ .planes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+ .plan{background:#fff;border-radius:18px;padding:24px;border:2px solid #E2EEF2;text-align:center}
+ .plan.dest{border-color:var(--pri);box-shadow:0 10px 30px rgba(8,145,178,.18);position:relative}
+ .plan.dest::before{content:"Más conveniente";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--acc);color:#3a2600;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+ .plan h3{margin:0 0 6px} .plan .precio{font-size:34px;font-weight:800;color:var(--osc)} .plan .det{color:var(--muted);font-size:14px;min-height:42px}
+ .plan ul{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px} .plan li{padding:4px 0} .plan li::before{content:"✓ ";color:#059669;font-weight:700}
+ .pasos{counter-reset:p;display:grid;gap:14px;max-width:760px}
+ .paso{background:#fff;border-radius:14px;padding:16px 18px 16px 62px;position:relative;border:1px solid #E5F0F4}
+ .paso::before{counter-increment:p;content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;display:grid;place-items:center}
+ code{background:#E0F2FE;padding:1px 6px;border-radius:6px;font-size:14px}
+ .aviso{background:#FFF7E6;border:1px solid #FCD34D;color:#7A4B00;border-radius:14px;padding:16px 18px}
+ details{background:#fff;border-radius:12px;padding:14px 18px;margin:8px 0;border:1px solid #E5F0F4} summary{cursor:pointer;font-weight:600}
+ footer{background:var(--osc);color:#CFE6EE;padding:34px 0;font-size:14px} footer a{color:#fff}
+ #novedades li{margin:4px 0}
+ @media (max-width:860px){.hero .env,.grid3,.capturas,.planes{grid-template-columns:1fr}.hero h1{font-size:34px}.hero .logo{width:160px}header.top nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="env"><img src="img/logo.png" alt=""><b>AutoRelleno PRAS</b>
+ <nav><a href="#funciones">Funciones</a><a href="#planes">Planes</a><a href="#instalar">Instalar</a><a href="#ayuda">Ayuda</a></nav></div></header>
+
+<div class="hero"><div class="env">
+ <div>
+  <span class="chip">🚧 Versión beta · para profesionales de salud del MSP</span>
+  <h1>Llena el PRAS en segundos, no en minutos.</h1>
+  <p>Extensión para Chrome y Brave que completa la atención con plantillas revisadas: niño sano, adolescentes, gestantes, control médico, morbilidad, recetas y odontología. Tú revisas y validas.</p>
+  <div class="acciones"><a class="boton" href="#instalar">Instalar gratis</a><a class="boton sec" href="#planes">Ver planes</a></div>
+ </div>
+ <img class="logo" src="img/logo-512.png" alt="Logo AutoRelleno PRAS">
+</div></div>
+
+<section id="funciones"><div class="env">
+ <h2>Todo lo que necesitas en la consulta</h2>
+ <p class="sub">Pensada por un médico de atención primaria para el día a día en el PRAS.</p>
+ <div class="grid3">
+  <div class="card"><div class="ico">⚡</div><h3>Llenado automático</h3><p>Motivo, enfermedad actual, examen físico, CIE-10, tratamiento, recomendaciones y evolución con un clic, con barra de progreso y botón para pausar o saltar.</p></div>
+  <div class="card"><div class="ico">📚</div><h3>Biblioteca de plantillas</h3><p>Más de 50 plantillas organizadas por categoría, según normativa MSP. Se agregan y actualizan con un clic, gratis para todos.</p></div>
+  <div class="card"><div class="ico">💊</div><h3>Prescripciones</h3><p>Antihipertensivos, metformina, suplementos para niños y embarazadas, con aviso del CIE que debe estar registrado.</p></div>
+  <div class="card"><div class="ico">●</div><h3>Grabador</h3><p>Graba tu propia forma de llenar una atención y conviértela en plantilla, sin programar.</p></div>
+  <div class="card"><div class="ico">/</div><h3>Frases rápidas</h3><p>Escribe <code>/pulmonar</code> y se reemplaza por el texto completo en cualquier casilla del PRAS.</p></div>
+  <div class="card"><div class="ico">🦷</div><h3>Medicina y odontología</h3><p>Apartados separados para cada servicio, con modo claro y oscuro y panel lateral.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="env">
+ <div class="capturas">
+  <figure><img src="img/biblioteca.png" alt="Biblioteca de plantillas"><figcaption>Biblioteca de plantillas</figcaption></figure>
+  <figure><img src="img/prescripciones.png" alt="Prescripciones con aviso de CIE"><figcaption>Prescripciones con aviso de CIE</figcaption></figure>
+  <figure><img src="img/planes.png" alt="Planes y pago"><figcaption>Planes y formas de pago</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="planes" style="background:#fff"><div class="env">
+ <h2>Planes</h2>
+ <p class="sub">Todos los planes requieren una cuenta, que funciona en un dispositivo a la vez.</p>
+ <div class="planes">
+  <div class="plan"><h3>Gratis</h3><div class="precio">$0</div><div class="det">Para probar</div>
+   <ul><li>5 llenados cada 8 horas</li><li>Biblioteca completa</li><li>3 cambios de dispositivo al mes</li></ul></div>
+  <div class="plan"><h3>Mensual</h3><div class="precio">$5,99</div><div class="det">1 mes</div>
+   <ul><li>Llenados ilimitados</li><li>Frases ilimitadas</li><li>Cambios de dispositivo ilimitados</li></ul></div>
+  <div class="plan dest"><h3>Trimestral</h3><div class="precio">$14,99</div><div class="det">3 meses · $5,00/mes<br>ahorras 17 %</div>
+   <ul><li>Todo lo de Premium</li></ul></div>
+  <div class="plan"><h3>Anual</h3><div class="precio">$49,99</div><div class="det">12 meses · $4,17/mes<br>ahorras 30 %</div>
+   <ul><li>Todo lo de Premium</li></ul></div>
+ </div>
+ <p class="sub" style="margin-top:22px">Pago por transferencia o DeUna desde la extensión (botón <b>👑 Hazte Premium</b>). Envías por WhatsApp la foto del comprobante junto con el correo de tu cuenta y la activamos.</p>
+</div></section>
+
+<section id="instalar"><div class="env">
+ <h2>Cómo instalar</h2>
+ <p class="sub">Mientras se publica en la tienda de Chrome, se instala en modo desarrollador (2 minutos).</p>
+ <div class="pasos">
+  <div class="paso"><b>Descarga la extensión</b> y descomprímela en una carpeta que no vayas a borrar, por ejemplo <code>Documentos/AutoRellenoPRAS</code>.<br><a class="boton" style="margin-top:10px" href="descargas/AutoRellenoPRAS.zip" id="descarga">⬇️ Descargar AutoRelleno PRAS</a> <span id="verActual" style="color:var(--muted);font-size:14px"></span></div>
+  <div class="paso">En Chrome o Brave abre <code>chrome://extensions</code> (en Brave <code>brave://extensions</code>) y activa <b>Modo de desarrollador</b> (arriba a la derecha).</div>
+  <div class="paso">Pulsa <b>Cargar descomprimida</b> y elige la carpeta. Fija el ícono con la 🧩 para tenerlo a mano.</div>
+  <div class="paso">Abre la extensión, <b>crea tu cuenta</b> y entra a <b>📚 Biblioteca → Agregar todas</b>.</div>
+  <div class="paso">En el PRAS abre la atención, elige la plantilla y pulsa <b>▶ Aplicar</b>. <b>Revisa todo antes de guardar.</b></div>
+ </div>
+ <p style="margin-top:18px"><b>Para actualizar:</b> descarga la nueva versión y descomprímela <b>encima</b> de la misma carpeta, luego pulsa ↻ en la extensión. No la quites, o perderás tus plantillas.</p>
+ <div id="novedades" class="card" style="margin-top:18px" hidden></div>
+</div></section>
+
+<section id="ayuda" style="background:#fff"><div class="env">
+ <h2>Preguntas frecuentes</h2>
+ <details><summary>¿Reemplaza mi criterio médico?</summary><p>No. Es una herramienta de agilización. Los textos son una base: debes adaptarlos a lo que realmente encontraste en cada paciente y validar todo antes de guardar.</p></details>
+ <details><summary>¿Envía datos de mis pacientes a algún servidor?</summary><p>No. La extensión llena el formulario en tu navegador. Al servidor solo van los datos de tu cuenta (correo, nombre, dispositivo y número de usos). Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
+ <details><summary>¿Puedo usar mi cuenta en dos computadoras?</summary><p>En una a la vez. Si inicias en otra, la anterior se desactiva. El plan gratis permite 3 cambios de dispositivo al mes; Premium, ilimitados.</p></details>
+ <details><summary>Se quedó trabado en un paso</summary><p>Usa <b>⏭ Saltar</b> en la barra de progreso. Si se repite, pulsa <b>🐞 Reportar error</b> en la extensión.</p></details>
+ <details><summary>¿Está afiliada al MSP?</summary><p>No. AutoRelleno PRAS es un proyecto independiente, no está afiliado, autorizado ni respaldado por el Ministerio de Salud Pública ni por el PRAS.</p></details>
+ <div class="aviso" style="margin-top:20px">⚕️ <b>Herramienta de agilización.</b> No reemplaza el criterio médico: el profesional es responsable de revisar, corregir y validar toda la información antes de guardarla.</div>
+</div></section>
+
+<footer><div class="env">
+ <p><b>AutoRelleno PRAS</b> · Proyecto independiente, sin afiliación con el MSP ni con el PRAS. · <a href="privacidad.html">Política de privacidad</a></p>
+ <p>Las plantillas de la biblioteca están basadas en el repositorio comunitario <a href="https://github.com/templatepublic/Plantillas-prass">templatepublic/Plantillas-prass</a> y se distribuyen gratis bajo su <a href="biblioteca/LICENSE.txt">licencia</a>.</p>
+</div></footer>
+<script>
+ fetch("version.json", { cache: "no-store" }).then(r => r.json()).then(v => {
+   document.getElementById("verActual").textContent = "Versión " + v.version + (v.fecha ? " · " + v.fecha : "");
+   if (v.novedades && v.novedades.length) {
+     const n = document.getElementById("novedades"); n.hidden = false;
+     n.innerHTML = "<b>Novedades de la versión " + v.version + "</b><ul>" + v.novedades.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+   }
+ }).catch(() => {});
+</script>
+</body>
+</html>

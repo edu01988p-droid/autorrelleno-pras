@@ -1,0 +1,555 @@
+{
+ "generado": "2026-12-09",
+ "plantillas": [
+  {
+   "id": "prescripciones-antidiabeticos-metformina-1000-mg",
+   "nombre": "Metformina 1000 mg",
+   "archivo": "Metformina 1000 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIDIABÉTICOS",
+   "area": "prescripciones",
+   "v": "93e012add3",
+   "cie": "E119"
+  },
+  {
+   "id": "prescripciones-antidiabeticos-metformina-500-mg",
+   "nombre": "Metformina 500 mg",
+   "archivo": "Metformina 500 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIDIABÉTICOS",
+   "area": "prescripciones",
+   "v": "0dcb240a35",
+   "cie": "E119"
+  },
+  {
+   "id": "prescripciones-antidiabeticos-metformina-850-mg",
+   "nombre": "Metformina 850 mg",
+   "archivo": "Metformina 850 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIDIABÉTICOS",
+   "area": "prescripciones",
+   "v": "313031da63",
+   "cie": "E119"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-amlodipino-10-mg",
+   "nombre": "Amlodipino 10 mg",
+   "archivo": "Amlodipino 10 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "3a329b6406",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-amlodipino-5-mg",
+   "nombre": "Amlodipino 5 mg",
+   "archivo": "Amlodipino 5 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "1da56d21ac",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-carvedilol-12-5-mg",
+   "nombre": "Carvedilol 12,5 mg",
+   "archivo": "Carvedilol 12.5 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "1077bc11a2",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-carvedilol-25-mg",
+   "nombre": "Carvedilol 25 mg",
+   "archivo": "Carvedilol 25 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "813fc40b4d",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-carvedilol-6-25-mg",
+   "nombre": "Carvedilol 6,25 mg",
+   "archivo": "Carvedilol 6.25 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "ab402e8c40",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-enalapril-10-mg",
+   "nombre": "Enalapril 10 mg",
+   "archivo": "Enalapril 10 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "27ebf8bb01",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-enalapril-20-mg",
+   "nombre": "Enalapril 20 mg",
+   "archivo": "Enalapril 20 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "faaa1ecf62",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-hidroclorotiazida-25-mg",
+   "nombre": "Hidroclorotiazida 25 mg",
+   "archivo": "Hidroclorotiazida 25 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "efa09ad078",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-losartan-100-mg",
+   "nombre": "Losartán 100 mg",
+   "archivo": "Losartán 100 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "b9f6e211f2",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-antihipertensivos-losartan-50-mg",
+   "nombre": "Losartán 50 mg",
+   "archivo": "Losartán 50 mg.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "ANTIHIPERTENSIVOS",
+   "area": "prescripciones",
+   "v": "2220fa43f8",
+   "cie": "I10X"
+  },
+  {
+   "id": "prescripciones-suplementos-embarazadas-hierro-y-acido-folico-embarazo",
+   "nombre": "Hierro + ácido fólico (embarazo)",
+   "archivo": "Hierro y ácido fólico embarazo.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "SUPLEMENTOS EMBARAZADAS",
+   "area": "prescripciones",
+   "v": "5516092573",
+   "cie": "Z34 (Z340 / Z348 / Z349)"
+  },
+  {
+   "id": "prescripciones-suplementos-ninos-administrar-chispas",
+   "nombre": "Chispas (hierro, multivitaminas y minerales)",
+   "archivo": "Administrar Chispas.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "SUPLEMENTOS NIÑOS",
+   "area": "prescripciones",
+   "v": "75a47f0934",
+   "cie": "Z001"
+  },
+  {
+   "id": "prescripciones-suplementos-ninos-administrar-vitamina-a-100000ui",
+   "nombre": "Vitamina A 100000UI",
+   "archivo": "Administrar vitamina A 100000UI.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "SUPLEMENTOS NIÑOS",
+   "area": "prescripciones",
+   "v": "a3ed2ea037",
+   "cie": "Z001"
+  },
+  {
+   "id": "prescripciones-suplementos-ninos-administrar-vitamina-a-200000ui",
+   "nombre": "Vitamina A 200000UI",
+   "archivo": "Administrar vitamina A 200000UI.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "SUPLEMENTOS NIÑOS",
+   "area": "prescripciones",
+   "v": "97029de809",
+   "cie": "Z001"
+  },
+  {
+   "id": "prescripciones-suplementos-ninos-administrar-vitamina-a-50000",
+   "nombre": "Vitamina A 50000UI",
+   "archivo": "Administrar vitamina A 50000.json",
+   "carpeta": "1. PRESCRIPCIONES",
+   "sub": "SUPLEMENTOS NIÑOS",
+   "area": "prescripciones",
+   "v": "12e1a40278",
+   "cie": "Z001"
+  },
+  {
+   "id": "control-nino-sano-00-recien-nacido-3-5-dias",
+   "nombre": "Niño Sano – Recién nacido",
+   "archivo": "00. Recién nacido 3-5 días.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "21da1682ec",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-01-control-1-mes",
+   "nombre": "Niño Sano – 1 mes",
+   "archivo": "01. Control 1 mes.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "f8fa0ee621",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-02-control-2-meses",
+   "nombre": "Niño Sano – 2 meses",
+   "archivo": "02. Control 2 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "9733db7ef6",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-03-control-3-meses",
+   "nombre": "Niño Sano – 3 meses",
+   "archivo": "03. Control 3 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "bf19eb9b4a",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-04-control-4-meses",
+   "nombre": "Niño Sano – 4 meses",
+   "archivo": "04. Control 4 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "5288d8e18b",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-05-control-5-meses",
+   "nombre": "Niño Sano – 5 meses",
+   "archivo": "05. Control 5 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "cb1ac24e6f",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-06-control-6-meses",
+   "nombre": "Niño Sano – 6 meses",
+   "archivo": "06. Control 6 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "a651cf014a",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-07-control-7-meses",
+   "nombre": "Niño Sano – 7 meses",
+   "archivo": "07. Control 7 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "ff4315583d",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-08-control-8-meses",
+   "nombre": "Niño Sano – 8 meses",
+   "archivo": "08. Control 8 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "ff808833d8",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-10-control-10-meses",
+   "nombre": "Niño Sano – 10 meses",
+   "archivo": "10. Control 10 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "5e7bbc01e2",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-12-control-12-meses",
+   "nombre": "Niño Sano – 12 meses",
+   "archivo": "12. Control 12 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "6f07a11ef8",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-15-control-15-meses",
+   "nombre": "Niño Sano – 15 meses",
+   "archivo": "15. Control 15 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "428fefacfa",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-18-control-18-meses",
+   "nombre": "Niño Sano – 18 meses",
+   "archivo": "18. Control 18 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "8b7207979f",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-21-control-21-meses",
+   "nombre": "Niño Sano – 21 meses",
+   "archivo": "21. Control 21 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "164711dbe1",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-24-control-24-meses",
+   "nombre": "Niño Sano – 24 meses",
+   "archivo": "24. Control 24 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "24921be50f",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-30-control-30-meses",
+   "nombre": "Niño Sano – 30 meses",
+   "archivo": "30. Control 30 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "5f56ca744c",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-36-control-36-meses",
+   "nombre": "Niño Sano – 36 meses",
+   "archivo": "36. Control 36 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "6527ce3eba",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-42-control-42-meses",
+   "nombre": "Niño Sano – 42 meses",
+   "archivo": "42. Control 42 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "30a779b345",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-48-control-48-meses",
+   "nombre": "Niño Sano – 48 meses",
+   "archivo": "48. Control 48 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "165cf4af92",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-54-control-54-meses",
+   "nombre": "Niño Sano – 54 meses",
+   "archivo": "54. Control 54 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "5a976aabae",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-60-control-60-meses",
+   "nombre": "Niño Sano – 60 meses",
+   "archivo": "60. Control 60 meses.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "331a487c73",
+   "cie": ""
+  },
+  {
+   "id": "control-nino-sano-99-control-escolar-6-9-anos",
+   "nombre": "Niño Sano – Escolar 6 a 9 años",
+   "archivo": "99. Control escolar 6-9 años.json",
+   "carpeta": "2. CONTROL NIÑO SANO",
+   "sub": "",
+   "area": "medicina",
+   "v": "d7a453bd27",
+   "cie": ""
+  },
+  {
+   "id": "adolescentes-control-de-adolescente",
+   "nombre": "Control de adolescente",
+   "archivo": "Control de adolescente.json",
+   "carpeta": "3. ADOLESCENTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "5554924b94",
+   "cie": ""
+  },
+  {
+   "id": "gestantes-01-control-prenatal-1-hasta-12-semanas",
+   "nombre": "Control prenatal 1 (hasta 12 semanas)",
+   "archivo": "01. Control prenatal 1 - hasta 12 semanas.json",
+   "carpeta": "4. GESTANTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "dea95f1577",
+   "cie": ""
+  },
+  {
+   "id": "gestantes-02-control-prenatal-2-13-a-16-semanas",
+   "nombre": "Control prenatal 2 (13 a 16 semanas)",
+   "archivo": "02. Control prenatal 2 - 13 a 16 semanas.json",
+   "carpeta": "4. GESTANTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "c3ee33cd1c",
+   "cie": ""
+  },
+  {
+   "id": "gestantes-03-control-prenatal-3-17-a-20-semanas",
+   "nombre": "Control prenatal 3 (17 a 20 semanas)",
+   "archivo": "03. Control prenatal 3 - 17 a 20 semanas.json",
+   "carpeta": "4. GESTANTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "9352403d40",
+   "cie": ""
+  },
+  {
+   "id": "gestantes-04-control-prenatal-4-21-a-24-semanas",
+   "nombre": "Control prenatal 4 (21 a 24 semanas)",
+   "archivo": "04. Control prenatal 4 - 21 a 24 semanas.json",
+   "carpeta": "4. GESTANTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "187a1fd38d",
+   "cie": ""
+  },
+  {
+   "id": "gestantes-05-control-prenatal-5-25-a-28-semanas",
+   "nombre": "Control prenatal 5 (25 a 28 semanas)",
+   "archivo": "05. Control prenatal 5 - 25 a 28 semanas.json",
+   "carpeta": "4. GESTANTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "c4489a0efa",
+   "cie": ""
+  },
+  {
+   "id": "gestantes-06-control-prenatal-6-29-a-32-semanas",
+   "nombre": "Control prenatal 6 (29 a 32 semanas)",
+   "archivo": "06. Control prenatal 6 - 29 a 32 semanas.json",
+   "carpeta": "4. GESTANTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "194d9b08b9",
+   "cie": ""
+  },
+  {
+   "id": "gestantes-07-control-prenatal-7-33-a-36-semanas",
+   "nombre": "Control prenatal 7 (33 a 36 semanas)",
+   "archivo": "07. Control prenatal 7 - 33 a 36 semanas.json",
+   "carpeta": "4. GESTANTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "4bfe4da56c",
+   "cie": ""
+  },
+  {
+   "id": "gestantes-08-control-prenatal-8-37-a-40-semanas",
+   "nombre": "Control prenatal 8 (37 a 40 semanas)",
+   "archivo": "08. Control prenatal 8 - 37 a 40 semanas.json",
+   "carpeta": "4. GESTANTES",
+   "sub": "",
+   "area": "medicina",
+   "v": "d9025b8015",
+   "cie": ""
+  },
+  {
+   "id": "odontologia-examen-odontologico-extramural",
+   "nombre": "Examen odontológico extramural",
+   "archivo": "Examen odontológico extramural.json",
+   "carpeta": "5. ODONTOLOGÍA",
+   "sub": "",
+   "area": "odontologia",
+   "v": "0a6467024c",
+   "cie": ""
+  },
+  {
+   "id": "odontologia-examen-odontologico",
+   "nombre": "Examen odontológico",
+   "archivo": "Examen odontológico.json",
+   "carpeta": "5. ODONTOLOGÍA",
+   "sub": "",
+   "area": "odontologia",
+   "v": "c9b2586d43",
+   "cie": ""
+  },
+  {
+   "id": "control-medico-general-control-medico-general-adulto-mayor",
+   "nombre": "Control médico general - adulto mayor",
+   "archivo": "Control médico general - adulto mayor.json",
+   "carpeta": "6. CONTROL MÉDICO GENERAL",
+   "sub": "",
+   "area": "medicina",
+   "v": "5aba2b6974",
+   "cie": ""
+  },
+  {
+   "id": "control-medico-general-control-medico-general-adulto",
+   "nombre": "Control médico general - adulto",
+   "archivo": "Control médico general - adulto.json",
+   "carpeta": "6. CONTROL MÉDICO GENERAL",
+   "sub": "",
+   "area": "medicina",
+   "v": "ebe1161e92",
+   "cie": ""
+  },
+  {
+   "id": "morbilidad-rinofaringitis-rinofaringitis-aguda-adulto",
+   "nombre": "Rinofaringitis aguda - adulto",
+   "archivo": "Rinofaringitis aguda - adulto.json",
+   "carpeta": "7. MORBILIDAD",
+   "sub": "RINOFARINGITIS",
+   "area": "medicina",
+   "v": "b44e99d1a9",
+   "cie": ""
+  },
+  {
+   "id": "morbilidad-rinofaringitis-rinofaringitis-aguda-nino",
+   "nombre": "Rinofaringitis aguda - niño",
+   "archivo": "Rinofaringitis aguda - niño.json",
+   "carpeta": "7. MORBILIDAD",
+   "sub": "RINOFARINGITIS",
+   "area": "medicina",
+   "v": "65294fcca4",
+   "cie": ""
+  }
+ ]
+}
