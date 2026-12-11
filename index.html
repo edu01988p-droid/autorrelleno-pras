@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoRelleno PRAS · Atiende al paciente, el PRAS se llena solo</title>
-<meta name="description" content="Extensión para Chrome y Brave que llena el PRAS con plantillas revisadas, recetas, 45 calculadoras clínicas y el esquema de vacunación 2026. Herramienta de agilización: no reemplaza el criterio médico.">
+<meta name="description" content="Extensión para Chrome y Brave que llena el PRAS con plantillas revisadas, recetas, control completo con los signos del PRAS, buscador CIE-10, 48 calculadoras clínicas y el esquema de vacunación 2026. Herramienta de agilización: no reemplaza el criterio médico.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=20261210f">
+<link rel="stylesheet" href="estilo.css?v=20261210g">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
 <main>
 <section class="hero"><div class="env">
  <div>
-  <div class="pildoras"><a class="nuevo" href="#novedades">Versión 5.4: calculadoras, vacunas 2026 y más <b>Nuevo</b></a><a class="nuevo ia" href="#ia">Autollenado con IA <b>Próximamente</b></a></div>
+  <div class="pildoras"><a class="nuevo" href="#novedades">Versión 5.8: control completo en un clic <b>Nuevo</b></a><a class="nuevo ia" href="#ia">Autollenado con IA <b>Próximamente</b></a></div>
   <h1 class="titular"><span class="l"><span>Atiende al paciente.</span></span> <span class="l"><span>El PRAS se llena solo.</span></span></h1>
   <p class="lead">Elige la plantilla y AutoRelleno PRAS escribe el motivo, la enfermedad actual, el examen físico, el CIE-10 y la receta por ti. Tú revisas y guardas. Para Chrome y Brave.</p>
   <div class="acciones"><a class="btn pri" href="descargas/AutoRellenoPRAS.zip" id="descarga">Descargar gratis</a><a class="btn sec" href="#usar">Ver cómo funciona</a></div>
@@ -60,7 +60,7 @@
 </div>
 <div class="env cifras-env"><div class="cifras">
  <div><b data-n="100" data-suf="+">100+</b><span>plantillas según la normativa del MSP</span></div>
- <div><b data-n="45" data-suf="">45</b><span>calculadoras clínicas</span></div>
+ <div><b data-n="48" data-suf="">48</b><span>calculadoras clínicas</span></div>
  <div><b data-n="4" data-suf="">4</b><span>áreas: medicina, odontología, recetas y enfermería</span></div>
  <div><b>2 min</b><span>para instalarla</span></div>
 </div></div>
@@ -139,6 +139,7 @@
  <div class="faq">
   <details><summary>¿Reemplaza mi criterio médico?</summary><p>No. Es una herramienta para ganar tiempo. Los textos son una base: adáptalos a lo que encontraste en cada paciente y valida todo antes de guardar.</p></details>
   <details><summary>¿Envía datos de mis pacientes a algún servidor?</summary><p>No. La extensión llena el formulario dentro de tu navegador. Al servidor solo van los datos de tu cuenta (correo, nombre, equipo y número de usos). Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
+  <details><summary>¿Qué datos lee del PRAS?</summary><p>Para el control completo, las calculadoras y el examen general lee en tu pantalla la edad, el sexo, la fecha de nacimiento, la edad gestacional y los signos vitales del paciente. Esa lectura ocurre solo en tu computadora y no se envía a ningún servidor.</p></details>
   <details><summary>¿Dónde consigo las plantillas?</summary><p>En la extensión, pestaña <b>Biblioteca</b> → <b>Agregar / actualizar todas</b>. Cuando publicamos plantillas nuevas aparecen ahí, sin reinstalar. También puedes descargar <a href="descargas/PLANTILLAS.zip">PLANTILLAS.zip</a> y cargarlas desde archivo.</p></details>
   <details><summary>¿Puedo usar mi cuenta en dos computadoras?</summary><p>En una a la vez. Si inicias sesión en otra, la anterior se desactiva. El plan gratis permite 3 cambios de equipo al mes; Premium, ilimitados.</p></details>
   <details><summary>¿Cómo funciona Invita y gana?</summary><p>Cada cuenta tiene un código de 6 letras. Tu colega lo escribe al crear su cuenta, o en <b>Invita y gana</b> durante sus primeros 14 días, y obtiene $2 de descuento en su primera compra. Cuando compra, tú ganas 1 semana de Premium, hasta 4 semanas en total. No vale usar tu propio código ni el mismo equipo.</p></details>
@@ -171,23 +172,27 @@
 // ---------- Funciones (explorador) ----------
 (function(){
  const F=[
+  ["⚡","Control completo","El control que toca, en un clic","p-control","Lee del PRAS la edad, el sexo, los signos vitales y las semanas de gestación, elige el control que corresponde y lo llena con el examen general y los diagnósticos.",["Niño sano, adolescente, adulto, adulto mayor y gestante","No deja aplicar el control de otra edad","Marca con ★ el adecuado y lo pone primero"],1],
+  ["🩺","Signos vitales y examen general","Con los datos del PRAS","p-signos","Arma el examen general de la gestante (con Score MAMÁ y edad gestacional), del niño (antropometría y diagnóstico nutricional OMS) y del adulto, sin abreviaturas.",["Avisa qué signo falta","Alertas según protocolo","Sugiere el CIE y lo agrega"],1],
+  ["🔎","Buscador CIE-10","Más de 14.000 diagnósticos","p-cie","Busca por código o por palabra y agrega el diagnóstico a la atención con un clic, en el formato del PRAS (sin punto, con X).",["Elige condición y cronología","Recuerda los que más usas","Toca el código para copiarlo"],1],
+  ["🎤","Dictado por voz","Habla y se escribe","p-dictado","Dicta el motivo, la enfermedad actual o la evolución y ponlo en el PRAS. Funciona en Google Chrome.",["Corrige el texto antes de ponerlo","No gasta llenados","No dictes nombres ni cédulas"],1],
   ["⚡","Llenado automático","Toda la atención con un clic","m-plantillas","Motivo, enfermedad actual, examen físico, CIE-10, tratamiento y evolución se llenan solos, con barra de progreso.",["Botones para pausar o saltar un paso","Te pide los datos que cambian, como la dosis","Funciona con tus propias plantillas"]],
   ["📚","Biblioteca","Más de 100 plantillas","m-biblioteca","Plantillas organizadas por área y categoría según la normativa del MSP. Se agregan con un clic y se actualizan solas.",["Busca por nombre o por CIE","Agrega todas o solo las que necesitas","Tus grabaciones no se tocan"]],
   ["💊","Recetas","Agudo o crónico y el CIE","m-recetas","Antihipertensivos, metformina, suplementos y más. Antes de prescribir te pregunta si el paciente está agudo o crónico y qué CIE usar.",["Medicamento, dosis y frecuencia","Días de tratamiento y cantidad","Usa el diagnóstico ya registrado"]],
-  ["🧮","Calculadoras","45 calculadoras clínicas","m-calculadoras","Dosis pediátrica con las presentaciones del MSP, Score MAMÁ 2025, edad gestacional, preeclampsia, IMC, filtrado glomerular, Glasgow y más.",["Agrega la dosis a la receta del PRAS","Marca tus favoritas con la estrella","Escalas de enfermería y odontología"],1],
-  ["💉","Paquete priorizado y vacunas","Qué le toca a cada paciente","m-vacunas","Pon la fecha de nacimiento o las semanas de gestación y te dice qué corresponde, con el Esquema Nacional de Vacunación 2026.",["Controles, vitamina A y hemoglobina","Vacunas pendientes y próximas","Tdap y VSR en el embarazo"],1],
+  ["🧮","Calculadoras","48 calculadoras clínicas","m-calculadoras","Dosis pediátrica con las presentaciones del MSP, Score MAMÁ 2025, edad gestacional, preeclampsia, IMC, filtrado glomerular, Glasgow y más.",["Agrega la dosis a la receta del PRAS","Marca tus favoritas con la estrella","Escalas de enfermería y odontología"]],
+  ["💉","Paquete priorizado y vacunas","Qué le toca a cada paciente","m-vacunas","Pon la fecha de nacimiento o las semanas de gestación y te dice qué corresponde, con el Esquema Nacional de Vacunación 2026.",["Controles, vitamina A y hemoglobina","Vacunas pendientes y próximas","Tdap y VSR en el embarazo"]],
   ["🩺","Enfermería","Postconsulta y anticonceptivos","m-enfermeria","Postconsulta de adulto, gestante, pediátrico y odontología, y entrega de anticonceptivos. En el plan gratis, 3 llenados cuentan como 1.",["Signos vitales y recomendaciones","Observación lista","Se guarda sola"]],
   ["✏️","Frases rápidas","Atajos que escriben por ti","m-frases","Escribe un atajo como /abdomen en cualquier casilla del PRAS y se reemplaza por el texto completo, en mayúsculas.",["Más de 40 frases listas","Crea las tuyas","En cualquier casilla del PRAS"]],
   ["⏺️","Grabador","Tu propia plantilla, sin programar","m-grabador","Llena una atención como siempre mientras la extensión graba cada paso. Al terminar, la tienes como plantilla.",["Revisa y edita los pasos","Lista para aplicar","Ideal para tu forma de trabajar"]],
-  ["📊","Mis atenciones","Tu actividad del mes","m-atenciones","Cuántos llenados hiciste hoy, en la semana y en el mes, por área y plantilla, y el tiempo que te ahorraste.",["Resumen listo para tu informe","Los datos quedan en tu equipo","Meses anteriores"],1]
+  ["📊","Mis atenciones","Tu actividad del mes","m-atenciones","Cuántos llenados hiciste hoy, en la semana y en el mes, por área y plantilla, y el tiempo que te ahorraste.",["Resumen listo para tu informe","Los datos quedan en tu equipo","Meses anteriores"]]
  ];
  const L=document.getElementById("fLista"),V=document.getElementById("fVista");let a=0;
  function pinta(){
   L.innerHTML=F.map((f,i)=>`<button role="tab" aria-selected="${i===a}" data-i="${i}"><span class="ic" aria-hidden="true">${f[0]}</span><span><b>${f[1]}${f[6]?'<span class="pill">Nuevo</span>':""}</b><small>${f[2]}</small></span></button>`).join("");
   const f=F[a];
-  V.innerHTML=`<figure class="marco-ext"><figcaption><img src="img/logo.png" alt="">AutoRelleno PRAS<span>panel lateral</span></figcaption><img src="img/${f[3].replace("m-","p-")}.webp?v=5.4" alt="${f[1]} en el panel de AutoRelleno PRAS" width="594" height="603" decoding="async"></figure><div class="txt"><h3>${f[1]}</h3><p style="margin:8px 0 0">${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  V.innerHTML=`<figure class="marco-ext"><figcaption><img src="img/logo.png" alt="">AutoRelleno PRAS<span>panel lateral</span></figcaption><img src="img/${f[3].replace("m-","p-")}.webp?v=5.8" alt="${f[1]} en el panel de AutoRelleno PRAS" decoding="async"></figure><div class="txt"><h3>${f[1]}</h3><p style="margin:8px 0 0">${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  }
- F.forEach(f=>{const i=new Image();i.src=`img/${f[3].replace("m-","p-")}.webp?v=5.4`;}); // precarga todas las capturas
+ F.forEach(f=>{const i=new Image();i.src=`img/${f[3].replace("m-","p-")}.webp?v=5.8`;}); // precarga todas las capturas
  L.onclick=e=>{const b=e.target.closest("[data-i]");if(b&&+b.dataset.i!==a){a=+b.dataset.i;pinta();V.classList.remove("cambia");void V.offsetWidth;V.classList.add("cambia");}};
  L.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){a=(a+(e.key==="ArrowDown"?1:F.length-1))%F.length;pinta();L.querySelector(`[data-i="${a}"]`).focus();e.preventDefault();}};
  pinta();
@@ -195,12 +200,12 @@
 // ---------- Videos: cómo usar ----------
 (function(){const P=["Aplicar una plantilla","Prescripciones","Enfermería","Biblioteca","Frases rápidas","Grabar una plantilla","Ajustes y tutorial","Cuenta y Premium","Sugerencias y errores","Calculadoras","Paquete priorizado y vacunas","Mis atenciones e Invita y gana"];
  let a=1;const v=document.getElementById("uVid"),c=document.getElementById("uPasos");
- function ir(){v.src="videos/uso/"+a+".mp4?v=5.4";c.innerHTML=P.map((t,i)=>`<button role="tab" aria-selected="${i+1===a}" data-u="${i+1}"><span>${i+1}</span>${t}</button>`).join("");}
+ function ir(){v.src="videos/uso/"+a+".mp4?v=5.5";c.innerHTML=P.map((t,i)=>`<button role="tab" aria-selected="${i+1===a}" data-u="${i+1}"><span>${i+1}</span>${t}</button>`).join("");}
  c.onclick=e=>{const b=e.target.closest("[data-u]");if(b){a=+b.dataset.u;ir();v.play().catch(()=>{});}};ir();})();
 // ---------- Videos: instalación ----------
 (function(){const P=[["paso1","Descargar y descomprimir"],["paso2","Abrir extensiones"],["paso3","Modo de desarrollador"],["paso4","Cargar la carpeta"],["paso5","Fijar el ícono"],["paso6","Crear tu cuenta"],["paso7","Agregar las plantillas"],["paso8","Aplicar una plantilla"],["actualizar","Cómo actualizar"]];
  let nv="chrome",pa="paso1";const v=document.getElementById("vid"),cp=document.getElementById("vPasos");
- function ir(){v.src="videos/"+nv+"/"+pa+".mp4?v=5.4";cp.innerHTML=P.map(([k,t],i)=>`<button role="tab" aria-selected="${k===pa}" data-p="${k}"><span>${k==="actualizar"?"↻":i+1}</span>${t}</button>`).join("");}
+ function ir(){v.src="videos/"+nv+"/"+pa+".mp4?v=5.5";cp.innerHTML=P.map(([k,t],i)=>`<button role="tab" aria-selected="${k===pa}" data-p="${k}"><span>${k==="actualizar"?"↻":i+1}</span>${t}</button>`).join("");}
  cp.onclick=e=>{const b=e.target.closest("[data-p]");if(b){pa=b.dataset.p;ir();v.play().catch(()=>{});}};
  document.getElementById("vNav").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;nv=b.dataset.n;document.querySelectorAll("#vNav button").forEach(x=>x.setAttribute("aria-pressed",x===b));ir();};
  ir();})();

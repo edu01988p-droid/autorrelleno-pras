@@ -1,12 +1,15 @@
 {
-  "version": "5.4",
+  "version": "5.8",
   "fecha": "10 dic 2026",
   "descarga": "https://edu01988p-droid.github.io/autorrelleno-pras/#instalar",
   "novedades": [
-    "45 calculadoras: dosis pediátrica con presentaciones del MSP y botón para agregarla a la receta, Score MAMÁ 2025, edad gestacional, preeclampsia y más",
-    "Paquete priorizado y Esquema Nacional de Vacunación 2026 para niños y embarazadas",
-    "Mis atenciones: cuántos llenados hiciste hoy, en la semana y en el mes",
-    "Invita y gana: tu colega tiene $2 de descuento y tú ganas 1 semana de Premium cuando compre (hasta 1 mes)",
-    "Calculadoras favoritas y diseño más limpio"
+    "Control completo: lee edad, sexo y signos del PRAS y llena el control que corresponde con el examen general y los diagnósticos",
+    "Plantillas de control agrupadas por edad, con ★ para el paciente abierto; no deja aplicar el control de otra edad",
+    "Escala de riesgo obstétrico y riesgo de preeclampsia según el MSP, con datos del PRAS",
+    "FINDRISC toma edad, IMC y cintura del PRAS",
+    "Los signos vitales se actualizan solos",
+    "Nueva pestaña CIE: buscador CIE-10 con más de 14.000 diagnósticos y botón para agregarlo a la atención",
+    "Signos vitales: diagnósticos CIE sugeridos y alertas clínicas según protocolo",
+    "Dictado por voz para motivo, enfermedad actual y evolución (Google Chrome)"
   ]
 }
