@@ -8,7 +8,7 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=20261210g">
+<link rel="stylesheet" href="estilo.css?v=20261211a">
 </head>
 <body>
 
@@ -104,16 +104,17 @@
  <div class="instalar-top">
   <div><h2>Instálala en 2 minutos</h2><p class="lead" style="margin-top:14px">Instálala desde la tienda oficial de Chrome: funciona en Chrome, Brave y Edge, y se actualiza sola.</p>
 <p><a class="btn pri" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar desde Chrome Web Store</a></p>
-<p class="nota">¿No puedes usar la tienda? <a href="descargas/AutoRellenoPRAS.zip">Descarga la extensión</a> y sigue los videos de abajo.</p></div>
+<ol class="pasos"><li>Pulsa <b>Instalar desde Chrome Web Store</b> y luego <b>Añadir a Chrome</b> (en Brave y Edge también funciona).</li><li>Fija el ícono de AutoRelleno PRAS en la barra del navegador.</li><li>Ábrela, crea tu cuenta y agrega las plantillas desde la <b>Biblioteca</b>.</li></ol>
+<p class="nota">Se actualiza sola: no tienes que volver a descargarla.</p></div>
   <div class="caja" id="novedades" hidden></div>
  </div>
- <div class="segm" id="vNav" role="group" aria-label="Navegador"><button type="button" data-n="chrome" aria-pressed="true">Google Chrome</button><button type="button" data-n="brave" aria-pressed="false">Brave</button></div>
+<details class="manual"><summary>¿No puedes usar la tienda? Instálala manualmente</summary><p class="nota" style="margin:10px 0 14px"><a href="descargas/AutoRellenoPRAS.zip">Descarga la extensión</a>, descomprímela y sigue estos videos.</p> <div class="segm" id="vNav" role="group" aria-label="Navegador"><button type="button" data-n="chrome" aria-pressed="true">Google Chrome</button><button type="button" data-n="brave" aria-pressed="false">Brave</button></div>
  <div class="cine">
   <video id="vid" controls playsinline preload="metadata"></video>
   <div class="caps" id="vPasos" role="tablist" aria-label="Pasos de instalación"></div>
  </div>
  <p class="nota" style="margin-top:20px"><b>Para actualizar:</b> descarga la nueva versión y descomprímela encima de la misma carpeta; luego pulsa ↻ en la página de extensiones. No la quites, o perderás tus plantillas grabadas. <span id="verActual"></span></p>
-</div></section>
+</details></div></section>
 
 <section id="planes" class="gris"><div class="env">
  <div class="cab"><h2>Planes simples</h2><p class="lead">Empieza gratis y pasa a Premium cuando la uses todos los días. Pagas una vez, sin renovaciones automáticas.</p></div>
@@ -176,9 +177,9 @@
   ["🧑‍⚕️","Paciente","Analiza y llena la atención","p-paciente","Lee del PRAS la edad, el sexo, el embarazo y los signos vitales, elige el control que corresponde y arma la nota individualizada: motivo, enfermedad actual, examen general y evolución con los datos de ese paciente.",["Analizador según tu profesión: medicina general, familiar, odontología, enfermería, obstetricia y pediatría","Ver y editar antes de llenar, con casillas por apartado","Intramural o extramural, y tu formato permanente o temporal"],1],
   ["🛡️","Prevención","Grupo poblacional y tamizajes","p-prevencion","En la página de Prevención agrega el grupo poblacional si falta y llena los tamizajes de violencia (niños, adolescentes y adultos), reflejo rojo pupilar, tensión arterial y FINDRISC, uno por uno o todos seguidos.",["Usa la presión, el peso y el perímetro que ya leyó del PRAS","Calculadora FINDRISC incluida","Filtra los tamizajes por la edad del paciente"],1],
   ["↺","Restaurar y editar signos","Cuando ya pasaron las 12","p-restaurar","Trae del Historial los signos que registró Enfermería en los últimos 3 días, o corrige y completa los signos que hay en el PRAS, y los coloca sin confirmar para que los revises.",["Lee la ventana de medición completa, con perímetro abdominal","Vista general de los signos con colores","No confirma por ti: tú revisas y guardas"],1],
-  ["🩺","Signos vitales y examen general","Con los datos del PRAS","p-signos","Arma el examen general de la gestante (con Score MAMÁ y edad gestacional), del niño (antropometría y diagnóstico nutricional OMS) y del adulto, sin abreviaturas.",["Avisa qué signo falta","Alertas según protocolo","Sugiere el CIE y lo agrega"],
-  ["🔎","Buscador CIE-10","Más de 14.000 diagnósticos","p-cie","Busca por código o por palabra y agrega el diagnóstico a la atención con un clic, en el formato del PRAS (sin punto, con X).",["Elige condición y cronología","Recuerda los que más usas","Toca el código para copiarlo"],
-  ["🎤","Dictado por voz","Habla y se escribe","p-dictado","Dicta el motivo, la enfermedad actual o la evolución y ponlo en el PRAS. Funciona en Google Chrome.",["Corrige el texto antes de ponerlo","No gasta llenados","No dictes nombres ni cédulas"],
+  ["🩺","Signos vitales y examen general","Con los datos del PRAS","p-signos","Arma el examen general de la gestante (con Score MAMÁ y edad gestacional), del niño (antropometría y diagnóstico nutricional OMS) y del adulto, sin abreviaturas.",["Avisa qué signo falta","Alertas según protocolo","Sugiere el CIE y lo agrega"]],
+  ["🔎","Buscador CIE-10","Más de 14.000 diagnósticos","p-cie","Busca por código o por palabra y agrega el diagnóstico a la atención con un clic, en el formato del PRAS (sin punto, con X).",["Elige condición y cronología","Recuerda los que más usas","Toca el código para copiarlo"]],
+  ["🎤","Dictado por voz","Habla y se escribe","p-dictado","Dicta el motivo, la enfermedad actual o la evolución y ponlo en el PRAS. Funciona en Google Chrome.",["Corrige el texto antes de ponerlo","No gasta llenados","No dictes nombres ni cédulas"]],
   ["⚡","Llenado automático","Toda la atención con un clic","m-plantillas","Motivo, enfermedad actual, examen físico, CIE-10, tratamiento y evolución se llenan solos, con barra de progreso.",["Botones para pausar o saltar un paso","Te pide los datos que cambian, como la dosis","Funciona con tus propias plantillas"]],
   ["📚","Biblioteca","Más de 100 plantillas","m-biblioteca","Plantillas organizadas por área y categoría según la normativa del MSP. Se agregan con un clic y se actualizan solas.",["Busca por nombre o por CIE","Agrega todas o solo las que necesitas","Tus grabaciones no se tocan"]],
   ["💊","Recetas","Agudo o crónico y el CIE","m-recetas","Antihipertensivos, metformina, suplementos y más. Antes de prescribir te pregunta si el paciente está agudo o crónico y qué CIE usar.",["Medicamento, dosis y frecuencia","Días de tratamiento y cantidad","Usa el diagnóstico ya registrado"]],
