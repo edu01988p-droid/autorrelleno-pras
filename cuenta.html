@@ -318,8 +318,8 @@ body{background:var(--papel)}
    if (!u.id) { const yo = await pedir("/auth/v1/user", undefined, t); s.user = yo; guardar(s); }
    const id = leer().user.id, email = leer().user.email;
    $("yoEmail").textContent = email || ""; $("pasoCuenta").textContent = email || ""; $("trCorreo").textContent = email || "de tu cuenta";
-   const [p] = await pedir(`/rest/v1/perfiles?id=eq.${id}&select=nombre,email,premium_hasta,permanente`, undefined, t);
-   const nombre = (p && p.nombre) || ((leer().user.user_metadata || {}).full_name) || "";
+   const p = await rpc("estado_cuenta", { p_dispositivo: "web" }); // solo lectura: no cambia el equipo activo ni gasta usos
+   const md = leer().user.user_metadata || {}; const nombre = (p && p.nombre) || md.full_name || md.name || md.nombre || "";
    $("hola").textContent = nombre ? "Hola, " + nombre.split(" ")[0] : "Hola";
    const hasta = p && p.premium_hasta ? new Date(p.premium_hasta) : null;
    const prem = p && (p.permanente || (hasta && hasta > new Date()));

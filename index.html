@@ -28,11 +28,11 @@
   <div class="acciones"><a class="btn pri" href="descargas/AutoRellenoPRAS.zip" id="descarga">Descargar gratis</a><a class="btn sec" href="#usar">Ver cómo funciona</a></div>
   <p class="nota">Gratis para empezar · Sin tarjeta · Hecha por un médico de atención primaria</p>
  </div>
- <div class="escena" aria-hidden="true">
-  <div class="pantalla"><img src="img/m-plantillas.webp" alt="" width="1650" height="855"></div>
-  <div class="flota"><img src="img/panel-calc.webp" alt="" width="598" height="743"></div>
-  <div class="toast"><i>✓</i>Atención llenada · revisa y guarda</div>
+ <div class="escena">
+  <figure class="pantalla"><img src="img/pras.webp" alt="Atención médica del PRAS con el motivo de consulta y la enfermedad actual ya llenados, con un paciente de prueba" width="1153" height="960"></figure>
+  <div class="toast" aria-hidden="true"><i>✓</i>Atención llenada · revisa y guarda</div>
  </div>
+</div>
 </div>
 <div class="env cifras-env"><div class="cifras">
  <div><b>100+</b><span>plantillas según la normativa del MSP</span></div>
@@ -152,8 +152,9 @@
  function pinta(){
   L.innerHTML=F.map((f,i)=>`<button role="tab" aria-selected="${i===a}" data-i="${i}"><span class="ic" aria-hidden="true">${f[0]}</span><span><b>${f[1]}${f[6]?'<span class="pill">Nuevo</span>':""}</b><small>${f[2]}</small></span></button>`).join("");
   const f=F[a];
-  V.innerHTML=`<figure><img src="img/${f[3]}.webp" alt="${f[1]} en AutoRelleno PRAS" width="1650" height="855" loading="lazy"></figure><div class="txt"><h3>${f[1]}</h3><p style="margin:8px 0 0">${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  V.innerHTML=`<figure><img src="img/${f[3]}.webp?v=5.4" alt="${f[1]} en AutoRelleno PRAS" width="1650" height="855" decoding="async"></figure><div class="txt"><h3>${f[1]}</h3><p style="margin:8px 0 0">${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  }
+ F.forEach(f=>{const i=new Image();i.src=`img/${f[3]}.webp?v=5.4`;}); // precarga todas las capturas
  L.onclick=e=>{const b=e.target.closest("[data-i]");if(b){a=+b.dataset.i;pinta();}};
  L.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){a=(a+(e.key==="ArrowDown"?1:F.length-1))%F.length;pinta();L.querySelector(`[data-i="${a}"]`).focus();e.preventDefault();}};
  pinta();
