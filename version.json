@@ -1,13 +1,13 @@
 {
-  "version": "5.9.1",
-  "fecha": "10 dic 2026",
+  "version": "5.9.2",
+  "fecha": "11 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "Pestaña Paciente: analiza al paciente del PRAS y arma la nota individualizada",
-    "Analizador según tu profesión (medicina general, familiar, odontología, enfermería, obstetricia, pediatría)",
-    "Ver y editar antes de llenar, intramural o extramural, formato permanente o temporal",
-    "Restaurar los signos de Enfermería del historial y editar signos desde la extensión",
-    "Prevención: grupo poblacional y tamizajes de violencia, reflejo rojo, tensión arterial y FINDRISC",
-    "Interfaz más simple y llenado más rápido"
+    "En las recetas, si el diagnóstico aún no está registrado, la extensión lo agrega antes en Diagnóstico; puedes marcar si es paciente de control",
+    "Las indicaciones de la receta se llenan solas con la dosis, la vía, la frecuencia y los días",
+    "En medicamentos de enfermedades crónicas y en suplementos ya no pregunta si es agudo o crónico",
+    "Nombres de medicamentos corregidos según el PRAS",
+    "Postconsulta de Enfermería: la nota se arma según lo que el médico indicó en la atención",
+    "Pestaña Paciente: analiza al paciente del PRAS y arma la nota individualizada"
   ]
 }
