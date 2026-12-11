@@ -310,3 +310,9 @@ details.manual[open] summary{margin-bottom:6px}
 
 .aviso-version{margin-top:18px;background:#FFF7E6;border:1px solid #F5C26B;color:#7A4B00;border-radius:14px;padding:14px 16px;line-height:1.55;font-size:15px}
 .aviso-version b{color:#6B3F00}
+
+.aviso-tienda{margin-top:16px;background:#FFF1E6;border:2px solid #F08A24;color:#7A3500;border-radius:14px;padding:14px 16px;line-height:1.55;font-size:15.5px}
+.aviso-tienda b{color:#6B2C00}
+.botones-inst{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nota-tienda{flex-basis:100%;display:block;margin-top:6px;font-size:13.5px;color:#9A4A00;font-weight:600}
+.btn.bloqueado{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(1)}

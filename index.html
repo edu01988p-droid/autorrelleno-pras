@@ -16,7 +16,7 @@
  <a class="marca" href="#"><img src="img/logo.png" alt="">AutoRelleno PRAS</a>
  <nav aria-label="Secciones"><a href="#funciones">Funciones</a><a href="#usar">Cómo usar</a><a href="#instalar">Instalar</a><a href="#planes">Planes</a><a href="#ayuda">Preguntas</a></nav>
  <a class="entrar" href="cuenta.html" id="topCuenta">Iniciar sesión</a>
- <a class="btn pri chico" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar gratis</a>
+ <a class="btn pri chico" href="#instalar">Instalar gratis</a>
 </div></header>
 
 <main>
@@ -25,7 +25,7 @@
   <div class="pildoras"><a class="nuevo" href="#novedades">Versión 5.9.2: recetas con CIE automático y postconsulta individualizada <b>Nuevo</b></a><a class="nuevo ia" href="#ia">Autollenado con IA <b>Próximamente</b></a></div>
   <h1 class="titular"><span class="l"><span>Atiende al paciente.</span></span> <span class="l"><span>El PRAS se llena solo.</span></span></h1>
   <p class="lead">Elige la plantilla y AutoRelleno PRAS escribe el motivo, la enfermedad actual, el examen físico, el CIE-10 y la receta por ti. Tú revisas y guardas. Para Chrome y Brave.</p>
-  <div class="acciones"><a class="btn pri" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar gratis en Chrome</a><a class="btn sec" href="#usar">Ver cómo funciona</a></div>
+  <div class="acciones"><span class="btn sec bloqueado" aria-disabled="true" title="Se habilita cuando Google apruebe la versión 5.9.2">🔒 Chrome Web Store</span><a class="btn pri" href="#instalar">Instalación manual 5.9.2</a><span class="nota-tienda">⚠️ La versión 5.9.2 está en revisión en la Chrome Web Store; mientras tanto, usa la instalación manual.</span><a class="btn sec" href="#usar">Ver cómo funciona</a></div>
   <p class="nota">Gratis para empezar · Sin tarjeta · Hecha por un médico de atención primaria</p>
  </div>
  <div class="escena" role="img" aria-label="Ilustración: el PRAS abierto en el navegador con AutoRelleno PRAS en el panel lateral, llenando una atención de prueba">
@@ -102,20 +102,20 @@
 
 <section id="instalar"><div class="env">
  <div class="instalar-top">
-  <div><h2>Instálala en 2 minutos</h2><p class="lead" style="margin-top:14px">Instálala desde la tienda oficial de Chrome: funciona en Chrome, Brave y Edge, y se actualiza sola.</p>
-<p><a class="btn pri" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar desde Chrome Web Store</a></p>
-<ol class="pasos"><li>Pulsa <b>Instalar desde Chrome Web Store</b> y luego <b>Añadir a Chrome</b> (en Brave y Edge también funciona).</li><li>Fija el ícono de AutoRelleno PRAS en la barra del navegador.</li><li>Ábrela, crea tu cuenta y agrega las plantillas desde la <b>Biblioteca</b>.</li></ol>
-<p class="nota">Se actualiza sola: no tienes que volver a descargarla.</p></div>
-  <div class="caja aviso-version" role="note"><b>⚠️ La actualización 5.9.2 todavía está en revisión en la Chrome Web Store.</b> Hasta que Google la apruebe, la tienda puede instalar una versión anterior. Revisa tu versión abajo a la derecha del panel de la extensión, junto a <b>☰ Opciones</b>: debe decir <b>v5.9.2</b>. Si dice otra, se actualizará sola cuando salga en la tienda; si la necesitas ya, usa la instalación manual.</div>
+  <div><h2>Instálala en 2 minutos</h2><div class="aviso-tienda" role="alert"><b>⚠️ La Chrome Web Store todavía tiene una versión anterior (5.1).</b> La versión 5.9.2 está en revisión por Google. Por eso el botón de la tienda está bloqueado hasta que se actualice.</div>
+<p class="lead" style="margin-top:14px">Por ahora, para tener la versión 5.9.2, instálala manualmente:</p>
+<p class="botones-inst"><span class="btn sec bloqueado" aria-disabled="true" title="Se habilita cuando Google apruebe la versión 5.9.2">🔒 Chrome Web Store</span><a class="btn pri" href="descargas/AutoRellenoPRAS.zip">Instalación manual 5.9.2</a></p>
+<ol class="pasos"><li><a href="descargas/AutoRellenoPRAS.zip">Descarga la extensión</a> y descomprímela en una carpeta que no vayas a borrar, por ejemplo <code>Documentos</code>.</li><li>Abre <code>chrome://extensions</code> (en Brave, <code>brave://extensions</code>) y activa <b>Modo de desarrollador</b>.</li><li>Pulsa <b>Cargar descomprimida</b> (en Brave, <b>Cargar extensión sin empaquetar</b>) y elige la carpeta.</li><li>Fija el ícono, crea tu cuenta y agrega las plantillas desde la <b>Biblioteca</b>.</li></ol>
+<p class="nota">Si ya la tenías instalada desde la tienda, quítala antes de cargar la manual para no tener dos copias. Revisa tu versión abajo a la derecha del panel, junto a <b>☰ Opciones</b>: debe decir <b>v5.9.2</b>.</p></div>
   <div class="caja" id="novedades" hidden></div>
  </div>
-<details class="manual"><summary>¿No puedes usar la tienda? Instálala manualmente</summary><p class="nota" style="margin:10px 0 14px"><a href="descargas/AutoRellenoPRAS.zip">Descarga la extensión</a>, descomprímela y sigue estos videos.</p> <div class="segm" id="vNav" role="group" aria-label="Navegador"><button type="button" data-n="chrome" aria-pressed="true">Google Chrome</button><button type="button" data-n="brave" aria-pressed="false">Brave</button></div>
+ <div class="segm" id="vNav" role="group" aria-label="Navegador"><button type="button" data-n="chrome" aria-pressed="true">Google Chrome</button><button type="button" data-n="brave" aria-pressed="false">Brave</button></div>
  <div class="cine">
   <video id="vid" controls playsinline preload="metadata"></video>
   <div class="caps" id="vPasos" role="tablist" aria-label="Pasos de instalación"></div>
  </div>
  <p class="nota" style="margin-top:20px"><b>Para actualizar:</b> descarga la nueva versión y descomprímela encima de la misma carpeta; luego pulsa ↻ en la página de extensiones. No la quites, o perderás tus plantillas grabadas. <span id="verActual"></span></p>
-</details></div></section>
+</div></section>
 
 <section id="planes" class="gris"><div class="env">
  <div class="cab"><h2>Planes simples</h2><p class="lead">Empieza gratis y pasa a Premium cuando la uses todos los días. Pagas una vez, sin renovaciones automáticas.</p></div>
@@ -156,7 +156,7 @@
 <section style="padding-top:0"><div class="env">
  <div class="final">
   <div><h2>Termina tus registros antes de que termine la jornada.</h2><p style="margin:14px 0 0">Instálala gratis y prueba con tu próxima atención.</p></div>
-  <div class="acciones"><a class="btn pri" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar gratis</a><a class="btn sec" href="#planes">Ver planes</a></div>
+  <div class="acciones"><span class="btn sec bloqueado" aria-disabled="true" title="Se habilita cuando Google apruebe la versión 5.9.2">🔒 Chrome Web Store</span><a class="btn pri" href="#instalar">Instalación manual 5.9.2</a><a class="btn sec" href="#planes">Ver planes</a></div>
  </div>
 </div></section>
 </main>
