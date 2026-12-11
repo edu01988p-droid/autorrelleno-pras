@@ -1,15 +1,13 @@
 {
-  "version": "5.8",
+  "version": "5.9.1",
   "fecha": "10 dic 2026",
-  "descarga": "https://edu01988p-droid.github.io/autorrelleno-pras/#instalar",
+  "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "Control completo: lee edad, sexo y signos del PRAS y llena el control que corresponde con el examen general y los diagnósticos",
-    "Plantillas de control agrupadas por edad, con ★ para el paciente abierto; no deja aplicar el control de otra edad",
-    "Escala de riesgo obstétrico y riesgo de preeclampsia según el MSP, con datos del PRAS",
-    "FINDRISC toma edad, IMC y cintura del PRAS",
-    "Los signos vitales se actualizan solos",
-    "Nueva pestaña CIE: buscador CIE-10 con más de 14.000 diagnósticos y botón para agregarlo a la atención",
-    "Signos vitales: diagnósticos CIE sugeridos y alertas clínicas según protocolo",
-    "Dictado por voz para motivo, enfermedad actual y evolución (Google Chrome)"
+    "Pestaña Paciente: analiza al paciente del PRAS y arma la nota individualizada",
+    "Analizador según tu profesión (medicina general, familiar, odontología, enfermería, obstetricia, pediatría)",
+    "Ver y editar antes de llenar, intramural o extramural, formato permanente o temporal",
+    "Restaurar los signos de Enfermería del historial y editar signos desde la extensión",
+    "Prevención: grupo poblacional y tamizajes de violencia, reflejo rojo, tensión arterial y FINDRISC",
+    "Interfaz más simple y llenado más rápido"
   ]
 }

@@ -16,16 +16,16 @@
  <a class="marca" href="#"><img src="img/logo.png" alt="">AutoRelleno PRAS</a>
  <nav aria-label="Secciones"><a href="#funciones">Funciones</a><a href="#usar">Cómo usar</a><a href="#instalar">Instalar</a><a href="#planes">Planes</a><a href="#ayuda">Preguntas</a></nav>
  <a class="entrar" href="cuenta.html" id="topCuenta">Iniciar sesión</a>
- <a class="btn pri chico" href="descargas/AutoRellenoPRAS.zip">Descargar gratis</a>
+ <a class="btn pri chico" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar gratis</a>
 </div></header>
 
 <main>
 <section class="hero"><div class="env">
  <div>
-  <div class="pildoras"><a class="nuevo" href="#novedades">Versión 5.8: control completo en un clic <b>Nuevo</b></a><a class="nuevo ia" href="#ia">Autollenado con IA <b>Próximamente</b></a></div>
+  <div class="pildoras"><a class="nuevo" href="#novedades">Versión 5.9: pestaña Paciente y Prevención <b>Nuevo</b></a><a class="nuevo ia" href="#ia">Autollenado con IA <b>Próximamente</b></a></div>
   <h1 class="titular"><span class="l"><span>Atiende al paciente.</span></span> <span class="l"><span>El PRAS se llena solo.</span></span></h1>
   <p class="lead">Elige la plantilla y AutoRelleno PRAS escribe el motivo, la enfermedad actual, el examen físico, el CIE-10 y la receta por ti. Tú revisas y guardas. Para Chrome y Brave.</p>
-  <div class="acciones"><a class="btn pri" href="descargas/AutoRellenoPRAS.zip" id="descarga">Descargar gratis</a><a class="btn sec" href="#usar">Ver cómo funciona</a></div>
+  <div class="acciones"><a class="btn pri" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar gratis en Chrome</a><a class="btn sec" href="#usar">Ver cómo funciona</a></div>
   <p class="nota">Gratis para empezar · Sin tarjeta · Hecha por un médico de atención primaria</p>
  </div>
  <div class="escena" role="img" aria-label="Ilustración: el PRAS abierto en el navegador con AutoRelleno PRAS en el panel lateral, llenando una atención de prueba">
@@ -102,8 +102,9 @@
 
 <section id="instalar"><div class="env">
  <div class="instalar-top">
-  <div><h2>Instálala en 2 minutos</h2><p class="lead" style="margin-top:14px">Muy pronto estará en la tienda oficial de Chrome. Mientras tanto se instala así, en Chrome, Brave o Edge:</p>
-<ol class="pasos"><li><a href="descargas/AutoRellenoPRAS.zip">Descarga la extensión</a> y descomprímela en una carpeta que no vayas a borrar, por ejemplo <code>Documentos</code>.</li><li>Abre <code>chrome://extensions</code> (en Brave, <code>brave://extensions</code>) y activa <b>Modo de desarrollador</b>.</li><li>Pulsa <b>Cargar descomprimida</b> (en Brave, <b>Cargar extensión sin empaquetar</b>) y elige la carpeta.</li><li>Fija el ícono, crea tu cuenta y agrega las plantillas desde la <b>Biblioteca</b>.</li></ol></div>
+  <div><h2>Instálala en 2 minutos</h2><p class="lead" style="margin-top:14px">Instálala desde la tienda oficial de Chrome: funciona en Chrome, Brave y Edge, y se actualiza sola.</p>
+<p><a class="btn pri" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar desde Chrome Web Store</a></p>
+<p class="nota">¿No puedes usar la tienda? <a href="descargas/AutoRellenoPRAS.zip">Descarga la extensión</a> y sigue los videos de abajo.</p></div>
   <div class="caja" id="novedades" hidden></div>
  </div>
  <div class="segm" id="vNav" role="group" aria-label="Navegador"><button type="button" data-n="chrome" aria-pressed="true">Google Chrome</button><button type="button" data-n="brave" aria-pressed="false">Brave</button></div>
@@ -153,7 +154,7 @@
 <section style="padding-top:0"><div class="env">
  <div class="final">
   <div><h2>Termina tus registros antes de que termine la jornada.</h2><p style="margin:14px 0 0">Instálala gratis y prueba con tu próxima atención.</p></div>
-  <div class="acciones"><a class="btn pri" href="descargas/AutoRellenoPRAS.zip">Descargar gratis</a><a class="btn sec" href="#planes">Ver planes</a></div>
+  <div class="acciones"><a class="btn pri" href="https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf" target="_blank" rel="noopener">Instalar gratis</a><a class="btn sec" href="#planes">Ver planes</a></div>
  </div>
 </div></section>
 </main>
@@ -172,10 +173,12 @@
 // ---------- Funciones (explorador) ----------
 (function(){
  const F=[
-  ["⚡","Control completo","El control que toca, en un clic","p-control","Lee del PRAS la edad, el sexo, los signos vitales y las semanas de gestación, elige el control que corresponde y lo llena con el examen general y los diagnósticos.",["Niño sano, adolescente, adulto, adulto mayor y gestante","No deja aplicar el control de otra edad","Marca con ★ el adecuado y lo pone primero"],1],
-  ["🩺","Signos vitales y examen general","Con los datos del PRAS","p-signos","Arma el examen general de la gestante (con Score MAMÁ y edad gestacional), del niño (antropometría y diagnóstico nutricional OMS) y del adulto, sin abreviaturas.",["Avisa qué signo falta","Alertas según protocolo","Sugiere el CIE y lo agrega"],1],
-  ["🔎","Buscador CIE-10","Más de 14.000 diagnósticos","p-cie","Busca por código o por palabra y agrega el diagnóstico a la atención con un clic, en el formato del PRAS (sin punto, con X).",["Elige condición y cronología","Recuerda los que más usas","Toca el código para copiarlo"],1],
-  ["🎤","Dictado por voz","Habla y se escribe","p-dictado","Dicta el motivo, la enfermedad actual o la evolución y ponlo en el PRAS. Funciona en Google Chrome.",["Corrige el texto antes de ponerlo","No gasta llenados","No dictes nombres ni cédulas"],1],
+  ["🧑‍⚕️","Paciente","Analiza y llena la atención","p-paciente","Lee del PRAS la edad, el sexo, el embarazo y los signos vitales, elige el control que corresponde y arma la nota individualizada: motivo, enfermedad actual, examen general y evolución con los datos de ese paciente.",["Analizador según tu profesión: medicina general, familiar, odontología, enfermería, obstetricia y pediatría","Ver y editar antes de llenar, con casillas por apartado","Intramural o extramural, y tu formato permanente o temporal"],1],
+  ["🛡️","Prevención","Grupo poblacional y tamizajes","p-prevencion","En la página de Prevención agrega el grupo poblacional si falta y llena los tamizajes de violencia (niños, adolescentes y adultos), reflejo rojo pupilar, tensión arterial y FINDRISC, uno por uno o todos seguidos.",["Usa la presión, el peso y el perímetro que ya leyó del PRAS","Calculadora FINDRISC incluida","Filtra los tamizajes por la edad del paciente"],1],
+  ["↺","Restaurar y editar signos","Cuando ya pasaron las 12","p-restaurar","Trae del Historial los signos que registró Enfermería en los últimos 3 días, o corrige y completa los signos que hay en el PRAS, y los coloca sin confirmar para que los revises.",["Lee la ventana de medición completa, con perímetro abdominal","Vista general de los signos con colores","No confirma por ti: tú revisas y guardas"],1],
+  ["🩺","Signos vitales y examen general","Con los datos del PRAS","p-signos","Arma el examen general de la gestante (con Score MAMÁ y edad gestacional), del niño (antropometría y diagnóstico nutricional OMS) y del adulto, sin abreviaturas.",["Avisa qué signo falta","Alertas según protocolo","Sugiere el CIE y lo agrega"],
+  ["🔎","Buscador CIE-10","Más de 14.000 diagnósticos","p-cie","Busca por código o por palabra y agrega el diagnóstico a la atención con un clic, en el formato del PRAS (sin punto, con X).",["Elige condición y cronología","Recuerda los que más usas","Toca el código para copiarlo"],
+  ["🎤","Dictado por voz","Habla y se escribe","p-dictado","Dicta el motivo, la enfermedad actual o la evolución y ponlo en el PRAS. Funciona en Google Chrome.",["Corrige el texto antes de ponerlo","No gasta llenados","No dictes nombres ni cédulas"],
   ["⚡","Llenado automático","Toda la atención con un clic","m-plantillas","Motivo, enfermedad actual, examen físico, CIE-10, tratamiento y evolución se llenan solos, con barra de progreso.",["Botones para pausar o saltar un paso","Te pide los datos que cambian, como la dosis","Funciona con tus propias plantillas"]],
   ["📚","Biblioteca","Más de 100 plantillas","m-biblioteca","Plantillas organizadas por área y categoría según la normativa del MSP. Se agregan con un clic y se actualizan solas.",["Busca por nombre o por CIE","Agrega todas o solo las que necesitas","Tus grabaciones no se tocan"]],
   ["💊","Recetas","Agudo o crónico y el CIE","m-recetas","Antihipertensivos, metformina, suplementos y más. Antes de prescribir te pregunta si el paciente está agudo o crónico y qué CIE usar.",["Medicamento, dosis y frecuencia","Días de tratamiento y cantidad","Usa el diagnóstico ya registrado"]],
@@ -190,9 +193,9 @@
  function pinta(){
   L.innerHTML=F.map((f,i)=>`<button role="tab" aria-selected="${i===a}" data-i="${i}"><span class="ic" aria-hidden="true">${f[0]}</span><span><b>${f[1]}${f[6]?'<span class="pill">Nuevo</span>':""}</b><small>${f[2]}</small></span></button>`).join("");
   const f=F[a];
-  V.innerHTML=`<figure class="marco-ext"><figcaption><img src="img/logo.png" alt="">AutoRelleno PRAS<span>panel lateral</span></figcaption><img src="img/${f[3].replace("m-","p-")}.webp?v=5.8" alt="${f[1]} en el panel de AutoRelleno PRAS" decoding="async"></figure><div class="txt"><h3>${f[1]}</h3><p style="margin:8px 0 0">${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  V.innerHTML=`<figure class="marco-ext"><figcaption><img src="img/logo.png" alt="">AutoRelleno PRAS<span>panel lateral</span></figcaption><img src="img/${f[3].replace("m-","p-")}.webp?v=5.9" alt="${f[1]} en el panel de AutoRelleno PRAS" decoding="async"></figure><div class="txt"><h3>${f[1]}</h3><p style="margin:8px 0 0">${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  }
- F.forEach(f=>{const i=new Image();i.src=`img/${f[3].replace("m-","p-")}.webp?v=5.8`;}); // precarga todas las capturas
+ F.forEach(f=>{const i=new Image();i.src=`img/${f[3].replace("m-","p-")}.webp?v=5.9`;}); // precarga todas las capturas
  L.onclick=e=>{const b=e.target.closest("[data-i]");if(b&&+b.dataset.i!==a){a=+b.dataset.i;pinta();V.classList.remove("cambia");void V.offsetWidth;V.classList.add("cambia");}};
  L.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){a=(a+(e.key==="ArrowDown"?1:F.length-1))%F.length;pinta();L.querySelector(`[data-i="${a}"]`).focus();e.preventDefault();}};
  pinta();
