@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="sinjs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutoRelleno PRAS · Llena el PRAS en segundos</title>
+<title>AutoRelleno PRAS · Atiende al paciente, el PRAS se llena solo</title>
 <meta name="description" content="Extensión para Chrome y Brave que llena el PRAS con plantillas revisadas, recetas, 45 calculadoras clínicas y el esquema de vacunación 2026. Herramienta de agilización: no reemplaza el criterio médico.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=5.4">
+<link rel="stylesheet" href="estilo.css?v=20261210f">
 </head>
 <body>
 
@@ -22,22 +22,46 @@
 <main>
 <section class="hero"><div class="env">
  <div>
-  <a class="nuevo" href="#novedades">Versión 5.4: calculadoras, vacunas 2026 y más <b>Nuevo</b></a>
-  <h1>Llena el PRAS en segundos, no en minutos.</h1>
-  <p class="lead">Una extensión para Chrome y Brave que completa la atención con plantillas revisadas: niño sano, gestantes, crónicos, morbilidad, recetas, odontología y enfermería. Tú revisas y guardas.</p>
+  <div class="pildoras"><a class="nuevo" href="#novedades">Versión 5.4: calculadoras, vacunas 2026 y más <b>Nuevo</b></a><a class="nuevo ia" href="#ia">Autollenado con IA <b>Próximamente</b></a></div>
+  <h1 class="titular"><span class="l"><span>Atiende al paciente.</span></span> <span class="l"><span>El PRAS se llena solo.</span></span></h1>
+  <p class="lead">Elige la plantilla y AutoRelleno PRAS escribe el motivo, la enfermedad actual, el examen físico, el CIE-10 y la receta por ti. Tú revisas y guardas. Para Chrome y Brave.</p>
   <div class="acciones"><a class="btn pri" href="descargas/AutoRellenoPRAS.zip" id="descarga">Descargar gratis</a><a class="btn sec" href="#usar">Ver cómo funciona</a></div>
   <p class="nota">Gratis para empezar · Sin tarjeta · Hecha por un médico de atención primaria</p>
  </div>
- <div class="escena">
-  <figure class="pantalla"><img src="img/pras.webp" alt="Atención médica del PRAS con el motivo de consulta y la enfermedad actual ya llenados, con un paciente de prueba" width="1153" height="960"></figure>
-  <div class="toast" aria-hidden="true"><i>✓</i>Atención llenada · revisa y guarda</div>
+ <div class="escena" role="img" aria-label="Ilustración: el PRAS abierto en el navegador con AutoRelleno PRAS en el panel lateral, llenando una atención de prueba">
+  <div class="ven" aria-hidden="true">
+   <div class="ven-barra"><span class="pt r"></span><span class="pt a"></span><span class="pt v"></span><div class="url">sgrdacaa-amed.msp.gob.ec / atención</div><img class="ven-ico" src="img/logo.png" alt=""></div>
+   <div class="ven-cuerpo">
+    <div class="pras">
+     <div class="pras-cab"><b>Atención médica</b><span>PACIENTE DE PRUEBA</span></div>
+     <div class="pras-tabs"><span class="on">Motivo</span><span>Examen</span><span>Diagnóstico</span><span>Receta</span></div>
+     <div class="pras-campo"><label>Motivo de consulta</label><div class="caja-t"><span class="tipeo t1">SECRECIÓN NASAL Y ALZA TÉRMICA</span></div></div>
+     <div class="pras-campo"><label>Enfermedad actual</label><div class="caja-t alta"><span class="tipeo t2">PACIENTE REFIERE CUADRO DE 2 DÍAS DE EVOLUCIÓN CARACTERIZADO POR RINORREA HIALINA…</span></div></div>
+     <div class="pras-campo"><label>Diagnóstico CIE-10</label><div class="caja-t"><span class="cie t3">J00</span><span class="tipeo t3">RINOFARINGITIS AGUDA</span></div></div>
+    </div>
+    <div class="ext">
+     <div class="ext-cab"><img src="img/logo.png" alt=""><div><b>AutoRelleno PRAS</b><small>Médico general</small></div><span class="pre">Premium</span></div>
+     <div class="ext-tabs"><span class="on">Plantillas</span><span>Biblioteca</span><span>Frases</span><span>Calc</span></div>
+     <div class="ext-area"><span class="on">Medicina</span><span>Odontología</span></div>
+     <div class="ext-lista">
+      <div class="it"><i style="background:#12B886"></i>Control de niño sano<em>22</em></div>
+      <div class="it"><i style="background:#E64980"></i>Embarazo<em>9</em></div>
+      <div class="it sel"><i style="background:#F59F00"></i>Rinofaringitis aguda<em>J00</em></div>
+      <div class="it"><i style="background:#4C6EF5"></i>Hipertensión arterial<em>I10</em></div>
+     </div>
+     <div class="ext-btn">▶ Aplicar plantilla</div>
+     <div class="ext-prog"><div><span>Llenando el PRAS…</span><span class="cnt"></span></div><div class="barra"><b></b></div></div>
+    </div>
+   </div>
+  </div>
+  <div class="toast" aria-hidden="true"><i>✓</i>Atención llenada: revisa y guarda</div>
  </div>
 </div>
 </div>
 <div class="env cifras-env"><div class="cifras">
- <div><b>100+</b><span>plantillas según la normativa del MSP</span></div>
- <div><b>45</b><span>calculadoras clínicas</span></div>
- <div><b>4</b><span>áreas: medicina, odontología, recetas y enfermería</span></div>
+ <div><b data-n="100" data-suf="+">100+</b><span>plantillas según la normativa del MSP</span></div>
+ <div><b data-n="45" data-suf="">45</b><span>calculadoras clínicas</span></div>
+ <div><b data-n="4" data-suf="">4</b><span>áreas: medicina, odontología, recetas y enfermería</span></div>
  <div><b>2 min</b><span>para instalarla</span></div>
 </div></div>
 </section>
@@ -56,6 +80,15 @@
  <div class="explora">
   <div class="lista" role="tablist" aria-label="Funciones" id="fLista"></div>
   <div class="vista" id="fVista" role="tabpanel"></div>
+ </div>
+</div></section>
+
+<section id="ia" class="ia-sec"><div class="env">
+ <div class="ia-caja">
+  <div class="ia-brillo" aria-hidden="true"></div>
+  <span class="sello ia-sello">Próximamente</span>
+  <h2>Autollenado con IA</h2>
+  <p class="lead">Estamos preparando el llenado del PRAS con inteligencia artificial. Lo anunciaremos en la extensión y en nuestro <a href="https://www.tiktok.com/@autollenado.pras" target="_blank" rel="noopener">TikTok</a>. Como siempre, tú revisas y guardas.</p>
  </div>
 </div></section>
 
@@ -152,10 +185,10 @@
  function pinta(){
   L.innerHTML=F.map((f,i)=>`<button role="tab" aria-selected="${i===a}" data-i="${i}"><span class="ic" aria-hidden="true">${f[0]}</span><span><b>${f[1]}${f[6]?'<span class="pill">Nuevo</span>':""}</b><small>${f[2]}</small></span></button>`).join("");
   const f=F[a];
-  V.innerHTML=`<figure><img src="img/${f[3]}.webp?v=5.4" alt="${f[1]} en AutoRelleno PRAS" width="1650" height="855" decoding="async"></figure><div class="txt"><h3>${f[1]}</h3><p style="margin:8px 0 0">${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  V.innerHTML=`<figure class="marco-ext"><figcaption><img src="img/logo.png" alt="">AutoRelleno PRAS<span>panel lateral</span></figcaption><img src="img/${f[3].replace("m-","p-")}.webp?v=5.4" alt="${f[1]} en el panel de AutoRelleno PRAS" width="594" height="603" decoding="async"></figure><div class="txt"><h3>${f[1]}</h3><p style="margin:8px 0 0">${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  }
- F.forEach(f=>{const i=new Image();i.src=`img/${f[3]}.webp?v=5.4`;}); // precarga todas las capturas
- L.onclick=e=>{const b=e.target.closest("[data-i]");if(b){a=+b.dataset.i;pinta();}};
+ F.forEach(f=>{const i=new Image();i.src=`img/${f[3].replace("m-","p-")}.webp?v=5.4`;}); // precarga todas las capturas
+ L.onclick=e=>{const b=e.target.closest("[data-i]");if(b&&+b.dataset.i!==a){a=+b.dataset.i;pinta();V.classList.remove("cambia");void V.offsetWidth;V.classList.add("cambia");}};
  L.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){a=(a+(e.key==="ArrowDown"?1:F.length-1))%F.length;pinta();L.querySelector(`[data-i="${a}"]`).focus();e.preventDefault();}};
  pinta();
 })();
@@ -172,6 +205,47 @@
  document.getElementById("vNav").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;nv=b.dataset.n;document.querySelectorAll("#vNav button").forEach(x=>x.setAttribute("aria-pressed",x===b));ir();};
  ir();})();
 try{if(localStorage.getItem("arWeb")){const c=document.getElementById("topCuenta");c.textContent="Mi cuenta";}}catch(e){}
+
+// ---------- Animaciones ----------
+(function(){
+ const raiz=document.documentElement; raiz.classList.remove("sinjs"); raiz.classList.add("conjs");
+ const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ // cabecera con sombra al bajar
+ const top=document.querySelector(".top"); const sombra=()=>top.classList.toggle("baja",scrollY>8); addEventListener("scroll",sombra,{passive:true}); sombra();
+ // aparecer al entrar en pantalla, con escalonado entre hermanos
+ const grupos=[".ia-caja",".cab",".tres>div",".explora",".cine",".instalar-top",".segm",".planes>.plan",".metodos",".invita",".faq details",".aviso",".final",".cifras>div",".pie>div"];
+ const els=[]; grupos.forEach(s=>document.querySelectorAll(s).forEach(e=>{ if(e.closest(".hero .env:first-child")) return; const i=[...e.parentNode.children].filter(x=>x.matches(s)).indexOf(e); e.classList.add("rev"); e.style.setProperty("--d",(Math.min(i,6)*90)+"ms"); els.push(e);}));
+ const contar=(b)=>{ const n=+b.dataset.n, suf=b.dataset.suf||"", t0=performance.now(), dur=1100;
+   const paso=(t)=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); b.textContent=Math.round(n*e)+suf; if(k<1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); };
+ if(quieto||!("IntersectionObserver" in window)){ els.forEach(e=>e.classList.add("vis")); return; }
+ const io=new IntersectionObserver(es=>es.forEach(x=>{ if(!x.isIntersecting) return; x.target.classList.add("vis"); x.target.querySelectorAll("b[data-n]").forEach(contar); io.unobserve(x.target); }),{rootMargin:"0px 0px -8% 0px",threshold:.12});
+ els.forEach(e=>io.observe(e));
+ // la ilustración del inicio se repite cada 11 s, solo si está a la vista
+ const esc=document.querySelector(".escena"); let visible=true;
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(esc);
+ setInterval(()=>{ if(!visible||document.hidden) return; esc.classList.add("reinicio"); void esc.offsetWidth; esc.classList.remove("reinicio"); },11000);
+})();
+
+// ---------- Enlaces dentro de la página: desplazamiento suave + entrada del destino ----------
+(function(){
+ const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const nav=[...document.querySelectorAll('.top nav a[href^="#"]')];
+ document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  const id=a.getAttribute("href").slice(1); const sec=id&&document.getElementById(id); if(!sec) return;
+  e.preventDefault(); history.pushState(null,"","#"+id);
+  sec.scrollIntoView({behavior:quieto?"auto":"smooth",block:"start"});
+  if(quieto) return;
+  setTimeout(()=>{
+   sec.classList.remove("destino"); void sec.offsetWidth; sec.classList.add("destino");
+   sec.querySelectorAll(".rev").forEach(r=>{ r.classList.remove("vis"); void r.offsetWidth; r.classList.add("vis"); });
+  },380);
+ });
+ // marca en el menú la sección que se está viendo
+ const secs=nav.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+ const marcar=()=>{ let act=null; secs.forEach(s=>{ if(s.getBoundingClientRect().top<140) act=s.id; }); nav.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+act)); };
+ addEventListener("scroll",marcar,{passive:true}); marcar();
+})();
 // ---------- Versión y novedades ----------
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
  const va=document.getElementById("verActual"); if(va) va.textContent="Versión actual: "+v.version+(v.fecha?" ("+v.fecha+")":"")+".";
