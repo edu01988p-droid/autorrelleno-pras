@@ -42,7 +42,7 @@
           "type": "field",
           "fieldId": "receta_medicamento_texto",
           "clear": true,
-          "valueText": "AMLODIPINO - SOLIDO ORAL - 10",
+          "valueText": "AMLODIPINA - SOLIDO ORAL - 10",
           "editable": "medicamento_busqueda"
         },
         {

@@ -42,7 +42,7 @@
           "type": "field",
           "fieldId": "receta_medicamento_texto",
           "clear": true,
-          "valueText": "CARVEDILOL - SOLIDO ORAL - 12",
+          "valueText": "CARVEDILOL - SOLIDO ORAL - 25",
           "editable": "medicamento_busqueda"
         },
         {
@@ -98,7 +98,7 @@
           "type": "field",
           "fieldId": "receta_cantidad",
           "clear": true,
-          "valueText": "60",
+          "valueText": "30",
           "editable": "cantidad"
         },
         {

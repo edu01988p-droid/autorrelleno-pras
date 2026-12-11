@@ -102,16 +102,6 @@
    "cie": "I10X"
   },
   {
-   "id": "prescripciones-antihipertensivos-hidroclorotiazida-25-mg",
-   "nombre": "Hidroclorotiazida 25 mg",
-   "archivo": "Hidroclorotiazida 25 mg.json",
-   "carpeta": "1. PRESCRIPCIONES",
-   "sub": "ANTIHIPERTENSIVOS",
-   "area": "prescripciones",
-   "v": "efa09ad078",
-   "cie": "I10X"
-  },
-  {
    "id": "prescripciones-antihipertensivos-losartan-50-mg",
    "nombre": "Losartán 50 mg",
    "archivo": "Losartán 50 mg.json",

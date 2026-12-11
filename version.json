@@ -4,10 +4,9 @@
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
     "En las recetas, si el diagnóstico aún no está registrado, la extensión lo agrega antes en Diagnóstico; puedes marcar si es paciente de control",
+    "El CIE de la receta se busca con el buscador CIE-10",
     "Las indicaciones de la receta se llenan solas con la dosis, la vía, la frecuencia y los días",
-    "En medicamentos de enfermedades crónicas y en suplementos ya no pregunta si es agudo o crónico",
-    "Nombres de medicamentos corregidos según el PRAS",
     "Postconsulta de Enfermería: la nota se arma según lo que el médico indicó en la atención",
-    "Pestaña Paciente: analiza al paciente del PRAS y arma la nota individualizada"
+    "Aviso de actualización dentro de la extensión, con opción de actualizar ahora o más tarde"
   ]
 }
