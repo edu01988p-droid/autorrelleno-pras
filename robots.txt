@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /cuenta.html
+Sitemap: https://edu01988p-droid.github.io/autorrelleno-pras/sitemap.xml

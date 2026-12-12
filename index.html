@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prasy · Atiende al paciente, el PRAS se llena solo</title>
+<title>Prasy – autollenado para el PRAS · Extensión para Chrome y Brave</title>
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/">
+<meta property="og:title" content="Prasy – autollenado para el PRAS"><meta property="og:description" content="Extensión gratis para Chrome y Brave que llena los formularios del PRAS con plantillas. Menos tiempo escribiendo, más tiempo con tu paciente.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/logo.png"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Prasy","alternateName":["AutoRelleno PRAS","Prasy autollenado PRAS"],"applicationCategory":"ProductivityApplication","operatingSystem":"Chrome, Brave, Edge","url":"https://edu01988p-droid.github.io/autorrelleno-pras/","description":"Extensión para Chrome y Brave que llena los formularios del PRAS a partir de plantillas: controles, recetas, calculadoras clínicas y buscador CIE-10. Herramienta independiente, no afiliada al MSP.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"es"}</script>
 <meta name="description" content="Extensión para Chrome y Brave que llena el PRAS con plantillas revisadas, recetas, control completo con los signos del PRAS, buscador CIE-10, 48 calculadoras clínicas y el esquema de vacunación 2026. Herramienta de agilización: no reemplaza el criterio médico.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,6 +268,23 @@ fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
  if(v.novedades&&v.novedades.length){const n=document.getElementById("novedades");n.hidden=false;
   n.innerHTML="<h3>Novedades de la versión "+v.version+"</h3><ul>"+v.novedades.map(x=>"<li>"+x+"</li>").join("")+"</ul>";}
 }).catch(()=>{});
+</script>
+<script>
+// Conteo anónimo de visitas (sin cookies, sin IP, sin datos personales): un código al azar por navegador, 1 visita por día.
+(() => { try {
+  if (navigator.doNotTrack === "1" || /localhost|^file:/.test(location.href)) return;
+  const U = "https://vvmyvaxudplwkcdzphll.supabase.co", K = "sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC";
+  let v = localStorage.getItem("prasyV");
+  if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem("prasyV", v); }
+  const movil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  let o = new URLSearchParams(location.search).get("utm_source") || "";
+  if (!o && document.referrer) { try { const h = new URL(document.referrer).hostname.replace(/^www\./, ""); if (h !== location.hostname) o = h; } catch (e) {} }
+  const reg = (p) => fetch(U + "/rest/v1/rpc/registrar_visita", { method: "POST", keepalive: true, headers: { apikey: K, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_pagina: p, p_visitante: v, p_movil: movil, p_origen: o || null }) }).catch(() => {});
+  reg("inicio");
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a"); if (!a) return;
+    if (/descargas\/AutoRellenoPRAS\.zip/.test(a.href)) reg("descarga"); else if (/chromewebstore\.google\.com/.test(a.href)) reg("tienda"); }, true);
+} catch (e) {} })();
 </script>
 </body>
 </html>

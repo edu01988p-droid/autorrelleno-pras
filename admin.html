@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Buzón · Prasy</title>
+<meta name="robots" content="noindex,nofollow"><title>Administrador · Prasy</title>
 <style>
  body{font:15px system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#F1F7FA;color:#0F2B3A}
  header{background:linear-gradient(120deg,#0369A1,#0891B2 60%,#06B6D4);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
@@ -13,15 +13,37 @@
  .g{color:#64748B} .m{border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin:8px 0}
  .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
  pre{white-space:pre-wrap;font-size:12px;background:#F8FAFC;padding:8px;border-radius:8px}
+ nav.tabs{display:flex;gap:6px;margin-bottom:12px} nav.tabs button{background:#E0F2FE;color:#075985} nav.tabs button.on{background:#0369A1;color:#fff}
+ .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+ .kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px} .kpi b{display:block;font-size:26px;color:#0369A1} .kpi span{font-size:13px;color:#64748B}
+ .barras{display:flex;align-items:flex-end;gap:3px;height:120px;padding:8px 0;border-bottom:1px solid #E2E8F0}
+ .barras i{flex:1;background:#38BDF8;border-radius:3px 3px 0 0;min-height:2px;position:relative} .barras i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#0F2B3A;color:#fff;font-size:11px;padding:2px 6px;border-radius:5px;white-space:nowrap;font-style:normal}
+ h3{margin:16px 0 4px;font-size:15px} .nota{font-size:13px;color:#64748B;margin-top:6px}
+ table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #E2E8F0;vertical-align:top} th{font-size:12px;color:#64748B;font-weight:600}
+ .chip{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;background:#E2E8F0;color:#334155} .chip.p{background:#FEF3C7;color:#92400E} .chip.b{background:#FEE2E2;color:#991B1B} .chip.a{background:#DCFCE7;color:#166534}
+ button.del{background:#DC2626} button:disabled{opacity:.45;cursor:not-allowed} button.peq{padding:5px 9px;font-size:13px;margin:2px}
 </style></head>
 <body>
-<header><img src="img/logo.png" alt=""><h1>Buzón de sugerencias y errores</h1><span id="yo" class="g" style="color:#E0F2FE"></span><button class="sec" id="salir" hidden>Salir</button></header>
+<header><img src="img/logo.png" alt=""><h1>Panel de administrador</h1><span id="yo" class="g" style="color:#E0F2FE"></span><button class="sec" id="salir" hidden>Salir</button></header>
 <main>
  <div class="caja" id="login">
   <b>Solo administrador</b>
   <p class="g">Entra con la misma cuenta de administrador que usas en la extensión.</p>
   <div class="fila"><input id="email" type="email" placeholder="Correo" style="flex:1;min-width:200px"><input id="clave" type="password" placeholder="Contraseña" style="flex:1;min-width:160px"><button id="entrar">Entrar</button></div>
   <div id="lmsg" class="g" style="margin-top:8px"></div>
+ </div>
+ <nav class="tabs" id="tabs" hidden><button data-t="est" class="on">📊 Estadísticas</button><button data-t="cue">👥 Cuentas</button><button data-t="men">📨 Mensajes</button></nav>
+ <div class="caja" id="pEst" hidden>
+  <div class="fila"><b style="flex:1">📊 Estadísticas</b><button class="sec" id="recEst">↻</button></div>
+  <div id="est" class="g" style="margin-top:8px">Cargando…</div>
+ </div>
+ <div class="caja" id="pCue" hidden>
+  <div class="fila"><b style="flex:1">👥 Cuentas <span id="nCue" class="g"></span></b>
+   <input id="qCue" placeholder="Buscar correo o nombre" style="min-width:180px"><select id="fCue"><option value="">Todas</option><option value="premium">⭐ Premium</option><option value="gratis">Gratis</option><option value="inactivos">Sin uso 30 días</option><option value="baneados">⛔ Baneadas</option></select>
+   <button class="sec" id="recCue">↻</button></div>
+  <div class="fila" style="margin-top:8px"><button class="del" id="delSel" disabled>🗑 Eliminar seleccionadas (0)</button><span class="g">Las cuentas de administrador no se pueden banear ni eliminar.</span></div>
+  <div style="overflow:auto;margin-top:6px"><table><thead><tr><th><input type="checkbox" id="todos"></th><th>Cuenta</th><th>Plan</th><th>Uso</th><th>Acciones</th></tr></thead><tbody id="filasCue"></tbody></table></div>
+  <div id="msgCue" class="g" style="margin-top:6px"></div>
  </div>
  <div class="caja" id="panel" hidden>
   <div class="fila"><b style="flex:1">📨 Mensajes <span id="cuenta" class="g"></span></b>
@@ -53,8 +75,9 @@
   }
   const rpc = async (n, a) => { const t = await token(); if (!t) throw new Error("Sesión vencida: vuelve a entrar."); return pedir("/rest/v1/rpc/" + n, a, t); };
   async function mostrar() {
-    const ok = !!leer(); $("login").hidden = ok; $("panel").hidden = !ok; $("salir").hidden = !ok;
-    if (ok) { $("yo").textContent = (leer().user || {}).email || ""; cargar(); }
+    const ok = !!leer(); $("login").hidden = ok; $("tabs").hidden = !ok; $("salir").hidden = !ok;
+    if (!ok) { ["pEst", "pCue", "panel"].forEach(i => $(i).hidden = true); return; }
+    $("yo").textContent = (leer().user || {}).email || ""; verTab(tabActual);
   }
   async function cargar() {
     const box = $("lista"); box.innerHTML = '<div class="g">Cargando…</div>';
@@ -75,6 +98,92 @@
       box.append(d);
     }
   }
+
+  // ───── Pestañas ─────
+  let tabActual = "est";
+  function verTab(tb) {
+    tabActual = tb;
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tb));
+    $("pEst").hidden = tb !== "est"; $("pCue").hidden = tb !== "cue"; $("panel").hidden = tb !== "men";
+    if (tb === "est") cargarEst(); else if (tb === "cue") cargarCue(); else cargar();
+  }
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => verTab(b.dataset.t));
+  const errTxt = (e) => esc(/no_admin/.test(e.message) ? "Esta cuenta no es de administrador." : /no_a_ti_mismo/.test(e.message) ? "No puedes hacerlo con tu propia cuenta." : /es_admin/.test(e.message) ? "No se puede con una cuenta de administrador." : /dias_no_validos/.test(e.message) ? "Número de días no válido." : /admin_estadisticas|admin_usuarios|admin_banear|admin_eliminar|admin_dar_dias|Could not find|schema cache/i.test(e.message) ? "Falta ejecutar panel-admin.sql en Supabase (SQL Editor)." : e.message);
+  const fd = (d) => d ? new Date(d).toLocaleDateString("es-EC", { day: "numeric", month: "short", year: "numeric" }) : "—";
+  const barras = (l) => { const max = Math.max(1, ...l.map(x => x.n)); return `<div class="barras">${l.map(x => `<i style="height:${Math.round(x.n / max * 100)}%" data-t="${new Date(x.dia + "T12:00").toLocaleDateString("es-EC", { day: "numeric", month: "short" })}: ${x.n}"></i>`).join("")}</div>`; };
+  const kpi = (n, t) => `<div class="kpi"><b>${n ?? 0}</b><span>${t}</span></div>`;
+
+  // ───── Estadísticas ─────
+  async function cargarEst() {
+    const box = $("est"); box.textContent = "Cargando…";
+    let r; try { r = await rpc("admin_estadisticas", {}); } catch (e) { box.innerHTML = "⚠️ " + errTxt(e); return; }
+    const w = r.web || {}, x = r.extension || {};
+    box.innerHTML = `<h3>🌐 Página web (personas distintas)</h3>
+      <div class="kpis">${kpi(w.hoy, "Hoy")}${kpi(w.dias7, "Últimos 7 días")}${kpi(w.dias30, "Últimos 30 días")}${kpi(w.total, "Desde que se mide")}${kpi((w.movil30 ?? 0) + "%", "Desde el celular (30 días)")}${kpi(w.descargas30, "Descargaron la instalación manual (30 días)")}${kpi(w.tienda30, "Fueron a la Chrome Web Store (30 días)")}</div>
+      <div class="g" style="font-size:13px">Visitas por día (últimos 30 días)</div>${barras(w.por_dia || [])}
+      <div class="nota">De dónde llegan (30 días): ${(w.origenes || []).map(o => `<span class="chip">${esc(o.origen)} · ${o.n}</span>`).join(" ") || "—"}</div>
+      <h3>🧩 Extensión (cuentas)</h3>
+      <div class="kpis">${kpi(x.cuentas, "Cuentas creadas")}${kpi(x.nuevas7, "Nuevas en 7 días")}${kpi(x.nuevas30, "Nuevas en 30 días")}${kpi(x.activos_hoy, "Usaron hoy")}${kpi(x.activos7, "Usaron en 7 días")}${kpi(x.activos30, "Usaron en 30 días")}${kpi(x.premium, "Premium activos")}${kpi(x.llenados30, "Llenados en 30 días")}</div>
+      <div class="g" style="font-size:13px">Personas que usaron la extensión por día (últimos 30 días)</div>${barras(x.activos_por_dia || [])}
+      <div class="nota">ℹ️ "Cuentas" y "usaron" cuentan a quienes iniciaron sesión en la extensión. El número total de instalaciones (incluye a quienes la instalaron y aún no crean cuenta) está en el panel de la Chrome Web Store → Análisis → Usuarios.</div>`;
+  }
+  $("recEst").onclick = cargarEst;
+
+  // ───── Cuentas ─────
+  let listaCue = [];
+  const sel = new Set();
+  function contarSel() { $("delSel").disabled = !sel.size; $("delSel").textContent = `🗑 Eliminar seleccionadas (${sel.size})`; }
+  async function cargarCue() {
+    const tb = $("filasCue"); tb.innerHTML = '<tr><td colspan="5" class="g">Cargando…</td></tr>'; sel.clear(); contarSel(); $("todos").checked = false;
+    try { listaCue = await rpc("admin_usuarios", { p_texto: $("qCue").value.trim(), p_filtro: $("fCue").value }); }
+    catch (e) { tb.innerHTML = `<tr><td colspan="5">⚠️ ${errTxt(e)}</td></tr>`; return; }
+    $("nCue").textContent = `· ${listaCue.length}${listaCue.length >= 200 ? " (máx. 200, usa el buscador)" : ""}`;
+    tb.innerHTML = listaCue.length ? "" : '<tr><td colspan="5" class="g">Sin resultados.</td></tr>';
+    for (const u of listaCue) {
+      const tr = document.createElement("tr");
+      const plan = u.es_admin ? '<span class="chip a">Admin</span>' : u.permanente ? '<span class="chip p">⭐ Permanente</span>' : u.premium ? `<span class="chip p">⭐ Premium</span><br><span class="g">hasta ${fd(u.premium_hasta)}</span>` : '<span class="chip">Gratis</span>';
+      tr.innerHTML = `<td>${u.es_admin ? "" : `<input type="checkbox" data-s>`}</td>
+        <td><b>${esc(u.nombre || "—")}</b><br><span class="g">${esc(u.email)}</span><br><span class="g">desde ${fd(u.creado)}</span>${u.baneado ? `<br><span class="chip b">⛔ Baneada</span> <span class="g">${esc(u.baneado_motivo || "")}</span>` : ""}</td>
+        <td>${plan}</td>
+        <td><span class="g">Último uso:</span> ${fd(u.ultimo_uso)}<br><span class="g">Llenados 30 días:</span> ${u.llenados30 ?? 0}${u.dispositivo_nombre ? `<br><span class="g">${esc(u.dispositivo_nombre)}</span>` : ""}</td>
+        <td class="acc"></td>`;
+      const acc = tr.querySelector(".acc");
+      if (!u.es_admin) {
+        const b1 = document.createElement("button"); b1.className = "peq " + (u.baneado ? "sec" : ""); b1.textContent = u.baneado ? "✅ Quitar baneo" : "⛔ Banear";
+        b1.onclick = async () => {
+          let motivo = null;
+          if (!u.baneado) { motivo = prompt(`Banear a ${u.email}.\nNo podrá iniciar sesión ni usar la extensión (deja de funcionar en menos de 1 hora).\n\nMotivo (opcional):`, ""); if (motivo === null) return; }
+          else if (!confirm(`¿Quitar el baneo a ${u.email}?`)) return;
+          try { await rpc("admin_banear", { p_usuario: u.id, p_banear: !u.baneado, p_motivo: motivo }); $("msgCue").textContent = u.baneado ? `✅ ${u.email} puede volver a usar la extensión.` : `⛔ ${u.email} baneada.`; cargarCue(); }
+          catch (e) { alert(errTxt(e)); }
+        };
+        const b3 = document.createElement("button"); b3.className = "peq"; b3.textContent = "🎁 Dar días";
+        b3.onclick = async () => {
+          const r = prompt(`¿Cuántos días de Premium le das a ${u.email}?\nSe suman a lo que ya tenga.`, "7"); if (r === null) return;
+          const n = parseInt(r, 10); if (!(n >= 1 && n <= 3650)) return alert("Escribe un número de días entre 1 y 3650.");
+          const nota = prompt("Nota (opcional), por ejemplo: regalo, prueba, compensación:", "") ?? "";
+          try { const x = await rpc("admin_dar_dias", { p_usuario: u.id, p_dias: n, p_nota: nota }); $("msgCue").textContent = `🎁 ${u.email}: ${n} días más · Premium hasta el ${fd(x.premium_hasta)}.`; cargarCue(); }
+          catch (e) { alert(errTxt(e)); }
+        };
+        const b2 = document.createElement("button"); b2.className = "peq del"; b2.textContent = "🗑 Eliminar";
+        b2.onclick = () => eliminar([u]);
+        acc.append(b3, b1, b2);
+        tr.querySelector("[data-s]").onchange = (e) => { e.target.checked ? sel.add(u.id) : sel.delete(u.id); contarSel(); };
+      } else acc.innerHTML = '<span class="g">—</span>';
+      tb.append(tr);
+    }
+  }
+  async function eliminar(us) {
+    const txt = us.length === 1 ? us[0].email : `${us.length} cuentas`;
+    if (!confirm(`¿ELIMINAR ${txt} para siempre?\n\nSe borra la cuenta, su Premium, sus llenados y su equipo. No se puede deshacer.`)) return;
+    if (us.length > 1 && prompt(`Para confirmar, escribe ELIMINAR`) !== "ELIMINAR") return;
+    try { const n = await rpc("admin_eliminar_cuentas", { p_usuarios: us.map(u => u.id) }); $("msgCue").textContent = `🗑 ${n} cuenta(s) eliminada(s).`; cargarCue(); }
+    catch (e) { alert(errTxt(e)); }
+  }
+  $("delSel").onclick = () => eliminar(listaCue.filter(u => sel.has(u.id)));
+  $("todos").onchange = (e) => { document.querySelectorAll("#filasCue [data-s]").forEach((c, i) => { c.checked = e.target.checked; c.dispatchEvent(new Event("change")); }); };
+  $("recCue").onclick = cargarCue; $("fCue").onchange = cargarCue;
+  let tq; $("qCue").oninput = () => { clearTimeout(tq); tq = setTimeout(cargarCue, 400); };
   $("entrar").onclick = async () => {
     $("lmsg").textContent = "Un momento…";
     try { const d = await pedir("/auth/v1/token?grant_type=password", { email: $("email").value.trim(), password: $("clave").value });
