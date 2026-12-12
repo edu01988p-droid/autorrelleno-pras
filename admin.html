@@ -2,73 +2,133 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Administrador · Prasy</title>
 <style>
- body{font:15px system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#F1F7FA;color:#0F2B3A}
- header{background:linear-gradient(120deg,#0369A1,#0891B2 60%,#06B6D4);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
- header img{width:32px;border-radius:8px} header h1{font-size:18px;margin:0;flex:1}
- main{max-width:860px;margin:18px auto;padding:0 14px}
- .caja{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px}
- input,select{font:inherit;padding:9px 10px;border:1px solid #CBD5E1;border-radius:9px}
- button{font:inherit;border:0;border-radius:9px;padding:8px 12px;background:#0891B2;color:#fff;cursor:pointer}
- button.sec{background:#E0F2FE;color:#075985}
- .g{color:#64748B} .m{border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin:8px 0}
- .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
- pre{white-space:pre-wrap;font-size:12px;background:#F8FAFC;padding:8px;border-radius:8px}
- nav.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap} nav.tabs button{background:#E0F2FE;color:#075985} nav.tabs button.on{background:#0369A1;color:#fff}
- .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
- .kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px} .kpi b{display:block;font-size:26px;color:#0369A1} .kpi span{font-size:13px;color:#64748B}
- .barras{display:flex;align-items:flex-end;gap:3px;height:120px;padding:8px 0;border-bottom:1px solid #E2E8F0}
- .barras i{flex:1;background:#38BDF8;border-radius:3px 3px 0 0;min-height:2px;position:relative} .barras i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#0F2B3A;color:#fff;font-size:11px;padding:2px 6px;border-radius:5px;white-space:nowrap;font-style:normal}
- h3{margin:16px 0 4px;font-size:15px} .nota{font-size:13px;color:#64748B;margin-top:6px}
- table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #E2E8F0;vertical-align:top} th{font-size:12px;color:#64748B;font-weight:600}
- .chip{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;background:#E2E8F0;color:#334155} .chip.p{background:#FEF3C7;color:#92400E} .chip.b{background:#FEE2E2;color:#991B1B} .chip.a{background:#DCFCE7;color:#166534}
- button.del{background:#DC2626} button:disabled{opacity:.45;cursor:not-allowed} button.peq{padding:5px 9px;font-size:13px;margin:2px}
+ /* Escala de letra: 12 · 14 · 16 · 20 · 28 px */
+ :root{--tinta:#12303D;--suave:#5E707B;--linea:#DFE7EC;--fondo:#F2F5F7;--blanco:#fff;--acento:#0E7490;--acento2:#E6F3F6;--rojo:#B42318;--rojo2:#FDECEA;--oro:#9A5B00;--oro2:#FFF4DB;--violeta:#6D28D9}
+ *{box-sizing:border-box}
+ body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--fondo);color:var(--tinta);font-variant-numeric:tabular-nums}
+ .app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+ .lado{background:var(--tinta);color:#C9D8DF;padding:20px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+ .marca{display:flex;align-items:center;gap:10px;color:#fff;font-size:16px;font-weight:600;padding:0 6px}
+ .marca img{width:30px;height:30px;border-radius:8px} .marca small{display:block;font-size:12px;font-weight:400;color:#9FB6C1}
+ nav.tabs{display:flex;flex-direction:column;gap:2px}
+ nav.tabs button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;font-size:14px;color:#C9D8DF;display:flex;gap:10px;align-items:center}
+ nav.tabs button:hover{background:rgba(255,255,255,.07);color:#fff} nav.tabs button.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+ nav.tabs button:focus-visible{outline:2px solid #7DD3E6}
+ .pie{margin-top:auto;font-size:12px;color:#9FB6C1;padding:0 6px;word-break:break-all} .pie button{margin-top:8px;width:100%}
+ main{padding:28px 32px;max-width:1180px;width:100%}
+ .cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px} .cab h1{font-size:20px;font-weight:600;margin:0;flex:1;min-width:160px} .cab h1 span{font-size:14px;font-weight:400;color:var(--suave)}
+ .caja{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:18px;margin-bottom:16px}
+ h2{font-size:16px;font-weight:600;margin:0 0 12px}
+ input,select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid #C8D4DB;border-radius:8px;background:#fff;color:var(--tinta)}
+ input:focus,select:focus{outline:2px solid #7DD3E6;outline-offset:0;border-color:var(--acento)}
+ button{font:inherit;font-size:14px;border:1px solid transparent;border-radius:8px;padding:7px 14px;background:var(--acento);color:#fff;cursor:pointer;white-space:nowrap}
+ button:hover{filter:brightness(1.08)} button:focus-visible{outline:2px solid #7DD3E6;outline-offset:1px}
+ button.sec{background:#fff;color:var(--tinta);border-color:#C8D4DB} button.sec:hover{background:var(--fondo);filter:none}
+ button.del{background:var(--rojo)} button:disabled{opacity:.4;cursor:not-allowed}
+ button.peq{padding:5px 10px;font-size:12px}
+ .g{color:var(--suave)} .peqt{font-size:12px} .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ .nota{font-size:12px;color:var(--suave);margin-top:10px}
+ /* Estadísticas */
+ .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:16px}
+ .kpi{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px 12px} .kpi b{display:block;font-size:28px;font-weight:600;line-height:1.2} .kpi span{font-size:12px;color:var(--suave)}
+ .graf{margin-top:4px} .graf .tit{font-size:12px;color:var(--suave);margin-bottom:6px}
+ .barras{display:flex;align-items:flex-end;gap:2px;height:96px;border-bottom:1px solid var(--linea)}
+ .barras i{flex:1;background:#7CC4D6;border-radius:2px 2px 0 0;min-height:2px;position:relative} .barras i:hover{background:var(--acento)}
+ .barras i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translate(-50%,-4px);background:var(--tinta);color:#fff;font-size:12px;padding:2px 6px;border-radius:5px;white-space:nowrap;font-style:normal;z-index:2}
+ .ejes{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:4px}
+ .chip{display:inline-block;font-size:12px;line-height:18px;border-radius:999px;padding:1px 8px;background:#EDF1F4;color:#334155;white-space:nowrap}
+ .chip.p{background:var(--oro2);color:var(--oro)} .chip.b{background:var(--rojo2);color:var(--rojo)} .chip.o{background:var(--violeta);color:#fff}
+ /* Cuentas */
+ .pago{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:var(--fondo);border-radius:10px;margin-bottom:12px}
+ .pago b{font-size:14px;font-weight:600}
+ table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--linea);vertical-align:top}
+ th{font-size:12px;color:var(--suave);font-weight:600} td .g{font-size:12px} tbody tr:last-child td{border-bottom:0}
+ td.acc{white-space:nowrap;text-align:right}
+ details.menu{display:inline-block;position:relative;margin-left:4px;text-align:left}
+ details.menu summary{list-style:none;cursor:pointer;font-size:12px;padding:5px 10px;border:1px solid #C8D4DB;border-radius:8px;background:#fff;user-select:none}
+ details.menu summary::-webkit-details-marker{display:none} details.menu[open] summary{background:var(--acento2);border-color:var(--acento)}
+ details.menu summary:focus-visible{outline:2px solid #7DD3E6}
+ .pop{position:absolute;right:0;top:calc(100% + 4px);z-index:5;background:#fff;border:1px solid var(--linea);border-radius:10px;box-shadow:0 8px 24px rgba(18,48,61,.14);padding:6px;min-width:190px;display:flex;flex-direction:column}
+ .pop button{all:unset;cursor:pointer;padding:7px 10px;border-radius:6px;font-size:14px;color:var(--tinta)} .pop button:hover,.pop button:focus-visible{background:var(--fondo)}
+ .pop button.rojo{color:var(--rojo)} .pop hr{border:0;border-top:1px solid var(--linea);margin:4px 0}
+ /* Mensajes */
+ .m{border:1px solid var(--linea);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+ .m .txt{white-space:pre-wrap;margin-top:6px} pre{white-space:pre-wrap;font-size:12px;background:var(--fondo);padding:8px;border-radius:8px}
+ #msgCue:not(:empty){margin-top:10px;padding:8px 12px;background:var(--acento2);border-radius:8px;color:var(--tinta)}
+ /* Login */
+ #login{max-width:440px;margin:60px auto}
+ @media (max-width:800px){
+  .app{grid-template-columns:minmax(0,1fr)} .lado{min-width:0;position:static;height:auto;padding:12px;gap:10px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .marca small{display:none} nav.tabs{flex-direction:row;overflow-x:auto;width:100%;order:3} nav.tabs button{padding:7px 10px;white-space:nowrap}
+  .pie{margin:0 0 0 auto;display:flex;gap:8px;align-items:center} .pie span{display:none} .pie button{margin:0;width:auto}
+  main{padding:16px 12px;min-width:0} .cab input[type=search]{flex:1;min-width:0!important}
+  table thead{display:none} table,tbody,tr,td{display:block;width:100%} tr{border-bottom:1px solid var(--linea);padding:8px 0;position:relative} td{border:0;padding:4px 0}
+  td:first-child{position:absolute;right:0;top:12px;width:auto} td.acc{text-align:left}
+  details.menu{margin:0 4px 0 0} .pop{left:0;right:auto}
+ }
+ @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
-<header><img src="img/logo.png" alt=""><h1>Panel de administrador</h1><span id="yo" class="g" style="color:#E0F2FE"></span><button class="sec" id="salir" hidden>Salir</button></header>
-<main>
+<div class="app">
+ <aside class="lado">
+  <div class="marca"><img src="img/logo.png" alt=""><div>Prasy<small>Administrador</small></div></div>
+  <nav class="tabs" id="tabs" hidden><button data-t="est" class="on">📊 Estadísticas</button><button data-t="cue">👥 Cuentas</button><button data-t="men">📨 Mensajes</button><button data-t="bib">📚 Biblioteca</button></nav>
+  <div class="pie"><span id="yo"></span><button class="sec" id="salir" hidden>Salir</button></div>
+ </aside>
+ <main>
  <div class="caja" id="login">
-  <b>Solo administrador</b>
-  <p class="g">Entra con la misma cuenta de administrador que usas en la extensión.</p>
-  <div class="fila"><input id="email" type="email" placeholder="Correo" style="flex:1;min-width:200px"><input id="clave" type="password" placeholder="Contraseña" style="flex:1;min-width:160px"><button id="entrar">Entrar</button></div>
-  <div id="lmsg" class="g" style="margin-top:8px"></div>
+  <h2>Panel de administrador</h2>
+  <p class="g" style="margin-top:0">Entra con la misma cuenta de administrador que usas en la extensión.</p>
+  <div style="display:grid;gap:8px"><input id="email" type="email" placeholder="Correo" autocomplete="username"><input id="clave" type="password" placeholder="Contraseña" autocomplete="current-password"><button id="entrar">Entrar</button></div>
+  <div id="lmsg" class="g peqt" style="margin-top:8px"></div>
  </div>
- <nav class="tabs" id="tabs" hidden><button data-t="est" class="on">📊 Estadísticas</button><button data-t="cue">👥 Cuentas</button><button data-t="men">📨 Mensajes</button><button data-t="bib">📚 Biblioteca</button></nav>
- <div class="caja" id="pEst" hidden>
-  <div class="fila"><b style="flex:1">📊 Estadísticas</b><button class="sec" id="recEst">↻</button></div>
-  <div id="est" class="g" style="margin-top:8px">Cargando…</div>
- </div>
- <div class="caja" id="pCue" hidden>
-  <div class="fila"><b style="flex:1">👥 Cuentas <span id="nCue" class="g"></span></b>
-   <input id="qCue" placeholder="Buscar correo o nombre" style="min-width:180px"><select id="fCue"><option value="">Todas</option><option value="premium">⭐ Premium</option><option value="gratis">Gratis</option><option value="inactivos">Sin uso 30 días</option><option value="baneados">⛔ Baneadas</option></select>
-   <button class="sec" id="recCue">↻</button></div>
-  <div class="fila" style="margin-top:8px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px"><b style="font-size:13px">Registrar un pago:</b><span class="g" style="font-size:13px">monto recibido</span><input id="monto" type="number" step="0.01" style="width:100px" placeholder="5.99"><span class="g" style="font-size:13px">nota</span><input id="nota" placeholder="DeUna / transferencia, n.º de comprobante" style="flex:1;min-width:180px"><span class="g" style="font-size:12px;width:100%">Luego toca +1 mes, +3 meses, +1 año o Permanente en la cuenta. El tiempo se suma al que ya tenga. Si dejas el monto vacío se usa el precio del plan.</span></div>
-  <div class="fila" style="margin-top:8px"><button class="del" id="delSel" disabled>🗑 Eliminar seleccionadas (0)</button><span class="g">Las cuentas de administrador no se pueden banear ni eliminar.</span></div>
-  <div style="overflow:auto;margin-top:6px"><table><thead><tr><th><input type="checkbox" id="todos"></th><th>Cuenta</th><th>Plan</th><th>Uso</th><th>Acciones</th></tr></thead><tbody id="filasCue"></tbody></table></div>
-  <div id="msgCue" class="g" style="margin-top:6px"></div>
- </div>
- <div class="caja" id="pBib" hidden>
-  <b>📚 Biblioteca de plantillas</b> <span class="g">— solo tú puedes subir o quitar. Lo que subas aparece al instante en la Biblioteca de todos los usuarios.</span>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-   <label class="g">Carpeta<input id="bCarpeta" list="dlCarp" placeholder="Ej.: 7. MORBILIDAD" style="width:100%;box-sizing:border-box"></label>
-   <label class="g">Subcarpeta (opcional)<input id="bSub" list="dlSubc" placeholder="Ej.: LUMBALGIA" style="width:100%;box-sizing:border-box"></label>
+
+ <section id="pEst" hidden>
+  <div class="cab"><h1>Estadísticas</h1><button class="sec" id="recEst">Actualizar</button></div>
+  <div id="est"><span class="g">Cargando…</span></div>
+ </section>
+
+ <section id="pCue" hidden>
+  <div class="cab"><h1>Cuentas <span id="nCue"></span></h1>
+   <input id="qCue" type="search" placeholder="Buscar correo o nombre" style="min-width:220px">
+   <select id="fCue"><option value="">Todas</option><option value="premium">Premium</option><option value="gratis">Gratis</option><option value="inactivos">Sin uso en 30 días</option><option value="baneados">Baneadas</option></select>
+   <button class="sec" id="recCue">Actualizar</button></div>
+  <div class="caja">
+   <div class="pago"><b>Registrar un pago</b><input id="monto" type="number" step="0.01" style="width:110px" placeholder="Monto" aria-label="Monto recibido"><input id="nota" placeholder="Nota: DeUna, transferencia, n.º de comprobante" style="flex:1;min-width:200px" aria-label="Nota">
+    <span class="g peqt" style="width:100%">Escribe el monto y la nota, y luego elige el plan en "Premium ▾" de la cuenta. Si dejas el monto vacío se usa el precio del plan.</span></div>
+   <div class="fila" style="margin-bottom:6px"><button class="del peq" id="delSel" disabled>Eliminar seleccionadas (0)</button><span class="g peqt">Las cuentas de administrador no se pueden banear ni eliminar.</span></div>
+   <table><thead><tr><th style="width:28px"><input type="checkbox" id="todos" aria-label="Seleccionar todas"></th><th>Cuenta</th><th>Plan</th><th>Uso</th><th></th></tr></thead><tbody id="filasCue"></tbody></table>
+   <div id="msgCue"></div>
   </div>
-  <datalist id="dlCarp"></datalist><datalist id="dlSubc"></datalist>
-  <div class="fila" style="margin-top:8px">
-   <input type="file" id="bArchivos" accept=".json,application/json" multiple style="max-width:100%">
-   <button id="bSubir">⬆️ Subir a la Biblioteca</button>
-   <button class="sec" id="bImportar" title="Solo la primera vez: copia al servidor la biblioteca que hoy está en la página">Importar biblioteca actual</button>
+ </section>
+
+ <section id="panel" hidden>
+  <div class="cab"><h1>Mensajes <span id="cuenta"></span></h1>
+   <select id="tipo"><option value="">Todos</option><option value="sugerencia">Sugerencias</option><option value="error">Errores</option></select>
+   <label class="g"><input type="checkbox" id="nuevos" checked> Solo sin leer</label><button class="sec" id="recargar">Actualizar</button></div>
+  <div id="lista"></div>
+ </section>
+
+ <section id="pBib" hidden>
+  <div class="cab"><h1>Biblioteca de plantillas</h1></div>
+  <div class="caja">
+   <h2>Subir plantillas</h2>
+   <p class="g peqt" style="margin:-6px 0 12px">Solo tú puedes subir o quitar. Lo que subas aparece al instante en la Biblioteca de todos los usuarios.</p>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+    <label class="g peqt">Carpeta<input id="bCarpeta" list="dlCarp" placeholder="Ej.: 7. MORBILIDAD" style="width:100%;margin-top:4px"></label>
+    <label class="g peqt">Subcarpeta (opcional)<input id="bSub" list="dlSubc" placeholder="Ej.: LUMBALGIA" style="width:100%;margin-top:4px"></label>
+   </div>
+   <datalist id="dlCarp"></datalist><datalist id="dlSubc"></datalist>
+   <div class="fila" style="margin-top:10px"><input type="file" id="bArchivos" accept=".json,application/json" multiple style="max-width:100%;border:0;padding:0"><button id="bSubir">Subir a la Biblioteca</button><button class="sec" id="bImportar" title="Solo la primera vez: copia al servidor la biblioteca que hoy está en la página">Importar biblioteca actual</button></div>
+   <div id="bMsg" class="g peqt" style="margin-top:8px"></div>
   </div>
-  <div id="bMsg" class="g" style="margin-top:6px"></div>
-  <input id="bFiltro" placeholder="🔍 Buscar en la biblioteca…" style="width:100%;box-sizing:border-box;margin-top:8px">
-  <div style="max-height:480px;overflow:auto;margin-top:6px"><table><thead><tr><th>Carpeta</th><th>Plantilla</th><th>Área</th><th></th></tr></thead><tbody id="bFilas"></tbody></table></div>
- </div>
- <div class="caja" id="panel" hidden>
-  <div class="fila"><b style="flex:1">📨 Mensajes <span id="cuenta" class="g"></span></b>
-   <select id="tipo"><option value="">Todos</option><option value="sugerencia">💡 Sugerencias</option><option value="error">🐞 Errores</option></select>
-   <label class="g"><input type="checkbox" id="nuevos" checked> Solo sin leer</label><button class="sec" id="recargar">↻</button></div>
-  <div id="lista" style="margin-top:8px"></div>
- </div>
-</main>
+  <div class="caja">
+   <div class="fila" style="margin-bottom:6px"><h2 style="margin:0;flex:1">Plantillas publicadas</h2><input id="bFiltro" type="search" placeholder="Buscar en la biblioteca" style="min-width:220px"></div>
+   <table><thead><tr><th>Carpeta</th><th>Plantilla</th><th>Área</th><th></th></tr></thead><tbody id="bFilas"></tbody></table>
+  </div>
+ </section>
+ </main>
+</div>
 <script>
 (() => {
   const URL0 = "https://vvmyvaxudplwkcdzphll.supabase.co", KEY = "sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC"; // clave pública (no es secreta)
@@ -96,7 +156,7 @@
   const rpc = async (n, a) => { const t = await token(); if (!t) throw new Error("Sesión vencida: vuelve a entrar."); return pedir("/rest/v1/rpc/" + n, a, t); };
   async function mostrar() {
     const ok = !!leer(); $("login").hidden = ok; $("tabs").hidden = !ok; $("salir").hidden = !ok;
-    if (!ok) { ["pEst", "pCue", "panel", "pBib"].forEach(i => $(i).hidden = true); return; }
+    if (!ok) { ["pEst", "pCue", "panel", "pBib"].forEach(i => $(i).hidden = true); $("yo").textContent = ""; return; }
     const s0 = leer(); $("yo").textContent = (s0.user || {}).email || "";
     if (!s0.user) { token().then(t => t && pedir("/auth/v1/user", undefined, t).catch(() => null)).then(u => { if (u && u.email) { const s1 = leer(); if (s1) { s1.user = u; guardar(s1); } $("yo").textContent = u.email; } }); }
     verTab(tabActual);
@@ -106,15 +166,15 @@
     let l;
     try { l = await rpc("admin_mensajes", { p_tipo: $("tipo").value, p_solo_nuevos: $("nuevos").checked }); }
     catch (e) { box.innerHTML = `<div class="g">⚠️ ${esc(/no_admin/.test(e.message) ? "Esta cuenta no es de administrador." : e.message)}</div>`; return; }
-    $("cuenta").textContent = `· ${l.length}${$("nuevos").checked ? " sin leer" : ""}`;
+    $("cuenta").textContent = `${l.length}${$("nuevos").checked ? " sin leer" : ""}`;
     if (!l.length) { box.innerHTML = '<div class="g">No hay mensajes.</div>'; return; }
     box.innerHTML = "";
     for (const m of l) {
       const d = document.createElement("div"); d.className = "m";
-      d.style.cssText = m.leido ? "opacity:.6" : `border-left:4px solid ${m.tipo === "error" ? "#DC2626" : "#0891B2"}`;
-      d.innerHTML = `<div class="fila"><b>${m.tipo === "error" ? "🐞 Error" : "💡 Sugerencia"}</b><span class="g" style="flex:1">${esc(m.nombre)} ${esc(m.email)} · v${esc(m.version || "-")} · ${new Date(m.creado).toLocaleString("es-EC")}</span>
-        <button class="sec" data-c>📋</button><button class="sec" data-l>${m.leido ? "Sin leer" : "✓ Leído"}</button></div>
-        <div style="white-space:pre-wrap;margin-top:6px">${esc(m.texto)}</div>${m.info ? `<details><summary class="g">Información técnica</summary><pre>${esc(m.info)}</pre></details>` : ""}`;
+      d.style.cssText = m.leido ? "opacity:.6" : `border-left:3px solid ${m.tipo === "error" ? "#B42318" : "#0E7490"}`;
+      d.innerHTML = `<div class="fila"><b>${m.tipo === "error" ? "🐞 Error" : "💡 Sugerencia"}</b><span class="g peqt" style="flex:1">${esc(m.nombre)} ${esc(m.email)} · v${esc(m.version || "-")} · ${new Date(m.creado).toLocaleString("es-EC")}</span>
+        <button class="sec peq" data-c>Copiar</button><button class="sec peq" data-l>${m.leido ? "Sin leer" : "✓ Leído"}</button></div>
+        <div class="txt">${esc(m.texto)}</div>${m.info ? `<details><summary class="g">Información técnica</summary><pre>${esc(m.info)}</pre></details>` : ""}`;
       d.querySelector("[data-l]").onclick = async () => { try { await rpc("admin_mensaje_leido", { p_id: m.id, p_leido: !m.leido }); cargar(); } catch (e) { alert(e.message); } };
       d.querySelector("[data-c]").onclick = async () => { try { await navigator.clipboard.writeText(`${m.tipo.toUpperCase()} · ${m.email}\n${m.texto}`); } catch (e) {} };
       box.append(d);
@@ -134,76 +194,80 @@
   const fd = (d) => d ? new Date(d).toLocaleDateString("es-EC", { day: "numeric", month: "short", year: "numeric" }) : "—";
   const barras = (l) => { const max = Math.max(1, ...l.map(x => x.n)); return `<div class="barras">${l.map(x => `<i style="height:${Math.round(x.n / max * 100)}%" data-t="${new Date(x.dia + "T12:00").toLocaleDateString("es-EC", { day: "numeric", month: "short" })}: ${x.n}"></i>`).join("")}</div>`; };
   const kpi = (n, t) => `<div class="kpi"><b>${n ?? 0}</b><span>${t}</span></div>`;
+  const fcorta = (d) => new Date(d + "T12:00").toLocaleDateString("es-EC", { day: "numeric", month: "short" });
+  const grafico = (tit, l) => `<div class="graf"><div class="tit">${tit}</div>${barras(l)}${l.length ? `<div class="ejes"><span>${fcorta(l[0].dia)}</span><span>${fcorta(l[l.length - 1].dia)}</span></div>` : ""}</div>`;
 
   // ───── Estadísticas ─────
   async function cargarEst() {
-    const box = $("est"); box.textContent = "Cargando…";
+    const box = $("est"); box.innerHTML = '<span class="g">Cargando…</span>';
     let r; try { r = await rpc("admin_estadisticas", {}); } catch (e) { box.innerHTML = "⚠️ " + errTxt(e); return; }
     const w = r.web || {}, x = r.extension || {};
-    box.innerHTML = `<h3>🌐 Página web (personas distintas)</h3>
-      <div class="kpis">${kpi(w.hoy, "Hoy")}${kpi(w.dias7, "Últimos 7 días")}${kpi(w.dias30, "Últimos 30 días")}${kpi(w.total, "Desde que se mide")}${kpi((w.movil30 ?? 0) + "%", "Desde el celular (30 días)")}${kpi(w.descargas30, "Descargaron la instalación manual (30 días)")}${kpi(w.tienda30, "Fueron a la Chrome Web Store (30 días)")}</div>
-      <div class="g" style="font-size:13px">Visitas por día (últimos 30 días)</div>${barras(w.por_dia || [])}
-      <div class="nota">De dónde llegan (30 días): ${(w.origenes || []).map(o => `<span class="chip">${esc(o.origen)} · ${o.n}</span>`).join(" ") || "—"}</div>
-      <h3>🧩 Extensión (cuentas)</h3>
+    box.innerHTML = `<div class="caja"><h2>Página web <span class="g" style="font-weight:400">· personas distintas</span></h2>
+      <div class="kpis">${kpi(w.hoy, "Hoy")}${kpi(w.dias7, "Últimos 7 días")}${kpi(w.dias30, "Últimos 30 días")}${kpi(w.total, "Desde que se mide")}${kpi((w.movil30 ?? 0) + "%", "Desde el celular")}${kpi(w.descargas30, "Descargas manuales")}${kpi(w.tienda30, "Fueron a la tienda")}</div>
+      ${grafico("Visitas por día", w.por_dia || [])}
+      <div class="nota">De dónde llegan: ${(w.origenes || []).map(o => `<span class="chip">${esc(o.origen)} ${o.n}</span>`).join(" ") || "—"}</div>
+      <div class="nota">El celular, las descargas, la tienda y los orígenes cuentan los últimos 30 días.</div></div>
+      <div class="caja"><h2>Extensión <span class="g" style="font-weight:400">· cuentas con sesión iniciada</span></h2>
       <div class="kpis">${kpi(x.cuentas, "Cuentas creadas")}${kpi(x.nuevas7, "Nuevas en 7 días")}${kpi(x.nuevas30, "Nuevas en 30 días")}${kpi(x.activos_hoy, "Usaron hoy")}${kpi(x.activos7, "Usaron en 7 días")}${kpi(x.activos30, "Usaron en 30 días")}${kpi(x.premium, "Premium activos")}${kpi(x.llenados30, "Llenados en 30 días")}</div>
-      <div class="g" style="font-size:13px">Personas que usaron la extensión por día (últimos 30 días)</div>${barras(x.activos_por_dia || [])}
-      <div class="nota">ℹ️ "Cuentas" y "usaron" cuentan a quienes iniciaron sesión en la extensión. El número total de instalaciones (incluye a quienes la instalaron y aún no crean cuenta) está en el panel de la Chrome Web Store → Análisis → Usuarios.</div>`;
+      ${grafico("Personas que usaron la extensión por día", x.activos_por_dia || [])}
+      <div class="nota">El total de instalaciones (incluye a quienes aún no crean cuenta) está en la Chrome Web Store → Análisis → Usuarios.</div></div>`;
   }
   $("recEst").onclick = cargarEst;
 
   // ───── Cuentas ─────
   let listaCue = [];
   const sel = new Set();
-  function contarSel() { $("delSel").disabled = !sel.size; $("delSel").textContent = `🗑 Eliminar seleccionadas (${sel.size})`; }
+  function contarSel() { $("delSel").disabled = !sel.size; $("delSel").textContent = `Eliminar seleccionadas (${sel.size})`; }
   async function cargarCue() {
     const tb = $("filasCue"); tb.innerHTML = '<tr><td colspan="5" class="g">Cargando…</td></tr>'; sel.clear(); contarSel(); $("todos").checked = false;
     try { listaCue = await rpc("admin_usuarios", { p_texto: $("qCue").value.trim(), p_filtro: $("fCue").value }); }
     catch (e) { tb.innerHTML = `<tr><td colspan="5">⚠️ ${errTxt(e)}</td></tr>`; return; }
-    $("nCue").textContent = `· ${listaCue.length}${listaCue.length >= 200 ? " (máx. 200, usa el buscador)" : ""}`;
+    $("nCue").textContent = `${listaCue.length}${listaCue.length >= 200 ? " (máx. 200, usa el buscador)" : ""}`;
     tb.innerHTML = listaCue.length ? "" : '<tr><td colspan="5" class="g">Sin resultados.</td></tr>';
     for (const u of listaCue) {
       const tr = document.createElement("tr");
-      const plan = u.es_admin ? '<span class="chip" style="background:linear-gradient(120deg,#6D28D9,#A855F7);color:#fff">💎 Propietario</span>' : u.permanente ? '<span class="chip p">⭐ Permanente</span>' : u.premium ? `<span class="chip p">⭐ Premium</span><br><span class="g">hasta ${fd(u.premium_hasta)}</span>` : '<span class="chip">Gratis</span>';
-      tr.innerHTML = `<td>${u.es_admin ? "" : `<input type="checkbox" data-s>`}</td>
+      const plan = u.es_admin ? '<span class="chip o">💎 Propietario</span>' : u.permanente ? '<span class="chip p">⭐ Permanente</span>' : u.premium ? `<span class="chip p">⭐ Premium</span><br><span class="g">hasta ${fd(u.premium_hasta)}</span>` : `<span class="chip">Gratis</span>${u.premium_hasta ? `<br><span class="g">venció ${fd(u.premium_hasta)}</span>` : ""}`;
+      tr.innerHTML = `<td>${u.es_admin ? "" : `<input type="checkbox" data-s aria-label="Seleccionar ${esc(u.email)}">`}</td>
         <td><b>${esc(u.nombre || "—")}</b><br><span class="g">${esc(u.email)}</span><br><span class="g">desde ${fd(u.creado)}</span>${u.baneado ? `<br><span class="chip b">⛔ Baneada</span> <span class="g">${esc(u.baneado_motivo || "")}</span>` : ""}</td>
         <td>${plan}</td>
-        <td><span class="g">Último uso:</span> ${fd(u.ultimo_uso)}<br><span class="g">Llenados 30 días:</span> ${u.llenados30 ?? 0}${u.dispositivo_nombre ? `<br><span class="g">${esc(u.dispositivo_nombre)}</span>` : ""}</td>
+        <td>${u.llenados30 ?? 0} llenados <span class="g">en 30 días</span><br><span class="g">Último uso: ${fd(u.ultimo_uso)}</span>${u.dispositivo_nombre ? `<br><span class="g">${esc(u.dispositivo_nombre)}</span>` : ""}</td>
         <td class="acc"></td>`;
       const acc = tr.querySelector(".acc");
-      if (!u.es_admin) {
-        const b1 = document.createElement("button"); b1.className = "peq " + (u.baneado ? "sec" : ""); b1.textContent = u.baneado ? "✅ Quitar baneo" : "⛔ Banear";
-        b1.onclick = async () => {
-          let motivo = null;
-          if (!u.baneado) { motivo = prompt(`Banear a ${u.email}.\nNo podrá iniciar sesión ni usar la extensión (deja de funcionar en menos de 1 hora).\n\nMotivo (opcional):`, ""); if (motivo === null) return; }
-          else if (!confirm(`¿Quitar el baneo a ${u.email}?`)) return;
-          try { await rpc("admin_banear", { p_usuario: u.id, p_banear: !u.baneado, p_motivo: motivo }); $("msgCue").textContent = u.baneado ? `✅ ${u.email} puede volver a usar la extensión.` : `⛔ ${u.email} baneada.`; cargarCue(); }
-          catch (e) { alert(errTxt(e)); }
-        };
-        const b3 = document.createElement("button"); b3.className = "peq"; b3.textContent = "⏱ Dar tiempo…";
-        b3.onclick = async () => {
-          const r = prompt(PREG_TIEMPO(u.email), "15 días"); if (r === null) return;
-          const n = aDias(r); if (!(n >= 1 && n <= 3650)) return alert("No entendí el tiempo. Escribe, por ejemplo: 10, 2 semanas, 3 meses o 1 año (máximo 10 años).");
-          const nota = prompt("Nota (opcional), por ejemplo: regalo, prueba, compensación:", "") ?? "";
-          try { const x = await rpc("admin_dar_dias", { p_usuario: u.id, p_dias: n, p_nota: nota }); $("msgCue").textContent = `⏱ ${u.email}: ${n} días más · Premium hasta el ${fd(x.premium_hasta)}.`; cargarCue(); }
-          catch (e) { alert(errTxt(e)); }
-        };
-        const b2 = document.createElement("button"); b2.className = "peq del"; b2.textContent = "🗑 Eliminar";
-        b2.onclick = () => eliminar([u]);
-        for (const [plan, txt] of [["mensual", "+1 mes"], ["trimestral", "+3 meses"], ["anual", "+1 año"], ["permanente", "⭐ Permanente"], ["quitar", "Quitar Premium"]]) {
-          const b = document.createElement("button"); b.className = "peq" + (plan === "permanente" ? " sec" : plan === "quitar" ? " del" : ""); b.textContent = txt; b.onclick = () => darPlan(u, plan); acc.append(b);
+      const menu = (titulo, items) => {
+        const d = document.createElement("details"); d.className = "menu";
+        d.innerHTML = `<summary>${titulo}</summary><div class="pop"></div>`;
+        const pop = d.querySelector(".pop");
+        for (const it of items) {
+          if (it === "-") { pop.append(document.createElement("hr")); continue; }
+          const b = document.createElement("button"); b.type = "button"; b.textContent = it[0]; if (it[2]) b.className = it[2];
+          b.onclick = () => { d.open = false; it[1](); }; pop.append(b);
         }
-        acc.append(document.createElement("br"), b3, b1, b2);
+        d.ontoggle = () => { if (d.open) document.querySelectorAll("details.menu[open]").forEach(o => o !== d && (o.open = false)); };
+        acc.append(d);
+      };
+      const darTiempo = async () => {
+        const r = prompt(PREG_TIEMPO(u.email), "15 días"); if (r === null) return;
+        const n = aDias(r); if (!(n >= 1 && n <= 3650)) return alert("No entendí el tiempo. Escribe, por ejemplo: 10, 2 semanas, 3 meses o 1 año (máximo 10 años).");
+        const nota = prompt("Nota (opcional), por ejemplo: regalo, prueba, compensación:", $("nota").value.trim()) ?? "";
+        try { const x = await rpc("admin_dar_dias", { p_usuario: u.id, p_dias: n, p_nota: nota }); $("nota").value = ""; $("msgCue").textContent = `⏱ ${u.email}: ${n} días más · Premium hasta el ${fd(x.premium_hasta)}.`; cargarCue(); }
+        catch (e) { alert(errTxt(e)); }
+      };
+      const liberar = async () => {
+        if (!confirm(`¿Liberar el dispositivo de ${u.email}? Podrá iniciar en otro equipo sin gastar cambios.`)) return;
+        try { await rpc("admin_liberar_dispositivo", { p_usuario: u.id }); $("msgCue").textContent = `✅ Dispositivo de ${u.email} liberado.`; cargarCue(); } catch (e) { alert(errTxt(e)); }
+      };
+      const banear = async () => {
+        let motivo = null;
+        if (!u.baneado) { motivo = prompt(`Banear a ${u.email}.\nNo podrá iniciar sesión ni usar la extensión (deja de funcionar en menos de 1 hora).\n\nMotivo (opcional):`, ""); if (motivo === null) return; }
+        else if (!confirm(`¿Quitar el baneo a ${u.email}?`)) return;
+        try { await rpc("admin_banear", { p_usuario: u.id, p_banear: !u.baneado, p_motivo: motivo }); $("msgCue").textContent = u.baneado ? `✅ ${u.email} puede volver a usar la extensión.` : `⛔ ${u.email} baneada.`; cargarCue(); }
+        catch (e) { alert(errTxt(e)); }
+      };
+      if (!u.es_admin) {
+        menu("Premium ▾", [["+1 mes", () => darPlan(u, "mensual")], ["+3 meses", () => darPlan(u, "trimestral")], ["+1 año", () => darPlan(u, "anual")], ["⭐ Permanente", () => darPlan(u, "permanente")], ["⏱ Dar tiempo…", darTiempo], "-", ["Quitar Premium", () => darPlan(u, "quitar"), "rojo"]]);
+        menu("⋯", [["Liberar dispositivo", liberar], [u.baneado ? "✅ Quitar baneo" : "⛔ Banear", banear, u.baneado ? "" : "rojo"], "-", ["🗑 Eliminar cuenta", () => eliminar([u]), "rojo"]]);
         tr.querySelector("[data-s]").onchange = (e) => { e.target.checked ? sel.add(u.id) : sel.delete(u.id); contarSel(); };
-      }
-      if (u.dispositivo_nombre || !u.es_admin) {
-        const b4 = document.createElement("button"); b4.className = "peq sec"; b4.textContent = "Liberar dispositivo";
-        b4.onclick = async () => {
-          if (!confirm(`¿Liberar el dispositivo de ${u.email}? Podrá iniciar en otro equipo sin gastar cambios.`)) return;
-          try { await rpc("admin_liberar_dispositivo", { p_usuario: u.id }); $("msgCue").textContent = `✅ Dispositivo de ${u.email} liberado.`; cargarCue(); } catch (e) { alert(errTxt(e)); }
-        };
-        acc.append(b4);
-      }
-      if (!acc.children.length) acc.innerHTML = '<span class="g">—</span>';
+      } else if (u.dispositivo_nombre) menu("⋯", [["Liberar dispositivo", liberar]]);
       tb.append(tr);
     }
   }
@@ -233,6 +297,8 @@
     try { const n = await rpc("admin_eliminar_cuentas", { p_usuarios: us.map(u => u.id) }); $("msgCue").textContent = `🗑 ${n} cuenta(s) eliminada(s).`; cargarCue(); }
     catch (e) { alert(errTxt(e)); }
   }
+  document.addEventListener("click", (e) => { if (!e.target.closest("details.menu")) document.querySelectorAll("details.menu[open]").forEach(o => o.open = false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll("details.menu[open]").forEach(o => o.open = false); });
   $("delSel").onclick = () => eliminar(listaCue.filter(u => sel.has(u.id)));
   $("todos").onchange = (e) => { document.querySelectorAll("#filasCue [data-s]").forEach((c, i) => { c.checked = e.target.checked; c.dispatchEvent(new Event("change")); }); };
   $("recCue").onclick = cargarCue; $("fCue").onchange = cargarCue;
@@ -263,7 +329,7 @@
     for (const x of BIB.filter(x => !q || slug(`${x.carpeta} ${x.sub || ""} ${x.nombre}`).includes(q))) {
       const tr = document.createElement("tr");
       tr.innerHTML = `<td>${esc(x.carpeta)}${x.sub ? "<br><span class='g'>" + esc(x.sub) + "</span>" : ""}</td><td><b>${esc(x.nombre)}</b><br><span class="g">${esc(x.archivo || "")}</span></td><td>${esc(x.area)}</td><td></td>`;
-      const b = document.createElement("button"); b.className = "peq del"; b.textContent = "Quitar";
+      const b = document.createElement("button"); b.className = "peq sec"; b.textContent = "Quitar";
       b.onclick = async () => {
         if (!confirm(`¿Quitar "${x.nombre}" de la Biblioteca? Los usuarios que ya la agregaron la conservan.`)) return;
         try { await rpc("admin_biblioteca_quitar", { p_id: x.id }); bmsg(`✅ "${x.nombre}" quitada.`); cargarBib(); } catch (e) { bmsg("⚠️ " + bErr(e)); }
