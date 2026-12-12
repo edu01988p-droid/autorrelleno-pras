@@ -1,0 +1,20 @@
+{
+  "templates": [
+    {
+      "id": "enf_procedimientos_paciente",
+      "label": "Procedimientos del paciente (individualizado)",
+      "stepDelay": 0,
+      "area": "enfermeria",
+      "categoria": "Procedimientos",
+      "subcategoria": "Individualizado",
+      "procedimientosPaciente": true,
+      "descripcion": "Lee sexo, edad, embarazo y signos vitales del paciente, propone los procedimientos y registra cada uno en Actividades → Procedimientos con su descripción.",
+      "steps": [
+        {
+          "type": "sleep",
+          "ms": 1
+        }
+      ]
+    }
+  ]
+}

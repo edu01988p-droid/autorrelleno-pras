@@ -1000,6 +1000,16 @@
    "area": "medicina",
    "v": "0140c9d528",
    "cie": ""
+  },
+  {
+   "id": "enfermeria-procedimientos-procedimientos-del-paciente",
+   "nombre": "Procedimientos del paciente (individualizado)",
+   "archivo": "Procedimientos del paciente (individualizado).json",
+   "carpeta": "11. ENFERMERÍA",
+   "sub": "PROCEDIMIENTOS",
+   "area": "enfermeria",
+   "v": "3e11ab9049",
+   "cie": ""
   }
  ]
 }

@@ -4,6 +4,7 @@
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
     "Nuevo nombre: AutoRelleno PRAS ahora se llama Prasy",
+    "Enfermería: plantilla de Procedimientos que se arma según cada paciente (sexo, edad, embarazo y signos vitales)",
     "En las recetas, si el diagnóstico aún no está registrado, la extensión lo agrega antes en Diagnóstico; puedes marcar si es paciente de control",
     "El CIE de la receta se busca con el buscador CIE-10",
     "Las indicaciones de la receta se llenan solas con la dosis, la vía, la frecuencia y los días",
