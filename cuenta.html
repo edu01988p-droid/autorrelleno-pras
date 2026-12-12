@@ -323,8 +323,10 @@ body{background:var(--papel)}
    $("hola").textContent = nombre ? "Hola, " + nombre.split(" ")[0] : "Hola";
    const hasta = p && p.premium_hasta ? new Date(p.premium_hasta) : null;
    const prem = p && (p.permanente || (hasta && hasta > new Date()));
-   $("plan").innerHTML = prem ? 'Premium <span class="etiq pre">Activo</span>' : 'Gratis <span class="etiq gra">5 llenados cada 8 h</span>';
-   $("planDet").textContent = p && p.permanente ? "Premium sin fecha de vencimiento." : prem ? "Vence el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + ". Si compras otro plan, se suma a esta fecha."
+   const duenio = !!(p && p.es_admin);
+   $("plan").innerHTML = duenio ? 'Propietario <span class="etiq" style="background:linear-gradient(120deg,#6D28D9,#A855F7);color:#fff">💎 Acceso total</span>' : prem ? 'Premium <span class="etiq pre">Activo</span>' : 'Gratis <span class="etiq gra">5 llenados cada 8 h</span>';
+   if ($("pagar")) $("pagar").style.display = duenio ? "none" : "";
+   $("planDet").textContent = duenio ? "Eres el propietario de Prasy: acceso total, sin fecha de vencimiento." : p && p.permanente ? "Premium sin fecha de vencimiento." : prem ? "Vence el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + ". Si compras otro plan, se suma a esta fecha."
     : hasta ? "Tu Premium venció el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + "." : "Pasa a Premium para usarla sin límites.";
    $("pagarSub").textContent = prem ? "Renueva cuando quieras: los días se suman a tu fecha actual." : "Llenados, frases y calculadoras sin límite. Se activa al instante.";
   } catch (err) { if (err.status === 401) { guardar(null); return mostrar(); } $("plan").textContent = "—"; $("planDet").textContent = traducir(err.message); }

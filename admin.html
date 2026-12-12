@@ -141,7 +141,7 @@
     tb.innerHTML = listaCue.length ? "" : '<tr><td colspan="5" class="g">Sin resultados.</td></tr>';
     for (const u of listaCue) {
       const tr = document.createElement("tr");
-      const plan = u.es_admin ? '<span class="chip a">Admin</span>' : u.permanente ? '<span class="chip p">⭐ Permanente</span>' : u.premium ? `<span class="chip p">⭐ Premium</span><br><span class="g">hasta ${fd(u.premium_hasta)}</span>` : '<span class="chip">Gratis</span>';
+      const plan = u.es_admin ? '<span class="chip" style="background:linear-gradient(120deg,#6D28D9,#A855F7);color:#fff">💎 Propietario</span>' : u.permanente ? '<span class="chip p">⭐ Permanente</span>' : u.premium ? `<span class="chip p">⭐ Premium</span><br><span class="g">hasta ${fd(u.premium_hasta)}</span>` : '<span class="chip">Gratis</span>';
       tr.innerHTML = `<td>${u.es_admin ? "" : `<input type="checkbox" data-s>`}</td>
         <td><b>${esc(u.nombre || "—")}</b><br><span class="g">${esc(u.email)}</span><br><span class="g">desde ${fd(u.creado)}</span>${u.baneado ? `<br><span class="chip b">⛔ Baneada</span> <span class="g">${esc(u.baneado_motivo || "")}</span>` : ""}</td>
         <td>${plan}</td>
