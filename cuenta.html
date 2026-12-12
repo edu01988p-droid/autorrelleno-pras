@@ -326,6 +326,9 @@ body{background:var(--papel)}
    const duenio = !!(p && p.es_admin);
    $("plan").innerHTML = duenio ? 'Propietario <span class="etiq" style="background:linear-gradient(120deg,#6D28D9,#A855F7);color:#fff">💎 Acceso total</span>' : prem ? 'Premium <span class="etiq pre">Activo</span>' : 'Gratis <span class="etiq gra">5 llenados cada 8 h</span>';
    if ($("pagar")) $("pagar").style.display = duenio ? "none" : "";
+   if (duenio && !$("irAdmin")) { const a = document.createElement("a"); a.id = "irAdmin"; a.href = "admin.html"; a.textContent = "🛠 Abrir el panel de administrador";
+     a.style.cssText = "display:inline-block;margin-top:14px;background:linear-gradient(120deg,#6D28D9,#A855F7);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none";
+     $("planDet").after(a); }
    $("planDet").textContent = duenio ? "Eres el propietario de Prasy: acceso total, sin fecha de vencimiento." : p && p.permanente ? "Premium sin fecha de vencimiento." : prem ? "Vence el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + ". Si compras otro plan, se suma a esta fecha."
     : hasta ? "Tu Premium venció el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + "." : "Pasa a Premium para usarla sin límites.";
    $("pagarSub").textContent = prem ? "Renueva cuando quieras: los días se suman a tu fecha actual." : "Llenados, frases y calculadoras sin límite. Se activa al instante.";
