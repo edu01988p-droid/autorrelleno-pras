@@ -13,7 +13,7 @@
  .g{color:#64748B} .m{border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin:8px 0}
  .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
  pre{white-space:pre-wrap;font-size:12px;background:#F8FAFC;padding:8px;border-radius:8px}
- nav.tabs{display:flex;gap:6px;margin-bottom:12px} nav.tabs button{background:#E0F2FE;color:#075985} nav.tabs button.on{background:#0369A1;color:#fff}
+ nav.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap} nav.tabs button{background:#E0F2FE;color:#075985} nav.tabs button.on{background:#0369A1;color:#fff}
  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
  .kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px} .kpi b{display:block;font-size:26px;color:#0369A1} .kpi span{font-size:13px;color:#64748B}
  .barras{display:flex;align-items:flex-end;gap:3px;height:120px;padding:8px 0;border-bottom:1px solid #E2E8F0}
@@ -32,7 +32,7 @@
   <div class="fila"><input id="email" type="email" placeholder="Correo" style="flex:1;min-width:200px"><input id="clave" type="password" placeholder="Contraseña" style="flex:1;min-width:160px"><button id="entrar">Entrar</button></div>
   <div id="lmsg" class="g" style="margin-top:8px"></div>
  </div>
- <nav class="tabs" id="tabs" hidden><button data-t="est" class="on">📊 Estadísticas</button><button data-t="cue">👥 Cuentas</button><button data-t="men">📨 Mensajes</button></nav>
+ <nav class="tabs" id="tabs" hidden><button data-t="est" class="on">📊 Estadísticas</button><button data-t="cue">👥 Cuentas</button><button data-t="men">📨 Mensajes</button><button data-t="bib">📚 Biblioteca</button></nav>
  <div class="caja" id="pEst" hidden>
   <div class="fila"><b style="flex:1">📊 Estadísticas</b><button class="sec" id="recEst">↻</button></div>
   <div id="est" class="g" style="margin-top:8px">Cargando…</div>
@@ -41,9 +41,26 @@
   <div class="fila"><b style="flex:1">👥 Cuentas <span id="nCue" class="g"></span></b>
    <input id="qCue" placeholder="Buscar correo o nombre" style="min-width:180px"><select id="fCue"><option value="">Todas</option><option value="premium">⭐ Premium</option><option value="gratis">Gratis</option><option value="inactivos">Sin uso 30 días</option><option value="baneados">⛔ Baneadas</option></select>
    <button class="sec" id="recCue">↻</button></div>
+  <div class="fila" style="margin-top:8px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px"><b style="font-size:13px">Registrar un pago:</b><span class="g" style="font-size:13px">monto recibido</span><input id="monto" type="number" step="0.01" style="width:100px" placeholder="5.99"><span class="g" style="font-size:13px">nota</span><input id="nota" placeholder="DeUna / transferencia, n.º de comprobante" style="flex:1;min-width:180px"><span class="g" style="font-size:12px;width:100%">Luego toca +1 mes, +3 meses, +1 año o Permanente en la cuenta. El tiempo se suma al que ya tenga. Si dejas el monto vacío se usa el precio del plan.</span></div>
   <div class="fila" style="margin-top:8px"><button class="del" id="delSel" disabled>🗑 Eliminar seleccionadas (0)</button><span class="g">Las cuentas de administrador no se pueden banear ni eliminar.</span></div>
   <div style="overflow:auto;margin-top:6px"><table><thead><tr><th><input type="checkbox" id="todos"></th><th>Cuenta</th><th>Plan</th><th>Uso</th><th>Acciones</th></tr></thead><tbody id="filasCue"></tbody></table></div>
   <div id="msgCue" class="g" style="margin-top:6px"></div>
+ </div>
+ <div class="caja" id="pBib" hidden>
+  <b>📚 Biblioteca de plantillas</b> <span class="g">— solo tú puedes subir o quitar. Lo que subas aparece al instante en la Biblioteca de todos los usuarios.</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+   <label class="g">Carpeta<input id="bCarpeta" list="dlCarp" placeholder="Ej.: 7. MORBILIDAD" style="width:100%;box-sizing:border-box"></label>
+   <label class="g">Subcarpeta (opcional)<input id="bSub" list="dlSubc" placeholder="Ej.: LUMBALGIA" style="width:100%;box-sizing:border-box"></label>
+  </div>
+  <datalist id="dlCarp"></datalist><datalist id="dlSubc"></datalist>
+  <div class="fila" style="margin-top:8px">
+   <input type="file" id="bArchivos" accept=".json,application/json" multiple style="max-width:100%">
+   <button id="bSubir">⬆️ Subir a la Biblioteca</button>
+   <button class="sec" id="bImportar" title="Solo la primera vez: copia al servidor la biblioteca que hoy está en la página">Importar biblioteca actual</button>
+  </div>
+  <div id="bMsg" class="g" style="margin-top:6px"></div>
+  <input id="bFiltro" placeholder="🔍 Buscar en la biblioteca…" style="width:100%;box-sizing:border-box;margin-top:8px">
+  <div style="max-height:480px;overflow:auto;margin-top:6px"><table><thead><tr><th>Carpeta</th><th>Plantilla</th><th>Área</th><th></th></tr></thead><tbody id="bFilas"></tbody></table></div>
  </div>
  <div class="caja" id="panel" hidden>
   <div class="fila"><b style="flex:1">📨 Mensajes <span id="cuenta" class="g"></span></b>
@@ -57,10 +74,13 @@
   const URL0 = "https://vvmyvaxudplwkcdzphll.supabase.co", KEY = "sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC"; // clave pública (no es secreta)
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const leer = () => { try { return JSON.parse(sessionStorage.getItem("arAdmin") || "null"); } catch (e) { return null; } };
-  const guardar = (s) => { try { s ? sessionStorage.setItem("arAdmin", JSON.stringify(s)) : sessionStorage.removeItem("arAdmin"); } catch (e) {} };
+  // Misma sesión que "Mi cuenta" (cuenta.html): si ya entraste ahí, no vuelve a pedir el correo y la contraseña
+  const S = "arWeb";
+  const leer = () => { try { return JSON.parse(localStorage.getItem(S) || "null"); } catch (e) { return null; } };
+  const guardar = (s) => { try { s ? localStorage.setItem(S, JSON.stringify(s)) : localStorage.removeItem(S); } catch (e) {} };
   async function pedir(ruta, cuerpo, token) {
-    const r = await fetch(URL0 + ruta, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) }, body: JSON.stringify(cuerpo || {}) });
+    const get = cuerpo === undefined && /^\/auth\/v1\/user/.test(ruta);
+    const r = await fetch(URL0 + ruta, { method: get ? "GET" : "POST", headers: { apikey: KEY, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) }, ...(get ? {} : { body: JSON.stringify(cuerpo || {}) }) });
     const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
     if (!r.ok) throw new Error((d && (d.message || d.error_description || d.msg)) || ("Error " + r.status));
     return d;
@@ -76,8 +96,10 @@
   const rpc = async (n, a) => { const t = await token(); if (!t) throw new Error("Sesión vencida: vuelve a entrar."); return pedir("/rest/v1/rpc/" + n, a, t); };
   async function mostrar() {
     const ok = !!leer(); $("login").hidden = ok; $("tabs").hidden = !ok; $("salir").hidden = !ok;
-    if (!ok) { ["pEst", "pCue", "panel"].forEach(i => $(i).hidden = true); return; }
-    $("yo").textContent = (leer().user || {}).email || ""; verTab(tabActual);
+    if (!ok) { ["pEst", "pCue", "panel", "pBib"].forEach(i => $(i).hidden = true); return; }
+    const s0 = leer(); $("yo").textContent = (s0.user || {}).email || "";
+    if (!s0.user) { token().then(t => t && pedir("/auth/v1/user", undefined, t).catch(() => null)).then(u => { if (u && u.email) { const s1 = leer(); if (s1) { s1.user = u; guardar(s1); } $("yo").textContent = u.email; } }); }
+    verTab(tabActual);
   }
   async function cargar() {
     const box = $("lista"); box.innerHTML = '<div class="g">Cargando…</div>';
@@ -104,8 +126,8 @@
   function verTab(tb) {
     tabActual = tb;
     document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tb));
-    $("pEst").hidden = tb !== "est"; $("pCue").hidden = tb !== "cue"; $("panel").hidden = tb !== "men";
-    if (tb === "est") cargarEst(); else if (tb === "cue") cargarCue(); else cargar();
+    $("pEst").hidden = tb !== "est"; $("pCue").hidden = tb !== "cue"; $("panel").hidden = tb !== "men"; $("pBib").hidden = tb !== "bib";
+    if (tb === "est") cargarEst(); else if (tb === "cue") cargarCue(); else if (tb === "bib") cargarBib(); else cargar();
   }
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => verTab(b.dataset.t));
   const errTxt = (e) => esc(/no_admin/.test(e.message) ? "Esta cuenta no es de administrador." : /no_a_ti_mismo/.test(e.message) ? "No puedes hacerlo con tu propia cuenta." : /es_admin/.test(e.message) ? "No se puede con una cuenta de administrador." : /dias_no_validos/.test(e.message) ? "Número de días no válido." : /admin_estadisticas|admin_usuarios|admin_banear|admin_eliminar|admin_dar_dias|Could not find|schema cache/i.test(e.message) ? "Falta ejecutar panel-admin.sql en Supabase (SQL Editor)." : e.message);
@@ -157,21 +179,52 @@
           try { await rpc("admin_banear", { p_usuario: u.id, p_banear: !u.baneado, p_motivo: motivo }); $("msgCue").textContent = u.baneado ? `✅ ${u.email} puede volver a usar la extensión.` : `⛔ ${u.email} baneada.`; cargarCue(); }
           catch (e) { alert(errTxt(e)); }
         };
-        const b3 = document.createElement("button"); b3.className = "peq"; b3.textContent = "🎁 Dar días";
+        const b3 = document.createElement("button"); b3.className = "peq"; b3.textContent = "⏱ Dar tiempo…";
         b3.onclick = async () => {
-          const r = prompt(`¿Cuántos días de Premium le das a ${u.email}?\nSe suman a lo que ya tenga.`, "7"); if (r === null) return;
-          const n = parseInt(r, 10); if (!(n >= 1 && n <= 3650)) return alert("Escribe un número de días entre 1 y 3650.");
+          const r = prompt(PREG_TIEMPO(u.email), "15 días"); if (r === null) return;
+          const n = aDias(r); if (!(n >= 1 && n <= 3650)) return alert("No entendí el tiempo. Escribe, por ejemplo: 10, 2 semanas, 3 meses o 1 año (máximo 10 años).");
           const nota = prompt("Nota (opcional), por ejemplo: regalo, prueba, compensación:", "") ?? "";
-          try { const x = await rpc("admin_dar_dias", { p_usuario: u.id, p_dias: n, p_nota: nota }); $("msgCue").textContent = `🎁 ${u.email}: ${n} días más · Premium hasta el ${fd(x.premium_hasta)}.`; cargarCue(); }
+          try { const x = await rpc("admin_dar_dias", { p_usuario: u.id, p_dias: n, p_nota: nota }); $("msgCue").textContent = `⏱ ${u.email}: ${n} días más · Premium hasta el ${fd(x.premium_hasta)}.`; cargarCue(); }
           catch (e) { alert(errTxt(e)); }
         };
         const b2 = document.createElement("button"); b2.className = "peq del"; b2.textContent = "🗑 Eliminar";
         b2.onclick = () => eliminar([u]);
-        acc.append(b3, b1, b2);
+        for (const [plan, txt] of [["mensual", "+1 mes"], ["trimestral", "+3 meses"], ["anual", "+1 año"], ["permanente", "⭐ Permanente"], ["quitar", "Quitar Premium"]]) {
+          const b = document.createElement("button"); b.className = "peq" + (plan === "permanente" ? " sec" : plan === "quitar" ? " del" : ""); b.textContent = txt; b.onclick = () => darPlan(u, plan); acc.append(b);
+        }
+        acc.append(document.createElement("br"), b3, b1, b2);
         tr.querySelector("[data-s]").onchange = (e) => { e.target.checked ? sel.add(u.id) : sel.delete(u.id); contarSel(); };
-      } else acc.innerHTML = '<span class="g">—</span>';
+      }
+      if (u.dispositivo_nombre || !u.es_admin) {
+        const b4 = document.createElement("button"); b4.className = "peq sec"; b4.textContent = "Liberar dispositivo";
+        b4.onclick = async () => {
+          if (!confirm(`¿Liberar el dispositivo de ${u.email}? Podrá iniciar en otro equipo sin gastar cambios.`)) return;
+          try { await rpc("admin_liberar_dispositivo", { p_usuario: u.id }); $("msgCue").textContent = `✅ Dispositivo de ${u.email} liberado.`; cargarCue(); } catch (e) { alert(errTxt(e)); }
+        };
+        acc.append(b4);
+      }
+      if (!acc.children.length) acc.innerHTML = '<span class="g">—</span>';
       tb.append(tr);
     }
+  }
+  // "15", "15 dias", "2 semanas", "3 meses", "1 año" → días (máx. 3650)
+  const aDias = (txt) => {
+    const m = String(txt || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").match(/^(\d+(?:[.,]\d+)?)\s*([a-z]*)$/);
+    if (!m) return 0; const n = parseFloat(m[1].replace(",", ".")), u = m[2];
+    const f = !u || /^d/.test(u) ? 1 : /^s/.test(u) ? 7 : /^m/.test(u) ? 30 : /^a/.test(u) ? 365 : 0;
+    return Math.round(n * f);
+  };
+  const PREG_TIEMPO = (email) => `¿Cuánto tiempo de Premium le das a ${email}?\nSe suma a lo que ya tenga.\n\nEscribe, por ejemplo: 10   ·   2 semanas   ·   3 meses   ·   1 año\n(1 mes = 30 días, 1 año = 365 días)`;
+  const PRECIOS = { mensual: 5.99, trimestral: 14.99, anual: 39.99 };
+  async function darPlan(u, plan) {
+    const nombres = { mensual: "1 mes", trimestral: "3 meses", anual: "1 año", permanente: "Premium permanente", quitar: "QUITAR el Premium" };
+    if (!confirm(`${u.email}: ${nombres[plan]}. ¿Confirmar?`)) return;
+    const monto = $("monto").value ? Number($("monto").value) : (PRECIOS[plan] ?? null);
+    try {
+      const r = await rpc("admin_premium", { p_usuario: u.id, p_plan: plan, p_monto: monto, p_nota: $("nota").value.trim() });
+      $("monto").value = ""; $("nota").value = "";
+      $("msgCue").textContent = `✅ ${u.email}: ${r.permanente ? "Premium permanente" : r.premium_hasta ? "Premium hasta el " + fd(r.premium_hasta) : "plan gratis"}.`; cargarCue();
+    } catch (e) { alert(errTxt(e)); }
   }
   async function eliminar(us) {
     const txt = us.length === 1 ? us[0].email : `${us.length} cuentas`;
@@ -184,6 +237,77 @@
   $("todos").onchange = (e) => { document.querySelectorAll("#filasCue [data-s]").forEach((c, i) => { c.checked = e.target.checked; c.dispatchEvent(new Event("change")); }); };
   $("recCue").onclick = cargarCue; $("fCue").onchange = cargarCue;
   let tq; $("qCue").oninput = () => { clearTimeout(tq); tq = setTimeout(cargarCue, 400); };
+  // ───── Biblioteca ─────
+  const bmsg = (x) => { $("bMsg").textContent = x; };
+  const slug = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const nat = (a, b) => String(a).localeCompare(String(b), "es", { numeric: true, sensitivity: "base" });
+  const areaDe = (carpeta, tpl) => { const c = carpeta.toUpperCase();
+    if (c.includes("PRESCRIPC")) return "prescripciones"; if (c.includes("ODONTOLOG")) return "odontologia"; if (c.includes("ENFERMER")) return "enfermeria";
+    return tpl && tpl.area && tpl.area !== "medicina" ? tpl.area : "medicina"; };
+  const bErr = (e) => /no_es_plantilla/.test(e.message) ? "El archivo no es una plantilla de Prasy." : errTxt(e);
+  let BIB = [];
+  const subcarpetas = () => { $("dlSubc").innerHTML = [...new Set(BIB.filter(x => x.carpeta === $("bCarpeta").value).map(x => x.sub).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join(""); };
+  async function cargarBib() {
+    try {
+      const r = await fetch(`${URL0}/rest/v1/biblioteca?select=id,nombre,archivo,carpeta,sub,area,actualizado&activo=eq.true`, { headers: { apikey: KEY }, cache: "no-store" });
+      BIB = r.ok ? await r.json() : [];
+      if (!r.ok) bmsg("⚠️ No se pudo leer la biblioteca. ¿Ya ejecutaste biblioteca.sql en Supabase?");
+    } catch (e) { BIB = []; bmsg("⚠️ Sin conexión con el servidor."); }
+    BIB.sort((x, y) => nat(x.carpeta, y.carpeta) || nat(x.sub, y.sub) || nat(x.archivo || x.nombre, y.archivo || y.nombre));
+    $("dlCarp").innerHTML = [...new Set(BIB.map(x => x.carpeta))].map(c => `<option value="${esc(c)}">`).join("");
+    subcarpetas(); pintarBib();
+  }
+  function pintarBib() {
+    const q = slug($("bFiltro").value || "");
+    const tb = $("bFilas"); tb.innerHTML = "";
+    for (const x of BIB.filter(x => !q || slug(`${x.carpeta} ${x.sub || ""} ${x.nombre}`).includes(q))) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${esc(x.carpeta)}${x.sub ? "<br><span class='g'>" + esc(x.sub) + "</span>" : ""}</td><td><b>${esc(x.nombre)}</b><br><span class="g">${esc(x.archivo || "")}</span></td><td>${esc(x.area)}</td><td></td>`;
+      const b = document.createElement("button"); b.className = "peq del"; b.textContent = "Quitar";
+      b.onclick = async () => {
+        if (!confirm(`¿Quitar "${x.nombre}" de la Biblioteca? Los usuarios que ya la agregaron la conservan.`)) return;
+        try { await rpc("admin_biblioteca_quitar", { p_id: x.id }); bmsg(`✅ "${x.nombre}" quitada.`); cargarBib(); } catch (e) { bmsg("⚠️ " + bErr(e)); }
+      };
+      tr.lastElementChild.append(b); tb.append(tr);
+    }
+    if (!/^(⚠️|✅)/.test($("bMsg").textContent)) bmsg(`${BIB.length} plantillas en la Biblioteca.`);
+  }
+  async function guardarBib(carpeta, sub, archivo, raiz) {
+    const tpl = (raiz.templates && raiz.templates[0]) || null;
+    if (!tpl || !(tpl.steps || tpl.fields)) throw new Error("no_es_plantilla");
+    const area = areaDe(carpeta, tpl); tpl.area = area; delete tpl.grabada;
+    const id = slug(carpeta.replace(/^\d+\.\s*/, "") + "-" + (sub ? sub + "-" : "") + archivo.replace(/\.json$/i, "")).slice(0, 80);
+    return rpc("admin_biblioteca_guardar", { p_id: id, p_nombre: tpl.label || archivo.replace(/\.json$/i, ""), p_archivo: archivo,
+      p_carpeta: carpeta, p_sub: sub, p_area: area, p_cie: tpl.cieRequerido || "", p_datos: raiz });
+  }
+  $("bSubir").onclick = async () => {
+    const carpeta = $("bCarpeta").value.trim(), sub = $("bSub").value.trim(), files = [...$("bArchivos").files];
+    if (!carpeta) return bmsg("⚠️ Escribe o elige la carpeta (ej.: 7. MORBILIDAD).");
+    if (!files.length) return bmsg("⚠️ Elige uno o más archivos .json.");
+    let ok = 0; const malos = [];
+    for (const f of files) {
+      bmsg(`Subiendo ${ok + malos.length + 1} de ${files.length}…`);
+      try { await guardarBib(carpeta, sub, f.name, JSON.parse(await f.text())); ok++; } catch (e) { malos.push(`${f.name} (${bErr(e)})`); }
+    }
+    $("bArchivos").value = "";
+    bmsg(`✅ ${ok} plantilla(s) subida(s) a ${carpeta}${sub ? " / " + sub : ""}.` + (malos.length ? ` ⚠️ No se subieron: ${malos.join("; ")}` : ""));
+    cargarBib();
+  };
+  $("bImportar").onclick = async () => {
+    if (!confirm("Esto copia al servidor todas las plantillas de la biblioteca de la página. Úsalo solo la primera vez. ¿Continuar?")) return;
+    let indice = null; const base = "biblioteca/";
+    try { const r = await fetch(base + "indice.json", { cache: "no-store" }); if (r.ok) indice = (await r.json()).plantillas; } catch (e) {}
+    if (!indice) return bmsg("⚠️ No encontré la biblioteca actual.");
+    let ok = 0, mal = 0;
+    for (const e of indice) {
+      bmsg(`Importando ${ok + mal + 1} de ${indice.length}: ${e.nombre}…`);
+      try { const raiz = await (await fetch(base + e.id + ".json", { cache: "no-store" })).json(); await guardarBib(e.carpeta, e.sub || "", e.archivo, raiz); ok++; } catch (er) { mal++; }
+    }
+    bmsg(`✅ Importadas ${ok} plantillas` + (mal ? ` (${mal} con error)` : "") + ".");
+    cargarBib();
+  };
+  $("bFiltro").oninput = pintarBib; $("bCarpeta").oninput = subcarpetas;
+
   $("entrar").onclick = async () => {
     $("lmsg").textContent = "Un momento…";
     try { const d = await pedir("/auth/v1/token?grant_type=password", { email: $("email").value.trim(), password: $("clave").value });
