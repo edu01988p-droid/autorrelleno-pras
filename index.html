@@ -110,8 +110,8 @@
  <div class="instalar-top">
   <div><h2>Instálala en 2 minutos</h2><div class="aviso-tienda" role="alert"><b>⚠️ La Chrome Web Store todavía tiene una versión anterior (5.1).</b> La versión 5.9.2 está en revisión por Google. Por eso el botón de la tienda está bloqueado hasta que se actualice.</div>
 <p class="lead" style="margin-top:14px">Por ahora, para tener la versión 5.9.2, instálala manualmente:</p>
-<p class="botones-inst"><span class="btn sec bloqueado" aria-disabled="true" title="Se habilita cuando Google apruebe la versión 5.9.2">🔒 Chrome Web Store</span><a class="btn pri" href="descargas/AutoRellenoPRAS.zip">Instalación manual 5.9.2</a></p>
-<ol class="pasos"><li><a href="descargas/AutoRellenoPRAS.zip">Descarga la extensión</a> y descomprímela en una carpeta que no vayas a borrar, por ejemplo <code>Documentos</code>.</li><li>Abre <code>chrome://extensions</code> (en Brave, <code>brave://extensions</code>) y activa <b>Modo de desarrollador</b>.</li><li>Pulsa <b>Cargar descomprimida</b> (en Brave, <b>Cargar extensión sin empaquetar</b>) y elige la carpeta.</li><li>Fija el ícono, crea tu cuenta y agrega las plantillas desde la <b>Biblioteca</b>.</li></ol>
+<p class="botones-inst"><span class="btn sec bloqueado" aria-disabled="true" title="Se habilita cuando Google apruebe la versión 5.9.2">🔒 Chrome Web Store</span><a class="btn pri" href="descargas/Prasy-5.9.2.zip">Instalación manual 5.9.2</a></p>
+<ol class="pasos"><li><a href="descargas/Prasy-5.9.2.zip">Descarga la extensión</a> y descomprímela en una carpeta que no vayas a borrar, por ejemplo <code>Documentos</code>.</li><li>Abre <code>chrome://extensions</code> (en Brave, <code>brave://extensions</code>) y activa <b>Modo de desarrollador</b>.</li><li>Pulsa <b>Cargar descomprimida</b> (en Brave, <b>Cargar extensión sin empaquetar</b>) y elige la carpeta.</li><li>Fija el ícono, crea tu cuenta y agrega las plantillas desde la <b>Biblioteca</b>.</li></ol>
 <p class="nota">Si ya la tenías instalada desde la tienda, quítala antes de cargar la manual para no tener dos copias. Revisa tu versión abajo a la derecha del panel, junto a <b>☰ Opciones</b>: debe decir <b>v5.9.2</b>.</p></div>
   <div class="caja" id="novedades" hidden></div>
  </div>
@@ -283,7 +283,7 @@ fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
     body: JSON.stringify({ p_pagina: p, p_visitante: v, p_movil: movil, p_origen: o || null }) }).catch(() => {});
   reg("inicio");
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a"); if (!a) return;
-    if (/descargas\/AutoRellenoPRAS\.zip/.test(a.href)) reg("descarga"); else if (/chromewebstore\.google\.com/.test(a.href)) reg("tienda"); }, true);
+    if (/descargas\/Prasy-5\.9\.2\.zip/.test(a.href)) reg("descarga"); else if (/chromewebstore\.google\.com/.test(a.href)) reg("tienda"); }, true);
 } catch (e) {} })();
 </script>
 </body>
