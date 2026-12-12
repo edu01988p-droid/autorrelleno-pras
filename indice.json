@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09",
+ "generado": "2026-12-11",
  "plantillas": [
   {
    "id": "prescripciones-antidiabeticos-metformina-500-mg",
@@ -38,7 +38,7 @@
    "carpeta": "1. PRESCRIPCIONES",
    "sub": "ANTIHIPERTENSIVOS",
    "area": "prescripciones",
-   "v": "1da56d21ac",
+   "v": "ed0a489f19",
    "cie": "I10X"
   },
   {
@@ -48,7 +48,7 @@
    "carpeta": "1. PRESCRIPCIONES",
    "sub": "ANTIHIPERTENSIVOS",
    "area": "prescripciones",
-   "v": "3a329b6406",
+   "v": "b037e8be00",
    "cie": "I10X"
   },
   {
@@ -58,7 +58,7 @@
    "carpeta": "1. PRESCRIPCIONES",
    "sub": "ANTIHIPERTENSIVOS",
    "area": "prescripciones",
-   "v": "ab402e8c40",
+   "v": "4bfb9b4c01",
    "cie": "I10X"
   },
   {
@@ -68,7 +68,7 @@
    "carpeta": "1. PRESCRIPCIONES",
    "sub": "ANTIHIPERTENSIVOS",
    "area": "prescripciones",
-   "v": "1077bc11a2",
+   "v": "0a2ccd243c",
    "cie": "I10X"
   },
   {
@@ -128,8 +128,8 @@
    "carpeta": "1. PRESCRIPCIONES",
    "sub": "SUPLEMENTOS EMBARAZADAS",
    "area": "prescripciones",
-   "v": "5516092573",
-   "cie": "Z34 (Z340 / Z348 / Z349)"
+   "v": "0eb90fe713",
+   "cie": "Z340 / Z348 / Z349 (eliges al aplicar)"
   },
   {
    "id": "prescripciones-suplementos-ninos-administrar-chispas",
@@ -178,8 +178,8 @@
    "carpeta": "1. PRESCRIPCIONES",
    "sub": "SUPLEMENTOS POSPARTO",
    "area": "prescripciones",
-   "v": "4bbde19e61",
-   "cie": "Z392 (o Z391)"
+   "v": "6562caad7c",
+   "cie": "Z392 / Z391 (eliges al aplicar)"
   },
   {
    "id": "control-nino-sano-00-recien-nacido-3-5-dias",
@@ -578,7 +578,7 @@
    "carpeta": "7. MORBILIDAD",
    "sub": "FARINGOAMIGDALITIS",
    "area": "medicina",
-   "v": "cde8ff63b4",
+   "v": "7d93b8b608",
    "cie": ""
   },
   {
@@ -678,7 +678,7 @@
    "carpeta": "7. MORBILIDAD",
    "sub": "RINOFARINGITIS",
    "area": "medicina",
-   "v": "65294fcca4",
+   "v": "fbac7a2f22",
    "cie": ""
   },
   {
@@ -748,7 +748,7 @@
    "carpeta": "10. PLANIFICACIÓN FAMILIAR",
    "sub": "",
    "area": "medicina",
-   "v": "6bf87b3bce",
+   "v": "af1a80f90c",
    "cie": ""
   },
   {

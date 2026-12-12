@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi cuenta · AutoRelleno PRAS</title>
+<title>Mi cuenta · Prasy</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +81,7 @@ body{background:var(--papel)}
 </head>
 <body>
 <header class="top"><div class="env">
- <a class="marca" href="index.html"><img src="img/logo.png" alt="">AutoRelleno PRAS</a>
+ <a class="marca" href="index.html"><img src="img/logo.png" alt="">Prasy</a>
  <nav aria-label="Secciones"><a href="index.html#funciones">Funciones</a><a href="index.html#usar">Cómo usar</a><a href="index.html#instalar">Instalar</a><a href="index.html#planes">Planes</a></nav>
  <button class="btn sec chico oculto" id="salir" type="button">Cerrar sesión</button>
 </div></header>
@@ -91,7 +91,7 @@ body{background:var(--papel)}
 <!-- ===== Sin sesión ===== -->
 <div class="acceso" id="vAcceso">
  <div>
-  <h1>Tu cuenta de AutoRelleno PRAS</h1>
+  <h1>Tu cuenta de Prasy</h1>
   <p class="lead">Es la misma cuenta que usas en la extensión. Entra para ver tu plan, pagar Premium y compartir tu código de invitación.</p>
   <div class="caja oculto" id="compraPend" style="margin-top:22px"></div>
   <ul class="beneficios">
@@ -170,7 +170,7 @@ body{background:var(--papel)}
 </div>
 </main>
 
-<footer><div class="env"><div class="legal" style="margin-top:0">AutoRelleno PRAS es un proyecto independiente, sin afiliación con el MSP ni con el PRAS. · <a href="privacidad.html">Política de privacidad</a></div></div></footer>
+<footer><div class="env"><div class="legal" style="margin-top:0">Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS. · <a href="privacidad.html">Política de privacidad</a></div></div></footer>
 
 <script>
 (() => {
@@ -346,7 +346,7 @@ body{background:var(--papel)}
  }
  $("copiar").onclick = async () => {
   const c = $("miCodigo").textContent.trim(); if (!/^[A-Z0-9]{6}$/.test(c)) return;
-  const texto = `Te invito a AutoRelleno PRAS: llena el PRAS en segundos. Crea tu cuenta con mi código ${c} y tienes $2 de descuento: ${AQUI}?ref=${c}`;
+  const texto = `Te invito a Prasy: llena el PRAS en segundos. Crea tu cuenta con mi código ${c} y tienes $2 de descuento: ${AQUI}?ref=${c}`;
   try { await navigator.clipboard.writeText(texto); $("copiar").textContent = "Enlace copiado"; setTimeout(() => $("copiar").textContent = "Copiar enlace", 2000); } catch (e) { prompt("Copia este texto:", texto); }
  };
  $("pagarBtn").onclick = async () => {
