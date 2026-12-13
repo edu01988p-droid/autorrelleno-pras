@@ -571,105 +571,6 @@
         },
         {
           "type": "click",
-          "fieldId": "tab_receta"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_estado_paciente",
-          "valueText": "Crónico"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_especialidad_medica",
-          "valueText": "Medicina General",
-          "editable": "Especialidad",
-          "textlist": "especialidad_medica"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_diagnostico_search",
-          "clear": true,
-          "value": "E119"
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_diagnostico_search",
-          "key": "Enter",
-          "pressMs": 20
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_medicamento_texto",
-          "clear": true,
-          "valueText": "METFORMINA - SOLIDO ORAL - 850",
-          "editable": "medicamento_busqueda"
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_medicamento_texto",
-          "key": "Backspace",
-          "pressMs": 20
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_medicamento_texto",
-          "key": "Enter",
-          "pressMs": 30
-        },
-        {
-          "type": "event",
-          "fieldId": "receta_fila_primera",
-          "eventName": "dblclick",
-          "esperaMax": 6000
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_dosis",
-          "clear": true,
-          "valueText": "850",
-          "editable": "dosis"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_medida",
-          "valueText": "Miligramo"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_frecuencia_dosis",
-          "valueText": "Cada 12 Horas",
-          "editable": "frecuencia",
-          "textlist": "receta_frecuencia"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_via_administracion",
-          "valueText": "ORAL"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_dias_tratamiento",
-          "clear": true,
-          "valueText": "30",
-          "editable": "dias_de_tratamiento"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_cantidad",
-          "clear": true,
-          "valueText": "60",
-          "editable": "cantidad"
-        },
-        {
-          "type": "click",
-          "fieldId": "confirmar_receta"
-        },
-        {
-          "type": "click",
-          "fieldId": "confirmar_receta_final"
-        },
-        {
-          "type": "click",
           "fieldId": "tab_tnf",
           "delay": 1500
         },
@@ -734,7 +635,7 @@
           "type": "field",
           "fieldId": "evolucion_texto",
           "clear": true,
-          "valueText": "PACIENTE CON DIABETES MELLITUS TIPO 2 CONTROLADA, ASINTOMÁTICO, SIN SIGNOS DE COMPLICACIONES AGUDAS. PIE SIN LESIONES. SE CONTINÚA METFORMINA. SE REFUERZA ADHERENCIA, PLAN DE ALIMENTACIÓN, ACTIVIDAD FÍSICA Y CUIDADO DE LOS PIES. SE SOLICITAN GLUCOSA EN AYUNAS, HEMOGLOBINA GLICOSILADA, PERFIL LIPÍDICO Y FUNCIÓN RENAL SEGÚN CORRESPONDA. PRÓXIMO CONTROL EN 1 MES.",
+          "valueText": "PACIENTE CON DIABETES MELLITUS TIPO 2 CONTROLADA, ASINTOMÁTICO, SIN SIGNOS DE COMPLICACIONES AGUDAS. PIE SIN LESIONES. SE REFUERZA ADHERENCIA, PLAN DE ALIMENTACIÓN, ACTIVIDAD FÍSICA Y CUIDADO DE LOS PIES. SE SOLICITAN GLUCOSA EN AYUNAS, HEMOGLOBINA GLICOSILADA, PERFIL LIPÍDICO Y FUNCIÓN RENAL SEGÚN CORRESPONDA. PRÓXIMO CONTROL EN 1 MES.",
           "uppercase": true,
           "editable": "evolucion"
         },

@@ -679,105 +679,6 @@
         },
         {
           "type": "click",
-          "fieldId": "tab_receta"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_estado_paciente",
-          "valueText": "Agudo"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_especialidad_medica",
-          "valueText": "Medicina General",
-          "editable": "Especialidad",
-          "textlist": "especialidad_medica"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_diagnostico_search",
-          "clear": true,
-          "value": "J00X"
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_diagnostico_search",
-          "key": "Enter",
-          "pressMs": 20
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_medicamento_texto",
-          "clear": true,
-          "valueText": "PARACETAMOL - SOLIDO ORAL - 500",
-          "editable": "medicamento_busqueda"
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_medicamento_texto",
-          "key": "Backspace",
-          "pressMs": 20
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_medicamento_texto",
-          "key": "Enter",
-          "pressMs": 30
-        },
-        {
-          "type": "event",
-          "fieldId": "receta_fila_primera",
-          "eventName": "dblclick",
-          "esperaMax": 6000
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_dosis",
-          "clear": true,
-          "valueText": "500",
-          "editable": "dosis"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_medida",
-          "valueText": "Miligramo"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_frecuencia_dosis",
-          "valueText": "Cada 8 Horas",
-          "editable": "frecuencia",
-          "textlist": "receta_frecuencia"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_via_administracion",
-          "valueText": "ORAL"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_dias_tratamiento",
-          "clear": true,
-          "valueText": "3",
-          "editable": "dias_de_tratamiento"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_cantidad",
-          "clear": true,
-          "valueText": "9",
-          "editable": "cantidad"
-        },
-        {
-          "type": "click",
-          "fieldId": "confirmar_receta"
-        },
-        {
-          "type": "click",
-          "fieldId": "confirmar_receta_final"
-        },
-        {
-          "type": "click",
           "fieldId": "tab_tnf",
           "delay": 1500
         },
@@ -842,7 +743,7 @@
           "type": "field",
           "fieldId": "evolucion_texto",
           "clear": true,
-          "valueText": "PACIENTE CON CUADRO CLÍNICO COMPATIBLE CON RINOFARINGITIS AGUDA, SIN SIGNOS DE DIFICULTAD RESPIRATORIA NI DE COMPLICACIÓN BACTERIANA AL MOMENTO. SE INDICA TRATAMIENTO SINTOMÁTICO CON PARACETAMOL, MEDIDAS GENERALES Y LAVADOS NASALES. SE EXPLICA QUE ES UN CUADRO VIRAL AUTOLIMITADO QUE NO REQUIERE ANTIBIÓTICOS. SE EXPLICAN SIGNOS DE ALARMA. CONTROL EN 48 A 72 HORAS SI NO MEJORA O ANTES SI PRESENTA SIGNOS DE ALARMA.",
+          "valueText": "PACIENTE CON CUADRO CLÍNICO COMPATIBLE CON RINOFARINGITIS AGUDA, SIN SIGNOS DE DIFICULTAD RESPIRATORIA NI DE COMPLICACIÓN BACTERIANA AL MOMENTO. SE INDICAN MEDIDAS GENERALES Y LAVADOS NASALES. SE EXPLICA QUE ES UN CUADRO VIRAL AUTOLIMITADO QUE NO REQUIERE ANTIBIÓTICOS. SE EXPLICAN SIGNOS DE ALARMA. CONTROL EN 48 A 72 HORAS SI NO MEJORA O ANTES SI PRESENTA SIGNOS DE ALARMA.",
           "uppercase": true,
           "editable": "evolucion"
         },

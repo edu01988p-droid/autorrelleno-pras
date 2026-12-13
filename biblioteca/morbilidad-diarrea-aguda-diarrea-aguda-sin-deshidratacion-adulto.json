@@ -679,105 +679,6 @@
         },
         {
           "type": "click",
-          "fieldId": "tab_receta"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_estado_paciente",
-          "valueText": "Agudo"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_especialidad_medica",
-          "valueText": "Medicina General",
-          "editable": "Especialidad",
-          "textlist": "especialidad_medica"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_diagnostico_search",
-          "clear": true,
-          "value": "A09X"
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_diagnostico_search",
-          "key": "Enter",
-          "pressMs": 20
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_medicamento_texto",
-          "clear": true,
-          "valueText": "SALES DE REHIDRATACION ORAL - SOLIDO ORAL",
-          "editable": "medicamento_busqueda"
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_medicamento_texto",
-          "key": "Backspace",
-          "pressMs": 20
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_medicamento_texto",
-          "key": "Enter",
-          "pressMs": 30
-        },
-        {
-          "type": "event",
-          "fieldId": "receta_fila_primera",
-          "eventName": "dblclick",
-          "esperaMax": 6000
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_dosis",
-          "clear": true,
-          "valueText": "1",
-          "editable": "dosis"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_medida",
-          "valueText": "Unidades"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_frecuencia_dosis",
-          "valueText": "Por Razones Necesarias",
-          "editable": "frecuencia",
-          "textlist": "receta_frecuencia"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_via_administracion",
-          "valueText": "ORAL"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_dias_tratamiento",
-          "clear": true,
-          "valueText": "3",
-          "editable": "dias_de_tratamiento"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_cantidad",
-          "clear": true,
-          "valueText": "6",
-          "editable": "cantidad"
-        },
-        {
-          "type": "click",
-          "fieldId": "confirmar_receta"
-        },
-        {
-          "type": "click",
-          "fieldId": "confirmar_receta_final"
-        },
-        {
-          "type": "click",
           "fieldId": "tab_tnf",
           "delay": 1500
         },
@@ -797,7 +698,7 @@
         {
           "type": "field",
           "fieldId": "indicaciones_no_farmacologicas_texto",
-          "valueText": "TOMAR SUERO ORAL Y ABUNDANTES LÍQUIDOS. DIETA BLANDA Y FRACCIONADA, EVITAR GRASAS, LÁCTEOS, CAFÉ Y ALCOHOL. LAVADO DE MANOS Y AGUA SEGURA. NO AUTOMEDICARSE. ACUDIR DE INMEDIATO ANTE SANGRE EN LAS HECES, FIEBRE ALTA, VÓMITOS QUE NO CEDEN, MAREOS O DISMINUCIÓN DE LA ORINA.",
+          "valueText": "TOMAR ABUNDANTES LÍQUIDOS. DIETA BLANDA Y FRACCIONADA, EVITAR GRASAS, LÁCTEOS, CAFÉ Y ALCOHOL. LAVADO DE MANOS Y AGUA SEGURA. NO AUTOMEDICARSE. ACUDIR DE INMEDIATO ANTE SANGRE EN LAS HECES, FIEBRE ALTA, VÓMITOS QUE NO CEDEN, MAREOS O DISMINUCIÓN DE LA ORINA.",
           "uppercase": true,
           "editable": "indicaciones_no_farmacologicas"
         },
