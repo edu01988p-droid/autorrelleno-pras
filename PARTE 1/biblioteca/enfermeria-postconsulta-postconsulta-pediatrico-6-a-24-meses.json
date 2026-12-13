@@ -1,0 +1,44 @@
+{
+  "templates": [
+    {
+      "id": "enf_post_pediátrico_6_a_24_meses",
+      "label": "Postconsulta - Pediátrico 6 a 24 meses",
+      "stepDelay": 1000,
+      "area": "enfermeria",
+      "steps": [
+        {
+          "etiqueta": "Confirmar",
+          "selector": "#btn_confirmar_signosvitales",
+          "type": "click"
+        },
+        {
+          "etiqueta": "Actividades",
+          "selector": "#btnActividades",
+          "type": "click"
+        },
+        {
+          "etiqueta": "data[cttratamiento][]",
+          "selector": "#nofarmrecomendaciones_id",
+          "type": "field",
+          "value": true
+        },
+        {
+          "clear": true,
+          "editable": "observacion",
+          "etiqueta": "Observación",
+          "selector": "#observacion_id",
+          "type": "field",
+          "uppercase": true,
+          "valueText": "PACIENTE SALE DE CONSULTA, SE LE BRINDA ASESORÍA A LA MADRE SOBRE LACTANCIA MATERNA Y ALIMENTACIÓN COMPLEMENTARIA HASTA LOS 24 MESES DE EDAD, HIGIENE PERSONAL DIARIA, REALIZAR ACTIVIDAD FÍSICA PARA FORTALECIMIENTO MUSCULAR, SE ENTREGA SUPLEMENTOS Y SE EDUCA SOBRE TRATAMIENTO FARMACOLÓGICO PRESCRITO. SE RECOMIENDA ACUDIR A CONTROLES SUBSECUENTES. SE REALIZA VACUNACIÓN CORRESPONDIENTE A ESQUEMA REGULAR."
+        },
+        {
+          "etiqueta": "Guardar",
+          "selector": "#formTotal > div > div > button",
+          "type": "click"
+        }
+      ],
+      "categoria": "Postconsulta",
+      "subcategoria": "Pediátrico"
+    }
+  ]
+}

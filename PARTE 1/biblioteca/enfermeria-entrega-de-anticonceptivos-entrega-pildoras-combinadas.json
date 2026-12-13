@@ -1,0 +1,77 @@
+{
+  "templates": [
+    {
+      "id": "enf_entrega_orales_combinados",
+      "label": "Entrega - Píldoras combinadas",
+      "stepDelay": 1000,
+      "area": "enfermeria",
+      "steps": [
+        {
+          "etiqueta": "Confirmar",
+          "selector": "#btnconfirmarIEmural",
+          "type": "click"
+        },
+        {
+          "esperaMax": 2500,
+          "etiqueta": "Aceptar",
+          "opcional": true,
+          "selector": ".modal.in [data-bb-handler='confirm'], .modal.show [data-bb-handler='confirm']",
+          "type": "click"
+        },
+        {
+          "etiqueta": "Tratamiento",
+          "selector": "#plantratamiento",
+          "type": "click"
+        },
+        {
+          "etiqueta": "itemsrecomendaciones",
+          "selector": "#checkbox_6783",
+          "type": "field",
+          "value": true
+        },
+        {
+          "etiqueta": "itemsrecomendaciones",
+          "selector": "#checkbox_6799",
+          "type": "field",
+          "value": true
+        },
+        {
+          "etiqueta": "itemsrecomendaciones",
+          "selector": "#checkbox_6778",
+          "type": "field",
+          "value": true
+        },
+        {
+          "etiqueta": "Confirmar",
+          "selector": "button[onclick=\"saverecomendacionestnf($(this))\"]",
+          "type": "click"
+        },
+        {
+          "etiqueta": "Actividades",
+          "selector": "#btnactividades",
+          "type": "click"
+        },
+        {
+          "etiqueta": "Diagnóstico*",
+          "selector": "#actividad_diagnostico",
+          "type": "field",
+          "valueText": "Z3041: SUPERVISIÓN DEL USO DE DROGAS ANTICONCEPTIVAS, ANTICONCEPTIVOS ORALES COMBINADOS."
+        },
+        {
+          "etiqueta": "Entregar",
+          "selector": "#btnEntrePreser",
+          "type": "click"
+        },
+        {
+          "esperaMax": 2500,
+          "etiqueta": "Aceptar",
+          "opcional": true,
+          "selector": ".modal.in [data-bb-handler='confirm'], .modal.show [data-bb-handler='confirm']",
+          "type": "click"
+        }
+      ],
+      "categoria": "Entrega de anticonceptivos",
+      "subcategoria": "Píldoras"
+    }
+  ]
+}
