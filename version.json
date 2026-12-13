@@ -1,14 +1,17 @@
 {
-  "version": "5.9.2",
-  "fecha": "11 dic 2026",
+  "version": "5.9.3",
+  "fecha": "13 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "Nuevo nombre: AutoRelleno PRAS ahora se llama Prasy",
-    "Enfermería: plantilla de Procedimientos que se arma según cada paciente (sexo, edad, embarazo y signos vitales)",
-    "En las recetas, si el diagnóstico aún no está registrado, la extensión lo agrega antes en Diagnóstico; puedes marcar si es paciente de control",
-    "El CIE de la receta se busca con el buscador CIE-10",
-    "Las indicaciones de la receta se llenan solas con la dosis, la vía, la frecuencia y los días",
-    "Postconsulta de Enfermería: la nota se arma según lo que el médico indicó en la atención",
-    "Aviso de actualización dentro de la extensión, con opción de actualizar ahora o más tarde"
+    "Una sola plantilla por caso: se adapta sola a la edad, el sexo y los datos del paciente",
+    "Las plantillas de atención ya no ponen medicación: la receta la decides tú y puedes pasarla al PLAN",
+    "Recetas: eliges la presentación del medicamento en una lista, sin escribir",
+    "Calculadora de riesgo cardiovascular (formato HEARTS de la OPS) y 13 calculadoras nuevas",
+    "Menores de 2 años: se marca la educación en lactancia materna y alimentación",
+    "Historia clínica más completa, con la evolución terminada en un PLAN numerado",
+    "Prevención: acepta sola la Asesoría del tamizaje y llena bien la tensión arterial",
+    "Nueva plantilla de Escabiosis (adulto y niño)",
+    "Niño sano: talla baja con Z de -2 o menos, CIE E46X y control detallado",
+    "«Examen físico general» ahora está en Plantillas y FINDRISC se llena en Prevención"
   ]
 }

@@ -30,7 +30,7 @@
           "type": "field",
           "fieldId": "receta_diagnostico_search",
           "clear": true,
-          "value": "Z34"
+          "value": "Z348"
         },
         {
           "type": "key",
@@ -118,7 +118,21 @@
           "fieldId": "tratamiento_aceptar_antecedentes"
         }
       ],
-      "cieRequerido": "Z34 (Z340 / Z348 / Z349)"
+      "cieRequerido": "Z34 (Z340 / Z348 / Z349)",
+      "ciesOpciones": [
+        {
+          "cie": "Z340",
+          "etq": "primer embarazo"
+        },
+        {
+          "cie": "Z348",
+          "etq": "otros embarazos"
+        },
+        {
+          "cie": "Z349",
+          "etq": "no especificado"
+        }
+      ]
     }
   ],
   "variables": [

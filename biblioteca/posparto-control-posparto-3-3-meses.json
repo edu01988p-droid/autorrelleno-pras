@@ -679,105 +679,6 @@
         },
         {
           "type": "click",
-          "fieldId": "tab_receta"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_estado_paciente",
-          "valueText": "Agudo"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_especialidad_medica",
-          "valueText": "Medicina General",
-          "editable": "Especialidad",
-          "textlist": "especialidad_medica"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_diagnostico_search",
-          "clear": true,
-          "value": "Z392"
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_diagnostico_search",
-          "key": "Enter",
-          "pressMs": 20
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_medicamento_texto",
-          "clear": true,
-          "valueText": "SALES DE HIERRO + ACIDO FOLICO - SOLIDO ORAL - 60",
-          "editable": "medicamento_busqueda"
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_medicamento_texto",
-          "key": "Backspace",
-          "pressMs": 20
-        },
-        {
-          "type": "key",
-          "fieldId": "receta_medicamento_texto",
-          "key": "Enter",
-          "pressMs": 30
-        },
-        {
-          "type": "event",
-          "fieldId": "receta_fila_primera",
-          "eventName": "dblclick",
-          "esperaMax": 6000
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_dosis",
-          "clear": true,
-          "valueText": "1",
-          "editable": "dosis"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_medida",
-          "valueText": "Unidades"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_frecuencia_dosis",
-          "valueText": "Cada 24 Horas",
-          "editable": "frecuencia",
-          "textlist": "receta_frecuencia"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_via_administracion",
-          "valueText": "ORAL"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_dias_tratamiento",
-          "clear": true,
-          "valueText": "30",
-          "editable": "dias_de_tratamiento"
-        },
-        {
-          "type": "field",
-          "fieldId": "receta_cantidad",
-          "clear": true,
-          "valueText": "30",
-          "editable": "cantidad"
-        },
-        {
-          "type": "click",
-          "fieldId": "confirmar_receta"
-        },
-        {
-          "type": "click",
-          "fieldId": "confirmar_receta_final"
-        },
-        {
-          "type": "click",
           "fieldId": "tab_tnf",
           "delay": 1500
         },
@@ -797,7 +698,7 @@
         {
           "type": "field",
           "fieldId": "indicaciones_no_farmacologicas_texto",
-          "valueText": "LACTANCIA MATERNA EXCLUSIVA A LIBRE DEMANDA HASTA LOS 6 MESES, SIN AGUA, TÉS NI OTROS LÍQUIDOS; TÉCNICA CORRECTA DE AGARRE Y POSICIÓN; VACIAR UNA MAMA ANTES DE OFRECER LA OTRA; EXTRACCIÓN Y CONSERVACIÓN DE LECHE MATERNA SI REGRESA AL TRABAJO. TOMAR HIERRO + ÁCIDO FÓLICO 1 TABLETA DIARIA, DE PREFERENCIA CON JUGO DE FRUTA CÍTRICA Y LEJOS DEL CAFÉ O LECHE. ALIMENTACIÓN SALUDABLE RICA EN HIERRO, ABUNDANTES LÍQUIDOS. DESCANSAR Y PEDIR APOYO FAMILIAR. USO DEL MÉTODO ANTICONCEPTIVO ELEGIDO. ACUDIR DE INMEDIATO ANTE SANGRADO ABUNDANTE, FIEBRE, DOLOR, ENROJECIMIENTO O ENDURECIMIENTO DE MAMAS, DOLOR DE CABEZA INTENSO, VISIÓN BORROSA, DOLOR EN PANTORRILLAS O TRISTEZA PERSISTENTE.",
+          "valueText": "LACTANCIA MATERNA EXCLUSIVA A LIBRE DEMANDA HASTA LOS 6 MESES, SIN AGUA, TÉS NI OTROS LÍQUIDOS; TÉCNICA CORRECTA DE AGARRE Y POSICIÓN; VACIAR UNA MAMA ANTES DE OFRECER LA OTRA; EXTRACCIÓN Y CONSERVACIÓN DE LECHE MATERNA SI REGRESA AL TRABAJO. ALIMENTACIÓN SALUDABLE RICA EN HIERRO, ABUNDANTES LÍQUIDOS. DESCANSAR Y PEDIR APOYO FAMILIAR. USO DEL MÉTODO ANTICONCEPTIVO ELEGIDO. ACUDIR DE INMEDIATO ANTE SANGRADO ABUNDANTE, FIEBRE, DOLOR, ENROJECIMIENTO O ENDURECIMIENTO DE MAMAS, DOLOR DE CABEZA INTENSO, VISIÓN BORROSA, DOLOR EN PANTORRILLAS O TRISTEZA PERSISTENTE.",
           "uppercase": true,
           "editable": "indicaciones_no_farmacologicas"
         },
@@ -842,7 +743,7 @@
           "type": "field",
           "fieldId": "evolucion_texto",
           "clear": true,
-          "valueText": "PUÉRPERA EN SU TERCER CONTROL POSPARTO, EN BUEN ESTADO GENERAL, SIGNOS VITALES NORMALES, MAMAS SIN ALTERACIONES Y LACTANCIA EFECTIVA, SIN SIGNOS DE INFECCIÓN NI ANEMIA CLÍNICA. SE REFUERZA LACTANCIA MATERNA EXCLUSIVA HASTA LOS 6 MESES E INICIO DE ALIMENTACIÓN COMPLEMENTARIA A PARTIR DE ESA EDAD. SE COMPLETA SUPLEMENTACIÓN CON HIERRO + ÁCIDO FÓLICO POR 3 MESES. SE VERIFICA MÉTODO ANTICONCEPTIVO. TAMIZAJE DE DEPRESIÓN POSPARTO: NEGATIVO. SE ORIENTA SOBRE CONTROL GINECOLÓGICO Y TAMIZAJE DE CÁNCER CERVICOUTERINO. SE INDICA SALES DE HIERRO + ÁCIDO FÓLICO 1 TABLETA DIARIA POR 30 DÍAS. SE EXPLICAN SIGNOS DE ALARMA. CONTROLES SUBSECUENTES SEGÚN NORMATIVA MSP.",
+          "valueText": "PUÉRPERA EN SU TERCER CONTROL POSPARTO, EN BUEN ESTADO GENERAL, SIGNOS VITALES NORMALES, MAMAS SIN ALTERACIONES Y LACTANCIA EFECTIVA, SIN SIGNOS DE INFECCIÓN NI ANEMIA CLÍNICA. SE REFUERZA LACTANCIA MATERNA EXCLUSIVA HASTA LOS 6 MESES E INICIO DE ALIMENTACIÓN COMPLEMENTARIA A PARTIR DE ESA EDAD. SE VERIFICA MÉTODO ANTICONCEPTIVO. TAMIZAJE DE DEPRESIÓN POSPARTO: NEGATIVO. SE ORIENTA SOBRE CONTROL GINECOLÓGICO Y TAMIZAJE DE CÁNCER CERVICOUTERINO. SE EXPLICAN SIGNOS DE ALARMA. CONTROLES SUBSECUENTES SEGÚN NORMATIVA MSP.",
           "uppercase": true,
           "editable": "evolucion"
         },

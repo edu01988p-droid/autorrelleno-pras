@@ -118,7 +118,17 @@
           "fieldId": "tratamiento_aceptar_antecedentes"
         }
       ],
-      "cieRequerido": "Z392 (o Z391)"
+      "cieRequerido": "Z392 (o Z391)",
+      "ciesOpciones": [
+        {
+          "cie": "Z392",
+          "etq": "seguimiento posparto"
+        },
+        {
+          "cie": "Z391",
+          "etq": "madre en lactancia"
+        }
+      ]
     }
   ],
   "variables": [
