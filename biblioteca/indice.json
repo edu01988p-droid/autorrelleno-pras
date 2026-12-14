@@ -1200,6 +1200,26 @@
    "area": "medicina",
    "v": "20b90ebcca",
    "cie": ""
+  },
+  {
+   "id": "morbilidad-dengue-dengue-sin-signos-de-alarma-adulto",
+   "nombre": "Dengue sin signos de alarma - adulto",
+   "archivo": "Dengue sin signos de alarma - adulto.json",
+   "carpeta": "7. MORBILIDAD",
+   "sub": "DENGUE",
+   "area": "medicina",
+   "v": "da54695d74",
+   "cie": ""
+  },
+  {
+   "id": "morbilidad-dengue-dengue-sin-signos-de-alarma-nino",
+   "nombre": "Dengue sin signos de alarma - niño",
+   "archivo": "Dengue sin signos de alarma - niño.json",
+   "carpeta": "7. MORBILIDAD",
+   "sub": "DENGUE",
+   "area": "medicina",
+   "v": "be77c6f1d8",
+   "cie": ""
   }
  ]
 }
