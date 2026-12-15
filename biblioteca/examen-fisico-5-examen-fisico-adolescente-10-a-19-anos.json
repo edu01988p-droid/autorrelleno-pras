@@ -109,7 +109,7 @@
           "type": "field",
           "fieldId": "texto_examen_fisico",
           "clear": true,
-          "valueText": "GENITALES EXTERNOS FEMENINOS: ACORDES A LA EDAD Y DESARROLLO PUBERAL (TANNER ACORDE), LABIOS MAYORES Y MENORES ÍNTEGROS, SIN LESIONES NI SECRECIONES PATOLÓGICAS.",
+          "valueText": "GENITALES EXTERNOS ACORDES A LA EDAD Y SEXO, DESARROLLO PUBERAL ACORDE (TANNER ACORDE), SIN LESIONES NI SECRECIONES PATOLÓGICAS.",
           "uppercase": true,
           "editable": "examen_fisico_frontal_pelvis"
         },
@@ -130,7 +130,7 @@
           "type": "field",
           "fieldId": "texto_examen_fisico",
           "clear": true,
-          "valueText": "EXTREMIDADES SUPERIORES: SIMÉTRICAS, SIN DEFORMIDADES, SIN PRESENCIA DE EDEMA, FUERZA Y TONO MUSCULAR CONSERVADOS, MOVILIDAD COMPLETA, SIN DOLOR ARTICULAR.",
+          "valueText": "EXTREMIDADES INFERIORES: SIMÉTRICAS, SIN DEFORMIDADES, SIN PRESENCIA DE EDEMA, FUERZA Y TONO MUSCULAR CONSERVADOS, MOVILIDAD COMPLETA, SIN LAXITUD NI DOLOR ARTICULAR.",
           "uppercase": true,
           "editable": "examen_fisico_frontal_extremidades_in"
         },
@@ -151,7 +151,7 @@
           "type": "field",
           "fieldId": "texto_examen_fisico",
           "clear": true,
-          "valueText": "EXTREMIDADES INFERIORES: SIMÉTRICAS, SIN DEFORMIDADES, SIN PRESENCIA DE EDEMA, FUERZA Y TONO MUSCULAR CONSERVADOS, MOVILIDAD COMPLETA, SIN LAXITUD NI DOLOR ARTICULAR.",
+          "valueText": "EXTREMIDADES SUPERIORES: SIMÉTRICAS, SIN DEFORMIDADES, SIN PRESENCIA DE EDEMA, FUERZA Y TONO MUSCULAR CONSERVADOS, MOVILIDAD COMPLETA, SIN DOLOR ARTICULAR.",
           "uppercase": true,
           "editable": "examen_fisico_frontal_extremidades_sup"
         },

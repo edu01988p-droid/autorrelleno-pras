@@ -400,11 +400,6 @@
           "editable": "examen_fisico_posterior_columna_vetebral"
         },
         {
-          "type": "field",
-          "fieldId": "check_examen_fisico_sinpatologia",
-          "value": true
-        },
-        {
           "type": "click",
           "fieldId": "confirmar_examen_fisico"
         },

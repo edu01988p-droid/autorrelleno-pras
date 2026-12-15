@@ -332,11 +332,6 @@
           "editable": "examen_fisico_frontal_pelvis"
         },
         {
-          "type": "field",
-          "fieldId": "check_examen_fisico_sinpatologia",
-          "value": true
-        },
-        {
           "type": "click",
           "fieldId": "confirmar_examen_fisico"
         },

@@ -254,11 +254,6 @@
           "editable": "examen_fisico_frontal_cabeza"
         },
         {
-          "type": "field",
-          "fieldId": "check_examen_fisico_sinpatologia",
-          "value": true
-        },
-        {
           "type": "click",
           "fieldId": "confirmar_examen_fisico"
         },
@@ -273,11 +268,6 @@
           "valueText": "CUELLO MÓVIL, ADENOPATÍAS CERVICALES ANTERIORES DOLOROSAS A LA PALPACIÓN, SIN RIGIDEZ.",
           "uppercase": true,
           "editable": "examen_fisico_frontal_cuello"
-        },
-        {
-          "type": "field",
-          "fieldId": "check_examen_fisico_sinpatologia",
-          "value": true
         },
         {
           "type": "click",
