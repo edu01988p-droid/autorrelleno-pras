@@ -1,17 +1,13 @@
 {
-  "version": "5.9.3",
-  "fecha": "13 dic 2026",
+  "version": "5.9.4",
+  "fecha": "15 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "Una sola plantilla por caso: se adapta sola a la edad, el sexo y los datos del paciente",
-    "Las plantillas de atención ya no ponen medicación: la receta la decides tú y puedes pasarla al PLAN",
-    "Recetas: eliges la presentación del medicamento en una lista, sin escribir",
-    "Calculadora de riesgo cardiovascular (formato HEARTS de la OPS) y 13 calculadoras nuevas",
-    "Menores de 2 años: se marca la educación en lactancia materna y alimentación",
-    "Historia clínica más completa, con la evolución terminada en un PLAN numerado",
-    "Prevención: acepta sola la Asesoría del tamizaje y llena bien la tensión arterial",
-    "Nueva plantilla de Escabiosis (adulto y niño)",
-    "Niño sano: talla baja con Z de -2 o menos, CIE E46X y control detallado",
-    "«Examen físico general» ahora está en Plantillas y FINDRISC se llena en Prevención"
+    "Descargar atenciones (en Más ▾): un botón guarda en tu computadora el PDF de las atenciones que faltan (y su receta) con el nombre del paciente y la fecha, en la carpeta que elijas (gratis, 5 al día; Premium, sin límite)",
+    "Embarazo de alto riesgo: Prasy lo detecta (presión alta, Score MAMÁ, preeclampsia registrada…), pregunta si vas a referir y qué clave activas, y lo escribe en la evolución",
+    "Control prenatal: la receta de hierro + ácido fólico ya se agrega bien, y la evolución solo la menciona si se agregó",
+    "Captación de embarazo: escribes la FUM y se calculan solas la edad gestacional y la fecha probable de parto",
+    "Recién nacidos: la nota pone la edad en días (por ejemplo, 5 días)",
+    "Nuevas plantillas: Captación de embarazo y Dengue sin signos de alarma (adulto y niño)"
   ]
 }
