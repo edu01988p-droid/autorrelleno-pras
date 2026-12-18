@@ -1312,6 +1312,16 @@
       "cie": ""
     },
     {
+      "id": "control-nino-sano-01-control-1-mes-cdi",
+      "nombre": "Control CDI extramural – niño sano 1 mes",
+      "archivo": "Control CDI extramural - 01 mes.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "6fb48d143b",
+      "cie": ""
+    },
+    {
       "id": "control-nino-sano-02-control-2-meses-domicilio",
       "nombre": "Control de niño sano extramural – 2 meses",
       "archivo": "Control de niño sano extramural - 02 meses.json",
@@ -1319,6 +1329,16 @@
       "sub": "1. NIÑO SANO",
       "area": "medicina",
       "v": "dfbf748cb7",
+      "cie": ""
+    },
+    {
+      "id": "control-nino-sano-02-control-2-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 2 meses",
+      "archivo": "Control CDI extramural - 02 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "06bee12b4d",
       "cie": ""
     },
     {
@@ -1332,6 +1352,16 @@
       "cie": ""
     },
     {
+      "id": "control-nino-sano-03-control-3-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 3 meses",
+      "archivo": "Control CDI extramural - 03 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "191ffe9a18",
+      "cie": ""
+    },
+    {
       "id": "control-nino-sano-04-control-4-meses-domicilio",
       "nombre": "Control de niño sano extramural – 4 meses",
       "archivo": "Control de niño sano extramural - 04 meses.json",
@@ -1339,6 +1369,16 @@
       "sub": "1. NIÑO SANO",
       "area": "medicina",
       "v": "c9cb89923a",
+      "cie": ""
+    },
+    {
+      "id": "control-nino-sano-04-control-4-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 4 meses",
+      "archivo": "Control CDI extramural - 04 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "36812a9031",
       "cie": ""
     },
     {
@@ -1352,6 +1392,16 @@
       "cie": ""
     },
     {
+      "id": "control-nino-sano-05-control-5-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 5 meses",
+      "archivo": "Control CDI extramural - 05 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "d918eeb090",
+      "cie": ""
+    },
+    {
       "id": "control-nino-sano-06-control-6-meses-domicilio",
       "nombre": "Control de niño sano extramural – 6 meses",
       "archivo": "Control de niño sano extramural - 06 meses.json",
@@ -1359,6 +1409,16 @@
       "sub": "1. NIÑO SANO",
       "area": "medicina",
       "v": "f984e805b9",
+      "cie": ""
+    },
+    {
+      "id": "control-nino-sano-06-control-6-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 6 meses",
+      "archivo": "Control CDI extramural - 06 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "361f6ce3c6",
       "cie": ""
     },
     {
@@ -1372,6 +1432,16 @@
       "cie": ""
     },
     {
+      "id": "control-nino-sano-07-control-7-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 7 meses",
+      "archivo": "Control CDI extramural - 07 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "2bf817c63b",
+      "cie": ""
+    },
+    {
       "id": "control-nino-sano-08-control-8-meses-domicilio",
       "nombre": "Control de niño sano extramural – 8 meses",
       "archivo": "Control de niño sano extramural - 08 meses.json",
@@ -1382,6 +1452,16 @@
       "cie": ""
     },
     {
+      "id": "control-nino-sano-08-control-8-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 8 meses",
+      "archivo": "Control CDI extramural - 08 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "902509b303",
+      "cie": ""
+    },
+    {
       "id": "control-nino-sano-10-control-10-meses-domicilio",
       "nombre": "Control de niño sano extramural – 10 meses",
       "archivo": "Control de niño sano extramural - 10 meses.json",
@@ -1389,6 +1469,16 @@
       "sub": "1. NIÑO SANO",
       "area": "medicina",
       "v": "cd110dd7df",
+      "cie": ""
+    },
+    {
+      "id": "control-nino-sano-10-control-10-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 10 meses",
+      "archivo": "Control CDI extramural - 10 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "04050f56c5",
       "cie": ""
     },
     {
@@ -1542,6 +1632,16 @@
       "cie": ""
     },
     {
+      "id": "control-nino-sano-42-control-42-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 42 meses",
+      "archivo": "Control CDI extramural - 42 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "12aaba5dee",
+      "cie": ""
+    },
+    {
       "id": "control-nino-sano-48-control-48-meses-domicilio",
       "nombre": "Control de niño sano extramural – 48 meses",
       "archivo": "Control de niño sano extramural - 48 meses.json",
@@ -1549,6 +1649,16 @@
       "sub": "1. NIÑO SANO",
       "area": "medicina",
       "v": "86c94f81d7",
+      "cie": ""
+    },
+    {
+      "id": "control-nino-sano-48-control-48-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 48 meses",
+      "archivo": "Control CDI extramural - 48 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "634240c51a",
       "cie": ""
     },
     {
@@ -1562,6 +1672,16 @@
       "cie": ""
     },
     {
+      "id": "control-nino-sano-54-control-54-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 54 meses",
+      "archivo": "Control CDI extramural - 54 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "41f7e00251",
+      "cie": ""
+    },
+    {
       "id": "control-nino-sano-60-control-60-meses-domicilio",
       "nombre": "Control de niño sano extramural – 60 meses",
       "archivo": "Control de niño sano extramural - 60 meses.json",
@@ -1569,6 +1689,16 @@
       "sub": "1. NIÑO SANO",
       "area": "medicina",
       "v": "d1ffea4a6b",
+      "cie": ""
+    },
+    {
+      "id": "control-nino-sano-60-control-60-meses-cdi",
+      "nombre": "Control CDI extramural – niño sano 60 meses",
+      "archivo": "Control CDI extramural - 60 meses.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "medicina",
+      "v": "41993509a5",
       "cie": ""
     },
     {

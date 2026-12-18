@@ -3,6 +3,11 @@
   "fecha": "17 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
+    "Restaurar signos del historial ya no tiene límite de tiempo: trae los últimos signos de Enfermería sin importar la fecha y, si tienen más de 5 días, pregunta antes de continuar",
+    "El analizador ahora actúa en todas las plantillas (también al «Aplicar solo esta vez» y en el examen físico), menos en las que tú guardas en MIS GUARDADOS, que se llenan tal cual; el atajo de teclado solo repite las de MIS GUARDADOS",
+    "Las plantillas que juntan varias edades (CDI, niño sano, embarazo, médico general) eligen solas la que corresponde al paciente y ya no preguntan «¿Cuál corresponde?»",
+    "Al editar textos y pulsar Guardar, tu versión se guarda aparte en la carpeta MIS GUARDADOS y la plantilla original no cambia",
+    "☑ Qué llenar (en ⋯): marca u omite revisión de órganos, examen físico, diagnósticos, indicaciones o evolución; queda guardado en la plantilla original hasta que lo vuelvas a marcar",
     "Nueva carpeta EXTRAMURAL en la Biblioteca: controles en domicilio (niño sano, embarazo, adolescente, adulto, posparto y crónicos), control de niño sano en el CDI y brigada médica, todos con analizador",
     "Las plantillas extramurales salen en su propia carpeta, ordenadas por edad y con la ★ del control que corresponde al paciente",
     "✏️ Editar textos: cada texto tiene una casilla para incluirlo o no en el llenado (por ejemplo, una parte del examen físico), y la vista sube sola al editor",
