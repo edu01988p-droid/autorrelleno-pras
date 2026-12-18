@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_dm2_domicilio",
-      "label": "Control de diabetes mellitus tipo 2 – domicilio",
+      "label": "Control de diabetes mellitus tipo 2 extramural",
       "area": "medicina",
-      "categoria": "Enfermedades crónicas",
-      "subcategoria": "Diabetes",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Crónicos",
       "stepDelay": 1000,
       "vigilar": [
         {

@@ -1,13 +1,12 @@
 {
-  "version": "5.9.4",
-  "fecha": "15 dic 2026",
+  "version": "5.9.5",
+  "fecha": "17 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "Descargar atenciones (en Más ▾): un botón guarda en tu computadora el PDF de las atenciones que faltan (y su receta) con el nombre del paciente y la fecha, en la carpeta que elijas (gratis, 5 al día; Premium, sin límite)",
-    "Embarazo de alto riesgo: Prasy lo detecta (presión alta, Score MAMÁ, preeclampsia registrada…), pregunta si vas a referir y qué clave activas, y lo escribe en la evolución",
-    "Control prenatal: la receta de hierro + ácido fólico ya se agrega bien, y la evolución solo la menciona si se agregó",
-    "Captación de embarazo: escribes la FUM y se calculan solas la edad gestacional y la fecha probable de parto",
-    "Recién nacidos: la nota pone la edad en días (por ejemplo, 5 días)",
-    "Nuevas plantillas: Captación de embarazo y Dengue sin signos de alarma (adulto y niño)"
+    "Nueva carpeta EXTRAMURAL en la Biblioteca: controles en domicilio (niño sano, embarazo, adolescente, adulto, posparto y crónicos), control de niño sano en el CDI y brigada médica, todos con analizador",
+    "Las plantillas extramurales salen en su propia carpeta, ordenadas por edad y con la ★ del control que corresponde al paciente",
+    "✏️ Editar textos: cada texto tiene una casilla para incluirlo o no en el llenado (por ejemplo, una parte del examen físico), y la vista sube sola al editor",
+    "Enfermería: el Historial de signos vitales se abre ordenado del más nuevo al más antiguo",
+    "Más animaciones en el panel"
   ]
 }

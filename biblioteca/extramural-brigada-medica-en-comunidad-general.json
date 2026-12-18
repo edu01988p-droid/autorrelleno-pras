@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "brigada_medica_comunidad",
-      "label": "Brigada médica en comunidad – general",
+      "label": "Brigada médica extramural",
       "area": "medicina",
-      "categoria": "Brigada médica",
-      "subcategoria": "General",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Brigada médica",
       "stepDelay": 1000,
       "vigilar": [
         {

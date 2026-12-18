@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_2_meses_domicilio",
-      "label": "Niño Sano – 2 meses – domicilio",
+      "label": "Control de niño sano extramural – 2 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 2 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Niño sano",
       "stepDelay": 1000,
       "vigilar": [
         {

@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_21_meses_cdi",
-      "label": "Niño Sano – 21 meses – CDI",
+      "label": "Control CDI extramural – niño sano 21 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 21 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "CDI",
       "stepDelay": 1000,
       "vigilar": [
         {

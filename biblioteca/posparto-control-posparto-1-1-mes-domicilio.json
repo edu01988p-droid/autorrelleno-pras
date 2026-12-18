@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_posparto_1_domicilio",
-      "label": "Control posparto 1 (1 mes) – domicilio",
+      "label": "Control posparto extramural 1 (1 mes)",
       "area": "medicina",
-      "categoria": "Embarazo",
-      "subcategoria": "Postparto",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Posparto",
       "stepDelay": 1000,
       "vigilar": [
         {

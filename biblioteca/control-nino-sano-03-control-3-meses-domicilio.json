@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_3_meses_domicilio",
-      "label": "Niño Sano – 3 meses – domicilio",
+      "label": "Control de niño sano extramural – 3 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 3 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Niño sano",
       "stepDelay": 1000,
       "vigilar": [
         {

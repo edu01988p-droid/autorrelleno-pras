@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_24_meses_cdi",
-      "label": "Niño Sano – 24 meses – CDI",
+      "label": "Control CDI extramural – niño sano 24 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 24 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "CDI",
       "stepDelay": 1000,
       "vigilar": [
         {

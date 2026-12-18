@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_posparto_2_domicilio",
-      "label": "Control posparto 2 (2 meses) – domicilio",
+      "label": "Control posparto extramural 2 (2 meses)",
       "area": "medicina",
-      "categoria": "Embarazo",
-      "subcategoria": "Postparto",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Posparto",
       "stepDelay": 1000,
       "vigilar": [
         {

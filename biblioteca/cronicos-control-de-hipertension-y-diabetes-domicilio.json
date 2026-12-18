@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_hta_dm2_domicilio",
-      "label": "Control de hipertensión y diabetes – domicilio",
+      "label": "Control de hipertensión y diabetes extramural",
       "area": "medicina",
-      "categoria": "Enfermedades crónicas",
-      "subcategoria": "Hipertensión y diabetes",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Crónicos",
       "stepDelay": 1000,
       "vigilar": [
         {

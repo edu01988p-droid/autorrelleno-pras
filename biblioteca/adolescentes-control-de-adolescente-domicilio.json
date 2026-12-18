@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_adolescente_domicilio",
-      "label": "Control de adolescente – domicilio",
+      "label": "Control de adolescente extramural",
       "area": "medicina",
-      "categoria": "Adolescente",
-      "subcategoria": "General",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Adolescente",
       "stepDelay": 1000,
       "vigilar": [
         {

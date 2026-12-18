@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_48_meses_domicilio",
-      "label": "Niño Sano – 48 meses – domicilio",
+      "label": "Control de niño sano extramural – 48 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 48 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Niño sano",
       "stepDelay": 1000,
       "vigilar": [
         {

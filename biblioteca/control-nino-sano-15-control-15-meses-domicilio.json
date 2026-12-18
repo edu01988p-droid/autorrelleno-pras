@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_15_meses_domicilio",
-      "label": "Niño Sano – 15 meses – domicilio",
+      "label": "Control de niño sano extramural – 15 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 15 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Niño sano",
       "stepDelay": 1000,
       "vigilar": [
         {

@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_prenatal_1_domicilio",
-      "label": "Control prenatal 1 (hasta 12 semanas) – domicilio",
+      "label": "Control de embarazo extramural – control prenatal 1 (hasta 12 semanas)",
       "area": "medicina",
-      "categoria": "Embarazo",
-      "subcategoria": "Control prenatal",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Embarazo",
       "stepDelay": 1000,
       "vigilar": [
         {

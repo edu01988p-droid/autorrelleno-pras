@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "captacion_embarazo_domicilio",
-      "label": "Captación de embarazo (primer control prenatal) – domicilio",
+      "label": "Control de embarazo extramural – captación de embarazo",
       "area": "medicina",
-      "categoria": "Embarazo",
-      "subcategoria": "Control prenatal",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Embarazo",
       "stepDelay": 1000,
       "vigilar": [
         {

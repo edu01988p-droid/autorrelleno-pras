@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_hta_domicilio",
-      "label": "Control de hipertensión arterial – domicilio",
+      "label": "Control de hipertensión arterial extramural",
       "area": "medicina",
-      "categoria": "Enfermedades crónicas",
-      "subcategoria": "Hipertensión",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Crónicos",
       "stepDelay": 1000,
       "vigilar": [
         {

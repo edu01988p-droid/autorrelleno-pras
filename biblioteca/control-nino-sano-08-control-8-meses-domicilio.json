@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_8_meses_domicilio",
-      "label": "Niño Sano – 8 meses – domicilio",
+      "label": "Control de niño sano extramural – 8 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 8 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Niño sano",
       "stepDelay": 1000,
       "vigilar": [
         {

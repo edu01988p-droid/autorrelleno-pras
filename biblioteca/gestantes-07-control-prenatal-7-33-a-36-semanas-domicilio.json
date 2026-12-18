@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_prenatal_7_domicilio",
-      "label": "Control prenatal 7 (33 a 36 semanas) – domicilio",
+      "label": "Control de embarazo extramural – control prenatal 7 (33 a 36 semanas)",
       "area": "medicina",
-      "categoria": "Embarazo",
-      "subcategoria": "Control prenatal",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Embarazo",
       "stepDelay": 1000,
       "vigilar": [
         {

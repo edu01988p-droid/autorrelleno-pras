@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_adulto_mayor_domicilio",
-      "label": "Control médico general - adulto mayor – domicilio",
+      "label": "Control médico general extramural – adulto mayor de 65 años o más",
       "area": "medicina",
-      "categoria": "Adulto y adulto mayor",
-      "subcategoria": "Adulto mayor",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Médico general",
       "stepDelay": 1000,
       "vigilar": [
         {

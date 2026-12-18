@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_10_meses_domicilio",
-      "label": "Niño Sano – 10 meses – domicilio",
+      "label": "Control de niño sano extramural – 10 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 10 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "Niño sano",
       "stepDelay": 1000,
       "vigilar": [
         {

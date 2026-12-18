@@ -2,10 +2,10 @@
   "templates": [
     {
       "id": "control_15_meses_cdi",
-      "label": "Niño Sano – 15 meses – CDI",
+      "label": "Control CDI extramural – niño sano 15 meses",
       "area": "medicina",
-      "categoria": "Control de Niño Sano",
-      "subcategoria": "Control 15 meses",
+      "categoria": "EXTRAMURAL",
+      "subcategoria": "CDI",
       "stepDelay": 1000,
       "vigilar": [
         {
