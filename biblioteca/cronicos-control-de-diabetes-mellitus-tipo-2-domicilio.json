@@ -5,7 +5,7 @@
       "label": "Control de diabetes mellitus tipo 2 extramural",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "7. CRÓNICOS",
+      "subcategoria": "8. CRÓNICOS",
       "stepDelay": 1000,
       "vigilar": [
         {

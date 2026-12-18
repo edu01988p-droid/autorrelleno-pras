@@ -1716,9 +1716,9 @@
       "nombre": "Control de adolescente extramural",
       "archivo": "Control de adolescente extramural.json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "3. ADOLESCENTE",
+      "sub": "4. ADOLESCENTE",
       "area": "medicina",
-      "v": "d9882cc187",
+      "v": "6f9375ce90",
       "cie": ""
     },
     {
@@ -1726,9 +1726,9 @@
       "nombre": "Control de embarazo extramural – captación de embarazo",
       "archivo": "Control de embarazo extramural - 0 captación de embarazo.json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "5fe9353331",
+      "v": "7440a70e58",
       "cie": ""
     },
     {
@@ -1736,9 +1736,9 @@
       "nombre": "Control de embarazo extramural – control prenatal 1 (hasta 12 semanas)",
       "archivo": "Control de embarazo extramural - control prenatal 1 (hasta 12 semanas).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "ed68fc633f",
+      "v": "93ee392508",
       "cie": ""
     },
     {
@@ -1746,9 +1746,9 @@
       "nombre": "Control de embarazo extramural – control prenatal 2 (13 a 16 semanas)",
       "archivo": "Control de embarazo extramural - control prenatal 2 (13 a 16 semanas).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "4e0b67a220",
+      "v": "9ce810d3b8",
       "cie": ""
     },
     {
@@ -1756,9 +1756,9 @@
       "nombre": "Control de embarazo extramural – control prenatal 3 (17 a 20 semanas)",
       "archivo": "Control de embarazo extramural - control prenatal 3 (17 a 20 semanas).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "1613c38591",
+      "v": "b5da22d091",
       "cie": ""
     },
     {
@@ -1766,9 +1766,9 @@
       "nombre": "Control de embarazo extramural – control prenatal 4 (21 a 24 semanas)",
       "archivo": "Control de embarazo extramural - control prenatal 4 (21 a 24 semanas).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "412814fd45",
+      "v": "92f53911ee",
       "cie": ""
     },
     {
@@ -1776,9 +1776,9 @@
       "nombre": "Control de embarazo extramural – control prenatal 5 (25 a 28 semanas)",
       "archivo": "Control de embarazo extramural - control prenatal 5 (25 a 28 semanas).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "a0b28c6e8c",
+      "v": "18f64ad74a",
       "cie": ""
     },
     {
@@ -1786,9 +1786,9 @@
       "nombre": "Control de embarazo extramural – control prenatal 6 (29 a 32 semanas)",
       "archivo": "Control de embarazo extramural - control prenatal 6 (29 a 32 semanas).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "b98ffc98d1",
+      "v": "592c0223f0",
       "cie": ""
     },
     {
@@ -1796,9 +1796,9 @@
       "nombre": "Control de embarazo extramural – control prenatal 7 (33 a 36 semanas)",
       "archivo": "Control de embarazo extramural - control prenatal 7 (33 a 36 semanas).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "3deb019010",
+      "v": "5c5802946e",
       "cie": ""
     },
     {
@@ -1806,9 +1806,9 @@
       "nombre": "Control de embarazo extramural – control prenatal 8 (37 a 40 semanas)",
       "archivo": "Control de embarazo extramural - control prenatal 8 (37 a 40 semanas).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "4. EMBARAZO",
+      "sub": "5. EMBARAZO",
       "area": "medicina",
-      "v": "8018e33f73",
+      "v": "c7d4471c2b",
       "cie": ""
     },
     {
@@ -1816,9 +1816,9 @@
       "nombre": "Control médico general extramural – adulto mayor de 65 años o más",
       "archivo": "Control médico general extramural - adulto mayor de 65 años o más.json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "6. MÉDICO GENERAL",
+      "sub": "7. MÉDICO GENERAL",
       "area": "medicina",
-      "v": "2b1b6f8f77",
+      "v": "163a02e2a4",
       "cie": ""
     },
     {
@@ -1826,9 +1826,9 @@
       "nombre": "Control médico general extramural – adulto de 20 a 64 años",
       "archivo": "Control médico general extramural - adulto de 20 a 64 años.json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "6. MÉDICO GENERAL",
+      "sub": "7. MÉDICO GENERAL",
       "area": "medicina",
-      "v": "f942030f8d",
+      "v": "500bcfc46a",
       "cie": ""
     },
     {
@@ -1836,9 +1836,9 @@
       "nombre": "Control de diabetes mellitus tipo 2 extramural",
       "archivo": "Control de diabetes mellitus tipo 2 extramural.json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "7. CRÓNICOS",
+      "sub": "8. CRÓNICOS",
       "area": "medicina",
-      "v": "c13f221fc1",
+      "v": "d90a83315b",
       "cie": ""
     },
     {
@@ -1846,9 +1846,9 @@
       "nombre": "Control de hipertensión arterial extramural",
       "archivo": "Control de hipertensión arterial extramural.json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "7. CRÓNICOS",
+      "sub": "8. CRÓNICOS",
       "area": "medicina",
-      "v": "66cf35be04",
+      "v": "c20472b699",
       "cie": ""
     },
     {
@@ -1856,9 +1856,9 @@
       "nombre": "Control de hipertensión y diabetes extramural",
       "archivo": "Control de hipertensión y diabetes extramural.json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "7. CRÓNICOS",
+      "sub": "8. CRÓNICOS",
       "area": "medicina",
-      "v": "09eefa9629",
+      "v": "9aa8069e76",
       "cie": ""
     },
     {
@@ -1866,9 +1866,9 @@
       "nombre": "Control posparto extramural 1 (1 mes)",
       "archivo": "Control posparto extramural 1 (1 mes).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "5. POSPARTO",
+      "sub": "6. POSPARTO",
       "area": "medicina",
-      "v": "066c32111d",
+      "v": "62a32c7a61",
       "cie": ""
     },
     {
@@ -1876,9 +1876,9 @@
       "nombre": "Control posparto extramural 2 (2 meses)",
       "archivo": "Control posparto extramural 2 (2 meses).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "5. POSPARTO",
+      "sub": "6. POSPARTO",
       "area": "medicina",
-      "v": "17e1a3df6b",
+      "v": "4fccc01d59",
       "cie": ""
     },
     {
@@ -1886,9 +1886,9 @@
       "nombre": "Control posparto extramural 3 (3 meses)",
       "archivo": "Control posparto extramural 3 (3 meses).json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "5. POSPARTO",
+      "sub": "6. POSPARTO",
       "area": "medicina",
-      "v": "ccabf1395f",
+      "v": "9d38c4b922",
       "cie": ""
     },
     {
@@ -1896,9 +1896,69 @@
       "nombre": "Brigada médica extramural",
       "archivo": "Brigada médica extramural.json",
       "carpeta": "13. EXTRAMURAL",
-      "sub": "8. BRIGADA MÉDICA",
+      "sub": "9. BRIGADA MÉDICA",
       "area": "medicina",
-      "v": "ae4c2cf2b9",
+      "v": "def5b78b87",
+      "cie": ""
+    },
+    {
+      "id": "extramural-escolar-escolar-5-9",
+      "nombre": "Control escolar extramural – escolar de 5 a 9 años",
+      "archivo": "Control escolar extramural - escolar de 5 a 9 años.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "3. ESCOLAR",
+      "area": "medicina",
+      "v": "0e2d8b9cf0",
+      "cie": ""
+    },
+    {
+      "id": "extramural-escolar-adolescente-10-19",
+      "nombre": "Control escolar extramural – adolescente de 10 a 19 años",
+      "archivo": "Control escolar extramural - adolescente de 10 a 19 años.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "3. ESCOLAR",
+      "area": "medicina",
+      "v": "25fb9284b4",
+      "cie": ""
+    },
+    {
+      "id": "odontologia-extramural-domicilio",
+      "nombre": "Control odontológico extramural – domicilio",
+      "archivo": "Control odontológico extramural - domicilio.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "1. DOMICILIO",
+      "area": "odontologia",
+      "v": "67bbd9ece7",
+      "cie": ""
+    },
+    {
+      "id": "odontologia-extramural-cdi",
+      "nombre": "Control odontológico extramural – centro de desarrollo infantil (CDI)",
+      "archivo": "Control odontológico extramural - centro de desarrollo infantil (CDI).json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "2. CDI",
+      "area": "odontologia",
+      "v": "11ef96e210",
+      "cie": ""
+    },
+    {
+      "id": "odontologia-extramural-centro-educativo",
+      "nombre": "Control odontológico extramural – centro educativo",
+      "archivo": "Control odontológico extramural - centro educativo.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "3. CENTRO EDUCATIVO",
+      "area": "odontologia",
+      "v": "7f74eb7570",
+      "cie": ""
+    },
+    {
+      "id": "odontologia-extramural-brigada",
+      "nombre": "Control odontológico extramural – brigada en la comunidad",
+      "archivo": "Control odontológico extramural - brigada en la comunidad.json",
+      "carpeta": "13. EXTRAMURAL",
+      "sub": "4. BRIGADA",
+      "area": "odontologia",
+      "v": "a4f0441266",
       "cie": ""
     }
   ]

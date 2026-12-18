@@ -5,7 +5,7 @@
       "label": "Control posparto extramural 2 (2 meses)",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "5. POSPARTO",
+      "subcategoria": "6. POSPARTO",
       "stepDelay": 1000,
       "vigilar": [
         {

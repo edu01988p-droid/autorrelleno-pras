@@ -3,11 +3,12 @@
   "fecha": "17 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
+    "Control ESCOLAR extramural en centro educativo (medicina: 5 a 9 y 10 a 19 años) y controles ODONTOLÓGICOS extramurales para Odontología (domicilio, CDI, centro educativo y brigada) con consejería según la etapa de vida y sin pedir antropometría",
     "Restaurar signos del historial ya no tiene límite de tiempo: trae los últimos signos de Enfermería sin importar la fecha y, si tienen más de 5 días, pregunta antes de continuar",
     "El analizador ahora actúa en todas las plantillas (también al «Aplicar solo esta vez» y en el examen físico), menos en las que tú guardas en MIS GUARDADOS, que se llenan tal cual; el atajo de teclado solo repite las de MIS GUARDADOS",
     "Las plantillas que juntan varias edades (CDI, niño sano, embarazo, médico general) eligen solas la que corresponde al paciente y ya no preguntan «¿Cuál corresponde?»",
     "Al editar textos y pulsar Guardar, tu versión se guarda aparte en la carpeta MIS GUARDADOS y la plantilla original no cambia",
-    "☑ Qué llenar (en ⋯): marca u omite revisión de órganos, examen físico, diagnósticos, indicaciones o evolución; queda guardado en la plantilla original hasta que lo vuelvas a marcar",
+    "Apartados (en ⋯): desglosa lo que llena cada plantilla y deja marcar u omitir el motivo, la enfermedad actual, la revisión de órganos, cada región del examen físico, el examen general, cada diagnóstico, las indicaciones, las recomendaciones y la evolución; se guarda con el botón Guardar en la plantilla original y puedes volver al original cuando quieras",
     "Nueva carpeta EXTRAMURAL en la Biblioteca: controles en domicilio (niño sano, embarazo, adolescente, adulto, posparto y crónicos), control de niño sano en el CDI y brigada médica, todos con analizador",
     "Las plantillas extramurales salen en su propia carpeta, ordenadas por edad y con la ★ del control que corresponde al paciente",
     "✏️ Editar textos: cada texto tiene una casilla para incluirlo o no en el llenado (por ejemplo, una parte del examen físico), y la vista sube sola al editor",

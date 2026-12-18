@@ -5,7 +5,7 @@
       "label": "Brigada médica extramural",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "8. BRIGADA MÉDICA",
+      "subcategoria": "9. BRIGADA MÉDICA",
       "stepDelay": 1000,
       "vigilar": [
         {
