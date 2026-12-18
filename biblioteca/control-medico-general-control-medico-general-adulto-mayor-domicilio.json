@@ -5,7 +5,7 @@
       "label": "Control médico general extramural – adulto mayor de 65 años o más",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "Médico general",
+      "subcategoria": "6. MÉDICO GENERAL",
       "stepDelay": 1000,
       "vigilar": [
         {

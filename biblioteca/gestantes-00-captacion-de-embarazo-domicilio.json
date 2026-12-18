@@ -5,7 +5,7 @@
       "label": "Control de embarazo extramural – captación de embarazo",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "Embarazo",
+      "subcategoria": "4. EMBARAZO",
       "stepDelay": 1000,
       "vigilar": [
         {

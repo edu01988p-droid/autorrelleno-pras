@@ -5,7 +5,7 @@
       "label": "Control de hipertensión y diabetes extramural",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "Crónicos",
+      "subcategoria": "7. CRÓNICOS",
       "stepDelay": 1000,
       "vigilar": [
         {

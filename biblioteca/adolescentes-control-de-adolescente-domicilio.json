@@ -5,7 +5,7 @@
       "label": "Control de adolescente extramural",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "Adolescente",
+      "subcategoria": "3. ADOLESCENTE",
       "stepDelay": 1000,
       "vigilar": [
         {

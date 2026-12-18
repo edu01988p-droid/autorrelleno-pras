@@ -5,7 +5,7 @@
       "label": "Control CDI extramural – niño sano 36 meses",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "CDI",
+      "subcategoria": "2. CDI",
       "stepDelay": 1000,
       "vigilar": [
         {

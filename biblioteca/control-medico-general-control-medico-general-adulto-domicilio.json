@@ -5,7 +5,7 @@
       "label": "Control médico general extramural – adulto de 20 a 64 años",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "Médico general",
+      "subcategoria": "6. MÉDICO GENERAL",
       "stepDelay": 1000,
       "vigilar": [
         {

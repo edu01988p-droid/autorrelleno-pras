@@ -5,7 +5,7 @@
       "label": "Control de embarazo extramural – control prenatal 4 (21 a 24 semanas)",
       "area": "medicina",
       "categoria": "EXTRAMURAL",
-      "subcategoria": "Embarazo",
+      "subcategoria": "4. EMBARAZO",
       "stepDelay": 1000,
       "vigilar": [
         {
