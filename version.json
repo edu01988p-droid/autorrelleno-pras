@@ -3,7 +3,7 @@
   "fecha": "18 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "Los signos vitales se quedan guardados en Prasy hasta que cambies de paciente: aunque el PRAS los borre de la pantalla al guardarlos (en Enfermería, con Restaurar signos), siguen en la pestaña Paciente y se usan en el examen general",
+    "Los signos vitales se quedan guardados en Prasy hasta que cambies de paciente: aunque el PRAS los borre de la pantalla al guardarlos (en Enfermería, con Restaurar signos), siguen en la pestaña Paciente y se usan en el examen general. Al finalizar la atención o abrir otro paciente, se borran de inmediato",
     "El diagnóstico de control por edad se corrige solo: Z001 hasta los 4 años, Z002 de 5 a 9 años y Z003 en adolescentes (también en las plantillas de morbilidad y en las extramurales)",
     "Si Prasy no logra leer los signos vitales, ahora lo avisa claramente al terminar"
   ]
