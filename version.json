@@ -3,7 +3,7 @@
   "fecha": "17 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "En todas las plantillas el analizador agrega solo el diagnóstico de lo que tiene el paciente: fiebre, talla baja (E46X), obesidad o desnutrición (el sobrepeso no tiene CIE), y espera más si el PRAS tarda en cargar los signos vitales",
+    "En todas las plantillas el analizador agrega solo el diagnóstico de lo que tiene el paciente: fiebre, talla baja (E46X), obesidad o desnutrición (el sobrepeso no tiene CIE), y lee los signos vitales desde la primera vez (primero completa el lugar de atención y espera a que el PRAS los cargue)",
     "Control ESCOLAR extramural en centro educativo (medicina: 5 a 9 y 10 a 19 años) y controles ODONTOLÓGICOS extramurales para Odontología (domicilio, CDI, centro educativo y brigada) con consejería según la etapa de vida y sin pedir antropometría",
     "Restaurar signos del historial ya no tiene límite de tiempo: trae los últimos signos de Enfermería sin importar la fecha y, si tienen más de 5 días, pregunta antes de continuar",
     "El analizador ahora actúa en todas las plantillas (también al «Aplicar solo esta vez» y en el examen físico), menos en las que tú guardas en MIS GUARDADOS, que se llenan tal cual; el atajo de teclado solo repite las de MIS GUARDADOS",
