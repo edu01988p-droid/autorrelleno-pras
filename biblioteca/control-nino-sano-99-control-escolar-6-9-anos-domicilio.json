@@ -470,7 +470,7 @@
           "type": "field",
           "fieldId": "cie_codigo_texto",
           "clear": true,
-          "valueText": "Z001"
+          "valueText": "Z002"
         },
         {
           "type": "click",
