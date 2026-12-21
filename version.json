@@ -8,6 +8,6 @@
     "Control y consejería (Z000 a Z003, Z300 y Z713) se registran siempre como «Subsecuente»",
     "Control médico general es una sola (adolescente, adulto y adulto mayor); intramural y extramural van separados",
     "Cada pestaña muestra sus plantillas y en la Biblioteca está «¿Quieres ver todas las plantillas?»; dengue A970 y textos según el paciente",
-    "Recomendaciones 1, 2 y la última; planificación familiar solo en planificación; en Enfermería se llena el tratamiento antes de las actividades"
+    "Recomendaciones 1, 2 y la última; el Z300 va siempre en adolescentes, posparto y mujeres en edad fértil (en los demás, solo en planificación familiar); en Enfermería se llena el tratamiento antes de las actividades"
   ]
 }
