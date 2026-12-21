@@ -1,8 +1,15 @@
 {
-  "version": "5.9.7",
-  "fecha": "19 dic 2026",
+  "version": "5.9.8",
+  "fecha": "21 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "Descargar atenciones: ya no importa la fecha de atención, así que también descarga las de días anteriores (antes salía «el PDF es de otra fecha»). El archivo se guarda con la fecha del día en que lo descargas"
+    "Control médico general es una sola plantilla: al aplicar confirmas si es adolescente, adulto o adulto mayor. Niño sano, embarazo y posparto siguen aparte",
+    "Cada pestaña (Medicina, Odontología, Recetas y Enfermería) muestra solo sus plantillas, también en la Biblioteca, con los nombres en mayúsculas y sin repetidas. Abajo, «¿Quieres ver todas las plantillas?» muestra las de las demás áreas",
+    "Intramural y extramural van separados: Control domiciliario (niños, embarazadas y puérperas), en CDI, escolar y médico general extramural",
+    "Los textos se ajustan al paciente: en hombres ya no sale flujo vaginal ni «niega embarazo»",
+    "Tratamiento no farmacológico: marca las recomendaciones 1, 2 y la última sin quedarse cargando; planificación familiar solo en las plantillas de planificación",
+    "Enfermería: llena el tratamiento no farmacológico antes de las actividades y no lo toca si ya está puesto",
+    "CIE corregidos: dengue A970 y dismenorrea primaria N944. La brigada médica se registra en la comunidad",
+    "El llenado es un poco más rápido"
   ]
 }
