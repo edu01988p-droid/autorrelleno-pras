@@ -3,7 +3,7 @@
   "fecha": "21 dic 2026",
   "descarga": "https://chromewebstore.google.com/detail/jonjpilekgdipbpdijmojalbhbjkoahf",
   "novedades": [
-    "Con internet lento espera a que el PRAS termine de cargar antes de seguir; si responde rápido, llena rápido",
+    "Con internet lento espera a que el PRAS cargue (también la lista del CIE) y, si un diagnóstico no entra, lo reintenta; si responde rápido, llena rápido",
     "La receta pasa al PLAN como se indica: «PARACETAMOL 500 MG VÍA ORAL CADA 6 HORAS POR 5 DÍAS», sin la caja ni «1.00 unidades»",
     "Control y consejería (Z000 a Z003, Z300 y Z713) se registran siempre como «Subsecuente»",
     "Control médico general es una sola (adolescente, adulto y adulto mayor); intramural y extramural van separados",
