@@ -94,11 +94,11 @@ function sumarNuevos(){for(let i=C.length-1;i>=0;i--)if(C[i].nuevo){POR.delete(C
 let vista='plazas',sel=null,F={q:'',cli:'',acc:'',bon:'',pl:'',libre:'',opi:'',prov:'',tipo:'',ciu:'',rad:''};
 
 /* ---------- mapa ---------- */
-const CONT=[[1.5,-81.15],[-5.05,-75.15]],GAL=[[.75,-91.75],[-1.5,-89.2]];
+const CONT=[[1.5,-83.8],[-5.05,-75.15]],GAL=[[.75,-91.75],[-1.5,-89.2]];
 Object.assign(L.Control.Zoom.prototype.options,{zoomInTitle:'Acercar',zoomOutTitle:'Alejar'});
 const mapa=L.map('mapa',{preferCanvas:true,zoomSnap:1,maxBounds:[[4.5,-95],[-8,-72.5]],maxBoundsViscosity:1,minZoom:5,zoomAnimation:!quieto,markerZoomAnimation:!quieto,inertia:!quieto});
 /* el encuadre usa zoom fino para llenar la pantalla; la rueda y los botones van por niveles enteros, donde las calles se ven nítidas */
-const enmarcar=(b,o)=>{const m=innerWidth<=760&&innerWidth<innerHeight*1.5;mapa.options.zoomSnap=.25;mapa.fitBounds(b,{paddingTopLeft:m?[b===CONT?84:8,8]:[24,20],paddingBottomRight:m?[8,30]:[24,28],...vuelo(o)});mapa.options.zoomSnap=1};
+const enmarcar=(b,o)=>{const m=innerWidth<=760&&innerWidth<innerHeight*1.5;const v={paddingTopLeft:m?[b===CONT?46:8,8]:[24,20],paddingBottomRight:m?[8,30]:[24,28],...vuelo(o)};mapa.options.zoomSnap=.25;if(b===CONT){mapa.options.minZoom=5;/* no se aleja más que el país entero */const z=mapa._getBoundsCenterZoom(L.latLngBounds(b),v).zoom;mapa.fitBounds(b,v);mapa.options.minZoom=z}else mapa.fitBounds(b,v);mapa.options.zoomSnap=1};
 enmarcar(CONT,{animate:false});
 /* el gesto de acercar funciona solo dentro del mapa: fuera de él no agranda la página */
 addEventListener('wheel',x=>{if(x.ctrlKey&&!x.target.closest?.('#mapa'))x.preventDefault()},{passive:false});
@@ -128,20 +128,26 @@ calles.on('tileerror',()=>{fallos++});
 calles.on('load',()=>{if(fallos>=2)avisoCalles.addTo(mapa);else avisoCalles.remove()});
 /* si el mapa ya se está moviendo, espera a que termine */
 let tMover;const mover=f=>{clearTimeout(tMover);tMover=setTimeout(function va(){mapa._animatingZoom?tMover=setTimeout(va,60):f()},50)};mapa.attributionControl.setPrefix(innerWidth<760?false:'<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-/* Galápagos va en su recuadro, como en los mapas del Ecuador: un toque lleva allá y otro regresa */
+/* Galápagos se dibuja junto a la costa, a la misma escala que el continente, como en los mapas del Ecuador; al tocarla se va a su sitio real */
 const enGal=()=>mapa.getCenter().lng<-86;let movido=false;
-const ir=L.control({position:'bottomleft'});ir.onAdd=()=>{const d=L.DomUtil.create('div','saltos'),is=ECUADOR.filter(p=>p[0][1]<-85),k=C.filter(c=>c.x<-85).length;
-  d.innerHTML=`<button type="button" class="todo" hidden>Ver todo Ecuador</button><button type="button" class="gala"><svg viewBox="-91.8 -.85 2.75 2.35" aria-hidden="true">${is.map(p=>`<path d="M${p.map(q=>q[1]+' '+-q[0]).join('L')}z"/>`).join('')}</svg><span><b>Galápagos</b><small>${k} centros</small></span></button>`;
-  const[t,g]=d.children,ve=()=>{t.hidden=!enGal()&&mapa.getZoom()<mapa.getBoundsZoom(CONT)+1;g.hidden=enGal()};
-  t.onclick=()=>{movido=false;mover(()=>enmarcar(CONT))};g.onclick=()=>mover(()=>enmarcar(GAL));mapa.on('moveend',ve);L.DomEvent.disableClickPropagation(d);return d};ir.addTo(mapa);
+const ir=L.control({position:'bottomleft'});ir.onAdd=()=>{const d=L.DomUtil.create('div','saltos');d.innerHTML='<button type="button" class="todo" hidden>Ver todo Ecuador</button>';
+  const t=d.firstChild;t.onclick=()=>{movido=false;mover(()=>enmarcar(CONT))};mapa.on('moveend',()=>t.hidden=!enGal()&&mapa.getZoom()<mapa.getBoundsZoom(CONT)+1);L.DomEvent.disableClickPropagation(d);return d};ir.addTo(mapa);
+const CERCA=7.98,isla=c=>c.x<-85,islas=L.layerGroup(),irGal=()=>mover(()=>enmarcar(GAL));
+mapa.createPane('islas').style.zIndex=450;const trazo=L.svg({pane:'islas',padding:.5});
+L.rectangle([[.74,-83.78],[-1.6,-81.13]],{pane:'islas',renderer:trazo,color:'#7fa9b8',weight:1.2,dashArray:'5 5',fillColor:'#fff',fillOpacity:.28}).on('click',irGal).addTo(islas);
+L.polygon(ECUADOR.filter(p=>p[0][1]<-85&&p[0][0]<.9).map(p=>[p.map(q=>[q[0],q[1]+CERCA])]),{pane:'islas',renderer:trazo,color:'#86b3bd',weight:1.4,fillColor:'#cbe6c0',fillOpacity:1}).on('click',irGal).addTo(islas);
+L.marker([-1.6,-82.455],{title:'Ver Galápagos de cerca',alt:'Ver Galápagos de cerca',icon:L.divIcon({className:'',iconSize:[120,26],iconAnchor:[60,-3],html:'<div class="nomgal">Galápagos</div>'})}).on('click',irGal).addTo(islas);
 mapa.on('dragstart',()=>movido=true);mapa.getContainer().addEventListener('wheel',()=>movido=true,{passive:true});
 mapa.on('resize',()=>{if(!movido&&!sel&&!enGal()&&mapa.getZoom()<8.5)mover(()=>enmarcar(CONT,{animate:false}))});
-const grupo=L.markerClusterGroup({animate:!quieto,maxClusterRadius:z=>z<6.5?64:46,disableClusteringAtZoom:11,showCoverageOnHover:false,iconCreateFunction:g=>{const k=g.getChildCount(),s=k<20?34:k<100?42:50;return L.divIcon({html:'<div class="gr">'+k+'</div>',className:'',iconSize:[s,s]})}}).addTo(mapa);
+const racimo={animate:!quieto,maxClusterRadius:z=>z<6.5?64:46,disableClusteringAtZoom:11,showCoverageOnHover:false,iconCreateFunction:g=>{const k=g.getChildCount(),s=k<20?34:k<100?42:50;return L.divIcon({html:'<div class="gr">'+k+'</div>',className:'',iconSize:[s,s]})}},grupo=L.markerClusterGroup(racimo).addTo(mapa);
+const grupoI=L.markerClusterGroup({...racimo,zoomToBoundsOnClick:false,spiderfyOnMaxZoom:false}).on('clusterclick',irGal).addTo(islas);
+/* de cerca, o si ya se ve su sitio real, las islas dibujadas se quitan */
+const verIslas=()=>{const s=mapa.getZoom()<mapa.getBoundsZoom(CONT)+1.6&&!enGal()&&mapa.getBounds().getWest()>-89.4;s?islas.addTo(mapa):islas.remove()};mapa.on('moveend',verIslas);verIslas();
 const capaR=L.layerGroup().addTo(mapa),capaS=L.layerGroup().addTo(mapa);let anillo=null;
 const ley=L.control({position:'bottomright'});ley.onAdd=()=>{const d=L.DomUtil.create('div','leyenda');d.innerHTML='<b>Según el mapa</b>'+Object.values(NIV).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')+'<span><i class="con"></i>Con reseñas</span><small>No mide la seguridad</small>';return d};ley.addTo(mapa);
 const color=c=>nivel(c)?NIV[nivel(c)][1]:OPI.sin[1];
-function pintar(l){grupo.clearLayers();capaR.clearLayers();const p=c=>L.circleMarker([c.y,c.x],{radius:nota(c)?10:8,weight:nota(c)?3:2,color:nota(c)?'#0A2233':'#fff',fillOpacity:1,fillColor:color(c)}).bindTooltip(`<b>${e(c.nom)}</b><br>${[nivel(c)&&NIV[nivel(c)][0],nota(c)&&valoracion(c)].filter(Boolean).join(' · ')||'Sin reseñas'}`).on('click',()=>poniendo||abrir(c.cod));
-  grupo.addLayers(l.filter(c=>!nota(c)).map(p));l.filter(nota).forEach(c=>p(c).addTo(capaR))}
+function pintar(l){grupo.clearLayers();grupoI.clearLayers();capaR.clearLayers();const p=(c,_,__,d)=>L.circleMarker([c.y,c.x+(d?CERCA:0)],{...(d&&{pane:'islas',renderer:trazo}),radius:nota(c)?10:8,weight:nota(c)?3:2,color:nota(c)?'#0A2233':'#fff',fillOpacity:1,fillColor:color(c)}).bindTooltip(`<b>${e(c.nom)}</b><br>${[nivel(c)&&NIV[nivel(c)][0],nota(c)&&valoracion(c)].filter(Boolean).join(' · ')||'Sin reseñas'}`).on('click',()=>poniendo||abrir(c.cod));
+  grupo.addLayers(l.filter(c=>!nota(c)).map(p));l.filter(nota).forEach(c=>p(c).addTo(capaR));grupoI.addLayers(l.filter(isla).map(c=>p(c,0,0,1)))}
 
 /* ---------- plazas ---------- */
 function filtradas(){const q=n(F.q.trim()).split(/\s+/).filter(Boolean),o=CIU[F.ciu];
