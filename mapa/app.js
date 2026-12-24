@@ -1,7 +1,7 @@
 'use strict';
 /* ---------- datos ---------- */
 const TIPOS=['Centro de salud','Centro de salud tipo A','Centro de salud tipo B','Centro de salud tipo C','Puesto de salud','Hospital básico','Hospital general','Hospital especializado','Hospital de especialidades','Centro especializado','Unidad anidada'];
-const C=CENTROS.map(r=>({cod:r[0],nom:r[1],prov:r[2],can:r[3],par:r[4],t:r[5],h:r[6],dir:r[7],dis:r[8],y:r[9],x:r[10],alt:r[11],tel:/^09/.test(r[12]||'')?'':r[12]}));
+const C=CENTROS.map(r=>({cod:r[0],nom:r[1],prov:r[2],can:r[3],par:r[4],t:r[5],h:r[6],dir:r[7],dis:r[8],y:r[9],x:r[10],alt:r[11]}));
 C.forEach((c,i)=>{const x=EXTRA[c.cod];if(x)[c.z,c.ci,c.min,c.lej]=x,c.pl=x.slice(4);c.aprox=CENTROS[i][13]});
 const POR=new Map(C.map(c=>[c.cod,c]));
 const CIU={Ambato:[-1.2417,-78.6197],Azogues:[-2.7397,-78.8486],Babahoyo:[-1.8022,-79.5344],Cuenca:[-2.9006,-79.0045],'El Coca':[-.4625,-76.9842],Esmeraldas:[.9682,-79.6517],Guaranda:[-1.5926,-79.0010],Guayaquil:[-2.1894,-79.8891],Ibarra:[.3517,-78.1223],'Lago Agrio':[.0847,-76.8828],Latacunga:[-.9333,-78.6148],Loja:[-3.9931,-79.2042],Macas:[-2.3087,-78.1114],Machala:[-3.2581,-79.9554],Manta:[-.9677,-80.7089],Portoviejo:[-1.0546,-80.4545],Puyo:[-1.4924,-78.0024],Quevedo:[-1.0286,-79.4635],Quito:[-.1807,-78.4678],Riobamba:[-1.6636,-78.6546],'Santa Elena':[-2.2267,-80.8583],'Santo Domingo':[-.2530,-79.1754],Tena:[-.9938,-77.8129],Tulcán:[.8119,-77.7173],Zamora:[-4.0669,-78.9549]};
@@ -79,7 +79,7 @@ let tm;function aviso(t){const o=$('#toast');o.textContent=t;o.classList.add('on
 function mostrar(){const h=dlg.querySelector('h2');h.tabIndex=-1;h.autofocus=true;dlg.showModal()}
 /* centros agregados por la gente y ya aprobados */
 function sumarNuevos(){for(let i=C.length-1;i>=0;i--)if(C[i].nuevo){POR.delete(C[i].cod);C.splice(i,1)}
-  D.aportes.filter(a=>a.clase==='nuevo'&&ok(a)).forEach(a=>{const c=indexar({cod:a.cod,nom:a.nombre,prov:a.prov,can:a.canton,par:'',t:+a.tipo,h:'',dir:'',dis:'',y:a.y,x:a.x,alt:a.alt??null,tel:'',nuevo:1});C.push(c);POR.set(c.cod,c)})}
+  D.aportes.filter(a=>a.clase==='nuevo'&&ok(a)).forEach(a=>{const c=indexar({cod:a.cod,nom:a.nombre,prov:a.prov,can:a.canton,par:'',t:+a.tipo,h:'',dir:'',dis:'',y:a.y,x:a.x,alt:a.alt??null,nuevo:1});C.push(c);POR.set(c.cod,c)})}
 let vista='plazas',sel=null,F={q:'',cli:'',acc:'',bon:'',pl:'',libre:'',opi:'',prov:'',tipo:'',ciu:'',rad:''},FA={q:'',tipo:''};
 
 /* ---------- mapa ---------- */
@@ -95,7 +95,20 @@ const bo=L.polygon(ECUADOR.map(p=>[p]),{pane:'tapa',renderer:rend,fill:false,col
 mapa.createPane('baseLocal').style.zIndex=150;
 mapa.getPane('baseLocal').style.pointerEvents='none';
 L.polygon(ECUADOR.map(p=>[p]),{pane:'baseLocal',renderer:L.svg({pane:'baseLocal'}),interactive:false,stroke:false,fillOpacity:1,fillColor:'#ecf8ea'}).addTo(mapa);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Centros: Ministerio de Salud Pública'}).addTo(mapa);
+const calles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Centros: Ministerio de Salud Pública'}).addTo(mapa);
+const avisoCalles=L.control({position:'bottomright'});
+avisoCalles.onAdd=()=>{
+ const box=L.DomUtil.create('div');
+ box.style.cssText='background:white;color:#153e36;padding:10px;border-radius:12px;font-size:14px;max-width:235px';
+ L.DomEvent.disableClickPropagation(box);
+ box.innerHTML='No se cargaron las calles. <button type="button" style="color:#165342;text-decoration:underline">Reintentar</button>';
+ box.querySelector('button').onclick=()=>{avisoCalles.remove();calles.redraw()};
+ return box;
+};
+let fallos=0;
+calles.on('loading',()=>{fallos=0});
+calles.on('tileerror',()=>{fallos++});
+calles.on('load',()=>{if(fallos>=2)avisoCalles.addTo(mapa);else avisoCalles.remove()});
 /* si el mapa ya se está moviendo, espera a que termine */
 let tMover;const mover=f=>{clearTimeout(tMover);tMover=setTimeout(function va(){mapa._animatingZoom?tMover=setTimeout(va,60):f()},50)};mapa.attributionControl.setPrefix(innerWidth<760?false:'<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 const ir=L.control({position:innerWidth<760?'bottomleft':'topleft'});ir.onAdd=()=>{const d=L.DomUtil.create('div','saltos');d.innerHTML='<button type="button">Todo Ecuador</button><button type="button">Continente</button><button type="button">Galápagos</button>';[...d.children].forEach((b,i)=>b.onclick=()=>mover(()=>mapa.fitBounds([PAIS,CONT,GAL][i],vuelo())));L.DomEvent.disableClickPropagation(d);return d};ir.addTo(mapa);
@@ -114,7 +127,7 @@ function filtradas(){const q=n(F.q.trim()).split(/\s+/).filter(Boolean),o=CIU[F.
 const pill=c=>{const o=nota(c),k=opinion(c);return `<span class="op ${k}">${valoracion(c)}</span>`};
 const pillC=c=>{const k=clima(c);return k?`<span class="op ${k}">${CLI[k][0]} · ${c.alt.toLocaleString('es-EC')} m</span>`:''};
 const pillA=c=>{const k=acceso(c);return (k?`<span class="op ${k}">${ACC[k][0]}</span>`:'')+(c.z?`<span class="op bono">Bono ${BON[c.z]} %</span>`:'')};
-const fila=c=>{const k=de('contactos',c.cod).filter(x=>x.rol!=='voy').length,a=de('arriendos',c.cod).length,cl=clima(c);
+const fila=c=>{const k=de('contactos',c.cod).filter(x=>x.rol==='estuve').length,a=de('arriendos',c.cod).length,cl=clima(c);
   return `<li><button class="fila" data-ir="${e(c.cod)}"><b>${e(c.nom)}</b>${plz(c)?`<span class="oferta">Oferta 2027 · ${plz(c)}</span>`:""}${libres(c).some(v=>v>0)?`<span class="oferta">Sin asignar · ${libres(c).map((v,i)=>v>0?CAR[i]+" "+v:"").filter(Boolean).join(" · ")}</span>`:""}<span>${e(lugar(c))}${cl?' · '+CLI[cl][0]:''}${F.ciu?' · a '+kmt(km(CIU[F.ciu][0],CIU[F.ciu][1],c.y,c.x))+' de '+e(F.ciu):''}</span>${nota(c)||k||a||c.z||acceso(c)==='dificil'?'<br>':''}${nota(c)?`<span class="tag" style="background:${{buena:'#dff5ea',regular:'#fff0c9',mala:'#fde3e0'}[opinion(c)]};color:${{buena:'#0a6b4a',regular:'#7a4a00',mala:'#a3261b'}[opinion(c)]}">${valoracion(c)}</span>`:''}${acceso(c)==='dificil'?'<span class="tag d">Difícil acceso</span>':''}${c.z?`<span class="tag o">Bono ${BON[c.z]} %</span>`:''}${k?`<span class="tag v">${k} contacto${k>1?'s':''}</span>`:''}${a?`<span class="tag a">${a} arriendo${a>1?'s':''}</span>`:''}</button></li>`};
 const PROV=[...new Set(C.map(c=>c.prov))].sort((a,b)=>a.localeCompare(b,'es'));
 const mas=()=>F.libre||F.opi||F.pl!==''||F.prov||F.tipo||F.ciu;
@@ -140,19 +153,25 @@ function vPlazas(){
   resultados()}
 function resultados(){const r=filtradas(),f=F.q||F.cli||F.acc||F.bon||mas();pintar(r);
   $('#res').innerHTML=r.length?`<p class="cuenta">${r.length.toLocaleString('es-EC')} centro${r.length>1?'s':''}</p>${f?`<ul class="lista">${r.slice(0,40).map(fila).join('')}</ul>${r.length>40?'<p class="cuenta">Se muestran 40. Escribe más para afinar.</p>':''}`:''}`:'<div class="vacio"><p>No encontramos nada así. Prueba con el cantón o quita un filtro.</p></div>'}
-function encuadrar(){const r=filtradas();if(!r.length)return;mover(()=>r.length===C.length?mapa.fitBounds(PAIS,vuelo()):mapa.fitBounds(L.latLngBounds(r.map(c=>[c.y,c.x])).pad(.12),vuelo({maxZoom:13})))}
+function encuadrar(){const r=filtradas();if(!r.length)return;mover(()=>r.length===C.length?mapa.fitBounds(PAIS,vuelo()):mapa.fitBounds(L.latLngBounds(r.map(c=>[c.y,c.x])).pad(.12),vuelo({maxZoom:15})))}
 function comparar(){const t=P.fav.map(k=>POR.get(k)).filter(Boolean).slice(0,4),f=(a,g)=>`<tr><th scope="row">${a}</th>${t.map(c=>`<td>${g(c)}</td>`).join('')}</tr>`;
-  return `<div class="tabla"><table><thead><tr><td></td>${t.map(c=>`<th scope="col"><button class="volver" data-ir="${e(c.cod)}" style="margin:0;text-align:left">${e(c.nom)}</button></th>`).join('')}</tr></thead><tbody>${f('Opinión',c=>valoracion(c))+f('Clima',c=>clima(c)?CLI[clima(c)][0]:'Sin dato')+f('Acceso',c=>acceso(c)?ACC[acceso(c)][0]+'<br>'+e(porque(c)):'Sin dato')+f('Bono',c=>c.z?BON[c.z]+' %':'No consta')+f('Oferta 2027',c=>plz(c)||'Sin oferta registrada')+f('Sin asignar',c=>hayCorte&&plz(c)?disponibilidad(c):'Sin confirmar')+f('Cantón',c=>e(c.can))+f('Horario',c=>c.h?c.h+' horas':'Sin dato')+f('Contactos',c=>de('contactos',c.cod).filter(x=>x.rol!=='voy').length)+f('Arriendos',c=>de('arriendos',c.cod).length)}</tbody></table></div>`}
+  return `<div class="tabla"><table><thead><tr><td></td>${t.map(c=>`<th scope="col"><button class="volver" data-ir="${e(c.cod)}" style="margin:0;text-align:left">${e(c.nom)}</button></th>`).join('')}</tr></thead><tbody>${f('Opinión',c=>valoracion(c))+f('Clima',c=>clima(c)?CLI[clima(c)][0]:'Sin dato')+f('Acceso',c=>acceso(c)?ACC[acceso(c)][0]+'<br>'+e(porque(c)):'Sin dato')+f('Bono',c=>c.z?BON[c.z]+' %':'No consta')+f('Oferta 2027',c=>plz(c)||'Sin oferta registrada')+f('Sin asignar',c=>hayCorte&&plz(c)?disponibilidad(c):'Sin confirmar')+f('Cantón',c=>e(c.can))+f('Horario',c=>c.h?c.h+' horas':'Sin dato')+f('Contactos',c=>de('contactos',c.cod).filter(x=>x.rol==='estuve').length)+f('Arriendos',c=>de('arriendos',c.cod).length)}</tbody></table></div>`}
 
 /* ---------- contactos y arriendos ---------- */
 const NOM={contacto:'Contacto',arriendo:'Arriendo',resena:'Reseña',dato:'Dato del centro',nuevo:'Centro nuevo'},rev=x=>ok(x)?'':'<span class="tag e">En revisión</span>';
 const cMio=({k,x})=>{const c=POR.get(x.cod);return `<div class="carta"><b>${NOM[x.clase]}</b> ${rev(x)}<br>${c?`<button class="volver" data-ir="${e(x.cod)}">${e(c.nom)}, ${e(c.can)}</button>`:e(x.nombre+', '+x.canton)}<div class="pie"><span></span>${quitar(k,x)}</div></div>`};
-const urlRed=x=>(x.red==='Instagram'?'https://www.instagram.com/':'https://www.tiktok.com/@')+encodeURIComponent(x.usuario.replace(/^@/,''));
+function numeroWA(valor){
+ const n=valor.trim().replace(/[\s().-]/g,'');
+ if(/^09\d{8}$/.test(n))return '593'+n.slice(1);
+ if(/^\+?5939\d{8}$/.test(n))return n.replace('+','');
+ return /^\+(?!593)[1-9]\d{7,14}$/.test(n)?n.slice(1):'';
+}
+const urlRed=x=>x.red==='WhatsApp'?'https://wa.me/'+encodeURIComponent(x.usuario):(x.red==='Instagram'?'https://www.instagram.com/':'https://www.tiktok.com/@')+encodeURIComponent(x.usuario.replace(/^@/,''));
 const quitar=(k,x)=>x.mio||admin?`<button class="quitar" data-quitar="${k}:${e(x.id)}">Quitar</button>`:`<button class="quitar" data-rep="${e(x.id)}">Reportar</button>`;
-const cContacto=(x,p)=>{const c=POR.get(x.cod);return `<div class="carta">${p?`<button class="volver" data-ir="${e(x.cod)}" style="margin:0;text-align:left">${e(c.nom)}, ${e(c.can)}</button><br>`:''}<b>@${e(x.usuario.replace(/^@/,''))}</b> · ${e(x.carrera)}${x.anio?' · '+e(x.anio):''}<br><span class="tag ${x.rol==='voy'?'':'v'}">${ROL[x.rol]}</span>${x.nota?`<p>${e(x.nota)}</p>`:''}<div class="pie"><a class="b ch" target="_blank" rel="noopener noreferrer" href="${e(urlRed(x))}">Escribir por ${e(x.red)}</a>${quitar('contactos',x)}</div></div>`};
+const cContacto=(x,p)=>{const c=POR.get(x.cod);return `<div class="carta">${p?`<button class="volver" data-ir="${e(x.cod)}" style="margin:0;text-align:left">${e(c.nom)}, ${e(c.can)}</button><br>`:''}<b>${x.red==='WhatsApp'?'WhatsApp':'@'+e(x.usuario.replace(/^@/,''))}</b> · ${e(x.carrera)}${x.anio?' · '+e(x.anio):''}<br><span class="tag ${x.rol==='voy'?'':'v'}">${ROL[x.rol]}</span>${x.nota?`<p>${e(x.nota)}</p>`:''}<div class="pie"><a class="b ch" target="_blank" rel="noopener noreferrer" href="${e(urlRed(x))}">Escribir por ${e(x.red)}</a>${quitar('contactos',x)}</div></div>`};
 const cArr=(x,p)=>{const c=POR.get(x.cod);return `<div class="carta">${x.precio?`<span class="precio">$${e(x.precio)}</span>${x.tipo==='cosas'?'':' al mes'}<br>`:''}<b>${e(x.titulo)}</b>${p?`<br><button class="volver" data-ir="${e(x.cod)}" style="margin:0;text-align:left">${e(c.nom)}, ${e(c.can)}</button>`:''}<br><span class="tag a">${TA[x.tipo]}</span>${(x.incluye||[]).map(i=>`<span class="tag">${e(i)}</span>`).join('')}${x.desde?`<p>Libre desde el ${e(new Date(x.desde+'T12:00').toLocaleDateString('es-EC',{day:'numeric',month:'long'}))}</p>`:''}${x.nota?`<p>${e(x.nota)}</p>`:''}<div class="pie"><b>${e(x.contacto)}</b>${quitar('arriendos',x)}</div></div>`};
 function vContactos(){
-  const van=new Set(D.contactos.filter(x=>x.rol==='voy').map(x=>x.cod)),par=[...van].filter(k=>D.contactos.some(x=>x.cod===k&&x.rol!=='voy'));
+  const van=new Set(D.contactos.filter(x=>x.rol==='voy').map(x=>x.cod)),par=[...van].filter(k=>D.contactos.some(x=>x.cod===k&&x.rol==='estuve'));
   panel.innerHTML=`<h1>Habla con alguien de tu plaza</h1><p class="sub">Quien ya hizo la rural deja su usuario. Quien llega le escribe.</p><div class="acc"><button class="b p" data-form="contacto:estuve">Ya hice la rural</button><button class="b" data-form="contacto:voy">Me toca ir</button></div>
   ${par.length?`<div class="bloque"><h3>Ya se pueden conocer</h3><p class="sub">En estas plazas hay alguien que va y alguien que ya estuvo.</p><ul class="lista">${par.map(k=>fila(POR.get(k))).join('')}</ul></div>`:''}
   <div class="bloque"><h3>Personas</h3>${D.contactos.length?D.contactos.map(x=>cContacto(x,1)).join(''):vacio('Todavía no hay nadie. Empieza tú: quien llegue a tu plaza te va a encontrar.')}</div>`;
@@ -169,36 +188,37 @@ function vArriendos(){
 let yLista=0;
 const entra=x=>panel.animate(quieto?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:180,easing:'cubic-bezier(.23,1,.32,1)'});
 /* cada ficha abierta desde la lista cuenta como una página: el botón atrás del teléfono regresa a la lista */
-function abrir(cod,volar=true,paso=true){const c=POR.get(cod);if(!c)return;const otra=sel!==cod;if(sel===null)yLista=lado.scrollTop;
+function abrir(cod,volar=true,paso=true){clearTimeout(vPlazas.t);clearTimeout(vPlazas.m);const c=POR.get(cod);if(!c)return;const otra=sel!==cod;if(sel===null)yLista=lado.scrollTop;
   history[otra&&sel===null&&paso&&listo?'pushState':'replaceState'](otra&&sel===null&&paso&&listo?{ficha:1}:history.state,'','#p='+cod);sel=cod;if(otra)capaS.clearLayers();
-  const co=de('contactos',cod),hay=co.filter(x=>x.rol!=='voy'),van=co.filter(x=>x.rol==='voy'),ar=de('arriendos',cod),rs=de('resenas',cod),bs=rs.filter(x=>x.bono==='si'||x.bono==='no'),ap=de('aportes',cod),fv=P.fav.includes(cod),suyo=mios().filter(({x})=>x.cod===cod&&!ok(x));
-  const t2=ap.find(x=>x.tel),tel=t2?t2.tel:c.tel,refs=ap.filter(x=>x.ref);
+  const anteriores=de('contactos',cod).filter(x=>x.rol==='estuve'),ar=de('arriendos',cod),rs=de('resenas',cod),bs=rs.filter(x=>x.bono==='si'||x.bono==='no'),ap=de('aportes',cod),fv=P.fav.includes(cod),suyo=mios().filter(({x})=>x.cod===cod&&!ok(x));
+  const refs=ap.filter(x=>x.ref);
   const vec=(k,f)=>D[k].filter(x=>x.cod!==cod&&ok(x)&&POR.has(x.cod)&&f(x)).map(x=>({x,d:dis(c,POR.get(x.cod))})).filter(z=>z.d<=30).sort((a,b)=>a.d-b.d).slice(0,2);
-  const vc=hay.length?[]:vec('contactos',x=>x.rol!=='voy'),va=ar.length?[]:vec('arriendos',()=>true);
+  const va=ar.length?[]:vec('arriendos',()=>true);
   const h=C.filter(x=>x.t>=5&&x.t<=8&&x!==c).map(x=>({x,d:dis(c,x)})).sort((a,b)=>a.d-b.d)[0];
   panel.innerHTML=`<button class="volver" id="atras">${IC.atras}Volver</button><h1>${e(c.nom)}</h1><p class="sub">${e([c.par!==c.can?c.par:'',c.can,c.prov].filter(Boolean).join(', '))}</p>
   <div>${pill(c)}${pillC(c)}${pillA(c)}</div>${c.aprox?'<p class="cuenta">Ubicación aproximada: el Ministerio todavía no publica sus coordenadas.</p>':''}
   <div class="acc ppal"><button class="b p" data-form="contacto:voy">Me tocó aquí</button><button class="b" data-form="contacto:estuve">Ya estuve aquí</button><button class="b fav" id="fav" aria-pressed="${fv}" aria-label="${fv?'Guardada':'Guardar'}">${IC.fav}<span>${fv?'Guardada':'Guardar'}</span></button></div>
-  <dl class="datos"><div><dt>Teléfono</dt><dd>${tel?`<a class="tel" href="tel:${e(tel.replace(/[^\d+]/g,''))}">${e(tel)}</a><small style="font-weight:400">${t2?'Aportado y revisado':'Del registro oficial; puede haber cambiado'}</small>`:`<button class="volver" data-form="dato:" style="margin:0">Agregar teléfono</button>`}</dd></div><div><dt>Acceso</dt><dd>${e(porque(c))}<small style="font-weight:400">${rs.filter(x=>x.acc).length?`Según rurales: ${rs.filter(x=>x.acc==='dificil').length} difícil, ${rs.filter(x=>x.acc==='normal').length} normal`:'Estimado, sin contar buses ni lluvia'}</small></dd></div><div><dt>Bono geográfico</dt><dd>${c.prov==='Galápagos'?'Galápagos tiene su propia tabla':c.z?`${BON[c.z]} % más de sueldo`:'No consta en la lista'}<small style="font-weight:400">${bs.length?`Rurales que lo cobraron: ${bs.filter(x=>x.bono==='si').length} de ${bs.length}`:c.z?`Zona ${c.z}, listas oficiales de 2012 y 2014. Confirma si lo están pagando`:c.prov==='Galápagos'?'':'Pregunta en tu oficina técnica'}</small></dd></div><div><dt>Oferta 2027</dt><dd>${plz(c)||'Sin oferta registrada'}</dd></div>${plz(c)?`<div><dt>Cupos sin asignar</dt><dd>${hayCorte?disponibilidad(c)+'<small>Corte del '+e(corte.fecha)+'</small>':'Pendientes de confirmación'}</dd></div>`:''}<div><dt>Unicódigo</dt><dd>${c.nuevo?'Sin confirmar':e(c.cod)}</dd></div><div><dt>Tipo</dt><dd>${TIPOS[c.t]}</dd></div><div><dt>Horario</dt><dd>${c.h?c.h+' horas':'Sin dato'}</dd></div></dl>
-  <div class="bloque" style="margin-top:6px"><h3>Contacto de tu plaza</h3>${hay.length?hay.map(x=>cContacto(x)).join(''):vacio('Nadie de esta plaza se ha anotado todavía.','<button class="b ch" id="pedir">Copiar mensaje para preguntar en TikTok</button>')}${vc.map(z=>`<p class="cuenta">Cerca, a ${kmt(z.d)}</p>`+cContacto(z.x,1)).join('')}${van.length?`<p class="cuenta">También van a esta plaza</p>${van.map(x=>cContacto(x)).join('')}`:''}</div>
+  <details id="anteriores" style="margin:16px 0"><summary style="color:#13588b;font-weight:700;cursor:pointer">Contactar a rurales anteriores</summary>
+  ${anteriores.length?anteriores.map(x=>cContacto(x)).join(''):vacio('Aún nadie que haya hecho la rural en esta plaza ha compartido su contacto.','<button class="b ch" id="pedir">Copiar mensaje para preguntar</button>')}</details>
+  <dl class="datos"><div><dt>Acceso</dt><dd>${e(porque(c))}<small style="font-weight:400">${rs.filter(x=>x.acc).length?`Según rurales: ${rs.filter(x=>x.acc==='dificil').length} difícil, ${rs.filter(x=>x.acc==='normal').length} normal`:'Estimado, sin contar buses ni lluvia'}</small></dd></div><div><dt>Bono geográfico</dt><dd>${c.prov==='Galápagos'?'Galápagos tiene su propia tabla':c.z?`${BON[c.z]} % más de sueldo`:'No consta en la lista'}<small style="font-weight:400">${bs.length?`Rurales que lo cobraron: ${bs.filter(x=>x.bono==='si').length} de ${bs.length}`:c.z?`Zona ${c.z}, listas oficiales de 2012 y 2014. Confirma si lo están pagando`:c.prov==='Galápagos'?'':'Pregunta en tu oficina técnica'}</small></dd></div><div><dt>Oferta 2027</dt><dd>${plz(c)||'Sin oferta registrada'}</dd></div>${plz(c)?`<div><dt>Cupos sin asignar</dt><dd>${hayCorte?disponibilidad(c)+'<small>Corte del '+e(corte.fecha)+'</small>':'Pendientes de confirmación'}</dd></div>`:''}<div><dt>Cómo llegar</dt><dd><a class="tel" href="https://www.google.com/maps/dir/?api=1&destination=${c.y},${c.x}" target="_blank" rel="noopener noreferrer">Abrir ruta</a></dd></div><div><dt>Unicódigo</dt><dd>${c.nuevo?'Sin confirmar':e(c.cod)}</dd></div><div><dt>Tipo</dt><dd>${TIPOS[c.t]}</dd></div><div><dt>Horario</dt><dd>${c.h?c.h+' horas':'Sin dato'}</dd></div></dl>
   <div class="bloque"><h3>Dónde vivir</h3>${ar.length?ar.map(x=>cArr(x)).join(''):vacio('Sin arriendos en esta plaza.')}${va.map(z=>`<p class="cuenta">Cerca, a ${kmt(z.d)}</p>`+cArr(z.x,1)).join('')}<div class="acc"><button class="b ch" data-form="arriendo:heredado">Dejar mi cuarto</button><button class="b ch" data-form="arriendo:busco">Busco dónde vivir</button></div></div>
   <div class="bloque"><h3>Reseñas</h3>${rs.length?rs.map(x=>cRes(x)).join(''):vacio('Sin reseñas todavía.')}<div class="acc"><button class="b ch" data-form="resena:">Escribir una reseña</button></div></div>
   <details id="dl1"><summary>Cómo llegar</summary><div>${refs.map(x=>`<div class="carta"><b>Referencia:</b> ${e(x.ref)}</div>`).join('')}${c.dir?`<p style="margin:0 0 8px">${e(c.dir)}</p>`:''}<label>Salgo desde <select id="casa" style="padding:8px;border:1.5px solid #B9CAD6;border-radius:12px;background:#fff">${Object.keys(CIU).map(k=>opt(k,k,P.casa)).join('')}</select></label><p id="ruta" aria-live="polite"></p><a class="b ch" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${c.y},${c.x}">Abrir en Google Maps</a><p class="cuenta">Hospital público más cercano: <b>${e(h.x.nom)}</b> (${e(h.x.can)}), a ${kmt(h.d)} en línea recta.</p></div></details>
   <details id="dl2"><summary>Qué hay alrededor</summary><div id="alr" aria-live="polite"></div></details>
   <details id="dl3"><summary>El clima esta semana</summary><div id="cli" aria-live="polite"></div></details>
   <div class="acc" style="margin-top:20px"><button class="b" id="tarj">Tarjeta para mis historias</button><button class="b" id="comp">Compartir</button></div>
-  <button class="volver" data-form="dato:">Corregir o completar este centro</button>${suyo.length?`<div class="bloque"><h3>Lo que enviaste</h3><p class="cuenta">Solo tú lo ves hasta que lo aprobemos.</p>${suyo.map(cMio).join('')}</div>`:''}`;
+  <button class="volver" data-form="dato:">Agregar referencia para llegar</button>${suyo.length?`<div class="bloque"><h3>Lo que enviaste</h3><p class="cuenta">Solo tú lo ves hasta que lo aprobemos.</p>${suyo.map(cMio).join('')}</div>`:''}`;
   if(otra){lado.scrollTop=0;if(listo)entra(10)}
   $('#atras').onclick=()=>history.state?.ficha?history.back():cerrarFicha();
   $('#fav').onclick=ev=>{const b=ev.currentTarget,si=!P.fav.includes(cod),t=si?'Guardada':'Guardar';P.fav=si?[...P.fav,cod]:P.fav.filter(k=>k!==cod);guardar();b.setAttribute('aria-pressed',si);b.setAttribute('aria-label',t);b.lastChild.textContent=t};
   $('#comp').onclick=()=>copiar(`${c.nom} (${lugar(c)})\n${location.href}`,'Enlace copiado');
   $('#tarj').onclick=()=>tarjeta(c);
-  const pe=$('#pedir');if(pe)pe.onclick=()=>copiar(`¿Alguien que haya hecho la rural en ${c.nom} (${lugar(c)})? 🙋 Me toca ir y quiero hacerle unas preguntas.`,'Mensaje copiado. Pégalo en los comentarios');
+  const pe=$('#pedir');if(pe)pe.onclick=()=>copiar(`¿Alguien que haya hecho la rural en ${c.nom} (${lugar(c)})? 🙋 Me toca ir y quiero hacerle unas preguntas.`,'Mensaje copiado para compartir');
   $('#dl1').ontoggle=ev=>ev.target.open&&ruta(c);$('#casa').onchange=x=>{P.casa=x.target.value;guardar();ruta(c)};
   $('#dl2').ontoggle=ev=>ev.target.open&&alrededor(c);$('#dl3').ontoggle=ev=>ev.target.open&&semana(c);
   if(anillo)anillo.remove();anillo=L.circleMarker([c.y,c.x],{radius:14,weight:5,color:'#0A2233',fillColor:OPI[opinion(c)][1],fillOpacity:1,interactive:false}).addTo(mapa);
-  if(volar)mover(()=>mapa.setView([c.y,c.x],Math.max(mapa.getZoom(),12),vuelo()))}
-const cRes=(x,s)=>`<div class="carta"><b>${e(x.nota)} de 5</b> · ${e(x.carrera)} <br><span class="tag">Señal: ${e(x.senal)}</span><span class="tag">Vivienda: ${e(x.viv)}</span><span class="tag">Transporte: ${e(x.tra)}</span>${x.acc?`<span class="tag">Llegar: ${x.acc==='dificil'?'difícil':'normal'}</span>`:''}${x.bono?`<span class="tag">Bono: ${x.bono==='si'?'sí':'no'}</span>`:''}${x.bueno?`<p><b>Lo bueno:</b> ${e(x.bueno)}</p>`:''}${x.dificil?`<p><b>Lo difícil:</b> ${e(x.dificil)}</p>`:''}${s===1?'':quitar('resenas',x)}</div>`;
+  if(volar)mover(()=>mapa.setView([c.y,c.x],Math.max(mapa.getZoom(),15),vuelo()))}
+const cRes=(x,s)=>`<div class="carta"><b aria-label="${e(x.nota)} de 5" style="color:#965500;font-size:20px">${[1,2,3,4,5].map(i=>i<=+x.nota?'★':'☆').join('')}</b>${x.carrera?' · '+e(x.carrera):''}<br>${[['Señal',x.senal],['Vivienda',x.viv],['Transporte',x.tra]].filter(a=>a[1]).map(([k,v])=>`<span class="tag">${k}: ${e(v)}</span>`).join('')}${x.acc?`<span class="tag">Llegar: ${x.acc==='dificil'?'difícil':'normal'}</span>`:''}${x.bono?`<span class="tag">Bono: ${x.bono==='si'?'sí':'no'}</span>`:''}${x.bueno?`<p>${e(x.bueno)}</p>`:''}${x.dificil?`<p><b>Lo difícil:</b> ${e(x.dificil)}</p>`:''}${s===1?'':quitar('resenas',x)}</div>`;
 function cerrarFicha(){sel=null;capaS.clearLayers();if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(anillo){anillo.remove();anillo=null}ver(vista);lado.scrollTop=yLista;entra(-10)}
 addEventListener('popstate',()=>{const p=new URLSearchParams(location.hash.slice(1)).get('p');if(POR.has(p))abrir(p,true,false);else if(sel)cerrarFicha()});
 async function pedir(u){const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);try{const r=await fetch(u,{signal:a.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
@@ -247,25 +267,45 @@ const lista=()=>`<label>Plaza <small>nombre o unicódigo</small><input name="pla
 const carr=`<label>Carrera<select name="carrera">${CAR.map(x=>opt(x,x)).join('')}</select></label>`;
 const pub='<label class="chk"><input type="checkbox" required><span>Acepto que esto se vea en público.</span></label>';
 const fin=t=>`<div class="fin"><button type="button" class="b" data-cerrar>Cancelar</button><button class="b p">${t}</button></div>`;
-const FT='<label>Teléfono del centro <small>no el de una persona</small><input name="tel" type="tel" pattern="[0-9 +\\-]{7,16}" title="Solo números, de 7 a 15 cifras"></label>';
 const REV='Lo revisamos antes de publicarlo.';
 function pedirCuenta(k,v){const u='mapa/#'+(sel?'p='+sel+'&':'')+(k?`f=${k}:${v||''}`:'');
   dlg.innerHTML=`<div class="caja"><h2>Entra con tu cuenta de Prasy</h2><p class="sub">Es gratis y es la misma de la web y la extensión. Sirve para evitar mensajes falsos y para que puedas borrar lo tuyo. Al entrar vuelves aquí.</p><div class="fin apilar"><button class="b" data-cerrar>Ahora no</button><a class="b" href="../cuenta.html">Ya tengo cuenta</a><a class="b p" href="../cuenta.html#crear">Crear cuenta gratis</a></div></div>`;
   dlg.querySelectorAll('a').forEach(a=>a.onclick=()=>mem.poner('arVolver',{u,t:Date.now()}));mostrar()}
 function formulario(k,v,xy){if(!sesion())return pedirCuenta(k,v);
-  const h={contacto:()=>`<h2>${v==='voy'?'Me tocó ir a esta plaza':'Conozco esta plaza'}</h2><p class="sub">Deja tu usuario, no tu número de teléfono.</p>${lista()}<label>¿Cuál es tu caso?<select name="rol">${opt('estuve','Ya estuve ahí',v)+opt('estoy','Estoy ahí ahora',v)+opt('voy','Me toca ir',v)}</select></label><div class="dos">${carr}<label>Año de tu rural<input name="anio" inputmode="numeric" pattern="20[0-9]{2}" placeholder="2026"></label><label>Red<select name="red"><option>TikTok</option><option>Instagram</option></select></label><label>Tu usuario<input name="usuario" required pattern="@?[A-Za-z0-9._]{2,30}" title="Solo letras, números, puntos y guion bajo" placeholder="@tu.usuario"></label></div><label>Nota <small>opcional</small><textarea name="nota" maxlength="240"></textarea></label>`,
+  const h={contacto:()=>`<h2>${v==='voy'?'Me tocó ir a esta plaza':'Conozco esta plaza'}</h2><p class="sub">Elige cómo podrán contactarte.</p>${lista()}<label>¿Cuál es tu caso?<select name="rol">${opt('estuve','Ya estuve ahí',v)+opt('estoy','Estoy ahí ahora',v)+opt('voy','Me toca ir',v)}</select></label><div class="dos">${carr}<label>Año de tu rural<input name="anio" inputmode="numeric" pattern="20[0-9]{2}" placeholder="2026"></label><label>Red<select name="red"><option>TikTok</option><option>Instagram</option><option>WhatsApp</option></select></label><label><span id="redTitulo">Tu usuario</span><input name="usuario" required pattern="@?[A-Za-z0-9._]{2,30}" title="Solo letras, números, puntos y guion bajo" placeholder="@tu.usuario"></label></div><label>Nota <small>opcional</small><textarea name="nota" maxlength="240"></textarea></label>`,
   arriendo:()=>`<h2>${v==='heredado'?'Dejar mi cuarto':v==='busco'?'Busco dónde vivir':'Tengo un arriendo'}</h2><p class="sub">${REV}</p>${lista()}<label>Tipo de anuncio<select name="tipo">${Object.entries(TA).map(([a,b])=>opt(a,b,v)).join('')}</select></label><label>Título<input name="titulo" required maxlength="70" placeholder="Cuarto a dos cuadras del centro de salud"></label><div class="dos"><label>Precio al mes <small>USD</small><input name="precio" type="number" min="0" max="2000"></label><label>Libre desde<input name="desde" type="date"></label></div><fieldset style="border:0;padding:0;margin:13px 0 0"><legend style="font-weight:600">Incluye</legend><div class="incl">${INC.map(i=>`<label class="chk"><input type="checkbox" name="incluye" value="${i}"><span>${i}</span></label>`).join('')}</div></fieldset><label>Cómo te escriben <small>será público</small><input name="contacto" required maxlength="60"></label><label>Detalles <small>opcional</small><textarea name="nota" maxlength="300"></textarea></label>`,
-  resena:()=>`<h2>¿Cómo es esta plaza?</h2><p class="sub">${REV} No pongas nombres de pacientes ni de compañeros.</p>${lista()}<div class="dos"><label>¿La recomiendas?<select name="nota" required><option value="">Elige</option>${opt(5,'Sí, mucho')+opt(4,'Sí')+opt(3,'Más o menos')+opt(2,'Poco')+opt(1,'No')}</select></label>${carr}<label>Señal de celular<select name="senal"><option>Buena</option><option>A ratos</option><option>No hay</option></select></label><label>Vivienda<select name="viv"><option>Fácil</option><option>Difícil</option><option>La da el centro</option></select></label></div><label>Transporte<select name="tra"><option>Buses todo el día</option><option>Pocos buses</option><option>Camioneta o lancha</option><option>Avioneta</option><option>A pie</option></select></label><div class="dos"><label>Llegar es<select name="acc"><option value="normal">Normal</option><option value="dificil">Difícil</option></select></label><label>¿Te pagaron bono geográfico?<select name="bono"><option value="">No sé</option><option value="si">Sí</option><option value="no">No</option></select></label></div><label>Lo bueno<textarea name="bueno" maxlength="300"></textarea></label><label>Lo difícil<textarea name="dificil" maxlength="300"></textarea></label>`,
-  dato:()=>`<h2>Completar este centro</h2><p class="sub">${REV}</p>${lista()}${FT}<label>Referencia para llegar<textarea name="ref" maxlength="240" placeholder="Junto al parque, frente a la escuela"></textarea></label>`,
-  nuevo:()=>`<h2>Agregar un centro</h2><p class="sub">${REV}</p><label>Nombre<input name="nombre" required maxlength="70"></label><div class="dos"><label>Provincia<select name="prov">${PROV.map(p=>opt(p,p,xy.c.prov)).join('')}</select></label><label>Cantón<input name="canton" required maxlength="50" value="${e(xy.c.can)}"></label></div><label>Tipo<select name="tipo">${[4,0,1,2,3,5,6].map(i=>opt(i,TIPOS[i])).join('')}</select></label>${FT}<label>Referencia para llegar<textarea name="ref" maxlength="240"></textarea></label>`}[k]();
+  resena:()=>`<h2>Valora esta plaza</h2>${sel?`<p class="sub">${e(rot(POR.get(sel)))}</p><input type="hidden" name="plaza" value="${e(rot(POR.get(sel)))}">`:lista()}
+  <fieldset class="votos"><legend>Tu puntuación</legend><div>${[1,2,3,4,5].map(n=>`<label><input type="radio" name="nota" value="${n}" required aria-label="${n} de 5 estrellas"><span aria-hidden="true">★</span></label>`).join('')}</div></fieldset>
+  <label>Comentario <small>opcional</small><textarea name="bueno" placeholder="Cuéntanos tu experiencia sin incluir nombres." maxlength="300"></textarea></label>
+  <details><summary>Más detalles (opcional)</summary><div class="dos">${carr.replace('<select name="carrera">','<select name="carrera"><option value="">Sin indicar</option>')}<label>Señal de celular<select name="senal"><option value="">Sin indicar</option><option>Buena</option><option>A ratos</option><option>No hay</option></select></label><label>Vivienda<select name="viv"><option value="">Sin indicar</option><option>Fácil</option><option>Difícil</option><option>La da el centro</option></select></label></div><label>Transporte<select name="tra"><option value="">Sin indicar</option><option>Buses todo el día</option><option>Pocos buses</option><option>Camioneta o lancha</option><option>Avioneta</option><option>A pie</option></select></label><div class="dos"><label>Llegar es<select name="acc"><option value="">Sin indicar</option><option value="normal">Normal</option><option value="dificil">Difícil</option></select></label><label>¿Te pagaron bono geográfico?<select name="bono"><option value="">No sé</option><option value="si">Sí</option><option value="no">No</option></select></label></div></details>`,
+  dato:()=>`<h2>Completar este centro</h2><p class="sub">${REV}</p>${lista()}<label>Referencia para llegar<textarea name="ref" maxlength="240" placeholder="Junto al parque, frente a la escuela"></textarea></label>`,
+  nuevo:()=>`<h2>Agregar un centro</h2><p class="sub">${REV}</p><label>Nombre<input name="nombre" required maxlength="70"></label><div class="dos"><label>Provincia<select name="prov">${PROV.map(p=>opt(p,p,xy.c.prov)).join('')}</select></label><label>Cantón<input name="canton" required maxlength="50" value="${e(xy.c.can)}"></label></div><label>Tipo<select name="tipo">${[4,0,1,2,3,5,6].map(i=>opt(i,TIPOS[i])).join('')}</select></label><label>Referencia para llegar<textarea name="ref" maxlength="240"></textarea></label>`}[k]();
   dlg.innerHTML=`<form>${h}${k==='dato'||k==='nuevo'?'':pub}<p class="mal" role="alert"></p>${fin(k==='contacto'?'Publicar':'Enviar a revisión')}</form>`;mostrar();
   const f=dlg.querySelector('form'),p=f.plaza,dl=$('#dl');
-  if(p)p.oninput=()=>{p.setCustomValidity('');const q=n(p.value).split(/\s+/).filter(Boolean);dl.innerHTML=q.length?C.filter(c=>q.every(w=>c.q.includes(w))).slice(0,12).map(c=>`<option value="${e(rot(c))}">`).join(''):''};
+  if(k==='contacto'){
+   const u=f.elements.usuario,red=f.elements.red,cons=f.querySelector('.chk input'),texto=f.querySelector('.chk span');
+   const patron=u.pattern,ayuda=u.title;
+   u.oninput=()=>u.setCustomValidity('');
+   red.onchange=()=>{
+    const wa=red.value==='WhatsApp';
+    u.value='';u.setCustomValidity('');u.type=wa?'tel':'text';u.placeholder=wa?'09XXXXXXXX o +593…':'@tu.usuario';
+    if(wa)u.removeAttribute('pattern');else u.pattern=patron;
+    u.title=wa?'Celular ecuatoriano o número con prefijo internacional':ayuda;
+    f.querySelector('#redTitulo').textContent=wa?'Tu WhatsApp':'Tu usuario';
+    cons.checked=false;
+    texto.textContent=wa?'Acepto que mi número de WhatsApp sea público y que cualquiera pueda escribirme.':'Acepto que esto se vea en público.';
+   };
+  }
+  if(p&&p.type!=='hidden')p.oninput=()=>{p.setCustomValidity('');const q=n(p.value).split(/\s+/).filter(Boolean);dl.innerHTML=q.length?C.filter(c=>q.every(w=>c.q.includes(w))).slice(0,12).map(c=>`<option value="${e(rot(c))}">`).join(''):''};
   f.onsubmit=async ev=>{ev.preventDefault();const o=Object.fromEntries(new FormData(f)),mal=f.querySelector('.mal'),bt=f.querySelector('.fin .p'),tx=bt.textContent;let cod='';mal.textContent='';
+    if(k==='contacto'&&o.red==='WhatsApp'){
+      o.usuario=numeroWA(o.usuario);
+      if(!o.usuario){const u=f.elements.usuario;u.setCustomValidity('Usa 09 seguido de 8 dígitos o incluye el prefijo internacional con +.');u.reportValidity();return}
+    }
     if(k==='nuevo')Object.assign(o,{y:xy.lat,x:xy.lng});
     else{const m=/\(([^()]+)\)$/.exec(o.plaza.trim()),c=POR.get(m?m[1]:o.plaza.trim().padStart(6,'0'));
       if(!c){p.setCustomValidity('Elige una plaza de la lista');p.reportValidity();return}
-      if(k==='dato'&&!o.tel&&!o.ref.trim()){mal.textContent='Escribe el teléfono o una referencia.';return}
+      if(k==='dato'&&!o.ref.trim()){mal.textContent='Escribe una referencia para llegar.';return}
       if(k==='arriendo')o.incluye=new FormData(f).getAll('incluye');delete o.plaza;cod=c.cod}
     bt.disabled=true;bt.textContent='Enviando…';
     try{const x=plana(await rpc('mapa_publicar',{p_clase:k,p_cod:cod,p_datos:o})),l=LISTA[k];
@@ -305,3 +345,4 @@ let listo=false;contar();ver('plazas');if(POR.has(ini.p))abrir(ini.p);listo=true
 /* al volver de iniciar sesión se abre lo que se estaba escribiendo */
 if(/^(contacto|arriendo|resena|dato|nuevo):\w*$/.test(ini.f||'')&&sesion()){const[k,v]=ini.f.split(':');k==='nuevo'?ponerCentro():formulario(k,v)}
 cargar().then(()=>{if(!sel&&POR.has(ini.p))abrir(ini.p,true,false);if('revision'in ini&&admin)ver('revision')});
+
