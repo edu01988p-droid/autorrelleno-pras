@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prasy – autollenado para el PRAS · Extensión para Chrome y Brave</title>
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/">
+<meta property="og:title" content="Prasy – autollenado para el PRAS"><meta property="og:description" content="Extensión gratis para Chrome y Brave que llena los formularios del PRAS con plantillas. Menos tiempo escribiendo, más tiempo con tu paciente.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Prasy","alternateName":["AutoRelleno PRAS","Prasy autollenado PRAS"],"applicationCategory":"ProductivityApplication","operatingSystem":"Chrome, Brave, Edge","url":"https://edu01988p-droid.github.io/autorrelleno-pras/","description":"Extensión para Chrome y Brave que llena los formularios del PRAS a partir de plantillas: controles, recetas, calculadoras clínicas y buscador CIE-10. Herramienta independiente, no afiliada al MSP.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"es"}</script>
+<meta name="description" content="Extensión para Chrome y Brave que llena el PRAS con plantillas revisadas, recetas, control completo con los signos del PRAS, buscador CIE-10, 59 calculadoras clínicas y el esquema de vacunación 2026. Herramienta de agilización: no reemplaza el criterio médico.">
+<meta name="theme-color" content="#14366a">
+<link rel="icon" href="img/prasy.svg">
+<link rel="preload" href="fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/andes/v-alba.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="img/andes/vm-alba.webp" media="(max-aspect-ratio: 999/1000)">
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="inicio.css?v=20261224map5">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<div class="fondo" aria-hidden="true"><i class="f1"></i><i class="f2"></i><canvas id="cielo"></canvas><i class="som"></i></div>
+
+<header class="nav" id="nav">
+ <a class="marca" href="#inicio"><img src="img/prasy.svg" alt="" width="34" height="34">Prasy</a>
+ <a class="a-mapa" href="mapa/" target="_blank" rel="noopener" title="Abre el Mapa Rural en otra pestaña">Mapa Rural</a>
+ <nav id="menu" aria-label="Secciones"><a href="#funciones">Funciones</a><a href="#usar">Cómo usar</a><a href="#instalar">Instalar</a><a href="#planes">Planes</a><a href="#ayuda">Preguntas</a><a class="solo" href="cuenta.html">Iniciar sesión</a></nav>
+ 
+ <a class="entrar" href="cuenta.html" id="topCuenta">Iniciar sesión</a>
+ <a class="btn chico" href="#instalar">Instalar gratis</a>
+ <button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header><script>document.getElementById('nav').classList.add('clara')</script>
+
+<main id="contenido">
+
+<section class="jornada" id="inicio">
+ <div class="escenario">
+  <div class="portada">
+   <p class="prasy" aria-hidden="true"><svg viewBox="16 16 480 480" width="96" height="96"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0369A1"/><stop offset=".5" stop-color="#0891B2"/><stop offset="1" stop-color="#06B6D4"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFD166"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lgA)"/><rect x="120" y="104" width="232" height="304" rx="40" fill="#fff"/><rect x="170" y="70" width="132" height="68" rx="30" fill="#fff"/><rect x="182" y="82" width="108" height="44" rx="20" fill="#D3F5FA"/><path d="M212 160h48v40h40v48h-40v40h-48v-40h-40v-48h40z" fill="#0891B2"/><rect x="160" y="320" width="124" height="20" rx="10" fill="#BDE8F0"/><rect x="160" y="360" width="88" height="20" rx="10" fill="#BDE8F0"/><circle cx="368" cy="360" r="96" fill="#fff"/><circle cx="368" cy="360" r="80" fill="#0C4A6E"/><path class="rayo" d="M384 296l-56 76h36l-16 56 60-80h-36z" fill="url(#lgB)"/></svg><span>Prasy</span></p>
+   <h1><span class="ln"><span>Atiende al paciente.</span></span> <span class="ln"><span>El PRAS se llena solo.</span></span></h1>
+   <p class="entrada">Elige la plantilla y Prasy escribe el motivo, la enfermedad actual, el examen físico, el <span class="nb">CIE-10</span> y la evolución por ti. La medicación la decides tú: revisas y guardas. Para Chrome y Brave.</p>
+   <div class="acciones"><a class="btn" href="https://chromewebstore.google.com/detail/prasy-%E2%80%93-autollenado-para/jonjpilekgdipbpdijmojalbhbjkoahf?hl=es-419" target="_blank" rel="noopener">Instalar desde Chrome Web Store</a><a class="btn sec" href="#pasos">Ver cómo funciona</a></div>
+   <p class="nota">Gratis para empezar · Sin tarjeta · Hecha por un médico de atención primaria</p>
+   <button class="ver-mov" type="button" data-mov><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.4 8z"/></svg>Ver la página con animaciones</button>
+  </div>
+  <div class="mando"><button class="pausa" type="button" aria-label="Pausar la animación"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="pl" d="M8.500 5v14l11-7z"/></svg></button><button class="quita" type="button" data-mov>Quitar todas las animaciones</button></div>
+  <div class="sombra-izq" aria-hidden="true"></div>
+  <div class="tres">
+   <h2>Tres pasos y la atención queda lista</h2>
+   <ol>
+    <li class="va"><h3>Abre la atención</h3><p>Entra al PRAS como siempre. La extensión se abre en el panel lateral, al costado del formulario.</p></li>
+    <li><h3>Elige la plantilla</h3><p>Control de niño sano, gestante, crónico, rinofaringitis, receta… o una que grabaste tú mismo.</p></li>
+    <li><h3>Pulsa Aplicar y revisa</h3><p>Motivo, enfermedad actual, examen físico, <span class="nb">CIE-10</span> y evolución se llenan solos. Corriges lo que haga falta y guardas.</p></li>
+   </ol>
+  </div>
+  <div class="ven-caja" role="img" aria-label="Demostración con un paciente de prueba: el PRAS abierto en el navegador y Prasy en el panel lateral, que llena la atención al aplicar una plantilla">
+   <div class="ven" aria-hidden="true">
+    <div class="v-barra"><i></i><i></i><i></i><span>sgrdacaa-amed.msp.gob.ec/pras/atencion</span><img src="img/prasy.svg" alt="" width="22" height="22"></div>
+    <div class="v-cuerpo">
+     <div class="pras">
+      <div class="p-cab"><b>PRAS · Atención médica</b><span>Paciente: PACIENTE DE PRUEBA</span></div>
+      <div class="p-tabs"><span class="on">Motivo</span><span>Examen físico</span><span>Diagnóstico</span><span>Tratamiento</span><span>Evolución</span></div>
+      <div class="p-form">
+       <div class="campo" data-c="Motivo"><b>Motivo de consulta</b><p>RINORREA, CONGESTIÓN NASAL Y DOLOR DE GARGANTA</p></div>
+       <div class="campo c3" data-c="Enfermedad actual"><b>Enfermedad actual</b><p>PACIENTE REFIERE CUADRO CLÍNICO DE 2 DÍAS DE EVOLUCIÓN CARACTERIZADO POR RINORREA HIALINA, CONGESTIÓN NASAL, ESTORNUDOS, ODINOFAGIA LEVE Y MALESTAR GENERAL.</p></div>
+       <div class="campo c3" data-c="Examen físico"><b>Examen físico</b><p>OROFARINGE LEVEMENTE ERITEMATOSA, AMÍGDALAS SIN HIPERTROFIA NI EXUDADOS. CUELLO MÓVIL, SIN ADENOPATÍAS DOLOROSAS. MURMULLO VESICULAR CONSERVADO.</p></div>
+       <div class="campo" data-c="J00"><b>Diagnóstico CIE-10</b><p>J00 · RINOFARINGITIS AGUDA</p></div>
+       <div class="campo c2" data-c="Evolución"><b>Evolución</b><p>CUADRO COMPATIBLE CON RINOFARINGITIS AGUDA, SIN SIGNOS DE DIFICULTAD RESPIRATORIA. SE EXPLICAN SIGNOS DE ALARMA.</p></div>
+      </div>
+     </div>
+     <div class="panel">
+      <div class="a-cab"><img src="img/prasy.svg" alt="" width="30" height="30"><div><b>Prasy</b><small>Médico general</small></div></div>
+      <div class="a-tabs"><span class="on">Plantillas</span><span>Biblioteca</span><span>Frases</span><span>Calc</span></div>
+      <div class="a-area"><span class="on">Medicina</span><span>Odontología</span><span>Prescripciones</span><span>Enfermería</span></div>
+      <div class="a-lista"><p><i style="background:#12B886"></i><span>Control de niño sano</span><em>22</em></p><p><i style="background:#E64980"></i><span>Embarazo</span><em>9</em></p><p class="sel"><i style="background:#F59F00"></i><span>Rinofaringitis aguda</span><em>J00</em></p><p><i style="background:#4C6EF5"></i><span>Hipertensión arterial</span><em>I10</em></p><p><i style="background:#15AABF"></i><span>Diabetes mellitus tipo 2</span><em>E11</em></p></div>
+      <div class="a-btn">Aplicar plantilla</div>
+      <div class="a-prog"><p><span>Atención llenada</span><em>12 de 12</em></p><i><b></b></i></div>
+     </div>
+    </div>
+    <div class="v-aviso"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>Atención llenada: revisa y guarda</div>
+    <svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8.200-6.300 1.500L9.500 19z"/></svg>
+   </div>
+  </div>
+  <picture class="loma" aria-hidden="true"><source media="(max-aspect-ratio: 999/1000)" srcset="img/andes/lm-alba.webp" width="1100" height="836"><img src="img/andes/l-alba.webp" srcset="img/andes/l-alba.webp 2200w, img/andes/lg-alba.webp 2880w" sizes="max(100vw, 1000px)" alt="" width="2200" height="825" fetchpriority="high"></picture>
+ </div>
+ <span class="ancla" id="pasos"></span>
+</section>
+
+<section class="abierta plantillas" id="plantillas"><div class="pl-fija">
+ <div class="pl-txt">
+  <h2>100+ plantillas según la normativa del MSP</h2>
+  <p class="pl-lead">Sin copiar y pegar de un documento a otro, sin escribir lo mismo en cada paciente.</p>
+  <div class="pl-areas" role="group" aria-label="Áreas"><button type="button" data-a="0" aria-pressed="true">Morbilidad</button><button type="button" data-a="1" aria-pressed="false">Controles</button><button type="button" data-a="2" aria-pressed="false">Otras áreas</button></div>
+  <div class="pl-grupos" role="tablist" aria-label="Grupos de plantillas">
+    <button type="button" role="tab" id="bt-resp" data-a="0" aria-controls="bg-resp" aria-selected="true" tabindex="0" style="--c:#F59F00">Respiratorio y oído<em>12</em></button>
+    <button type="button" role="tab" id="bt-dig" data-a="0" aria-controls="bg-dig" aria-selected="false" tabindex="-1" style="--c:#E8590C">Digestivo<em>9</em></button>
+    <button type="button" role="tab" id="bt-mus" data-a="0" aria-controls="bg-mus" aria-selected="false" tabindex="-1" style="--c:#7048E8">Músculos y articulaciones<em>10</em></button>
+    <button type="button" role="tab" id="bt-cab" data-a="0" aria-controls="bg-cab" aria-selected="false" tabindex="-1" style="--c:#1C7ED6">Cabeza, ojos y sueño<em>7</em></button>
+    <button type="button" role="tab" id="bt-pi1" data-a="0" aria-controls="bg-pi1" aria-selected="false" tabindex="-1" style="--c:#C2255C">Piel: infecciones<em>13</em></button>
+    <button type="button" role="tab" id="bt-pi2" data-a="0" aria-controls="bg-pi2" aria-selected="false" tabindex="-1" style="--c:#E64980">Piel: alergias y lesiones<em>12</em></button>
+    <button type="button" role="tab" id="bt-muj" data-a="0" aria-controls="bg-muj" aria-selected="false" tabindex="-1" style="--c:#AE3EC9">Mujer y vías urinarias<em>4</em></button>
+    <button type="button" role="tab" id="bt-fie" data-a="0" aria-controls="bg-fie" aria-selected="false" tabindex="-1" style="--c:#E03131">Fiebre y otros<em>4</em></button>
+    <button type="button" role="tab" id="bt-cro" data-a="0" aria-controls="bg-cro" aria-selected="false" tabindex="-1" style="--c:#15AABF">Crónicos y metabólico<em>8</em></button>
+    <button type="button" role="tab" id="bt-ns" data-a="1" hidden aria-controls="bg-ns" aria-selected="false" tabindex="-1" style="--c:#12B886">Niño sano<em>22</em></button>
+    <button type="button" role="tab" id="bt-emb" data-a="1" hidden aria-controls="bg-emb" aria-selected="false" tabindex="-1" style="--c:#F06595">Embarazo y posparto<em>12</em></button>
+    <button type="button" role="tab" id="bt-ado" data-a="1" hidden aria-controls="bg-ado" aria-selected="false" tabindex="-1" style="--c:#4C6EF5">Adolescentes y anticoncepción<em>5</em></button>
+    <button type="button" role="tab" id="bt-gen" data-a="1" hidden aria-controls="bg-gen" aria-selected="false" tabindex="-1" style="--c:#5C7CFA">Médico general y examen físico<em>9</em></button>
+    <button type="button" role="tab" id="bt-ext" data-a="1" hidden aria-controls="bg-ext" aria-selected="false" tabindex="-1" style="--c:#2F9E44">Extramural<em>63</em></button>
+    <button type="button" role="tab" id="bt-odo" data-a="2" hidden aria-controls="bg-odo" aria-selected="false" tabindex="-1" style="--c:#7950F2">Odontología<em>6</em></button>
+    <button type="button" role="tab" id="bt-enf" data-a="2" hidden aria-controls="bg-enf" aria-selected="false" tabindex="-1" style="--c:#0CA678">Enfermería<em>15</em></button>
+    <button type="button" role="tab" id="bt-rec" data-a="2" hidden aria-controls="bg-rec" aria-selected="false" tabindex="-1" style="--c:#D9480F">Recetas<em>18</em></button>
+  </div>
+ </div>
+ <div class="lib" role="region" aria-label="Prueba las plantillas de Prasy">
+  <div class="v-barra" aria-hidden="true"><i></i><i></i><i></i><span>sgrdacaa-amed.msp.gob.ec/pras/atencion</span><img src="img/prasy.svg" alt="" width="22" height="22"></div>
+  <button class="l-pausa" type="button" aria-label="Detener la demostración" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>
+  <div class="l-cuerpo">
+   <div class="l-pras">
+    <div class="p-cab"><b class="l-tit"><span class="pr">PRAS · </span>Atención médica</b><div class="l-var" role="group" aria-label="Versión de la plantilla"><button type="button" aria-pressed="true">Adulto</button><button type="button" aria-pressed="false">Niño</button></div></div>
+    <div class="l-tabs" role="group" aria-label="Partes de la atención"><button type="button" aria-pressed="true">Motivo</button><button type="button" aria-pressed="false">Examen físico</button><button type="button" aria-pressed="false">Diagnóstico</button><button type="button" aria-pressed="false">Tratamiento</button><button type="button" aria-pressed="false">Evolución</button></div>
+    <div class="l-form"><div class="lf llena" data-k="0"><b>Motivo de consulta</b><p><span class="tx"><span class="e">RINORREA, CONGESTIÓN NASAL Y DOLOR DE GARGANTA</span></span></p></div><div class="lf llena" data-k="1"><b>Enfermedad actual</b><p><span class="tx"><span class="e">PACIENTE REFIERE CUADRO CLÍNICO DE 2 DÍAS DE EVOLUCIÓN CARACTERIZADO POR RINORREA HIALINA, CONGESTIÓN NASAL, ESTORNUDOS, ODINOFAGIA LEVE Y MALESTAR GENERAL, ACOMPAÑADO DE ALZA TÉRMICA NO CUANTIFICADA. NIEGA DIFICULTAD RESPIRATORIA, DOLOR TORÁCICO, OTALGIA, DOLOR FACIAL, VÓMITOS Y DIARREA. NO REFIERE CONTACTO CON PACIENTES CON ENFERMEDAD RESPIRATORIA GRAVE. TOLERA LA VÍA ORAL. TAMIZAJE DE VIOLENCIA: NEGATIVO.</span></span></p></div><div class="lf llena" data-k="2"><b>Examen físico</b><p><span class="tx"><span class="e">CABEZA NORMOCEFÁLICA; OJOS: CONJUNTIVAS ROSADAS, SIN SECRECIÓN; OÍDOS: CONDUCTO AUDITIVO PERMEABLE, MEMBRANAS TIMPÁNICAS ÍNTEGRAS Y NACARADAS; NARIZ: MUCOSA NASAL CONGESTIVA CON RINORREA HIALINA; SENOS PARANASALES NO DOLOROSOS A LA PALPACIÓN; BOCA: MUCOSAS HÚMEDAS; OROFARINGE: LEVEMENTE ERITEMATOSA, AMÍGDALAS SIN HIPERTROFIA NI EXUDADOS.</span></span></p></div><div class="lf llena" data-k="3"><b>Diagnóstico CIE-10</b><p><span class="tx"><span class="e">J00 · RINOFARINGITIS AGUDA
+Z000 · EXAMEN MÉDICO GENERAL
+Z713 · CONSULTA PARA VIGILANCIA DE LA DIETA</span></span></p></div><div class="lf llena" data-k="4"><b>Indicaciones</b><p><span class="tx"><span class="e">REPOSO RELATIVO. ABUNDANTES LÍQUIDOS. LAVADOS NASALES CON SOLUCIÓN SALINA VARIAS VECES AL DÍA. ALIMENTACIÓN NORMAL SEGÚN TOLERANCIA. LAVADO FRECUENTE DE MANOS, CUBRIRSE AL TOSER O ESTORNUDAR Y USO DE MASCARILLA PARA EVITAR CONTAGIOS. NO AUTOMEDICARSE NI USAR ANTIBIÓTICOS SIN PRESCRIPCIÓN. ACUDIR DE INMEDIATO ANTE SIGNOS DE ALARMA: DIFICULTAD PARA RESPIRAR, FIEBRE MAYOR A 3 DÍAS, DOLOR DE OÍDO, DOLOR TORÁCICO, DECAIMIENTO MARCADO O IMPOSIBILIDAD DE INGERIR LÍQUIDOS.</span></span></p></div><div class="lf llena" data-k="5"><b>Evolución</b><p><span class="tx"><span class="e">PACIENTE CON CUADRO CLÍNICO COMPATIBLE CON RINOFARINGITIS AGUDA, SIN SIGNOS DE DIFICULTAD RESPIRATORIA NI DE COMPLICACIÓN BACTERIANA AL MOMENTO. SE INDICAN MEDIDAS GENERALES Y LAVADOS NASALES. SE EXPLICA QUE ES UN CUADRO VIRAL AUTOLIMITADO QUE NO REQUIERE ANTIBIÓTICOS. SE EXPLICAN SIGNOS DE ALARMA. CONTROL EN 48 A 72 HORAS SI NO MEJORA O ANTES SI PRESENTA SIGNOS DE ALARMA.</span></span></p></div></div>
+   </div>
+   <div class="l-panel">
+    <div class="a-cab"><img src="img/prasy.svg" alt="" width="30" height="30"><div><b>Prasy</b><small>Elige una y mira lo que escribe</small></div></div>
+    <div class="l-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><input id="plBusca" type="search" placeholder="Enfermedad o código CIE-10" aria-label="Busca una enfermedad o un código CIE-10" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
+    <div class="l-zona"><div class="l-lista">
+     <div class="bg va" role="tabpanel" id="bg-resp" aria-labelledby="bt-resp" style="--c:#F59F00"><h3>Respiratorio y oído</h3><ul><li><button type="button" data-r="0"><i></i><span>Rinofaringitis aguda</span><em>J00</em></button></li><li><button type="button" data-r="1"><i></i><span>Faringoamigdalitis aguda</span><em>J039</em></button></li><li><button type="button" data-r="2"><i></i><span>Gripe (influenza)</span><em>J111</em></button></li><li><button type="button" data-r="3"><i></i><span>Bronquitis aguda</span><em>J209</em></button></li><li><button type="button" data-r="4"><i></i><span>Rinitis alérgica</span><em>J304</em></button></li><li><button type="button" data-r="5"><i></i><span>Sinusitis aguda</span><em>J019</em></button></li><li><button type="button" data-r="6"><i></i><span>Asma sin crisis</span><em>J459</em></button></li><li><button type="button" data-r="7"><i></i><span>Laringitis aguda</span><em>J040</em></button></li><li><button type="button" data-r="8"><i></i><span>Otitis media aguda</span><em>H660</em></button></li><li><button type="button" data-r="9"><i></i><span>Otitis externa</span><em>H609</em></button></li><li><button type="button" data-r="10"><i></i><span>Tapón de cerumen</span><em>H612</em></button></li><li><button type="button" data-r="11"><i></i><span>Sangrado nasal (epistaxis)</span><em>R040</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-dig" aria-labelledby="bt-dig" style="--c:#E8590C"><h3>Digestivo</h3><ul><li><button type="button" data-r="12"><i></i><span>Diarrea aguda sin deshidratación</span><em>A09</em></button></li><li><button type="button" data-r="13"><i></i><span>Gastritis y dispepsia</span><em>K297</em></button></li><li><button type="button" data-r="14"><i></i><span>Reflujo gastroesofágico</span><em>K219</em></button></li><li><button type="button" data-r="15"><i></i><span>Dolor abdominal inespecífico</span><em>R104</em></button></li><li><button type="button" data-r="16"><i></i><span>Vómito sin deshidratación</span><em>R11</em></button></li><li><button type="button" data-r="17"><i></i><span>Estreñimiento</span><em>K590</em></button></li><li><button type="button" data-r="18"><i></i><span>Parasitosis intestinal</span><em>B829</em></button></li><li><button type="button" data-r="19"><i></i><span>Aftas bucales</span><em>K120</em></button></li><li><button type="button" data-r="20"><i></i><span>Candidiasis oral</span><em>B370</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-mus" aria-labelledby="bt-mus" style="--c:#7048E8"><h3>Músculos y articulaciones</h3><ul><li><button type="button" data-r="21"><i></i><span>Lumbalgia</span><em>M545</em></button></li><li><button type="button" data-r="22"><i></i><span>Lumbociática</span><em>M544</em></button></li><li><button type="button" data-r="23"><i></i><span>Dolor de cuello</span><em>M542</em></button></li><li><button type="button" data-r="24"><i></i><span>Dolor de espalda alta</span><em>M546</em></button></li><li><button type="button" data-r="25"><i></i><span>Dolor muscular (mialgia)</span><em>M791</em></button></li><li><button type="button" data-r="26"><i></i><span>Artrosis de rodilla</span><em>M179</em></button></li><li><button type="button" data-r="27"><i></i><span>Esguince leve de tobillo</span><em>S934</em></button></li><li><button type="button" data-r="28"><i></i><span>Golpe leve (contusión)</span><em>T140</em></button></li><li><button type="button" data-r="29"><i></i><span>Dolor de talón</span><em>M722</em></button></li><li><button type="button" data-r="30"><i></i><span>Gota</span><em>M109</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-cab" aria-labelledby="bt-cab" style="--c:#1C7ED6"><h3>Cabeza, ojos y sueño</h3><ul><li><button type="button" data-r="31"><i></i><span>Cefalea tensional</span><em>G442</em></button></li><li><button type="button" data-r="32"><i></i><span>Migraña</span><em>G439</em></button></li><li><button type="button" data-r="33"><i></i><span>Vértigo posicional</span><em>H811</em></button></li><li><button type="button" data-r="34"><i></i><span>Insomnio</span><em>G470</em></button></li><li><button type="button" data-r="35"><i></i><span>Conjuntivitis aguda</span><em>H103</em></button></li><li><button type="button" data-r="36"><i></i><span>Orzuelo</span><em>H000</em></button></li><li><button type="button" data-r="37"><i></i><span>Pterigión</span><em>H110</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-pi1" aria-labelledby="bt-pi1" style="--c:#C2255C"><h3>Piel: infecciones</h3><ul><li><button type="button" data-r="38"><i></i><span>Escabiosis</span><em>B86</em></button></li><li><button type="button" data-r="39"><i></i><span>Tiña del cuerpo</span><em>B354</em></button></li><li><button type="button" data-r="40"><i></i><span>Pie de atleta</span><em>B353</em></button></li><li><button type="button" data-r="41"><i></i><span>Hongos en las uñas</span><em>B351</em></button></li><li><button type="button" data-r="42"><i></i><span>Pitiriasis versicolor</span><em>B360</em></button></li><li><button type="button" data-r="43"><i></i><span>Impétigo</span><em>L010</em></button></li><li><button type="button" data-r="44"><i></i><span>Forúnculo</span><em>L029</em></button></li><li><button type="button" data-r="45"><i></i><span>Pediculosis</span><em>B850</em></button></li><li><button type="button" data-r="46"><i></i><span>Varicela</span><em>B019</em></button></li><li><button type="button" data-r="47"><i></i><span>Herpes zóster</span><em>B029</em></button></li><li><button type="button" data-r="48"><i></i><span>Herpes labial</span><em>B001</em></button></li><li><button type="button" data-r="49"><i></i><span>Verrugas</span><em>B07</em></button></li><li><button type="button" data-r="50"><i></i><span>Molusco contagioso</span><em>B081</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-pi2" aria-labelledby="bt-pi2" style="--c:#E64980"><h3>Piel: alergias y lesiones</h3><ul><li><button type="button" data-r="51"><i></i><span>Dermatitis atópica</span><em>L209</em></button></li><li><button type="button" data-r="52"><i></i><span>Dermatitis de contacto</span><em>L259</em></button></li><li><button type="button" data-r="53"><i></i><span>Dermatitis seborreica</span><em>L219</em></button></li><li><button type="button" data-r="54"><i></i><span>Dermatitis del pañal</span><em>L22</em></button></li><li><button type="button" data-r="55"><i></i><span>Urticaria</span><em>L509</em></button></li><li><button type="button" data-r="56"><i></i><span>Acné</span><em>L700</em></button></li><li><button type="button" data-r="57"><i></i><span>Caspa</span><em>L210</em></button></li><li><button type="button" data-r="58"><i></i><span>Picadura de insecto</span><em>T140</em></button></li><li><button type="button" data-r="59"><i></i><span>Quemadura leve</span><em>T301</em></button></li><li><button type="button" data-r="60"><i></i><span>Herida superficial</span><em>T141</em></button></li><li><button type="button" data-r="61"><i></i><span>Uña encarnada</span><em>L600</em></button></li><li><button type="button" data-r="62"><i></i><span>Sarpullido por calor</span><em>L740</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-muj" aria-labelledby="bt-muj" style="--c:#AE3EC9"><h3>Mujer y vías urinarias</h3><ul><li><button type="button" data-r="63"><i></i><span>Infección de vías urinarias</span><em>N390</em></button></li><li><button type="button" data-r="64"><i></i><span>Vulvovaginitis</span><em>N760</em></button></li><li><button type="button" data-r="65"><i></i><span>Dismenorrea primaria</span><em>N944</em></button></li><li><button type="button" data-r="66"><i></i><span>Menopausia</span><em>N951</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-fie" aria-labelledby="bt-fie" style="--c:#E03131"><h3>Fiebre y otros</h3><ul><li><button type="button" data-r="67"><i></i><span>Fiebre sin foco aparente</span><em>R509</em></button></li><li><button type="button" data-r="68"><i></i><span>Dengue sin signos de alarma</span><em>A970</em></button></li><li><button type="button" data-r="69"><i></i><span>Enfermedad de mano, pie y boca</span><em>B084</em></button></li><li><button type="button" data-r="70"><i></i><span>Certificado médico</span><em>Z027</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-cro" aria-labelledby="bt-cro" style="--c:#15AABF"><h3>Crónicos y metabólico</h3><ul><li><button type="button" data-r="71"><i></i><span>Hipertensión arterial</span><em>I10</em></button></li><li><button type="button" data-r="72"><i></i><span>Diabetes mellitus tipo 2</span><em>E119</em></button></li><li><button type="button" data-r="73"><i></i><span>Hipertensión y diabetes</span><em>I10</em></button></li><li><button type="button" data-r="74"><i></i><span>Colesterol y triglicéridos altos</span><em>E785</em></button></li><li><button type="button" data-r="75"><i></i><span>Obesidad</span><em>E669</em></button></li><li><button type="button" data-r="76"><i></i><span>Hipotiroidismo</span><em>E039</em></button></li><li><button type="button" data-r="77"><i></i><span>Anemia leve</span><em>D649</em></button></li><li><button type="button" data-r="78"><i></i><span>Insuficiencia venosa (várices)</span><em>I872</em></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-ns" aria-labelledby="bt-ns" style="--c:#12B886"><h3>Niño sano</h3><ul><li><button type="button" data-r="79"><i></i><span>Recién nacido</span></button></li><li><button type="button" data-r="80"><i></i><span>1 mes</span></button></li><li><button type="button" data-r="81"><i></i><span>2 meses</span></button></li><li><button type="button" data-r="82"><i></i><span>3 meses</span></button></li><li><button type="button" data-r="83"><i></i><span>4 meses</span></button></li><li><button type="button" data-r="84"><i></i><span>5 meses</span></button></li><li><button type="button" data-r="85"><i></i><span>6 meses</span></button></li><li><button type="button" data-r="86"><i></i><span>7 meses</span></button></li><li><button type="button" data-r="87"><i></i><span>8 meses</span></button></li><li><button type="button" data-r="88"><i></i><span>10 meses</span></button></li><li><button type="button" data-r="89"><i></i><span>12 meses</span></button></li><li><button type="button" data-r="90"><i></i><span>15 meses</span></button></li><li><button type="button" data-r="91"><i></i><span>18 meses</span></button></li><li><button type="button" data-r="92"><i></i><span>21 meses</span></button></li><li><button type="button" data-r="93"><i></i><span>24 meses</span></button></li><li><button type="button" data-r="94"><i></i><span>30 meses</span></button></li><li><button type="button" data-r="95"><i></i><span>36 meses</span></button></li><li><button type="button" data-r="96"><i></i><span>42 meses</span></button></li><li><button type="button" data-r="97"><i></i><span>48 meses</span></button></li><li><button type="button" data-r="98"><i></i><span>54 meses</span></button></li><li><button type="button" data-r="99"><i></i><span>60 meses</span></button></li><li><button type="button" data-r="100"><i></i><span>Escolar 6 a 9 años</span></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-emb" aria-labelledby="bt-emb" style="--c:#F06595"><h3>Embarazo y posparto</h3><ul><li><button type="button" data-r="101"><i></i><span>Captación de embarazo</span></button></li><li><button type="button" data-r="102"><i></i><span>Control prenatal 1: hasta 12 semanas</span></button></li><li><button type="button" data-r="103"><i></i><span>Control prenatal 2: 13 a 16 semanas</span></button></li><li><button type="button" data-r="104"><i></i><span>Control prenatal 3: 17 a 20 semanas</span></button></li><li><button type="button" data-r="105"><i></i><span>Control prenatal 4: 21 a 24 semanas</span></button></li><li><button type="button" data-r="106"><i></i><span>Control prenatal 5: 25 a 28 semanas</span></button></li><li><button type="button" data-r="107"><i></i><span>Control prenatal 6: 29 a 32 semanas</span></button></li><li><button type="button" data-r="108"><i></i><span>Control prenatal 7: 33 a 36 semanas</span></button></li><li><button type="button" data-r="109"><i></i><span>Control prenatal 8: 37 a 40 semanas</span></button></li><li><button type="button" data-r="110"><i></i><span>Control posparto: 1 mes</span></button></li><li><button type="button" data-r="111"><i></i><span>Control posparto: 2 meses</span></button></li><li><button type="button" data-r="112"><i></i><span>Control posparto: 3 meses</span></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-ado" aria-labelledby="bt-ado" style="--c:#4C6EF5"><h3>Adolescentes y anticoncepción</h3><ul><li><button type="button" data-r="113"><i></i><span>Control de adolescente</span></button></li><li><button type="button" data-r="114"><i></i><span>Consejería en planificación familiar</span></button></li><li><button type="button" data-r="115"><i></i><span>Anticonceptivo oral combinado</span></button></li><li><button type="button" data-r="116"><i></i><span>Anticonceptivo inyectable trimestral</span></button></li><li><button type="button" data-r="117"><i></i><span>Control de implante subdérmico</span></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-gen" aria-labelledby="bt-gen" style="--c:#5C7CFA"><h3>Médico general y examen físico</h3><ul><li><button type="button" data-r="118"><i></i><span>Control médico general</span></button></li><li><button type="button" data-r="119"><i></i><span>Examen físico: recién nacido</span></button></li><li><button type="button" data-r="120"><i></i><span>Examen físico: lactante</span></button></li><li><button type="button" data-r="121"><i></i><span>Examen físico: niño de 1 a 4 años</span></button></li><li><button type="button" data-r="122"><i></i><span>Examen físico: escolar</span></button></li><li><button type="button" data-r="123"><i></i><span>Examen físico: adolescente</span></button></li><li><button type="button" data-r="124"><i></i><span>Examen físico: adulto</span></button></li><li><button type="button" data-r="125"><i></i><span>Examen físico: adulto mayor</span></button></li><li><button type="button" data-r="126"><i></i><span>Examen físico: gestante</span></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-ext" aria-labelledby="bt-ext" style="--c:#2F9E44"><h3>Extramural</h3><ul><li><button type="button" data-r="127"><i></i><span>Niño sano en domicilio</span><em>22</em></button></li><li><button type="button" data-r="128"><i></i><span>Centro de desarrollo infantil (CDI)</span><em>20</em></button></li><li><button type="button" data-r="129"><i></i><span>Escolares y adolescentes</span><em>2</em></button></li><li><button type="button" data-r="130"><i></i><span>Adolescente</span></button></li><li><button type="button" data-r="131"><i></i><span>Embarazo</span><em>9</em></button></li><li><button type="button" data-r="132"><i></i><span>Posparto</span><em>3</em></button></li><li><button type="button" data-r="133"><i></i><span>Médico general</span><em>2</em></button></li><li><button type="button" data-r="134"><i></i><span>Crónicos</span><em>3</em></button></li><li><button type="button" data-r="135"><i></i><span>Brigada médica</span></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-odo" aria-labelledby="bt-odo" style="--c:#7950F2"><h3>Odontología</h3><ul><li><button type="button" data-r="136"><i></i><span>Examen odontológico en el centro</span></button></li><li><button type="button" data-r="137"><i></i><span>Examen odontológico extramural</span></button></li><li><button type="button" data-r="138"><i></i><span>Control en domicilio</span></button></li><li><button type="button" data-r="139"><i></i><span>Control en CDI</span></button></li><li><button type="button" data-r="140"><i></i><span>Control en centro educativo</span></button></li><li><button type="button" data-r="141"><i></i><span>Brigada en la comunidad</span></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-enf" aria-labelledby="bt-enf" style="--c:#0CA678"><h3>Enfermería</h3><ul><li><button type="button" data-r="142"><i></i><span>Entrega: Anticoncepción oral de emergencia</span></button></li><li><button type="button" data-r="143"><i></i><span>Entrega: Condón femenino</span></button></li><li><button type="button" data-r="144"><i></i><span>Entrega: Condón masculino</span></button></li><li><button type="button" data-r="145"><i></i><span>Entrega: Inyectable</span></button></li><li><button type="button" data-r="146"><i></i><span>Entrega: Píldoras combinadas</span></button></li><li><button type="button" data-r="147"><i></i><span>Entrega: Píldoras solo progestágeno</span></button></li><li><button type="button" data-r="148"><i></i><span>Postconsulta: Adulto</span></button></li><li><button type="button" data-r="149"><i></i><span>Postconsulta: Anticonceptivo inyectable</span></button></li><li><button type="button" data-r="150"><i></i><span>Postconsulta: Gestante</span></button></li><li><button type="button" data-r="151"><i></i><span>Postconsulta: Odontología (corta)</span></button></li><li><button type="button" data-r="152"><i></i><span>Postconsulta: Odontología</span></button></li><li><button type="button" data-r="153"><i></i><span>Postconsulta: Pediátrico 0 a 6 meses</span></button></li><li><button type="button" data-r="154"><i></i><span>Postconsulta: Pediátrico 2 a 18 años</span></button></li><li><button type="button" data-r="155"><i></i><span>Postconsulta: Pediátrico 6 a 24 meses</span></button></li><li><button type="button" data-r="156"><i></i><span>Procedimientos del paciente (individualizado)</span></button></li></ul></div>
+     <div class="bg" role="tabpanel" id="bg-rec" aria-labelledby="bt-rec" style="--c:#D9480F"><h3>Recetas</h3><ul><li><button type="button" data-r="157"><i></i><span>Metformina 500 mg</span></button></li><li><button type="button" data-r="158"><i></i><span>Metformina 850 mg</span></button></li><li><button type="button" data-r="159"><i></i><span>Metformina 1000 mg</span></button></li><li><button type="button" data-r="160"><i></i><span>Amlodipino 5 mg</span></button></li><li><button type="button" data-r="161"><i></i><span>Amlodipino 10 mg</span></button></li><li><button type="button" data-r="162"><i></i><span>Carvedilol 6,25 mg</span></button></li><li><button type="button" data-r="163"><i></i><span>Carvedilol 12,5 mg</span></button></li><li><button type="button" data-r="164"><i></i><span>Carvedilol 25 mg</span></button></li><li><button type="button" data-r="165"><i></i><span>Enalapril 10 mg</span></button></li><li><button type="button" data-r="166"><i></i><span>Enalapril 20 mg</span></button></li><li><button type="button" data-r="167"><i></i><span>Losartán 50 mg</span></button></li><li><button type="button" data-r="168"><i></i><span>Losartán 100 mg</span></button></li><li><button type="button" data-r="169"><i></i><span>Hierro + ácido fólico (embarazo)</span></button></li><li><button type="button" data-r="170"><i></i><span>Chispas (hierro, multivitaminas y minerales)</span></button></li><li><button type="button" data-r="171"><i></i><span>Vitamina A 50000UI</span></button></li><li><button type="button" data-r="172"><i></i><span>Vitamina A 100000UI</span></button></li><li><button type="button" data-r="173"><i></i><span>Vitamina A 200000UI</span></button></li><li><button type="button" data-r="174"><i></i><span>Hierro + ácido fólico (posparto)</span></button></li></ul></div>
+     <div class="bg res" id="bg-res" role="region" aria-label="Resultados"><h3></h3><ul></ul></div>
+    </div><button class="l-mas" type="button" hidden></button></div>
+    <div class="l-pie"><p><span>Atención llenada</span><em>6 de 6</em></p><i><b></b></i></div>
+    <p class="oculto l-voz" role="status"></p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="abierta funciones" id="funciones" data-hora="2">
+ <div class="env cab"><h2>Todo lo que usas en la consulta, en un solo panel</h2><p>Pensada para el día a día del primer nivel de atención: <b>59</b> calculadoras clínicas y <b>4</b> áreas, medicina, odontología, recetas y enfermería.</p></div>
+ <div class="anillo" id="anillo">
+  <figure data-i="0"><img src="img/paneles/p-paciente.webp" alt="Paciente en el panel de Prasy" width="593" height="741" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="1"><img src="img/paneles/p-prevencion.webp" alt="Prevención en el panel de Prasy" width="593" height="741" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="2"><img src="img/paneles/p-restaurar.webp" alt="Restaurar y editar signos en el panel de Prasy" width="593" height="672" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="3"><img src="img/paneles/p-signos.webp" alt="Signos vitales y examen general en el panel de Prasy" width="593" height="741" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="4"><img src="img/paneles/p-cie.webp" alt="Buscador CIE-10 en el panel de Prasy" width="593" height="720" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="5"><img src="img/paneles/p-dictado.webp" alt="Dictado por voz en el panel de Prasy" width="593" height="311" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="6"><img src="img/paneles/p-plantillas.webp" alt="Llenado automático en el panel de Prasy" width="592" height="591" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="7"><img src="img/paneles/p-biblioteca.webp" alt="Biblioteca en el panel de Prasy" width="592" height="591" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="8"><img src="img/paneles/p-recetas.webp" alt="Recetas en el panel de Prasy" width="592" height="591" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="9"><img src="img/paneles/p-calculadoras.webp" alt="Calculadoras en el panel de Prasy" width="592" height="731" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="10"><img src="img/paneles/p-vacunas.webp" alt="Paquete priorizado y vacunas en el panel de Prasy" width="592" height="591" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="11"><img src="img/paneles/p-enfermeria.webp" alt="Enfermería en el panel de Prasy" width="592" height="591" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="12"><img src="img/paneles/p-frases.webp" alt="Frases rápidas en el panel de Prasy" width="592" height="591" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="13"><img src="img/paneles/p-grabador.webp" alt="Grabador en el panel de Prasy" width="592" height="591" loading="lazy" decoding="async" draggable="false"></figure>
+  <figure data-i="14"><img src="img/paneles/p-atenciones.webp" alt="Mis atenciones en el panel de Prasy" width="544" height="680" loading="lazy" decoding="async" draggable="false"></figure>
+ </div>
+ <div class="env f-abajo">
+  <div class="f-textos">
+   <article id="fn0" role="tabpanel" aria-labelledby="ft0" class="va"><h3>Paciente <span class="nuevo">Nuevo</span></h3><div><p>Lee del PRAS la edad, el sexo, el embarazo y los signos vitales, elige el control que corresponde y arma la nota individualizada: motivo, enfermedad actual, examen general y evolución con los datos de ese paciente.</p><ul><li>Analizador según tu profesión: medicina general, familiar, odontología, enfermería, obstetricia y pediatría</li><li>Ver y editar antes de llenar, con casillas por apartado</li><li>Intramural o extramural, y tu formato permanente o temporal</li></ul></div></article>
+   <article id="fn1" role="tabpanel" aria-labelledby="ft1"><h3>Prevención <span class="nuevo">Nuevo</span></h3><div><p>En la página de Prevención agrega el grupo poblacional si falta y llena los tamizajes de violencia (niños, adolescentes y adultos), reflejo rojo pupilar, tensión arterial y FINDRISC, uno por uno o todos seguidos.</p><ul><li>Usa la presión, el peso y el perímetro que ya leyó del PRAS</li><li>Calculadora FINDRISC incluida</li><li>Filtra los tamizajes por la edad del paciente</li></ul></div></article>
+   <article id="fn2" role="tabpanel" aria-labelledby="ft2"><h3>Restaurar y editar signos <span class="nuevo">Nuevo</span></h3><div><p>Trae del Historial los signos que registró Enfermería en los últimos 3 días, o corrige y completa los signos que hay en el PRAS, y los coloca sin confirmar para que los revises.</p><ul><li>Lee la ventana de medición completa, con perímetro abdominal</li><li>Vista general de los signos con colores</li><li>No confirma por ti: tú revisas y guardas</li></ul></div></article>
+   <article id="fn3" role="tabpanel" aria-labelledby="ft3"><h3>Signos vitales y examen general</h3><div><p>Arma el examen general de la gestante (con Score MAMÁ y edad gestacional), del niño (antropometría y diagnóstico nutricional OMS) y del adulto, sin abreviaturas.</p><ul><li>Avisa qué signo falta</li><li>Alertas según protocolo</li><li>Sugiere el CIE y lo agrega</li></ul></div></article>
+   <article id="fn4" role="tabpanel" aria-labelledby="ft4"><h3>Buscador CIE-10</h3><div><p>Busca por código o por palabra y agrega el diagnóstico a la atención con un clic, en el formato del PRAS (sin punto, con X).</p><ul><li>Elige condición y cronología</li><li>Recuerda los que más usas</li><li>Toca el código para copiarlo</li></ul></div></article>
+   <article id="fn5" role="tabpanel" aria-labelledby="ft5"><h3>Dictado por voz</h3><div><p>Dicta el motivo, la enfermedad actual o la evolución y ponlo en el PRAS. Funciona en Google Chrome.</p><ul><li>Corrige el texto antes de ponerlo</li><li>No gasta llenados</li><li>No dictes nombres ni cédulas</li></ul></div></article>
+   <article id="fn6" role="tabpanel" aria-labelledby="ft6"><h3>Llenado automático</h3><div><p>Motivo, enfermedad actual, examen físico, CIE-10, indicaciones y evolución se llenan solos, con barra de progreso.</p><ul><li>Botones para pausar o saltar un paso</li><li>Te pide los datos que cambian, como la dosis</li><li>Funciona con tus propias plantillas</li></ul></div></article>
+   <article id="fn7" role="tabpanel" aria-labelledby="ft7"><h3>Biblioteca</h3><div><p>Plantillas organizadas por área y categoría según la normativa del MSP. Se agregan con un clic y se actualizan solas.</p><ul><li>Busca por nombre o por CIE</li><li>Agrega todas o solo las que necesitas</li><li>Tus grabaciones no se tocan</li></ul></div></article>
+   <article id="fn8" role="tabpanel" aria-labelledby="ft8"><h3>Recetas</h3><div><p>Antihipertensivos, metformina, suplementos y más. Antes de prescribir te pregunta si el paciente está agudo o crónico y qué CIE usar.</p><ul><li>Eliges la presentación en una lista</li><li>Días de tratamiento y cantidad</li><li>Usa el diagnóstico ya registrado</li></ul></div></article>
+   <article id="fn9" role="tabpanel" aria-labelledby="ft9"><h3>Calculadoras</h3><div><p>Riesgo cardiovascular, dosis pediátrica con las presentaciones del MSP, Score MAMÁ 2025, edad gestacional, preeclampsia, IMC, filtrado glomerular, Glasgow y más.</p><ul><li>Agrega la dosis a la receta del PRAS</li><li>Marca tus favoritas con la estrella</li><li>Escalas de enfermería y odontología</li></ul></div></article>
+   <article id="fn10" role="tabpanel" aria-labelledby="ft10"><h3>Paquete priorizado y vacunas</h3><div><p>Pon la fecha de nacimiento o las semanas de gestación y te dice qué corresponde, con el Esquema Nacional de Vacunación 2026.</p><ul><li>Controles, vitamina A y hemoglobina</li><li>Vacunas pendientes y próximas</li><li>Tdap y VSR en el embarazo</li></ul></div></article>
+   <article id="fn11" role="tabpanel" aria-labelledby="ft11"><h3>Enfermería</h3><div><p>Postconsulta de adulto, gestante, pediátrico y odontología, y entrega de anticonceptivos. En el plan gratis, 2 llenados cuentan como 1.</p><ul><li>Signos vitales y recomendaciones</li><li>Observación lista</li><li>Se guarda sola</li></ul></div></article>
+   <article id="fn12" role="tabpanel" aria-labelledby="ft12"><h3>Frases rápidas</h3><div><p>Escribe un atajo como /abdomen en cualquier casilla del PRAS y se reemplaza por el texto completo, en mayúsculas.</p><ul><li>Más de 40 frases listas</li><li>Crea las tuyas</li><li>En cualquier casilla del PRAS</li></ul></div></article>
+   <article id="fn13" role="tabpanel" aria-labelledby="ft13"><h3>Grabador</h3><div><p>Llena una atención como siempre mientras la extensión graba cada paso. Al terminar, la tienes como plantilla.</p><ul><li>Revisa y edita los pasos</li><li>Lista para aplicar</li><li>Ideal para tu forma de trabajar</li></ul></div></article>
+   <article id="fn14" role="tabpanel" aria-labelledby="ft14"><h3>Mis atenciones</h3><div><p>Cuántos llenados hiciste hoy, en la semana y en el mes, por área y plantilla, y el tiempo que te ahorraste.</p><ul><li>Resumen listo para tu informe</li><li>Los datos quedan en tu equipo</li><li>Meses anteriores</li></ul></div></article>
+  </div>
+  <div class="f-lista" role="tablist" aria-label="Funciones">
+   <button type="button" role="tab" id="ft0" aria-controls="fn0" aria-selected="true" tabindex="0">Paciente</button>
+   <button type="button" role="tab" id="ft1" aria-controls="fn1" aria-selected="false" tabindex="-1">Prevención</button>
+   <button type="button" role="tab" id="ft2" aria-controls="fn2" aria-selected="false" tabindex="-1">Restaurar y editar signos</button>
+   <button type="button" role="tab" id="ft3" aria-controls="fn3" aria-selected="false" tabindex="-1">Signos vitales y examen general</button>
+   <button type="button" role="tab" id="ft4" aria-controls="fn4" aria-selected="false" tabindex="-1">Buscador CIE-10</button>
+   <button type="button" role="tab" id="ft5" aria-controls="fn5" aria-selected="false" tabindex="-1">Dictado por voz</button>
+   <button type="button" role="tab" id="ft6" aria-controls="fn6" aria-selected="false" tabindex="-1">Llenado automático</button>
+   <button type="button" role="tab" id="ft7" aria-controls="fn7" aria-selected="false" tabindex="-1">Biblioteca</button>
+   <button type="button" role="tab" id="ft8" aria-controls="fn8" aria-selected="false" tabindex="-1">Recetas</button>
+   <button type="button" role="tab" id="ft9" aria-controls="fn9" aria-selected="false" tabindex="-1">Calculadoras</button>
+   <button type="button" role="tab" id="ft10" aria-controls="fn10" aria-selected="false" tabindex="-1">Paquete priorizado y vacunas</button>
+   <button type="button" role="tab" id="ft11" aria-controls="fn11" aria-selected="false" tabindex="-1">Enfermería</button>
+   <button type="button" role="tab" id="ft12" aria-controls="fn12" aria-selected="false" tabindex="-1">Frases rápidas</button>
+   <button type="button" role="tab" id="ft13" aria-controls="fn13" aria-selected="false" tabindex="-1">Grabador</button>
+   <button type="button" role="tab" id="ft14" aria-controls="fn14" aria-selected="false" tabindex="-1">Mis atenciones</button>
+  </div>
+ </div>
+</section>
+
+<section class="papel frases" id="frases"><div class="env">
+ <div class="fr-txt"><h2>Atajos que escriben por ti</h2><p class="lead">Escribe un atajo como <code>/abdomen</code> en cualquier casilla del PRAS y se reemplaza por el texto completo, en mayúsculas.</p></div>
+ <div class="fr-caja">
+  <label for="casilla">Pruébalo: escribe un atajo y pulsa espacio</label>
+  <div class="fr-papel"><textarea id="casilla" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
+  <p class="fr-cuenta" id="frCuenta" aria-live="polite">Más de 40 frases listas, y puedes crear las tuyas.</p>
+  <div class="fr-chips" id="frChips" role="group" aria-label="Atajos para probar"></div>
+ </div>
+</div></section>
+
+<section class="papel ia-sec" id="ia"><div class="env"><div class="ia">
+ <div class="ia-txt"><h2>Autollenado <span class="nb">con IA</span> <span class="pronto">Próximamente</span></h2>
+ <p>Estamos preparando el llenado del PRAS con inteligencia artificial. Lo anunciaremos en la extensión y en nuestro <a href="https://www.tiktok.com/@prasy.auto" target="_blank" rel="noopener">TikTok</a>. Como siempre, tú revisas y guardas.</p></div>
+ <div class="ia-nota" aria-hidden="true"><div><b>Motivo</b><i style="--w:58%"></i></div><div><b>Examen físico</b><i style="--w:96%"></i><i style="--w:72%"></i></div><div><b>Diagnóstico CIE-10</b><i style="--w:44%"></i></div><div><b>Evolución</b><i style="--w:90%"></i><i style="--w:63%"></i></div></div>
+</div></div></section>
+
+<section class="papel usar" id="usar">
+ <div class="env cab"><h2>Mira cómo se usa cada apartado</h2><p class="lead">Videos cortos con voz. Más trucos en <a href="https://www.tiktok.com/@prasy.auto" target="_blank" rel="noopener">TikTok @prasy.auto</a>, y dentro de la extensión tienes un tutorial guiado en Ajustes.</p></div>
+ <div class="env cine">
+  <div class="pantalla"><video id="uVid" controls playsinline preload="none" poster="img/videos/uso-1.webp" width="1280" height="720"></video></div>
+  <div class="tira" id="uPasos" role="tablist" aria-label="Videos">
+   <button type="button" role="tab" data-u="1" aria-selected="true" tabindex="0"><img src="img/videos/uso-1-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Aplicar una plantilla</span></button>
+   <button type="button" role="tab" data-u="2" aria-selected="false" tabindex="-1"><img src="img/videos/uso-2-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Prescripciones</span></button>
+   <button type="button" role="tab" data-u="3" aria-selected="false" tabindex="-1"><img src="img/videos/uso-3-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Enfermería</span></button>
+   <button type="button" role="tab" data-u="4" aria-selected="false" tabindex="-1"><img src="img/videos/uso-4-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Biblioteca</span></button>
+   <button type="button" role="tab" data-u="5" aria-selected="false" tabindex="-1"><img src="img/videos/uso-5-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Frases rápidas</span></button>
+   <button type="button" role="tab" data-u="6" aria-selected="false" tabindex="-1"><img src="img/videos/uso-6-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Grabar una plantilla</span></button>
+   <button type="button" role="tab" data-u="7" aria-selected="false" tabindex="-1"><img src="img/videos/uso-7-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Ajustes y tutorial</span></button>
+   <button type="button" role="tab" data-u="8" aria-selected="false" tabindex="-1"><img src="img/videos/uso-8-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Cuenta y Premium</span></button>
+   <button type="button" role="tab" data-u="9" aria-selected="false" tabindex="-1"><img src="img/videos/uso-9-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Sugerencias y errores</span></button>
+   <button type="button" role="tab" data-u="10" aria-selected="false" tabindex="-1"><img src="img/videos/uso-10-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Calculadoras</span></button>
+   <button type="button" role="tab" data-u="11" aria-selected="false" tabindex="-1"><img src="img/videos/uso-11-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Paquete priorizado y vacunas</span></button>
+   <button type="button" role="tab" data-u="12" aria-selected="false" tabindex="-1"><img src="img/videos/uso-12-m.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Mis atenciones e Invita y gana</span></button>
+  </div>
+ </div>
+</section>
+
+<section class="papel instalar" id="instalar"><div class="env">
+ <div class="in-top">
+  <div>
+   <h2>Instálala en 2 minutos</h2>
+   <p class="lead">Instálala desde la Chrome Web Store (recomendado, se actualiza sola). Si prefieres, también puedes instalar la versión 5.9.8 manualmente:</p>
+   <p class="acciones"><a class="btn" href="https://chromewebstore.google.com/detail/prasy-%E2%80%93-autollenado-para/jonjpilekgdipbpdijmojalbhbjkoahf?hl=es-419" target="_blank" rel="noopener">Instalar desde Chrome Web Store</a><a class="btn sec" href="Prasy-5.9.8.zip">Instalación manual 5.9.8</a></p>
+  </div>
+ </div>
+ <div class="ruta">
+  <div class="ruta-cab"><h3>Instalación manual, paso a paso</h3><div class="segm" id="vNav" role="group" aria-label="Navegador"><button type="button" data-n="chrome" aria-pressed="true">Google Chrome</button><button type="button" data-n="brave" aria-pressed="false">Brave</button></div></div>
+  <div class="cumbre" id="cumbre"><div class="c-in" role="tablist" aria-label="Pasos de instalación">
+   <svg viewBox="0 0 1200 330" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D8E5"/><stop offset="1" stop-color="#EFF5F9"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DAE7EF"/><stop offset=".8" stop-color="#EFF5F9"/></linearGradient></defs><path class="c-lejos"/><path class="c-lejos dos"/><path class="c-tierra"/><path class="c-senda"/><path class="c-hecho"/></svg>
+   <button type="button" role="tab" data-p="paso1" aria-selected="true" tabindex="0"><b>1</b><span>Descargar y descomprimir</span></button>
+   <button type="button" role="tab" data-p="paso2" aria-selected="false" tabindex="-1"><b>2</b><span>Abrir extensiones</span></button>
+   <button type="button" role="tab" data-p="paso3" aria-selected="false" tabindex="-1"><b>3</b><span>Modo de desarrollador</span></button>
+   <button type="button" role="tab" data-p="paso4" aria-selected="false" tabindex="-1"><b>4</b><span>Cargar la carpeta</span></button>
+   <button type="button" role="tab" data-p="paso5" aria-selected="false" tabindex="-1"><b>5</b><span>Fijar el ícono</span></button>
+   <button type="button" role="tab" data-p="paso6" aria-selected="false" tabindex="-1"><b>6</b><span>Crear tu cuenta</span></button>
+   <button type="button" role="tab" data-p="paso7" aria-selected="false" tabindex="-1"><b>7</b><span>Agregar las plantillas</span></button>
+   <button type="button" role="tab" data-p="paso8" aria-selected="false" tabindex="-1"><b>8</b><span>Aplicar una plantilla</span></button>
+   <button type="button" role="tab" data-p="actualizar" aria-selected="false" tabindex="-1"><b>↻</b><span>Cómo actualizar</span></button>
+  </div></div>
+  <div class="ruta-abajo">
+   <div class="pantalla"><video id="vid" controls playsinline preload="none" poster="img/videos/chrome-paso1.webp" width="1280" height="720"></video></div>
+   <div>
+    <ol class="pasos"><li><a href="Prasy-5.9.8.zip">Descarga la extensión</a> y descomprímela en una carpeta que no vayas a borrar, por ejemplo <code>Documentos</code>.</li><li>Abre <code>chrome://extensions</code> (en Brave, <code>brave://extensions</code>) y activa <b>Modo de desarrollador</b>.</li><li>Pulsa <b>Cargar descomprimida</b> (en Brave, <b>Cargar extensión sin empaquetar</b>) y elige la carpeta.</li><li>Fija el ícono, crea tu cuenta y agrega las plantillas desde la <b>Biblioteca</b>.</li></ol>
+    <p class="nota">Si ya la tenías instalada desde la tienda, quítala antes de cargar la manual para no tener dos copias. Revisa tu versión abajo a la derecha del panel, junto a <b>☰ Opciones</b>: debe decir <b>v5.9.8</b>.</p>
+    <p class="nota"><b>Para actualizar:</b> descarga la nueva versión y descomprímela encima de la misma carpeta; luego pulsa ↻ en la página de extensiones. No la quites, o perderás tus plantillas grabadas. <span id="verActual"></span></p>
+   </div>
+  </div>
+ </div>
+ <div class="novedades" id="novedades" hidden></div>
+</div></section>
+
+<section class="abierta planes-sec" id="planes" data-hora="3"><div class="env">
+ <div class="cab"><h2>Planes simples</h2><p>El Mapa Rural es gratuito y no requiere ningún plan. Elige Premium si usas la extensión a diario. Pagas una vez, sin renovaciones automáticas.</p></div>
+ <div class="planes" id="tabla">
+  <span class="realce" aria-hidden="true"></span>
+  <article><h3>Gratis</h3><p class="sello">Para probar</p><p class="precio">$0</p><p class="det">Sin tarjeta</p><ul><li>5 llenados cada 8 horas</li><li>Biblioteca completa</li><li>5 cálculos al día</li><li>Descarga de 5 atenciones al día</li><li>Paquete priorizado y vacunas sin límite</li></ul><a class="btn" href="cuenta.html#crear">Crear cuenta gratis</a></article>
+  <article><h3>Mensual</h3><p class="sello"></p><p class="precio">$5,99</p><p class="det">1 mes</p><ul><li>Acceso completo a todo</li><li>Llenados, frases, calculadoras y descarga de atenciones ilimitados</li><li>Cambios de equipo ilimitados</li></ul><a class="btn" href="cuenta.html?plan=mensual#pagar">Elegir plan</a></article>
+  <article class="eleg"><h3>Trimestral</h3><p class="sello">El más elegido · Ahorra 17 %</p><p class="precio">$14,99</p><p class="det">3 meses · <i class="ap">≈</i> $5,00 / mes</p><ul><li>Acceso completo a todo</li><li>Un solo pago cada 3 meses</li><li>Cambios de equipo ilimitados</li></ul><a class="btn" href="cuenta.html?plan=trimestral#pagar">Elegir plan</a></article>
+  <article><h3>Anual</h3><p class="sello">Mejor valor · Ahorra 44 %</p><p class="precio">$39,99</p><p class="det">12 meses · <i class="ap">≈</i> $3,33 / mes</p><ul><li>Acceso completo a todo</li><li>Te olvidas por un año</li><li>Cambios de equipo ilimitados</li></ul><a class="btn" href="cuenta.html?plan=anual#pagar">Elegir plan</a></article>
+ </div>
+ <p class="metodos">Paga con <b>PayPal</b>, <b>tarjeta de débito o crédito</b>, <b>transferencia</b> o <b>DeUna</b>. PayPal y tarjeta se activan al instante. Los planes son de la extensión Prasy: el <a href="mapa/" target="_blank" rel="noopener" title="Abre el Mapa Rural en otra pestaña">Mapa Rural</a> es gratis.</p>
+</div></section>
+
+<section class="papel invita-sec"><div class="env invita">
+ <div class="boleto" aria-hidden="true">
+  <p class="bo-cab"><b>Tu código</b><span>Ejemplo</span></p>
+  <div class="cod" id="cod"><b>7</b><b>K</b><b>Q</b><b>2</b><b>M</b><b>X</b></div>
+  <div class="bo-pie"><p><b>$2</b> de descuento para tu colega</p><p><b>1 semana</b> de Premium para ti</p></div>
+ </div>
+ <div><h2>Invita a un colega y gana Premium</h2><p class="lead">Comparte tu código desde <a href="cuenta.html">Mi cuenta</a> o desde la extensión. Tu colega tiene <b>$2 de descuento</b> en su primera compra y, cuando compra, tú ganas <b>1 semana de Premium</b>, hasta 4 semanas en total.</p></div>
+</div></section>
+
+<section class="papel ayuda" id="ayuda"><div class="env">
+ <div class="ay-cab"><h2>Preguntas frecuentes</h2><p class="aviso"><b>Herramienta de agilización.</b> No reemplaza el criterio médico: el profesional es responsable de revisar, corregir y validar toda la información antes de guardarla.</p></div>
+ <div class="faq">
+  <details><summary>¿Reemplaza mi criterio médico?</summary><p>No. Es una herramienta para ganar tiempo. Los textos son una base: adáptalos a lo que encontraste en cada paciente y valida todo antes de guardar.</p></details>
+  <details><summary>¿Envía datos de mis pacientes a algún servidor?</summary><p>No. La extensión llena el formulario dentro de tu navegador. Prasy no guarda ningún dato de tus pacientes. Si descargas atenciones, los PDF van directo a tu computadora: no guardamos copia ni los enviamos a ningún lado. Al servidor solo van los datos de tu cuenta (correo, nombre, equipo y número de usos). Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
+  <details><summary>¿Qué datos lee del PRAS?</summary><p>Para el control completo, las calculadoras y el examen general lee en tu pantalla la edad, el sexo, la fecha de nacimiento, la edad gestacional y los signos vitales del paciente. Esa lectura ocurre solo en tu computadora y no se envía a ningún servidor.</p></details>
+  <details><summary>¿Dónde consigo las plantillas?</summary><p>En la extensión, pestaña <b>Biblioteca</b> → <b>Agregar / actualizar todas</b>. Cuando publicamos plantillas nuevas aparecen ahí, sin reinstalar. También puedes descargar <a href="https://edu01988p-droid.github.io/autorrelleno-pras/descargas/PLANTILLAS.zip">PLANTILLAS.zip</a> y cargarlas desde archivo.</p></details>
+  <details><summary>¿Puedo usar mi cuenta en dos computadoras?</summary><p>En una a la vez. Si inicias sesión en otra, la anterior se desactiva. El plan gratis permite 3 cambios de equipo al mes; Premium, ilimitados.</p></details>
+  <details><summary>¿Cómo funciona Invita y gana?</summary><p>Cada cuenta tiene un código de 6 letras. Tu colega lo escribe al crear su cuenta, o en <b>Invita y gana</b> durante sus primeros 14 días, y obtiene $2 de descuento en su primera compra. Cuando compra, tú ganas 1 semana de Premium, hasta 4 semanas en total. No vale usar tu propio código ni el mismo equipo.</p></details>
+  <details><summary>¿Las calculadoras reemplazan la guía clínica?</summary><p>No. Son herramientas de apoyo con dosis y escalas de uso habitual. Verifica siempre con la guía de práctica clínica y tu criterio. El botón <b>Agregar al tratamiento</b> llena la receta con el CIE que ya registraste en la atención.</p></details>
+  <details><summary>Se quedó en un paso y no avanza</summary><p>Usa <b>Saltar</b> en la barra de progreso. Si se repite, abre <b>Sugerencias y errores</b> en la extensión y cuéntanos en qué paso se quedó: el mensaje nos llega directo.</p></details>
+  <details><summary>¿Está afiliada al MSP?</summary><p>No. Prasy es un proyecto independiente: no está afiliado, autorizado ni respaldado por el Ministerio de Salud Pública ni por el PRAS.</p></details>
+ </div>
+</div>
+</section>
+
+<section class="cierre" id="cierre">
+ <div class="escenario">
+  <picture class="loma l1" aria-hidden="true"><source media="(max-aspect-ratio: 999/1000)" srcset="img/andes/lm-ocaso.webp" width="1100" height="836"><img src="img/andes/l-ocaso.webp" srcset="img/andes/l-ocaso.webp 2200w, img/andes/lg-ocaso.webp 2880w" sizes="max(100vw, 1000px)" alt="" width="2200" height="825" loading="lazy"></picture>
+  <picture class="loma l2" aria-hidden="true"><source media="(max-aspect-ratio: 999/1000)" srcset="img/andes/lm-noche.webp" width="1100" height="836"><img src="img/andes/l-noche.webp" srcset="img/andes/l-noche.webp 2200w, img/andes/lg-noche.webp 2880w" sizes="max(100vw, 1000px)" alt="" width="2200" height="825" loading="lazy"></picture>
+  <picture class="loma l3" aria-hidden="true"><source media="(max-aspect-ratio: 999/1000)" srcset="img/andes/lm-nocheoff.webp" width="1100" height="836"><img src="img/andes/l-nocheoff.webp" srcset="img/andes/l-nocheoff.webp 2200w, img/andes/lg-nocheoff.webp 2880w" sizes="max(100vw, 1000px)" alt="" width="2200" height="825" loading="lazy"></picture>
+  <div class="ultimo">
+   <p class="prasy" aria-hidden="true"><svg viewBox="16 16 480 480" width="96" height="96"><defs><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0369A1"/><stop offset=".5" stop-color="#0891B2"/><stop offset="1" stop-color="#06B6D4"/></linearGradient><linearGradient id="lgD" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFD166"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lgC)"/><rect x="120" y="104" width="232" height="304" rx="40" fill="#fff"/><rect x="170" y="70" width="132" height="68" rx="30" fill="#fff"/><rect x="182" y="82" width="108" height="44" rx="20" fill="#D3F5FA"/><path d="M212 160h48v40h40v48h-40v40h-48v-40h-40v-48h40z" fill="#0891B2"/><rect x="160" y="320" width="124" height="20" rx="10" fill="#BDE8F0"/><rect x="160" y="360" width="88" height="20" rx="10" fill="#BDE8F0"/><circle cx="368" cy="360" r="96" fill="#fff"/><circle cx="368" cy="360" r="80" fill="#0C4A6E"/><path class="rayo" d="M384 296l-56 76h36l-16 56 60-80h-36z" fill="url(#lgD)"/></svg><span>Prasy</span></p>
+   <h2>Termina tus registros antes de que termine la jornada.</h2>
+   <p>Instálala gratis y prueba con tu próxima atención.</p>
+   <div class="acciones"><a class="btn" href="https://chromewebstore.google.com/detail/prasy-%E2%80%93-autollenado-para/jonjpilekgdipbpdijmojalbhbjkoahf?hl=es-419" target="_blank" rel="noopener">Instalar desde Chrome Web Store</a><a class="btn sec" href="#instalar">Instalación manual</a><a class="btn sec" href="#planes">Ver planes</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="pie"><div class="env">
+ <div class="pie-g">
+  <div><a class="marca" href="#inicio"><img src="img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Plantillas, recetas y calculadoras para llenar el PRAS en segundos.</p></div>
+  <div><h2>Extensión</h2><a href="#funciones">Funciones</a><a href="#usar">Cómo usar</a><a href="#instalar">Instalar</a><a href="#novedades">Novedades</a><a href="#planes">Planes</a></div>
+  <div><h2>Recursos</h2><a href="https://edu01988p-droid.github.io/autorrelleno-pras/descargas/PLANTILLAS.zip">Plantillas (.zip)</a><a href="cuenta.html">Mi cuenta</a><a href="#ayuda">Preguntas frecuentes</a><a href="privacidad.html">Política de privacidad</a><a href="mapa/" target="_blank" rel="noopener" title="Abre el Mapa Rural en otra pestaña">Mapa Rural</a><button type="button" data-mov>Quitar las animaciones</button></div>
+  <div><h2>Síguenos</h2><a href="https://www.tiktok.com/@prasy.auto" target="_blank" rel="noopener">TikTok @prasy.auto</a><a href="#ayuda">Sugerencias: desde la extensión</a></div>
+ </div>
+ <p class="legal">Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS. Las plantillas de la biblioteca se basan en el repositorio comunitario <a href="https://github.com/templatepublic/Plantillas-prass">templatepublic/Plantillas-prass</a> y se distribuyen gratis bajo su <a href="https://edu01988p-droid.github.io/autorrelleno-pras/biblioteca/LICENSE.txt">licencia</a>.</p>
+</div></footer>
+
+<script src="datos.js?v=20261224map5" defer></script>
+<script src="cielo.js?v=20261224map5" defer></script>
+<script src="inicio.js?v=20261224map5" defer onerror="document.documentElement.className=''"></script>
+<script>
+// Conteo anónimo de visitas (sin cookies, sin IP, sin datos personales): un código al azar por navegador, 1 visita por día.
+(() => { try {
+  if (navigator.doNotTrack === "1" || /localhost|^file:/.test(location.href)) return;
+  const U = "https://vvmyvaxudplwkcdzphll.supabase.co", K = "sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC";
+  let v = localStorage.getItem("prasyV");
+  if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem("prasyV", v); }
+  const movil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  let o = new URLSearchParams(location.search).get("utm_source") || "";
+  if (!o && document.referrer) { try { const h = new URL(document.referrer).hostname.replace(/^www\./, ""); if (h !== location.hostname) o = h; } catch (e) {} }
+  const reg = (p) => fetch(U + "/rest/v1/rpc/registrar_visita", { method: "POST", keepalive: true, headers: { apikey: K, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_pagina: p, p_visitante: v, p_movil: movil, p_origen: o || null }) }).catch(() => {});
+  reg("inicio");
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a"); if (!a) return;
+    if (/Prasy-[\d.]+\.zip/.test(a.href)) reg("descarga"); else if (/chromewebstore\.google\.com/.test(a.href)) reg("tienda"); }, true);
+} catch (e) {} })();
+</script>
+</body>
+</html>

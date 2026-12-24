@@ -24,7 +24,7 @@ const nav=$('#nav'),jor=$('.jornada'),cie=$('.cierre'),esJ=$('.escenario',jor),e
 const portada=$('.portada'),sombra=$('.sombra-izq'),tres=$('.tres'),pasos=$$('.tres li'),cajaV=$('.ven-caja'),ven=$('.ven'),panel=$('.panel'),loma=$('.loma',jor),cursor=$('.cursor'),aviso=$('.v-aviso'),fija=$('.pl-fija'),plT=$('.pl-txt'),lib=$('.lib'),campos=$$('.campo'),filas=$$('.a-lista p'),aplicar=$('.a-btn'),progT=$('.a-prog span'),progN=$('.a-prog em'),progB=$('.a-prog b');
 const prasy=$('.prasy'),logoP=$('svg',prasy),marca=$('.marca',nav),logoN=$('img',marca),mando=$('.mando'),prog=$('.a-prog');
 const textos=campos.map(c=>{const p=$('p',c);return{c,p,t:p.textContent,n:-1}});
-const L1=$('.l1'),L2=$('.l2'),L3=$('.l3'),ultimo=$('.ultimo'),prasyF=$('.prasy',ultimo),ruMapa=$('#ruMapa'),VERS=(D.currentScript&&D.currentScript.src.split('?')[1])||'';
+const L1=$('.l1'),L2=$('.l2'),L3=$('.l3'),ultimo=$('.ultimo'),prasyF=$('.prasy',ultimo),VERS=(D.currentScript&&D.currentScript.src.split('?')[1])||'';
 const datos=quieto?[]:campos.map(c=>{const d=D.createElement('span');d.className='dato';d.textContent=c.dataset.c;ven.append(d);return d});
 let VW,VH,vertical,est,flujo,J,C,F,P,M,A,Q={},L={},vivo=true;
 
@@ -60,7 +60,7 @@ function medir(){
 }
 
 /* el Mapa Rural se prepara cuando falta poco para llegar a él */
-alVer(ruMapa,v=>{if(!v||ruMapa._p)return;ruMapa._p=1;guion('rural.js?'+VERS).catch(()=>{ruMapa._p=0})},{rootMargin:'900px'});
+
 
 /* ---------- paisaje ---------- */
 let cielo=null,luz=quieto?1:0,peli=null;const f1=$('.f1'),f2=$('.f2'),NOM=['alba','manana','dia','tarde','ocaso','noche'],T0=performance.now();

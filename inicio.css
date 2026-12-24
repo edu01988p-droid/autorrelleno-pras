@@ -793,3 +793,12 @@ html:not(.js) .c-in button{position:static;transform:none}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 /* letra ampliada en pantallas angostas: las palabras largas se parten en vez de ensanchar la página */
 @media (max-width:640px){article :is(p,li,h3),.ia :is(h2,p){overflow-wrap:anywhere}}
+
+.nav .a-mapa{position:relative;z-index:2}
+@media(max-width:1080px){
+ .nav>.marca{opacity:1!important;transform:none!important}
+ .jornada .prasy{visibility:hidden!important}
+ .nav.clara{background:#fffffffa;color:#0c2633}
+ .nav.clara .menu-b{color:#0c2633}
+}
+@media(max-width:380px){.nav .a-mapa{font-size:14px;padding:8px}.nav>.marca{font-size:20px}}
