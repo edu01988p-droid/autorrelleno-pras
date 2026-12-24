@@ -32,7 +32,7 @@ a{color:var(--azul);text-underline-offset:.18em;text-decoration-thickness:1px}
 
 /* ---------- panel y mapa ---------- */
 main{flex:1;display:grid;grid-template-columns:minmax(370px,440px) 1fr;min-height:0}
-#lado{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:22px 24px 30px;background:#fff}#mapa{min-height:0;background:#aad3df;z-index:0;font-family:var(--letra)}
+#lado{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:22px 24px 30px;background:#fff}#mapa{min-height:0;background:#d5eaf0;z-index:0;font-family:var(--letra)}
 /* llega de la noche de la portada: el mapa amanece una sola vez */
 html:not(.quieto) #mapa::before,html:not(.quieto) #mapa::after{content:"";position:absolute;inset:0;z-index:750;pointer-events:none;opacity:0}
 html:not(.quieto) #mapa::before{background:linear-gradient(#1F2559,#74467F 46%,#FF9450);animation:tibio 1.7s ease-out both}
@@ -76,7 +76,6 @@ form,.caja{padding:28px}form h2,.caja h2{font-size:26px}dialog h2:focus{outline:
 
 /* ---------- sobre el mapa ---------- */
 .gr{display:grid;place-items:center;border-radius:50%;background:var(--tinta);color:#fff;font:640 13.5px var(--letra);border:3px solid rgba(255,255,255,.92);width:100%;height:100%}
-.casa{background:var(--sol);color:var(--tinta);font:680 14px var(--letra);padding:5px 10px;border-radius:10px;border:2px solid #fff;white-space:nowrap;box-shadow:0 4px 12px -3px rgba(3,8,23,.5);width:max-content;transform:translate(-50%,-130%)}
 .ser{background:#fff;border:2px solid var(--tinta);color:var(--tinta);font:640 12.5px var(--letra);padding:2px 8px;border-radius:8px;width:max-content;transform:translate(-50%,-50%);white-space:nowrap}
 .leyenda{background:#fff;padding:12px 16px;border-radius:14px;font:500 14px/1.75 var(--letra);box-shadow:0 8px 24px -10px rgba(3,8,23,.45)}.leyenda i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 .saltos{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:4px;box-shadow:0 8px 24px -10px rgba(3,8,23,.45)}.saltos button{border:0;background:none;color:var(--tinta);font:600 14.5px var(--letra);border-radius:10px;padding:9px 12px;text-align:left}
@@ -128,3 +127,41 @@ details{border-top:1px solid var(--linea);margin-top:20px}details:last-of-type{b
 #dlg .votos input:focus-visible+span{outline:3px solid #1765a5}
 #dlg details{margin:14px 0}
 #dlg details summary{color:#185b90;cursor:pointer}
+
+/* ---------- mapa pastel: los colores se suavizan y los caminos quedan a la vista ---------- */
+.leaflet-tile-pane{filter:var(--pastel)}:root{--pastel:saturate(.9) brightness(1.045) contrast(1.06)}
+body{touch-action:pan-x pan-y}
+.gr{background:#1f5c63;border:3px solid rgba(255,255,255,.95);box-shadow:0 3px 10px -4px rgba(6,40,48,.5)}
+.leyenda{display:grid;gap:1px}.leyenda b{font-size:13.5px}.leyenda i.con{background:#fff;box-shadow:inset 0 0 0 3px var(--tinta)}
+.saltos{background:none;box-shadow:none;padding:0;gap:8px;align-items:flex-start}.saltos button{background:#fff;border-radius:14px;box-shadow:0 8px 24px -10px rgba(3,8,23,.45)}.saltos [hidden]{display:none}
+.gala{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 10px!important}.gala svg{width:64px;height:55px;border-radius:9px;background:#d5eaf0;fill:#7fb894;stroke:#5b9674;stroke-width:.02}.gala b{display:block;font-size:14.5px;line-height:1.25}.gala small{font-size:13px;font-weight:500;color:var(--suave)}
+/* ---------- lista y ficha ---------- */
+.rot{font-size:15px;font-weight:620;font-stretch:100%;letter-spacing:0;margin:18px 0 8px}.rot+.chips,.desliza .chips{margin:0}.desliza{display:flex;flex-wrap:wrap;gap:8px}
+.provs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.provs button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;border:0;border-radius:12px;background:var(--fondo);padding:8px 12px;font-weight:600;font-size:15px;line-height:1.2;text-align:left;transition:background-color .2s,transform .16s var(--sale)}.provs button:active{transform:scale(.97)}.provs span{font-weight:500;color:var(--suave)}
+.facil{background:#d9f4e6;color:#07583b}.media{background:#ffefc4;color:#6b4100}.dura{background:#fde0dc;color:#9c2116}
+.votada{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:2px 0 14px}.votada b{font-size:21px;font-weight:680;letter-spacing:-.01em}.votada i{font-style:normal;color:#b06a00}.votada small{font-size:15px;font-weight:560;letter-spacing:0}.votada span{font-size:14.5px;color:var(--suave)}
+.punt{margin:4px 0 16px;padding:16px 18px;border-radius:18px;background:var(--fondo)}.punt h2{margin:0;font-size:18px;line-height:1.25}.punt ul{list-style:none;margin:8px 0 10px;padding:0}.punt li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;font-size:15px}.punt li b{font-size:14px;font-weight:640;padding:3px 10px;border-radius:9px;text-align:right}.punt small{display:block;font-size:13.5px;line-height:1.4;color:var(--suave)}
+.cupos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px}.cupos div{display:grid;justify-items:center;padding:11px 2px 9px;border-radius:14px;background:#d9f4e6;color:#07583b}.cupos .no{background:var(--fondo);color:var(--suave)}.cupos b{font-size:24px;line-height:1.1}.cupos span{font-size:13px;font-weight:560}
+.codigo{font-weight:680;font-size:28px;letter-spacing:.02em;color:var(--tinta);user-select:all}
+#panel .fuente{margin:22px 0 0}
+@media(hover:hover) and (pointer:fine){.provs button:hover{background:var(--azul2)}}
+@media(max-width:760px){.saltos{flex-direction:row;align-items:flex-end}.gala{padding:5px 11px 5px 6px!important;gap:8px}.gala svg{width:40px;height:34px}.gala b{font-size:13px}.gala small{font-size:12px}.saltos .todo{padding:9px 12px}
+ .desliza{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px;scrollbar-width:none}.desliza .chips{flex-wrap:nowrap;flex:none}.desliza .chip{white-space:nowrap}.chip{padding:8px 14px}}
+@container(max-width:330px){.provs{grid-template-columns:1fr}.cupos{grid-template-columns:1fr 1fr}}
+.carrera{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.carrera .chip{justify-content:center;padding:8px 4px;font-size:14.5px}
+@container(max-width:374px){.carrera{grid-template-columns:1fr 1fr}}
+@media(max-width:760px),(max-height:500px){.leyenda{display:none}}
+.desliza+details{margin-top:14px}
+@media(max-width:760px){.gala{flex-direction:column;gap:3px!important;padding:6px 8px!important;align-items:center}.gala span{text-align:center}.gala b{font-size:12.5px}.gala small{display:none}.gala svg{width:62px;height:46px}}
+@media(max-width:760px){.saltos .todo:not([hidden])+.gala{display:none}}
+/* plazas libres */
+.cupos em{font-style:normal;font-size:12.5px;font-weight:650;margin-top:5px;padding:2px 9px;border-radius:99px;background:#fff;color:#3f5b52}.cupos em.si{background:#07583b;color:#fff}.fila .oferta.lib{color:#0a6b47;margin-top:0}
+/* seguridad */
+.aviso-seg{margin:14px 0;padding:13px 16px;border-radius:16px;background:#fde9e4;color:#6d1f12;font-size:14.5px;line-height:1.45}.aviso-seg b{display:block;font-size:15.5px;font-weight:680}.aviso-seg p{margin:4px 0 0}.aviso-seg a{color:inherit}.aviso-seg.leve{background:#fff3d6;color:#5a3c00}.fila .tag.exc{background:#fde0d9;color:#8a2413}.leyenda small{display:block;margin-top:6px;font-size:12.5px;color:#4a5f6b}.punt small b{color:#6d1f12}
+/* solicito contacto */
+.busco{margin:16px 0;padding:16px 18px;border-radius:18px;background:#e6f1f8}.busco h2{margin:0;font-size:18px;line-height:1.25}.busco>p{margin:5px 0 12px;font-size:15px;line-height:1.45;color:#33505f}.busco .carta{background:#fff;margin:12px 0 0}
+.fila .tag.facil{background:#d9f4e6;color:#07583b}.fila .tag.media{background:#ffefc4;color:#6b4100}.fila .tag.dura{background:#fde0dc;color:#9c2116}
+/* en pantallas grandes Galápagos se ve en grande y junto a la costa, sin un mar vacío en medio */
+@media(min-width:1500px){.gala{flex-direction:column;gap:8px;padding:12px 14px 12px!important}.gala svg{width:clamp(130px,calc((100vw - 900px)*.21),240px);height:auto;aspect-ratio:2.75/2.35;border-radius:12px}.gala span{text-align:center}.gala b{font-size:16px}}
+/* grupo de WhatsApp del centro */
+.grupo{background:#e3f4ea}.grupo .acc{margin:0}.grupo .pie{margin-top:10px}.pasos{margin:0 0 16px;padding-left:22px;line-height:1.5}.pasos li{margin:5px 0}
