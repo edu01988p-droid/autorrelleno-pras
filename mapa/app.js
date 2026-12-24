@@ -115,10 +115,10 @@ L.polygon(ECUADOR.map(p=>[p]),{pane:'baseLocal',renderer:L.svg({pane:'baseLocal'
 const calles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Centros: Ministerio de Salud Pública'}).addTo(mapa);
 const avisoCalles=L.control({position:'bottomright'});
 avisoCalles.onAdd=()=>{
- const box=L.DomUtil.create('div');
+ const box=L.DomUtil.create('div','sincalles');
  box.style.cssText='background:white;color:#153e36;padding:10px;border-radius:12px;font-size:14px;max-width:235px';
  L.DomEvent.disableClickPropagation(box);
- box.innerHTML='No se cargaron las calles. <button type="button" style="color:#165342;text-decoration:underline">Reintentar</button>';
+ box.innerHTML='No se cargaron las calles. <button type="button" class="b ch">Reintentar</button>';
  box.querySelector('button').onclick=()=>{avisoCalles.remove();calles.redraw()};
  return box;
 };
@@ -261,7 +261,7 @@ function abrir(cod,volar=true,paso=true){clearTimeout(vPlazas.t);clearTimeout(vP
   <button class="volver" data-form="dato:">Agregar referencia para llegar</button>${suyo.length?`<div class="bloque"><h3>Lo que enviaste</h3><p class="cuenta">Solo tú lo ves hasta que lo aprobemos.</p>${suyo.map(cMio).join('')}</div>`:''}`;
   if(otra){lado.scrollTop=0;if(listo)entra(10)}
   $('#atras').onclick=()=>history.state?.ficha?history.back():cerrarFicha();
-  $('#fav').onclick=ev=>{const b=ev.currentTarget,si=!P.fav.includes(cod),t=si?'Guardada':'Guardar';P.fav=si?[...P.fav,cod]:P.fav.filter(k=>k!==cod);guardar();b.setAttribute('aria-pressed',si);b.setAttribute('aria-label',t);b.lastChild.textContent=t};
+  $('#fav').onclick=ev=>{const b=ev.currentTarget,si=!P.fav.includes(cod),t=si?'Guardada':'Guardar';P.fav=si?[...P.fav,cod]:P.fav.filter(k=>k!==cod);guardar();b.setAttribute('aria-pressed',si);b.setAttribute('aria-label',t);b.lastChild.textContent=t;if(si){pronostico(c);if(puedeSin)guardarSin().then(o=>aviso(o?'Guardada. La abres sin internet en «Mi rural»':'Guardada en «Mi rural»'));else aviso('Guardada en «Mi rural»')}};
   $('#comp').onclick=()=>copiar(`${c.nom} (${lugar(c)})\n${location.href}`,'Enlace copiado');
   $('#tarj').onclick=()=>tarjeta(c);
   const pe=$('#pedir');if(pe)pe.onclick=()=>copiar(`¿Alguien que haya hecho la rural en ${c.nom} (${lugar(c)})? 🙋 Me toca ir y quiero hacerle unas preguntas.`,'Mensaje copiado para compartir');
@@ -286,12 +286,16 @@ async function alrededor(c){const d=$('#alr');d.textContent='Buscando…';
     if(l.length)mapa.fitBounds(L.latLngBounds([[c.y,c.x],...l.map(v=>[v.y,v.x])]).pad(.2),vuelo({maxZoom:16}))
   }catch{if(sel===c.cod)d.textContent='No se pudo cargar. Intenta de nuevo.'}}
 const met=(y,x)=>pedir(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${(+y).toFixed(4)}&lon=${(+x).toFixed(4)}`);
-async function semana(c){const d=$('#cli');d.textContent='Consultando…';
-  try{const t=(await met(c.y,c.x)).properties.timeseries;if(sel!==c.cod)return;const D7=t.filter(h=>new Date(h.time)-Date.now()<6048e5),g=D7.flatMap(h=>{const s=h.data.next_6_hours?.details;return[h.data.instant.details.air_temperature,s?.air_temperature_max,s?.air_temperature_min]}).filter(v=>v!=null),dia={};
-    D7.forEach(h=>{const u=new Date(new Date(h.time)-18e6).toISOString(),s=h.data.next_6_hours?.details;if(s&&+u.slice(11,13)%6===1)dia[u.slice(0,10)]=(dia[u.slice(0,10)]||0)+s.precipitation_amount});
-    const v=Object.values(dia),ll=v.filter(q=>q>=1).length;
-    d.innerHTML=`<p style="margin:0">Entre <b>${Math.round(Math.min(...g))} °C</b> y <b>${Math.round(Math.max(...g))} °C</b>. ${ll?`Lluvia en ${ll} de ${v.length} días.`:'Casi sin lluvia.'}</p>${c.alt>=1000?'<p class="cuenta">Por la altura, recuerda ajustar la hemoglobina.</p>':''}<p class="cuenta">Pronóstico de MET Norway (yr.no).</p>`
-  }catch{if(sel===c.cod)d.textContent='No se pudo consultar ahora.'}}
+/* el último pronóstico de cada plaza guardada se conserva 3 días, para leerlo sin internet */
+async function pronostico(c){const t=(await met(c.y,c.x).catch(()=>null))?.properties?.timeseries;if(!t)return null;
+  const D7=t.filter(h=>new Date(h.time)-Date.now()<6048e5),g=D7.flatMap(h=>{const s=h.data.next_6_hours?.details;return[h.data.instant.details.air_temperature,s?.air_temperature_max,s?.air_temperature_min]}).filter(v=>v!=null),dia={};
+  D7.forEach(h=>{const u=new Date(new Date(h.time)-18e6).toISOString(),s=h.data.next_6_hours?.details;if(s&&+u.slice(11,13)%6===1)dia[u.slice(0,10)]=(dia[u.slice(0,10)]||0)+s.precipitation_amount});
+  const v=Object.values(dia),o={min:Math.round(Math.min(...g)),max:Math.round(Math.max(...g)),ll:v.filter(q=>q>=1).length,de:v.length,t:Date.now()};
+  if(P.fav.includes(c.cod)){const m=mem.leer('mapaClima',{});m[c.cod]=o;for(const k in m)if(!P.fav.includes(k))delete m[k];mem.poner('mapaClima',m)}
+  return o}
+async function semana(c){const d=$('#cli');d.textContent='Consultando…';let o=await pronostico(c),viejo=false;if(sel!==c.cod)return;
+  if(!o){o=mem.leer('mapaClima',{})[c.cod];viejo=true;if(!o||Date.now()-o.t>2592e5){d.textContent='No se pudo consultar ahora.';return}}
+  d.innerHTML=`<p style="margin:0">Entre <b>${+o.min} °C</b> y <b>${+o.max} °C</b>. ${o.ll?`Lluvia en ${+o.ll} de ${+o.de} días.`:'Casi sin lluvia.'}</p>${c.alt>=1000?'<p class="cuenta">Por la altura, recuerda ajustar la hemoglobina.</p>':''}<p class="cuenta">Pronóstico de MET Norway (yr.no)${viejo?', guardado el '+new Date(o.t).toLocaleDateString('es-EC',{day:'numeric',month:'long'}):''}.</p>`}
 async function copiar(t,m){try{await navigator.clipboard.writeText(t);aviso(m)}catch{dlg.innerHTML=`<div class="caja"><h2>Copia este texto</h2><p>${e(t)}</p><button class="b" data-cerrar>Cerrar</button></div>`;mostrar()}}
 
 /* ---------- tarjeta para historias: Ecuador dibujado con sus propios centros ---------- */
@@ -410,10 +414,10 @@ const gRep=()=>admin?[...G.values()].filter(g=>g.rep):[];
 function contar(){const b=$('#rev');b.hidden=!admin;b.textContent='Revisión ('+(pend().length+YO.rev.length+gRep().length)+')';const w=YO.sol.filter(x=>x.estado==='pendiente').length;document.querySelector('[data-v=contactos]').textContent='Contactos'+(w?' ('+w+')':'');cuenta()}
 function repintar(){if(sel&&POR.has(sel))return abrir(sel,false);const f=document.activeElement?.id,y=lado.scrollTop;sel=null;ver(vista);lado.scrollTop=y;if(f==='q'||f==='qa'){const i=$('#'+f);i?.focus();i?.setSelectionRange(i.value.length,i.value.length)}}
 const marcar=()=>PEST.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
-function ver(v){vista=v;marcar();({plazas:vPlazas,contactos:vContactos,revision:vRevision})[v]();lado.scrollTop=0}
+function ver(v){vista=v;marcar();({plazas:vPlazas,contactos:vContactos,mirural:vMiRural,revision:vRevision})[v]();lado.scrollTop=0}
 PEST.forEach(b=>b.onclick=()=>{sel=null;capaS.clearLayers();if(anillo){anillo.remove();anillo=null}history.replaceState(null,'',location.pathname);ver(b.dataset.v);mover(()=>enmarcar(CONT))});
 const ini=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
-let listo=false;contar();ver('plazas');if(POR.has(ini.p))abrir(ini.p);listo=true;
+let listo=false;contar();red();ver('mirural'in ini?'mirural':'plazas');if(POR.has(ini.p))abrir(ini.p);listo=true;
 /* al volver de iniciar sesión se abre lo que se estaba escribiendo */
 if(/^(contacto|resena|dato|nuevo|verificar):\w*$/.test(ini.f||'')&&sesion()){const[k,v]=ini.f.split(':');k==='nuevo'?ponerCentro():formulario(k,v)}
 cargar().then(()=>{if(!sel&&POR.has(ini.p))abrir(ini.p,true,false);if('revision'in ini&&admin)ver('revision');if(/^solicitar:[\w-]+$/.test(ini.f||'')&&sesion())formulario(...ini.f.split(':'));if(/^grupo:/.test(ini.f||'')&&sesion())sel&&G.has(sel)&&!G.get(sel).oculto?$('.grupo')?.scrollIntoView({block:'center'}):formulario('grupo','')});

@@ -161,3 +161,14 @@ body{touch-action:pan-x pan-y}
 .fila .tag.facil{background:#d9f4e6;color:#07583b}.fila .tag.media{background:#ffefc4;color:#6b4100}.fila .tag.dura{background:#fde0dc;color:#9c2116}
 /* grupo de WhatsApp del centro */
 .grupo{background:#e3f4ea}.grupo .acc{margin:0}.grupo .pie{margin-top:10px}.pasos{margin:0 0 16px;padding-left:22px;line-height:1.5}.pasos li{margin:5px 0}
+
+/* ---------- mi rural ---------- */
+.red{margin:-22px -24px 18px;padding:10px 24px;background:var(--noche);color:#fff;font-size:14.5px;font-weight:560}
+.sin{margin:10px 0 4px;padding:14px 16px;border-radius:16px;background:var(--fondo)}.sin.si{background:#e3f4ea}.sin.mal{background:var(--sol2)}.sin b{font-size:16px}.sin p{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:#33505f}.sin .b{margin-top:10px}
+#panel .mr-t{margin-top:30px}h2.mr-t{font-size:21px;font-weight:640;font-stretch:108%;letter-spacing:-.02em}
+.avance{height:8px;border-radius:9px;background:var(--linea);overflow:hidden;margin-top:14px}.avance i{display:block;height:100%;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--sale)}
+summary small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--suave)}
+.paso{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;line-height:1.4;cursor:pointer}.paso+.paso{border-top:1px solid var(--linea)}.paso input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--verde)}.paso:has(:checked) span{color:var(--suave)}
+.siglas{margin:0}.siglas div{padding:9px 0;border-top:1px solid var(--linea)}.siglas div:first-child{border-top:0}.siglas dt{font-weight:660}.siglas dd{margin:1px 0 0;font-size:15px;line-height:1.4;color:#33505f}
+@media(max-width:760px){.red{margin:-16px -18px 14px;padding:10px 18px}}
+.sinred .sincalles{display:none}
