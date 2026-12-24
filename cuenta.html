@@ -8,7 +8,7 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=20261210g">
+<link rel="stylesheet" href="estilo.css?v=20261224a">
 <style>
 body{background:var(--papel)}
 .marco{max-width:1080px;margin:0 auto;padding:56px 24px 80px}
@@ -82,7 +82,7 @@ body{background:var(--papel)}
 <body>
 <header class="top"><div class="env">
  <a class="marca" href="index.html"><img src="img/logo.png" alt="">Prasy</a>
- <nav aria-label="Secciones"><a href="index.html#funciones">Funciones</a><a href="index.html#usar">Cómo usar</a><a href="index.html#instalar">Instalar</a><a href="index.html#planes">Planes</a></nav>
+ <nav aria-label="Secciones"><a href="index.html#funciones">Funciones</a><a href="index.html#usar">Cómo usar</a><a href="index.html#instalar">Instalar</a><a href="index.html#planes">Planes</a><a href="mapa/">Mapa Rural</a></nav>
  <button class="btn sec chico oculto" id="salir" type="button">Cerrar sesión</button>
 </div></header>
 
@@ -374,13 +374,20 @@ body{background:var(--papel)}
   history.replaceState(null, "", AQUI);
  }
 
+ // Quien viene del Mapa Rural a iniciar sesión vuelve al mapa (el dato dura 1 hora y solo puede apuntar a mapa/)
+ function volverAlMapa() {
+  try {
+   const v = JSON.parse(localStorage.getItem("arVolver") || "null"); localStorage.removeItem("arVolver");
+   return v && Date.now() - v.t < 36e5 && /^mapa\/(#[\w=&:]*)?$/.test(v.u) ? v.u : "";
+  } catch (e) { return ""; }
+ }
  function mostrar() {
   const s = leer();
   ver($("vNueva"), !!s && recuperando);
   ver($("vAcceso"), !s);
   ver($("vPanel"), !!s && !recuperando);
   ver($("salir"), !!s);
-  if (s && !recuperando) { cargarPanel(); if (location.hash === "#pagar") setTimeout(() => $("pagar").scrollIntoView(), 300); }
+  if (s && !recuperando) { const m = volverAlMapa(); cargarPanel().then(() => { if (m && leer()) location.replace(m); }); if (location.hash === "#pagar") setTimeout(() => $("pagar").scrollIntoView(), 300); }
  }
  if (q.get("plan") && !leer()) { const p = PLANES.find(x => x.id === planElegido); $("compraPend").innerHTML = `Elegiste <b>Premium ${p.nombre.toLowerCase()} · ${dinero(p.precio)}</b>. Inicia sesión o crea tu cuenta para pagarlo; es la misma cuenta de la extensión.`; ver($("compraPend"), true); }
  ponerModo(quiereCrear ? "crear" : "entrar");
