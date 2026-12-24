@@ -802,3 +802,21 @@ html:not(.js) .c-in button{position:static;transform:none}
  .nav.clara .menu-b{color:#0c2633}
 }
 @media(max-width:380px){.nav .a-mapa{font-size:14px;padding:8px}.nav>.marca{font-size:20px}}
+
+/* ---------- TikTok e Instagram de Prasy ---------- */
+.redes a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.redes svg{width:18px;height:18px;flex:none;fill:currentColor}
+.portada .redes{display:flex;gap:10px;margin-top:14px}
+/* con animaciones, las redes van a la derecha del nombre, a su misma altura */
+@media (min-width:641px){.js:not(.quieto) .portada .redes{position:absolute;right:0;top:calc(var(--nav) + 3.4*var(--vh));height:calc(1.36*min(calc(var(--col)/6),calc(11.6*var(--vh))));margin:0;flex-direction:column;justify-content:center;gap:8px;animation:llega .9s .46s var(--sal) both}
+.js:not(.quieto) .portada .redes a{width:46px;min-height:46px}}
+@media (max-aspect-ratio:999/1000){.portada .redes{display:none!important}}
+.portada .redes a{justify-content:center;width:50px;min-height:50px;border-radius:14px;background:rgba(8,14,46,.62);border:1.5px solid rgba(255,255,255,.5);color:#fff;transition:background-color .2s,transform .16s var(--sal)}
+.portada .redes svg{width:21px;height:21px}
+.portada .redes span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.portada .redes a:active{transform:scale(.97)}
+@media (hover:hover){.portada .redes a:hover{background:rgba(8,14,46,.86)}}
+.pie-g .redes a{display:flex}
+@media (max-width:640px),(max-height:560px){.portada .redes{display:none}}
+.nav nav .redes a{display:inline-flex;padding:13px 22px 13px 0;border:0}
+@media (max-width:1080px){.nav nav .redes{display:block}}
