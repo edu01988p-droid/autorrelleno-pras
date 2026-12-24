@@ -16,6 +16,19 @@ const ACC={normal:['Acceso normal','#3f8f8a'],dificil:['Difícil acceso','#7b4bb
 const acceso=c=>{const v=de('resenas',c.cod).map(x=>x.acc).filter(Boolean),d=v.filter(x=>x==='dificil').length;if(v.length>1&&d*2!==v.length)return d*2>v.length?'dificil':'normal';return c.min==null?null:c.min<0||c.lej>2000||c.min>90?'dificil':'normal'};
 const hm=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const porque=c=>c.min==null?'Sin dato':c.prov==='Galápagos'&&(c.min<0||c.lej>2000)?'En otra isla: se llega por mar o aire':c.min<0?'Sin ruta por carretera':c.lej>2000?`La carretera más cercana está a ${kmt(c.lej/1000)}`:`${hm(c.min)} en carro a ${CIUDADES[c.ci]}`;
+const corte=window.ASIGNACION_2027||{};
+function libres(c){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(corte.fecha)||!corte.asignadas?.[c.cod])return [];
+  return (c.pl||[]).map((total,i)=>{
+    const usados=corte.asignadas[c.cod][i];
+    return Number.isInteger(usados)&&usados>=0&&usados<=total?total-usados:null;
+  });
+}
+const hayCorte=C.some(c=>libres(c).some(x=>x!==null));
+function disponibilidad(c){
+  const cupos=libres(c);
+  return CAR.map((nombre,i)=>c.pl?.[i]>0?cupos[i]==null?nombre+' · sin confirmar':nombre+' · '+cupos[i]+' de '+c.pl[i]:'').filter(Boolean).join('<br>');
+}
 const plz=c=>(c.pl||[]).map((v,i)=>v?`${CAR[i]} ${v}`:'').filter(Boolean).join(' · ');
 /* ---------- cuenta de Prasy (la misma sesión de cuenta.html) y base de datos ---------- */
 const URL0='https://vvmyvaxudplwkcdzphll.supabase.co',KEY='sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC'; // clave pública, igual que en cuenta.html
@@ -51,28 +64,37 @@ const dis=(a,b)=>km(a.y,a.x,b.y,b.x),kmt=v=>v<1?Math.max(50,Math.round(v*20)*50)
 const ok=x=>x.estado==='aprobado';
 const de=(k,cod)=>D[k].filter(x=>x.cod===cod&&ok(x));
 const nota=c=>{const r=de('resenas',c.cod);return r.length?{v:r.reduce((s,x)=>s+ +x.nota,0)/r.length,k:r.length}:null};
+function valoracion(c){
+  const o=nota(c);
+  return o?'★ '+o.v.toFixed(1).replace('.',',')+' / 5 · '+o.k+(o.k===1?' reseña':' reseñas'):'Sin reseñas';
+}
 const opinion=c=>{const o=nota(c);return !o?'sin':o.v>=4?'buena':o.v>=2.5?'regular':'mala'};
 const pend=()=>Object.keys(D).flatMap(k=>D[k].filter(x=>!ok(x)||x.rep).map(x=>({k,x}))),mios=()=>Object.keys(D).flatMap(k=>D[k].filter(x=>x.mio).map(x=>({k,x})));
 const opt=(v,t,s)=>`<option value="${e(v)}"${String(s)===String(v)?' selected':''}>${e(t)}</option>`;
 const lugar=c=>[c.can,c.prov].filter(Boolean).join(', ');
 /* quien pidió menos movimiento en su equipo no ve vuelos del mapa ni deslizamientos */
-const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,vuelo=o=>quieto?{animate:false,...o}:o;
+const quieto=document.documentElement.classList.contains('quieto'),vuelo=o=>quieto?{animate:false,...o}:o;
 let tm;function aviso(t){const o=$('#toast');o.textContent=t;o.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>o.classList.remove('on'),3200)}
 /* el foco entra en el título: se lee de qué trata y en el celular no salta el teclado */
 function mostrar(){const h=dlg.querySelector('h2');h.tabIndex=-1;h.autofocus=true;dlg.showModal()}
 /* centros agregados por la gente y ya aprobados */
 function sumarNuevos(){for(let i=C.length-1;i>=0;i--)if(C[i].nuevo){POR.delete(C[i].cod);C.splice(i,1)}
   D.aportes.filter(a=>a.clase==='nuevo'&&ok(a)).forEach(a=>{const c=indexar({cod:a.cod,nom:a.nombre,prov:a.prov,can:a.canton,par:'',t:+a.tipo,h:'',dir:'',dis:'',y:a.y,x:a.x,alt:a.alt??null,tel:'',nuevo:1});C.push(c);POR.set(c.cod,c)})}
-let vista='plazas',sel=null,F={q:'',cli:'',acc:'',bon:'',pl:'',opi:'',prov:'',tipo:'',ciu:'',rad:''},FA={q:'',tipo:''};
+let vista='plazas',sel=null,F={q:'',cli:'',acc:'',bon:'',pl:'',libre:'',opi:'',prov:'',tipo:'',ciu:'',rad:''},FA={q:'',tipo:''};
 
 /* ---------- mapa ---------- */
 const PAIS=[[1.7,-92.05],[-5.05,-75.15]],CONT=[[1.5,-81.15],[-5.05,-75.15]],GAL=[[.75,-91.75],[-1.5,-89.2]];
+Object.assign(L.Control.Zoom.prototype.options,{zoomInTitle:'Acercar',zoomOutTitle:'Alejar'});
 const mapa=L.map('mapa',{preferCanvas:true,zoomSnap:.25,maxBounds:[[4.5,-95],[-8,-72.5]],maxBoundsViscosity:1,minZoom:4.5,zoomAnimation:!quieto,markerZoomAnimation:!quieto,inertia:!quieto}).fitBounds(PAIS);
 /* solo Ecuador: se tapa el resto del mundo y se dibuja su borde */
 mapa.createPane('tapa').style.zIndex=350;mapa.getPane('tapa').style.pointerEvents='none';
 {const rend=L.svg({pane:'tapa',padding:1});L.polygon([[[60,-150],[60,-20],[-60,-20],[-60,-150]],...ECUADOR],{pane:'tapa',renderer:rend,stroke:false,fillColor:'#aad3df',fillOpacity:1,interactive:false}).addTo(mapa);
 const bo=L.polygon(ECUADOR.map(p=>[p]),{pane:'tapa',renderer:rend,fill:false,color:'#4d7f95',weight:1.6,interactive:false}).addTo(mapa);
 /* de cerca, el borde simplificado cortaría el mar: se apaga */mapa.on('zoomend',()=>bo.setStyle({opacity:mapa.getZoom()<8.5?1:0}))}
+// El contorno sigue visible si las imágenes de las calles tardan o fallan.
+mapa.createPane('baseLocal').style.zIndex=150;
+mapa.getPane('baseLocal').style.pointerEvents='none';
+L.polygon(ECUADOR.map(p=>[p]),{pane:'baseLocal',renderer:L.svg({pane:'baseLocal'}),interactive:false,stroke:false,fillOpacity:1,fillColor:'#ecf8ea'}).addTo(mapa);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Centros: Ministerio de Salud Pública'}).addTo(mapa);
 /* si el mapa ya se está moviendo, espera a que termine */
 let tMover;const mover=f=>{clearTimeout(tMover);tMover=setTimeout(function va(){mapa._animatingZoom?tMover=setTimeout(va,60):f()},50)};mapa.attributionControl.setPrefix(innerWidth<760?false:'<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
@@ -80,30 +102,30 @@ const ir=L.control({position:innerWidth<760?'bottomleft':'topleft'});ir.onAdd=()
 const grupo=L.markerClusterGroup({animate:!quieto,maxClusterRadius:z=>z<6.5?64:46,disableClusteringAtZoom:11,showCoverageOnHover:false,iconCreateFunction:g=>{const k=g.getChildCount(),s=k<20?34:k<100?42:50;return L.divIcon({html:'<div class="gr">'+k+'</div>',className:'',iconSize:[s,s]})}}).addTo(mapa);
 const capaR=L.layerGroup().addTo(mapa),capaA=L.layerGroup().addTo(mapa),capaS=L.layerGroup().addTo(mapa);let anillo=null;
 const ley=L.control({position:'bottomright'});ley.onAdd=()=>{const d=L.DomUtil.create('div','leyenda');d.innerHTML=Object.values(OPI).map(([t,c])=>`<i style="background:${c}"></i>${t}`).join('<br>');return d};ley.addTo(mapa);
-function pintar(l){grupo.clearLayers();capaR.clearLayers();const p=c=>L.circleMarker([c.y,c.x],{radius:9,weight:2.5,color:'#fff',fillOpacity:1,fillColor:OPI[opinion(c)][1]}).bindTooltip(e(c.nom)+' · '+OPI[opinion(c)][0]).on('click',()=>poniendo||abrir(c.cod));
+function pintar(l){grupo.clearLayers();capaR.clearLayers();const p=c=>L.circleMarker([c.y,c.x],{radius:9,weight:2.5,color:'#fff',fillOpacity:1,fillColor:OPI[opinion(c)][1]}).bindTooltip(e(c.nom)+' · '+valoracion(c)).on('click',()=>poniendo||abrir(c.cod));
   grupo.addLayers(l.filter(c=>!nota(c)).map(p));l.filter(nota).forEach(c=>p(c).addTo(capaR))}
 function casas(){capaA.clearLayers();if(vista!=='arriendos')return;arrLista().forEach(a=>{const c=POR.get(a.cod);L.marker([c.y,c.x],{icon:L.divIcon({className:'',iconSize:[0,0],html:'<div class="casa">'+(a.precio?'$'+e(a.precio):e(TA[a.tipo].split(' ')[0]))+'</div>'})}).on('click',()=>abrir(a.cod)).addTo(capaA)})}
 
 /* ---------- plazas ---------- */
 function filtradas(){const q=n(F.q.trim()).split(/\s+/).filter(Boolean),o=CIU[F.ciu];
-  let r=C.filter(c=>(!F.cli||clima(c)===F.cli)&&(!F.opi||opinion(c)===F.opi)&&(!F.acc||acceso(c)===F.acc)&&(!F.bon||c.z)&&(F.pl===''||(c.pl||[])[F.pl]>0)&&(!F.prov||c.prov===F.prov)&&(!F.tipo||(F.tipo==='h'?c.t>=5&&c.t<=8:F.tipo==='p'?c.t===4:F.tipo==='24'?c.h==='24':c.t<=3))&&q.every(w=>c.q.includes(w)));
+  let r=C.filter(c=>(!F.libre||libres(c).some((v,i)=>v>0&&(F.pl===''||i===+F.pl)))&&(!F.cli||clima(c)===F.cli)&&(!F.opi||opinion(c)===F.opi)&&(!F.acc||acceso(c)===F.acc)&&(!F.bon||c.z)&&(F.pl===''||(c.pl||[])[F.pl]>0)&&(!F.prov||c.prov===F.prov)&&(!F.tipo||(F.tipo==='h'?c.t>=5&&c.t<=8:F.tipo==='p'?c.t===4:F.tipo==='24'?c.h==='24':c.t<=3))&&q.every(w=>c.q.includes(w)));
   if(o)r=r.map(c=>({c,d:km(o[0],o[1],c.y,c.x)})).filter(z=>!F.rad||z.d<=+F.rad).sort((a,b)=>a.d-b.d).map(z=>z.c);
   return r}
-const pill=c=>{const o=nota(c),k=opinion(c);return `<span class="op ${k}">${OPI[k][0]}${o?' · '+o.v.toFixed(1).replace('.',','):''}</span>`};
+const pill=c=>{const o=nota(c),k=opinion(c);return `<span class="op ${k}">${valoracion(c)}</span>`};
 const pillC=c=>{const k=clima(c);return k?`<span class="op ${k}">${CLI[k][0]} · ${c.alt.toLocaleString('es-EC')} m</span>`:''};
 const pillA=c=>{const k=acceso(c);return (k?`<span class="op ${k}">${ACC[k][0]}</span>`:'')+(c.z?`<span class="op bono">Bono ${BON[c.z]} %</span>`:'')};
 const fila=c=>{const k=de('contactos',c.cod).filter(x=>x.rol!=='voy').length,a=de('arriendos',c.cod).length,cl=clima(c);
-  return `<li><button class="fila" data-ir="${e(c.cod)}"><b>${e(c.nom)}</b><span>${e(lugar(c))}${cl?' · '+CLI[cl][0]:''}${F.ciu?' · a '+kmt(km(CIU[F.ciu][0],CIU[F.ciu][1],c.y,c.x))+' de '+e(F.ciu):''}</span>${nota(c)||k||a||c.z||acceso(c)==='dificil'?'<br>':''}${nota(c)?`<span class="tag" style="background:${{buena:'#dff5ea',regular:'#fff0c9',mala:'#fde3e0'}[opinion(c)]};color:${{buena:'#0a6b4a',regular:'#7a4a00',mala:'#a3261b'}[opinion(c)]}">${OPI[opinion(c)][0]}</span>`:''}${acceso(c)==='dificil'?'<span class="tag d">Difícil acceso</span>':''}${c.z?`<span class="tag o">Bono ${BON[c.z]} %</span>`:''}${k?`<span class="tag v">${k} contacto${k>1?'s':''}</span>`:''}${a?`<span class="tag a">${a} arriendo${a>1?'s':''}</span>`:''}</button></li>`};
+  return `<li><button class="fila" data-ir="${e(c.cod)}"><b>${e(c.nom)}</b>${plz(c)?`<span class="oferta">Oferta 2027 · ${plz(c)}</span>`:""}${libres(c).some(v=>v>0)?`<span class="oferta">Sin asignar · ${libres(c).map((v,i)=>v>0?CAR[i]+" "+v:"").filter(Boolean).join(" · ")}</span>`:""}<span>${e(lugar(c))}${cl?' · '+CLI[cl][0]:''}${F.ciu?' · a '+kmt(km(CIU[F.ciu][0],CIU[F.ciu][1],c.y,c.x))+' de '+e(F.ciu):''}</span>${nota(c)||k||a||c.z||acceso(c)==='dificil'?'<br>':''}${nota(c)?`<span class="tag" style="background:${{buena:'#dff5ea',regular:'#fff0c9',mala:'#fde3e0'}[opinion(c)]};color:${{buena:'#0a6b4a',regular:'#7a4a00',mala:'#a3261b'}[opinion(c)]}">${valoracion(c)}</span>`:''}${acceso(c)==='dificil'?'<span class="tag d">Difícil acceso</span>':''}${c.z?`<span class="tag o">Bono ${BON[c.z]} %</span>`:''}${k?`<span class="tag v">${k} contacto${k>1?'s':''}</span>`:''}${a?`<span class="tag a">${a} arriendo${a>1?'s':''}</span>`:''}</button></li>`};
 const PROV=[...new Set(C.map(c=>c.prov))].sort((a,b)=>a.localeCompare(b,'es'));
-const mas=()=>F.opi||F.pl!==''||F.prov||F.tipo||F.ciu;
+const mas=()=>F.libre||F.opi||F.pl!==''||F.prov||F.tipo||F.ciu;
 function vPlazas(){
-  panel.innerHTML=`<h1>¿Dónde te tocó la rural?</h1><p class="sub">Escribe tu plaza o toca un punto del mapa.</p>
+  panel.innerHTML=`<h1>¿Dónde te tocó la rural?</h1><p class="sub">Escribe tu plaza o toca un punto del mapa.</p><p class="fuente">Mapa gratuito · Oferta 2027 del <a href="https://www.salud.gob.ec/ano-de-salud-rural-periodo-enero-diciembre-2027/" target="_blank" rel="noopener">Ministerio de Salud Pública</a>. ${hayCorte?'Cupos sin asignar al '+e(corte.fecha)+'.':'Cupos disponibles por confirmar.'}</p>
   <input class="busca" id="q" type="search" placeholder="Nombre, cantón o unicódigo" aria-label="Buscar plaza" value="${e(F.q)}">
   <div class="chips" role="group" aria-label="Clima">${Object.entries(CLI).map(([k,[t,c]])=>`<button class="chip" data-cli="${k}" aria-pressed="${F.cli===k}"><i style="background:${c}"></i>${t}</button>`).join('')}</div>
   <div class="chips" role="group" aria-label="Acceso y bono">${Object.entries(ACC).map(([k,[t,c]])=>`<button class="chip" data-acc="${k}" aria-pressed="${F.acc===k}"><i style="background:${c}"></i>${t}</button>`).join('')}<button class="chip" data-bon aria-pressed="${!!F.bon}"><i style="background:#e0a100"></i>Con bono geográfico</button></div>
   <details id="mf"${mas()?' open':''} style="margin:0 0 4px"><summary>Más filtros</summary><div class="filtros"><select data-f="pl" aria-label="Plazas 2027">${opt('','Plazas 2027',F.pl)+CAR.map((x,i)=>opt(i,x+' 2027',F.pl)).join('')}</select>
   <select data-f="opi" aria-label="Opinión">${opt('','Opinión',F.opi)+Object.entries(OPI).map(([k,v])=>opt(k,v[0],F.opi)).join('')}</select>
-  <select data-f="prov" aria-label="Provincia">${opt('','Provincia',F.prov)+PROV.map(p=>opt(p,p,F.prov)).join('')}</select>
+  ${hayCorte?'<select data-f="libre" aria-label="Disponibilidad">'+opt('','Toda la oferta',F.libre)+opt('1','Con cupos sin asignar',F.libre)+'</select>':''}<select data-f="prov" aria-label="Provincia">${opt('','Provincia',F.prov)+PROV.map(p=>opt(p,p,F.prov)).join('')}</select>
   <select data-f="tipo" aria-label="Tipo">${opt('','Tipo',F.tipo)+opt('p','Puestos de salud',F.tipo)+opt('c','Centros de salud',F.tipo)+opt('h','Hospitales',F.tipo)+opt('24','Atienden 24 horas',F.tipo)}</select>
   <select data-f="ciu" aria-label="Cerca de">${opt('','Cerca de…',F.ciu)+Object.keys(CIU).map(p=>opt(p,'Cerca de '+p,F.ciu)).join('')}</select>${F.ciu?`<select data-f="rad" aria-label="Distancia">${opt('','Cualquier distancia',F.rad)+[15,30,60,100].map(k=>opt(k,'Hasta '+k+' km',F.rad)).join('')}</select>`:''}</div></details>
   ${P.fav.length?`<details><summary>Mis plazas guardadas (${P.fav.length})</summary><div>${comparar()}</div></details>`:''}
@@ -120,7 +142,7 @@ function resultados(){const r=filtradas(),f=F.q||F.cli||F.acc||F.bon||mas();pint
   $('#res').innerHTML=r.length?`<p class="cuenta">${r.length.toLocaleString('es-EC')} centro${r.length>1?'s':''}</p>${f?`<ul class="lista">${r.slice(0,40).map(fila).join('')}</ul>${r.length>40?'<p class="cuenta">Se muestran 40. Escribe más para afinar.</p>':''}`:''}`:'<div class="vacio"><p>No encontramos nada así. Prueba con el cantón o quita un filtro.</p></div>'}
 function encuadrar(){const r=filtradas();if(!r.length)return;mover(()=>r.length===C.length?mapa.fitBounds(PAIS,vuelo()):mapa.fitBounds(L.latLngBounds(r.map(c=>[c.y,c.x])).pad(.12),vuelo({maxZoom:13})))}
 function comparar(){const t=P.fav.map(k=>POR.get(k)).filter(Boolean).slice(0,4),f=(a,g)=>`<tr><th scope="row">${a}</th>${t.map(c=>`<td>${g(c)}</td>`).join('')}</tr>`;
-  return `<div class="tabla"><table><thead><tr><td></td>${t.map(c=>`<th scope="col"><button class="volver" data-ir="${e(c.cod)}" style="margin:0;text-align:left">${e(c.nom)}</button></th>`).join('')}</tr></thead><tbody>${f('Opinión',c=>OPI[opinion(c)][0])+f('Clima',c=>clima(c)?CLI[clima(c)][0]:'Sin dato')+f('Acceso',c=>acceso(c)?ACC[acceso(c)][0]+'<br>'+e(porque(c)):'Sin dato')+f('Bono',c=>c.z?BON[c.z]+' %':'No consta')+f('Plazas 2027',c=>plz(c)||'Ninguna')+f('Cantón',c=>e(c.can))+f('Horario',c=>c.h?c.h+' horas':'Sin dato')+f('Contactos',c=>de('contactos',c.cod).filter(x=>x.rol!=='voy').length)+f('Arriendos',c=>de('arriendos',c.cod).length)}</tbody></table></div>`}
+  return `<div class="tabla"><table><thead><tr><td></td>${t.map(c=>`<th scope="col"><button class="volver" data-ir="${e(c.cod)}" style="margin:0;text-align:left">${e(c.nom)}</button></th>`).join('')}</tr></thead><tbody>${f('Opinión',c=>valoracion(c))+f('Clima',c=>clima(c)?CLI[clima(c)][0]:'Sin dato')+f('Acceso',c=>acceso(c)?ACC[acceso(c)][0]+'<br>'+e(porque(c)):'Sin dato')+f('Bono',c=>c.z?BON[c.z]+' %':'No consta')+f('Oferta 2027',c=>plz(c)||'Sin oferta registrada')+f('Sin asignar',c=>hayCorte&&plz(c)?disponibilidad(c):'Sin confirmar')+f('Cantón',c=>e(c.can))+f('Horario',c=>c.h?c.h+' horas':'Sin dato')+f('Contactos',c=>de('contactos',c.cod).filter(x=>x.rol!=='voy').length)+f('Arriendos',c=>de('arriendos',c.cod).length)}</tbody></table></div>`}
 
 /* ---------- contactos y arriendos ---------- */
 const NOM={contacto:'Contacto',arriendo:'Arriendo',resena:'Reseña',dato:'Dato del centro',nuevo:'Centro nuevo'},rev=x=>ok(x)?'':'<span class="tag e">En revisión</span>';
@@ -157,11 +179,11 @@ function abrir(cod,volar=true,paso=true){const c=POR.get(cod);if(!c)return;const
   panel.innerHTML=`<button class="volver" id="atras">${IC.atras}Volver</button><h1>${e(c.nom)}</h1><p class="sub">${e([c.par!==c.can?c.par:'',c.can,c.prov].filter(Boolean).join(', '))}</p>
   <div>${pill(c)}${pillC(c)}${pillA(c)}</div>${c.aprox?'<p class="cuenta">Ubicación aproximada: el Ministerio todavía no publica sus coordenadas.</p>':''}
   <div class="acc ppal"><button class="b p" data-form="contacto:voy">Me tocó aquí</button><button class="b" data-form="contacto:estuve">Ya estuve aquí</button><button class="b fav" id="fav" aria-pressed="${fv}" aria-label="${fv?'Guardada':'Guardar'}">${IC.fav}<span>${fv?'Guardada':'Guardar'}</span></button></div>
-  <dl class="datos"><div><dt>Teléfono</dt><dd>${tel?`<a class="tel" href="tel:${e(tel.replace(/[^\d+]/g,''))}">${e(tel)}</a><small style="font-weight:400">${t2?'Aportado y revisado':'Del registro oficial; puede haber cambiado'}</small>`:`<button class="volver" data-form="dato:" style="margin:0">Agregar teléfono</button>`}</dd></div><div><dt>Acceso</dt><dd>${e(porque(c))}<small style="font-weight:400">${rs.filter(x=>x.acc).length?`Según rurales: ${rs.filter(x=>x.acc==='dificil').length} difícil, ${rs.filter(x=>x.acc==='normal').length} normal`:'Estimado, sin contar buses ni lluvia'}</small></dd></div><div><dt>Bono geográfico</dt><dd>${c.prov==='Galápagos'?'Galápagos tiene su propia tabla':c.z?`${BON[c.z]} % más de sueldo`:'No consta en la lista'}<small style="font-weight:400">${bs.length?`Rurales que lo cobraron: ${bs.filter(x=>x.bono==='si').length} de ${bs.length}`:c.z?`Zona ${c.z}, listas oficiales de 2012 y 2014. Confirma si lo están pagando`:c.prov==='Galápagos'?'':'Pregunta en tu oficina técnica'}</small></dd></div><div><dt>Plazas 2027</dt><dd>${plz(c)||'Ninguna en la lista oficial'}</dd></div><div><dt>Unicódigo</dt><dd>${c.nuevo?'Sin confirmar':e(c.cod)}</dd></div><div><dt>Tipo</dt><dd>${TIPOS[c.t]}</dd></div><div><dt>Horario</dt><dd>${c.h?c.h+' horas':'Sin dato'}</dd></div></dl>
+  <dl class="datos"><div><dt>Teléfono</dt><dd>${tel?`<a class="tel" href="tel:${e(tel.replace(/[^\d+]/g,''))}">${e(tel)}</a><small style="font-weight:400">${t2?'Aportado y revisado':'Del registro oficial; puede haber cambiado'}</small>`:`<button class="volver" data-form="dato:" style="margin:0">Agregar teléfono</button>`}</dd></div><div><dt>Acceso</dt><dd>${e(porque(c))}<small style="font-weight:400">${rs.filter(x=>x.acc).length?`Según rurales: ${rs.filter(x=>x.acc==='dificil').length} difícil, ${rs.filter(x=>x.acc==='normal').length} normal`:'Estimado, sin contar buses ni lluvia'}</small></dd></div><div><dt>Bono geográfico</dt><dd>${c.prov==='Galápagos'?'Galápagos tiene su propia tabla':c.z?`${BON[c.z]} % más de sueldo`:'No consta en la lista'}<small style="font-weight:400">${bs.length?`Rurales que lo cobraron: ${bs.filter(x=>x.bono==='si').length} de ${bs.length}`:c.z?`Zona ${c.z}, listas oficiales de 2012 y 2014. Confirma si lo están pagando`:c.prov==='Galápagos'?'':'Pregunta en tu oficina técnica'}</small></dd></div><div><dt>Oferta 2027</dt><dd>${plz(c)||'Sin oferta registrada'}</dd></div>${plz(c)?`<div><dt>Cupos sin asignar</dt><dd>${hayCorte?disponibilidad(c)+'<small>Corte del '+e(corte.fecha)+'</small>':'Pendientes de confirmación'}</dd></div>`:''}<div><dt>Unicódigo</dt><dd>${c.nuevo?'Sin confirmar':e(c.cod)}</dd></div><div><dt>Tipo</dt><dd>${TIPOS[c.t]}</dd></div><div><dt>Horario</dt><dd>${c.h?c.h+' horas':'Sin dato'}</dd></div></dl>
   <div class="bloque" style="margin-top:6px"><h3>Contacto de tu plaza</h3>${hay.length?hay.map(x=>cContacto(x)).join(''):vacio('Nadie de esta plaza se ha anotado todavía.','<button class="b ch" id="pedir">Copiar mensaje para preguntar en TikTok</button>')}${vc.map(z=>`<p class="cuenta">Cerca, a ${kmt(z.d)}</p>`+cContacto(z.x,1)).join('')}${van.length?`<p class="cuenta">También van a esta plaza</p>${van.map(x=>cContacto(x)).join('')}`:''}</div>
   <div class="bloque"><h3>Dónde vivir</h3>${ar.length?ar.map(x=>cArr(x)).join(''):vacio('Sin arriendos en esta plaza.')}${va.map(z=>`<p class="cuenta">Cerca, a ${kmt(z.d)}</p>`+cArr(z.x,1)).join('')}<div class="acc"><button class="b ch" data-form="arriendo:heredado">Dejar mi cuarto</button><button class="b ch" data-form="arriendo:busco">Busco dónde vivir</button></div></div>
   <div class="bloque"><h3>Reseñas</h3>${rs.length?rs.map(x=>cRes(x)).join(''):vacio('Sin reseñas todavía.')}<div class="acc"><button class="b ch" data-form="resena:">Escribir una reseña</button></div></div>
-  <details id="dl1"><summary>Cómo llegar</summary><div>${refs.map(x=>`<div class="carta"><b>Referencia:</b> ${e(x.ref)}</div>`).join('')}${c.dir?`<p style="margin:0 0 8px">${e(c.dir)}</p>`:''}<label>Salgo desde <select id="casa" style="padding:8px;border:1px solid #b9c8d4;border-radius:9px;background:#fff">${Object.keys(CIU).map(k=>opt(k,k,P.casa)).join('')}</select></label><p id="ruta" aria-live="polite"></p><a class="b ch" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${c.y},${c.x}">Abrir en Google Maps</a><p class="cuenta">Hospital público más cercano: <b>${e(h.x.nom)}</b> (${e(h.x.can)}), a ${kmt(h.d)} en línea recta.</p></div></details>
+  <details id="dl1"><summary>Cómo llegar</summary><div>${refs.map(x=>`<div class="carta"><b>Referencia:</b> ${e(x.ref)}</div>`).join('')}${c.dir?`<p style="margin:0 0 8px">${e(c.dir)}</p>`:''}<label>Salgo desde <select id="casa" style="padding:8px;border:1.5px solid #B9CAD6;border-radius:12px;background:#fff">${Object.keys(CIU).map(k=>opt(k,k,P.casa)).join('')}</select></label><p id="ruta" aria-live="polite"></p><a class="b ch" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${c.y},${c.x}">Abrir en Google Maps</a><p class="cuenta">Hospital público más cercano: <b>${e(h.x.nom)}</b> (${e(h.x.can)}), a ${kmt(h.d)} en línea recta.</p></div></details>
   <details id="dl2"><summary>Qué hay alrededor</summary><div id="alr" aria-live="polite"></div></details>
   <details id="dl3"><summary>El clima esta semana</summary><div id="cli" aria-live="polite"></div></details>
   <div class="acc" style="margin-top:20px"><button class="b" id="tarj">Tarjeta para mis historias</button><button class="b" id="comp">Compartir</button></div>
@@ -174,7 +196,7 @@ function abrir(cod,volar=true,paso=true){const c=POR.get(cod);if(!c)return;const
   const pe=$('#pedir');if(pe)pe.onclick=()=>copiar(`¿Alguien que haya hecho la rural en ${c.nom} (${lugar(c)})? 🙋 Me toca ir y quiero hacerle unas preguntas.`,'Mensaje copiado. Pégalo en los comentarios');
   $('#dl1').ontoggle=ev=>ev.target.open&&ruta(c);$('#casa').onchange=x=>{P.casa=x.target.value;guardar();ruta(c)};
   $('#dl2').ontoggle=ev=>ev.target.open&&alrededor(c);$('#dl3').ontoggle=ev=>ev.target.open&&semana(c);
-  if(anillo)anillo.remove();anillo=L.circleMarker([c.y,c.x],{radius:14,weight:5,color:'#0d2338',fillColor:OPI[opinion(c)][1],fillOpacity:1,interactive:false}).addTo(mapa);
+  if(anillo)anillo.remove();anillo=L.circleMarker([c.y,c.x],{radius:14,weight:5,color:'#0A2233',fillColor:OPI[opinion(c)][1],fillOpacity:1,interactive:false}).addTo(mapa);
   if(volar)mover(()=>mapa.setView([c.y,c.x],Math.max(mapa.getZoom(),12),vuelo()))}
 const cRes=(x,s)=>`<div class="carta"><b>${e(x.nota)} de 5</b> · ${e(x.carrera)} <br><span class="tag">Señal: ${e(x.senal)}</span><span class="tag">Vivienda: ${e(x.viv)}</span><span class="tag">Transporte: ${e(x.tra)}</span>${x.acc?`<span class="tag">Llegar: ${x.acc==='dificil'?'difícil':'normal'}</span>`:''}${x.bono?`<span class="tag">Bono: ${x.bono==='si'?'sí':'no'}</span>`:''}${x.bueno?`<p><b>Lo bueno:</b> ${e(x.bueno)}</p>`:''}${x.dificil?`<p><b>Lo difícil:</b> ${e(x.dificil)}</p>`:''}${s===1?'':quitar('resenas',x)}</div>`;
 function cerrarFicha(){sel=null;capaS.clearLayers();if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(anillo){anillo.remove();anillo=null}ver(vista);lado.scrollTop=yLista;entra(-10)}
@@ -203,15 +225,19 @@ async function copiar(t,m){try{await navigator.clipboard.writeText(t);aviso(m)}c
 
 /* ---------- tarjeta para historias: Ecuador dibujado con sus propios centros ---------- */
 async function tarjeta(c){dlg.innerHTML=`<div class="caja"><h2>Tu tarjeta</h2><p class="sub">Súbela a tus historias o a TikTok para que alguien de tu plaza te encuentre.</p><div class="chips"><button class="chip" data-m="voy" aria-pressed="true">Me tocó ir</button><button class="chip" data-m="fui" aria-pressed="false">Ya estuve</button></div><canvas id="lienzo" width="1080" height="1920" role="img" aria-label="Tarjeta con tu plaza en el mapa de Ecuador"></canvas><div class="fin"><button class="b" data-cerrar>Cerrar</button><button class="b p" id="baja">Descargar</button></div></div>`;mostrar();
-  try{await Promise.all([document.fonts.load('800 90px "Bricolage Grotesque"'),document.fonts.load('600 40px Figtree')])}catch{}
+  const foto=u=>new Promise(si=>{const x=new Image();x.onload=()=>si(x);x.onerror=()=>si(null);x.src='../img/andes/'+u});
+  let noche,loma;try{[noche,loma]=await Promise.all([foto('vm-noche.webp'),foto('lm-noche.webp'),document.fonts.load('800 90px "Mona Sans"'),document.fonts.load('600 40px "Mona Sans"')])}catch{}
   const cv=$('#lienzo'),g=cv.getContext('2d');
-  const linea=(t,y,mxW,tam,peso,col,fam)=>{let s=tam;do g.font=`${peso} ${s}px ${fam}`;while(g.measureText(t).width>mxW&&(s-=3)>34);g.fillStyle=col;g.fillText(t,540,y);return s};
-  const pinta=m=>{const B='"Bricolage Grotesque",sans-serif',T='Figtree,sans-serif';g.fillStyle='#0d2338';g.fillRect(0,0,1080,1920);g.textAlign='center';
-    linea(m==='voy'?'Me tocó la rural en':'Hice mi rural en',300,900,62,600,'#c9dbe9',T);linea(c.nom,430,960,132,800,'#fff',B);linea(lugar(c),510,900,50,500,'#ffb020',T);
-    const gal=c.x<-85,E=C.filter(k=>gal?k.x<-85:k.x>-82),x0=Math.min(...E.map(k=>k.x)),x1=Math.max(...E.map(k=>k.x)),y0=Math.min(...E.map(k=>k.y)),y1=Math.max(...E.map(k=>k.y)),s=Math.min(880/(x1-x0),840/(y1-y0)),X=v=>540+(v-(x0+x1)/2)*s,Y=v=>1020-(v-(y0+y1)/2)*s;
-    g.fillStyle='#5f86a8';E.forEach(k=>{g.beginPath();g.arc(X(k.x),Y(k.y),4.6,0,7);g.fill()});
-    const a=X(c.x),b=Y(c.y);g.fillStyle='#ffb02040';g.beginPath();g.arc(a,b,58,0,7);g.fill();g.fillStyle='#ffb020';g.beginPath();g.arc(a,b,25,0,7);g.fill();g.lineWidth=7;g.strokeStyle='#fff';g.stroke();
-    linea(m==='voy'?'¿Alguien de ahí?':'¿Te toca ir?',1590,960,100,800,'#fff',B);linea(m==='voy'?'Escríbeme, tengo mil preguntas':'Pregúntame lo que quieras',1665,900,50,500,'#c9dbe9',T);linea('Mapa Rural de Prasy',1800,900,38,600,'#8fabc2',T)};
+  const linea=(t,y,mxW,tam,peso,col,an='')=>{let s=tam;do g.font=`${an} ${peso} ${s}px "Mona Sans",sans-serif`;while(g.measureText(t).width>mxW&&(s-=3)>34);g.fillStyle=col;g.fillText(t,540,y);return s};
+  /* de noche: los centros de salud son las estrellas y abajo el consultorio con la luz encendida */
+  const pinta=m=>{g.fillStyle='#04050d';g.fillRect(0,0,1080,1920);if(noche){g.drawImage(noche,-25,249,1130,1921);const z=g.createLinearGradient(0,249,0,700);z.addColorStop(0,'#04050d');z.addColorStop(1,'#04050d00');g.fillStyle=z;g.fillRect(0,249,1080,451)}if(loma)g.drawImage(loma,-25,1061,1130,859);
+    {const z=g.createLinearGradient(0,0,0,1250);z.addColorStop(0,'#0d2a5c66');z.addColorStop(1,'#0d2a5c00');g.fillStyle=z;g.fillRect(0,0,1080,1250)}
+    g.textAlign='center';linea(m==='voy'?'Me tocó la rural en':'Hice mi rural en',262,900,54,560,'#d5e2f0');linea(c.nom,384,960,118,740,'#fff','semi-expanded');linea(lugar(c),462,900,46,600,'#ffc53d');
+    const gal=c.x<-85,E=C.filter(k=>gal?k.x<-85:k.x>-82),x0=Math.min(...E.map(k=>k.x)),x1=Math.max(...E.map(k=>k.x)),y0=Math.min(...E.map(k=>k.y)),y1=Math.max(...E.map(k=>k.y)),s=Math.min(760/(x1-x0),590/(y1-y0)),X=v=>540+(v-(x0+x1)/2)*s,Y=v=>822-(v-(y0+y1)/2)*s;
+    E.forEach((k,i)=>{g.fillStyle=['#dbe9ff','#9fc0ee','#ffe2ad','#86a9da'][i%4];g.globalAlpha=.62+.38*((i*37%10)/10);g.beginPath();g.arc(X(k.x),Y(k.y),gal?7:2.5+(i*53%10)/10*1.7,0,7);g.fill()});g.globalAlpha=1;
+    const a=X(c.x),b=Y(c.y),h=g.createRadialGradient(a,b,0,a,b,120);h.addColorStop(0,'#ffc53dcc');h.addColorStop(.35,'#ffc53d55');h.addColorStop(1,'#ffc53d00');g.fillStyle=h;g.fillRect(a-120,b-120,240,240);g.fillStyle='#ffc53d';g.beginPath();g.arc(a,b,20,0,7);g.fill();g.lineWidth=7;g.strokeStyle='#fff';g.stroke();
+    {const z=g.createLinearGradient(0,1110,0,1470);z.addColorStop(0,'#04081800');z.addColorStop(.4,'#040818a8');z.addColorStop(1,'#04081800');g.fillStyle=z;g.fillRect(0,1110,1080,360)}
+    linea(m==='voy'?'¿Alguien de ahí?':'¿Te toca ir?',1248,960,92,740,'#fff','semi-expanded');linea(m==='voy'?'Escríbeme, tengo mil preguntas':'Pregúntame lo que quieras',1318,900,46,540,'#d5e2f0');linea('Mapa Rural de Prasy',1392,900,38,620,'#ffc53d')};
   let m='voy';pinta(m);dlg.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;dlg.querySelectorAll('[data-m]').forEach(z=>z.setAttribute('aria-pressed',z===b));pinta(m)});
   $('#baja').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mi-rural-'+n(c.nom).replace(/[^a-z0-9]+/g,'-')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})}
 

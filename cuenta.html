@@ -2,144 +2,85 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi cuenta · Prasy</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=20261224a">
-<style>
-body{background:var(--papel)}
-.marco{max-width:1080px;margin:0 auto;padding:56px 24px 80px}
-.acceso{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:56px;align-items:center;min-height:calc(100vh - 220px)}
-.acceso h1{font-size:clamp(36px,5vw,54px)}
-.acceso .lead{margin-top:16px}
-.beneficios{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
-.beneficios li{padding-left:28px;position:relative}
-.beneficios li::before{content:"";position:absolute;left:3px;top:7px;width:13px;height:7px;border-left:2.5px solid var(--menta);border-bottom:2.5px solid var(--menta);transform:rotate(-45deg)}
-.tarjeta{background:#fff;border-radius:var(--r-l);padding:30px;box-shadow:var(--sombra);border:1px solid var(--linea)}
-.segm.ancho{display:flex;margin-bottom:22px}.segm.ancho button{flex:1;text-align:center}
-.campo{display:block;margin-bottom:14px}
-.campo span{display:block;font-size:14px;font-weight:600;color:var(--tinta);margin-bottom:6px}
-.campo input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;color:var(--tinta)}
-.campo input:focus{outline:none;border-color:var(--azul2);box-shadow:0 0 0 4px #E0F2FE}
-.campo small{display:block;color:var(--tenue);font-size:13px;margin-top:5px}
-.btn.lleno{width:100%;justify-content:center}
-.google{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;padding:12px;border-radius:999px;border:1.5px solid var(--linea);background:#fff;font:600 16px "Figtree",sans-serif;color:var(--tinta);cursor:pointer}
-.google:hover{border-color:#B8CBDA}
-.o{display:flex;align-items:center;gap:12px;color:var(--tenue);font-size:13px;margin:18px 0}
-.o::before,.o::after{content:"";flex:1;height:1px;background:var(--linea)}
-.msg{min-height:22px;font-size:14.5px;margin-top:12px;color:var(--texto)}
-.msg.mal{color:#B42318}.msg.bien{color:#067647}
-.enlace{all:unset;cursor:pointer;color:var(--azul);font-size:14px;font-weight:600}
-.enlace:hover{text-decoration:underline}
-
-.panel-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
-.panel-top h1{font-size:clamp(32px,4vw,46px)}
-.estado{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:56px}
-.estado .tarjeta h3{font-size:16px;color:var(--tenue);font-family:"Figtree",sans-serif;font-weight:600;letter-spacing:0}
-.grande{font:800 34px/1.1 "Bricolage Grotesque",sans-serif;color:var(--tinta);margin:8px 0 6px;letter-spacing:-.02em}
-.etiq{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
-.etiq.pre{background:var(--sol);color:#5A3E00}.etiq.gra{background:#E9F3FA;color:var(--azul)}
-.codigo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.aviso-pago{border-radius:16px;padding:16px 20px;margin-bottom:28px;font-weight:500}
-.aviso-pago.bien{background:#ECFDF3;color:#05603A;border:1px solid #ABEFC6}
-.aviso-pago.mal{background:#FFFAEB;color:#7A4B00;border:1px solid #FEDF89}
-#pagar h2{margin-bottom:8px}
-.elige{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.opcion{all:unset;cursor:pointer;position:relative;background:#fff;border:2px solid var(--linea);border-radius:var(--r-l);padding:24px}
-.opcion:hover{border-color:#B8CBDA}
-.opcion[aria-checked="true"]{border-color:var(--tinta);box-shadow:0 0 0 4px #E3EDF5}
-.opcion h3{font-size:18px}
-.opcion .precio{font:800 40px/1 "Bricolage Grotesque",sans-serif;color:var(--tinta);margin:14px 0 4px;letter-spacing:-.03em}
-.opcion .antes{text-decoration:line-through;color:var(--tenue);font-size:15px;margin-left:6px;font-family:"Figtree",sans-serif;font-weight:500;letter-spacing:0}
-.opcion .det{font-size:14px;color:var(--tenue)}
-.opcion .insignia{position:absolute;top:-13px;left:22px;background:var(--sol);color:#5A3E00;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
-.pagar-fila{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.pp{background:#FFC439;color:#111827;font-weight:700}
-.pp:hover{transform:translateY(-1px)}
-.caja-pago{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;margin-top:26px}
-.pasos-pago{list-style:none;margin:0;padding:0;counter-reset:pp}
-.pasos-pago>li{counter-increment:pp;position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--r-m);padding:22px 22px 22px 70px;margin-bottom:14px}
-.pasos-pago>li::before{content:counter(pp);position:absolute;left:22px;top:20px;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-.pasos-pago>li.hecho::before{content:"✓";background:var(--menta)}
-.pasos-pago h3{font-size:18px;margin:4px 0 10px}
-.pasos-pago .elige{margin:16px 0 0}
-.pasos-pago .opcion{padding:20px}
-.pasos-pago .opcion .precio{font-size:32px}
-.resumen{position:sticky;top:96px;background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);padding:26px;box-shadow:var(--sombra)}
-.resumen h3{font-size:20px;margin-bottom:14px}
-.resumen .fila{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--linea)}
-.resumen .menos{color:#067647;font-weight:600}
-.resumen .total{border-bottom:0;font:800 22px "Bricolage Grotesque",sans-serif;color:var(--tinta);padding-top:14px}
-.mini{font-size:13.5px;color:var(--tenue);margin:6px 0 18px}
-.seguro{margin:16px 0 0;text-align:center}
-.oculto{display:none!important}
-@media (max-width:900px){.acceso,.estado,.elige,.caja-pago{grid-template-columns:1fr}.resumen{position:static}.acceso{min-height:0}}
-</style>
+<meta name="theme-color" content="#14366a">
+<link rel="icon" href="img/prasy.svg">
+<link rel="preload" href="fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d,h){d.className='js h-'+(h<5?'noche':h<7.5?'alba':h<11?'manana':h<15.5?'dia':h<17.75?'tarde':h<19?'ocaso':'noche')})(document.documentElement,new Date().getHours()+new Date().getMinutes()/60);(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="estilo.css?v=20261224w">
 </head>
 <body>
-<header class="top"><div class="env">
- <a class="marca" href="index.html"><img src="img/logo.png" alt="">Prasy</a>
- <nav aria-label="Secciones"><a href="index.html#funciones">Funciones</a><a href="index.html#usar">Cómo usar</a><a href="index.html#instalar">Instalar</a><a href="index.html#planes">Planes</a><a href="mapa/">Mapa Rural</a></nav>
- <button class="btn sec chico oculto" id="salir" type="button">Cerrar sesión</button>
-</div></header>
-
-<main class="marco">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="nav clara" id="nav">
+ <a class="marca" href="index.html"><img src="img/prasy.svg" alt="" width="34" height="34">Prasy</a>
+ <nav id="menu" aria-label="Secciones"><a href="index.html#funciones">Funciones</a><a href="index.html#usar">Cómo usar</a><a href="index.html#instalar">Instalar</a><a href="index.html#planes">Planes</a><a href="index.html#ayuda">Preguntas</a><a href="mapa/">Mapa Rural</a></nav>
+ <div class="der"><button class="btn sec chico oculto" id="salir" type="button">Cerrar sesión</button><a class="btn sec chico inst" href="index.html#instalar">Instalar gratis</a><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main id="contenido">
 
 <!-- ===== Sin sesión ===== -->
-<div class="acceso" id="vAcceso">
- <div>
-  <h1>Tu cuenta de Prasy</h1>
-  <p class="lead">Es la misma cuenta que usas en la extensión. Entra para ver tu plan, pagar Premium y compartir tu código de invitación.</p>
-  <div class="caja oculto" id="compraPend" style="margin-top:22px"></div>
-  <ul class="beneficios">
-   <li>Paga con PayPal o tarjeta y Premium se activa al instante</li>
-   <li>Revisa hasta cuándo tienes Premium</li>
-   <li>Comparte tu código: tu colega tiene $2 de descuento</li>
-  </ul>
- </div>
- <div class="tarjeta">
-  <div class="segm ancho" role="tablist"><button type="button" id="tEntrar" aria-pressed="true">Iniciar sesión</button><button type="button" id="tCrear" aria-pressed="false">Crear cuenta</button></div>
+<section class="acceso" id="vAcceso">
+ <div class="escena" aria-hidden="true"><i class="cielo"></i><i class="colina"></i></div>
+ <div class="env acc-g">
+  <div class="acc-txt entra">
+   <h1>Tu cuenta de Prasy</h1>
+   <p class="lead">Es la misma cuenta que usas en la extensión. Entra para ver tu plan, pagar Premium y compartir tu código de invitación.</p>
+   <div class="caja oculto" id="compraPend"></div>
+  </div>
+  <div class="tarjeta">
+  <div class="segm" role="group" aria-label="Entrar o crear cuenta"><button type="button" id="tEntrar" aria-pressed="true">Iniciar sesión</button><button type="button" id="tCrear" aria-pressed="false">Crear cuenta</button></div>
   <button class="google" type="button" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</button>
   <div class="o">o con tu correo</div>
   <form id="fAcceso" novalidate>
    <label class="campo oculto" id="cNombre"><span>Nombre y apellido</span><input id="nombre" autocomplete="name"></label>
    <label class="campo"><span>Correo</span><input id="email" type="email" autocomplete="email" required></label>
    <label class="campo" id="cClave"><span>Contraseña</span><input id="clave" type="password" autocomplete="current-password" minlength="6" required><small class="oculto" id="ayClave">Mínimo 6 caracteres.</small></label>
-   <label class="campo oculto" id="cCodigo"><span>Código de invitación (opcional)</span><input id="codigo" maxlength="6" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em"><small>Si un colega te invitó, tienes $2 de descuento en tu primera compra.</small></label>
+   <label class="campo oculto" id="cCodigo"><span>Código de invitación (opcional)</span><input id="codigo" maxlength="6" autocomplete="off"><small>Si un colega te invitó, tienes $2 de descuento en tu primera compra.</small></label>
    <button class="btn pri lleno" type="submit" id="enviar">Iniciar sesión</button>
   </form>
-  <div style="margin-top:14px"><button class="enlace" type="button" id="olvide">¿Olvidaste tu contraseña?</button></div>
+  <div><button class="enlace" type="button" id="olvide">¿Olvidaste tu contraseña?</button></div>
   <div class="msg" id="msg" role="status"></div>
+  </div>
+  <ul class="beneficios">
+   <li>Paga con PayPal o tarjeta y Premium se activa al instante</li>
+   <li>Revisa hasta cuándo tienes Premium</li>
+   <li>Comparte tu código: tu colega tiene $2 de descuento</li>
+  </ul>
  </div>
-</div>
+</section>
 
 <!-- ===== Nueva contraseña (al volver del correo) ===== -->
-<div class="acceso oculto" id="vNueva">
- <div><h1>Crea una contraseña nueva</h1><p class="lead">Úsala para entrar en la página y en la extensión.</p></div>
+<section class="acceso oculto" id="vNueva">
+ <div class="escena" aria-hidden="true"><i class="cielo"></i><i class="colina"></i></div>
+ <div class="env acc-g">
+  <div class="acc-txt entra"><h1>Crea una contraseña nueva</h1><p class="lead">Úsala para entrar en la página y en la extensión.</p></div>
  <form class="tarjeta" id="fNueva">
   <label class="campo"><span>Contraseña nueva</span><input id="nueva" type="password" autocomplete="new-password" minlength="6" required><small>Mínimo 6 caracteres.</small></label>
   <button class="btn pri lleno" type="submit">Guardar contraseña</button>
   <div class="msg" id="msgN" role="status"></div>
- </form>
-</div>
+  </form>
+ </div>
+</section>
 
 <!-- ===== Con sesión ===== -->
 <div class="oculto" id="vPanel">
- <div class="panel-top"><div><p style="margin:0 0 6px;color:var(--tenue)" id="yoEmail"></p><h1 id="hola">Hola</h1></div><a class="btn sec" href="index.html#instalar">Instalar la extensión</a></div>
- <div class="aviso-pago oculto" id="avisoPago" role="status"></div>
- <div class="estado">
-  <div class="tarjeta"><h3>Tu plan</h3><div class="grande" id="plan">…</div><p style="margin:0" id="planDet"></p></div>
-  <div class="tarjeta"><h3>Invita y gana</h3>
-   <p style="margin:8px 0 0" id="refTxt">Comparte tu código. Tu colega tiene $2 de descuento en su primera compra y, cuando compra, tú ganas 1 semana de Premium (hasta 4).</p>
-   <div class="codigo"><span class="cod" id="miCodigo">······</span><button class="btn sec chico" type="button" id="copiar">Copiar enlace</button></div>
-   <p class="msg" id="refEst" style="margin:8px 0 0"></p>
+ <section class="saludo">
+  <div class="escena" aria-hidden="true"><i class="cielo"></i><i class="colina"></i></div>
+  <div class="env entra"><p id="yoEmail"></p><h1 id="hola">Hola</h1></div>
+ </section>
+ <div class="env hoja">
+  <div class="aviso-pago oculto" id="avisoPago" role="status"></div>
+  <div class="estado">
+   <div class="tarjeta"><h2>Tu plan</h2><div class="grande" id="plan">…</div><p id="planDet"></p><a class="btn sec chico inst2" href="index.html#instalar">Instalar la extensión</a></div>
+   <div class="tarjeta"><h2>Invita y gana</h2>
+    <p id="refTxt">Comparte tu código. Tu colega tiene $2 de descuento en su primera compra y, cuando compra, tú ganas 1 semana de Premium (hasta 4).</p>
+    <div class="codigo"><span class="cod" id="miCodigo">······</span><button class="btn sec chico" type="button" id="copiar">Copiar enlace</button></div>
+    <p class="msg" id="refEst"></p>
+   </div>
   </div>
- </div>
-
- <section id="pagar" style="padding:0">
+  <section id="pagar">
   <h2>Hazte Premium</h2>
   <p class="lead" id="pagarSub">Llenados, frases y calculadoras sin límite. Se suma a la fecha que ya tengas.</p>
   <div class="caja-pago">
@@ -148,9 +89,9 @@ body{background:var(--papel)}
      <li class="hecho"><h3>Tu cuenta</h3><p id="pasoCuenta">—</p></li>
      <li><h3>Elige tu plan</h3><div class="elige" role="radiogroup" aria-label="Plan" id="elige"></div></li>
      <li><h3>Método de pago</h3>
-      <div class="segm ancho" id="metodo" role="group" aria-label="Método de pago"><button type="button" data-m="pp" aria-pressed="true">PayPal o tarjeta</button><button type="button" data-m="tr" aria-pressed="false">Transferencia o DeUna</button></div>
-      <div id="mPP"><p style="margin:0">Te llevamos a PayPal. Puedes pagar con tu cuenta PayPal o con <b>tarjeta de débito o crédito</b> sin crear cuenta. Al terminar vuelves aquí y Premium queda activo al instante.</p></div>
-      <div id="mTR" class="oculto"><p style="margin:0">Abre la extensión → <b>Hazte Premium → Transferencia o DeUna</b>. Ahí ves los datos de pago. Envía la foto del comprobante con el correo <b id="trCorreo"></b> y lo activamos a mano, normalmente el mismo día.</p></div>
+      <div class="segm" id="metodo" role="group" aria-label="Método de pago"><button type="button" data-m="pp" aria-pressed="true">PayPal o tarjeta</button><button type="button" data-m="tr" aria-pressed="false">Transferencia o DeUna</button></div>
+      <div id="mPP"><p>Te llevamos a PayPal. Puedes pagar con tu cuenta PayPal o con <b>tarjeta de débito o crédito</b> sin crear cuenta. Al terminar vuelves aquí y Premium queda activo al instante.</p></div>
+      <div id="mTR" class="oculto"><p>Abre la extensión → <b>Hazte Premium → Transferencia o DeUna</b>. Ahí ves los datos de pago. Envía la foto del comprobante con el correo <b id="trCorreo"></b> y lo activamos a mano, normalmente el mismo día.</p></div>
      </li>
     </ol>
    </div>
@@ -161,17 +102,16 @@ body{background:var(--papel)}
     <div class="fila total"><span>Total</span><span id="rTotal">$14,99</span></div>
     <p class="mini" id="rDet">3 meses de acceso completo. Pago único, sin renovación automática.</p>
     <button class="btn pp lleno" type="button" id="pagarBtn">Pagar con PayPal o tarjeta</button>
-    <button class="enlace" type="button" id="yaPague" style="display:block;margin:14px auto 0">Ya pagué, revisar mi pago</button>
+    <button class="enlace" type="button" id="yaPague">Ya pagué, revisar mi pago</button>
     <div class="msg" id="msgPago" role="status"></div>
     <p class="mini seguro">Pago procesado por PayPal. No guardamos datos de tu tarjeta.</p>
    </aside>
   </div>
  </section>
+ </div>
 </div>
 </main>
-
-<footer><div class="env"><div class="legal" style="margin-top:0">Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS. · <a href="privacidad.html">Política de privacidad</a></div></div></footer>
-
+<footer class="pie"><div class="env"><a class="marca" href="index.html"><img src="img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="privacidad.html">Política de privacidad</a></div></footer>
 <script>
 (() => {
  const URL0 = "https://vvmyvaxudplwkcdzphll.supabase.co", KEY = "sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC"; // clave pública (no es secreta)
@@ -324,10 +264,10 @@ body{background:var(--papel)}
    const hasta = p && p.premium_hasta ? new Date(p.premium_hasta) : null;
    const prem = p && (p.permanente || (hasta && hasta > new Date()));
    const duenio = !!(p && p.es_admin);
-   $("plan").innerHTML = duenio ? 'Propietario <span class="etiq" style="background:linear-gradient(120deg,#6D28D9,#A855F7);color:#fff">💎 Acceso total</span>' : prem ? 'Premium <span class="etiq pre">Activo</span>' : 'Gratis <span class="etiq gra">5 llenados cada 8 h</span>';
+   $("plan").innerHTML = duenio ? 'Propietario <span class="etiq pre">Acceso total</span>' : prem ? 'Premium <span class="etiq pre">Activo</span>' : 'Gratis <span class="etiq gra">5 llenados cada 8 h</span>';
    if ($("pagar")) $("pagar").style.display = duenio ? "none" : "";
-   if (duenio && !$("irAdmin")) { const a = document.createElement("a"); a.id = "irAdmin"; a.href = "admin.html"; a.textContent = "🛠 Abrir el panel de administrador";
-     a.style.cssText = "display:inline-block;margin-top:14px;background:linear-gradient(120deg,#6D28D9,#A855F7);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none";
+   if (duenio && !$("irAdmin")) { const a = document.createElement("a"); a.id = "irAdmin"; a.href = "admin.html"; a.textContent = "Abrir el panel de administrador";
+     a.className = "btn chico";
      $("planDet").after(a); }
    $("planDet").textContent = duenio ? "Eres el propietario de Prasy: acceso total, sin fecha de vencimiento." : p && p.permanente ? "Premium sin fecha de vencimiento." : prem ? "Vence el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + ". Si compras otro plan, se suma a esta fecha."
     : hasta ? "Tu Premium venció el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + "." : "Pasa a Premium para usarla sin límites.";
@@ -395,5 +335,6 @@ body{background:var(--papel)}
  mostrar();
 })();
 </script>
+<script src="interior.js?v=20261224w"></script>
 </body>
 </html>

@@ -1,15 +1,29 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de privacidad · Prasy</title><link rel="icon" href="img/logo.png">
-<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#12303F;background:#F2F8FA}
-main{max-width:800px;margin:0 auto;padding:30px 20px 60px} h1{color:#0B3D5C} h2{color:#0E7490;font-size:20px;margin-top:28px}
-a{color:#0E7490} .top{background:linear-gradient(120deg,#0369A1,#0891B2);color:#fff;padding:14px 20px} .top a{color:#fff;text-decoration:none;font-weight:700}</style></head>
-<body><div class="top"><a href="index.html">← Prasy</a></div><main>
-<h1>Política de privacidad</h1>
-<p><i>Última actualización: 24 de diciembre de 2026</i></p>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de privacidad · Prasy</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/prasy.svg">
+<link rel="preload" href="fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="estilo.css?v=20261224w">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="nav" id="nav">
+ <a class="marca" href="index.html"><img src="img/prasy.svg" alt="" width="34" height="34">Prasy</a>
+ <nav id="menu" aria-label="Secciones"><a href="index.html#funciones">Funciones</a><a href="index.html#usar">Cómo usar</a><a href="index.html#instalar">Instalar</a><a href="index.html#planes">Planes</a><a href="index.html#ayuda">Preguntas</a><a href="mapa/">Mapa Rural</a></nav>
+ <div class="der"><a class="btn chico" href="index.html#instalar">Instalar gratis</a><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="env lectura" id="contenido">
+<header><h1>Política de privacidad</h1><p>Última actualización: 24 de diciembre de 2026</p></header>
+<nav class="indice" aria-label="Contenido"><a href="#datos-de-pacientes">1. Datos de pacientes</a><a href="#descargas">Descarga de atenciones</a><a href="#datos-de-tu-cuenta">2. Datos de tu cuenta</a><a href="#datos-guardados-en-tu-navegador">3. Datos guardados en tu navegador</a><a href="#mapa">Mapa Rural</a><a href="#permisos-de-la-extension">4. Permisos de la extensión</a><a href="#uso-de-los-datos">5. Uso de los datos</a><a href="#reportes-de-error">6. Reportes de error</a><a href="#tus-derechos">7. Tus derechos</a><a href="#responsabilidad">8. Responsabilidad</a></nav>
+<div class="texto">
 <p>Prasy es una extensión de navegador que ayuda a profesionales de salud a llenar formularios del sistema PRAS a partir de plantillas. Es un proyecto independiente, sin afiliación con el Ministerio de Salud Pública del Ecuador.</p>
 
-<h2>1. Datos de pacientes</h2>
+<h2 id="datos-de-pacientes">1. Datos de pacientes</h2>
 <p>La extensión <b>no recopila, no guarda y no envía</b> datos de pacientes. Funciona dentro de tu navegador: escribe en los campos del PRAS los textos de las plantillas que tú eliges. Ninguna información de las atenciones sale de tu navegador hacia nuestros servidores.</p>
 
 <h2 id="descargas">Descarga de atenciones</h2>
@@ -22,7 +36,7 @@ a{color:#0E7490} .top{background:linear-gradient(120deg,#0369A1,#0891B2);color:#
 </ul>
 <p>Los archivos descargados son tuyos y llevan el nombre del paciente: guárdalos en una carpeta que no usen otras personas. Si eliges una carpeta que se sincroniza (por ejemplo, OneDrive o Google Drive), ese servicio tendrá su propia copia, según sus condiciones. Quitar la extensión no borra los archivos que descargaste.</p>
 
-<h2>2. Datos de tu cuenta</h2>
+<h2 id="datos-de-tu-cuenta">2. Datos de tu cuenta</h2>
 <p>Para usar la extensión necesitas una cuenta. Guardamos únicamente:</p>
 <ul>
  <li>Correo electrónico y nombre que ingresas al registrarte (o los que entrega Google si inicias sesión con Google).</li>
@@ -34,7 +48,7 @@ a{color:#0E7490} .top{background:linear-gradient(120deg,#0369A1,#0891B2);color:#
 </ul>
 <p>Estos datos se almacenan en <a href="https://supabase.com/privacy">Supabase</a>, proveedor de base de datos y autenticación. Las contraseñas son gestionadas por Supabase y nunca son visibles para nosotros.</p>
 
-<h2>3. Datos guardados en tu navegador</h2>
+<h2 id="datos-guardados-en-tu-navegador">3. Datos guardados en tu navegador</h2>
 <p>Tus plantillas, frases rápidas, preferencias y grabaciones se guardan solo en el almacenamiento local de tu navegador. Si quitas la extensión, se borran.</p>
 
 <p><b>Datos que la extensión lee del PRAS:</b> para las calculadoras y el examen general, la extensión lee en tu pantalla la edad, el sexo, la fecha de nacimiento, la edad gestacional y los signos vitales del paciente. Esa lectura ocurre solo en tu computador y no se envía a ningún servidor.</p>
@@ -52,7 +66,7 @@ a{color:#0E7490} .top{background:linear-gradient(120deg,#0369A1,#0891B2);color:#
 </ul>
 <p>Tus plazas guardadas quedan solo en tu navegador. El fondo del mapa se carga desde OpenStreetMap y el pronóstico del tiempo desde MET Norway; esos servicios reciben tu dirección IP y la zona que miras.</p>
 
-<h2>4. Permisos de la extensión</h2>
+<h2 id="permisos-de-la-extension">4. Permisos de la extensión</h2>
 <ul>
  <li><b>Acceso a *.msp.gob.ec:</b> para llenar los formularios del PRAS y ofrecer frases rápidas.</li>
  <li><b>Acceso a *.supabase.co:</b> para iniciar sesión y consultar tu plan.</li>
@@ -61,15 +75,20 @@ a{color:#0E7490} .top{background:linear-gradient(120deg,#0369A1,#0891B2);color:#
  <li><b>downloads (opcional):</b> solo para guardar en tu computadora los PDF de las atenciones que decides descargar. Se pide la primera vez que usas esa función.</li>
 </ul>
 
-<h2>5. Uso de los datos</h2>
+<h2 id="uso-de-los-datos">5. Uso de los datos</h2>
 <p>Usamos tus datos únicamente para darte acceso a la extensión, controlar el plan y el dispositivo activo, evitar el abuso del plan gratis, registrar pagos y responder a tus sugerencias y reportes de error. No vendemos ni compartimos tus datos con terceros con fines publicitarios.</p>
 
-<h2>6. Reportes de error</h2>
+<h2 id="reportes-de-error">6. Reportes de error</h2>
 <p>Si envías un reporte, se incluye la versión de la extensión, el nombre de la última plantilla aplicada, los pasos que fallaron y tu navegador. No se incluyen datos de pacientes.</p>
 
-<h2>7. Tus derechos</h2>
+<h2 id="tus-derechos">7. Tus derechos</h2>
 <p>Puedes pedir en cualquier momento la corrección o eliminación de tu cuenta y sus datos escribiendo por WhatsApp a los números indicados en la extensión.</p>
 
-<h2>8. Responsabilidad</h2>
+<h2 id="responsabilidad">8. Responsabilidad</h2>
 <p>Prasy es una herramienta de agilización y <b>no reemplaza el criterio médico</b>. El profesional es responsable de revisar, corregir y validar toda la información antes de guardarla.</p>
-</main></body></html>
+</div>
+</main>
+<footer class="pie"><div class="env"><a class="marca" href="index.html"><img src="img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="cuenta.html">Mi cuenta</a></div></footer>
+<script src="interior.js?v=20261224w"></script>
+</body>
+</html>
