@@ -15,7 +15,7 @@ const banco=(k=D.k)=>pedidos[k]??=new Promise((si,no)=>{const s=nodo('script');s
 let B=null,S=null,t=0;                                               // S: sesión {tipo:'ex'|'pr', c:componente, p:[{i,o,r,m}], n, fin}
 const con_=f=>async()=>{const k=D.k;let b;try{b=await banco()}catch{$('#sinred').hidden=false;return}if(k===D.k){B=b;f()}};
 const nueva=(qs,tipo,c)=>({tipo,c,n:0,fin:tipo==='ex'?Date.now()+MIN*6e4:0,p:qs.map(q=>({i:q.i,o:mezcla([0,1,2,3]),r:-1,m:0}))});
-const ve=x=>{for(const k of['ini','exa','res'])$('#'+k).hidden=k!==x;document.body.classList.toggle('en-sesion',x==='exa');scrollTo(0,0)};
+const ve=x=>{for(const k of['ini','exa','res','tar','fmz'])$('#'+k).hidden=k!==x;document.body.classList.toggle('en-sesion',x==='exa'||x==='tar');scrollTo(0,0)};
 const falladas=()=>Object.keys(P().v).filter(i=>P().v[i]===0);
 /* tanda de práctica: primero las que no ha visto, luego las falladas y al final las que ya acertó */
 const tanda=c=>{const v=P().v,g=[[],[],[]];for(const q of mezcla(B.q))if(!c||q.c===c)g[v[q.i]===undefined?0:v[q.i]===0?1:2].push(q);return mezcla(g.flat().slice(0,TANDA))};
@@ -26,6 +26,7 @@ function inicio(){clearInterval(t);S=null;ve('ini');const p=P();$('#sinred').hid
  $('#bExa').textContent=e?`Seguir mi simulacro (${e.p.filter(x=>x.r>=0).length} de ${e.p.length})`:'Hacer un simulacro completo';
  const f=falladas().length;$('#bRep').hidden=!f;$('#bRep').textContent=f===1?'Repasar la que fallé':`Repasar las ${f} que fallé`;
  $('#hist').hidden=!p.h.length;$('#hist').textContent=p.h.length?`Tu último simulacro: ${p.h.at(-1)} de 100${p.h.length>1?`. El mejor: ${Math.max(...p.h)}`:''}.`:'';
+ if($('#mC').dataset.k!==D.k){$('#mC').dataset.k=D.k;$('#mC').replaceChildren(new Option('Todos los temas',''),...Object.entries(C()).filter(([,x])=>x[2]).map(([k,[m]])=>new Option(m,k)))}panel();
  const n={};for(const i in p.v)if(p.v[i])n[comp(i)]=(n[comp(i)]||0)+1;
  $('#comps').replaceChildren(...Object.entries(C()).filter(([,x])=>x[2]).map(([k,[m,,h]])=>{const b=con(nodo('button'),nodo('b',m),nodo('span',n[k]?`${Math.min(n[k],h)} de ${h} dominadas`:`${h} preguntas`)),i=nodo('i');i.style.setProperty('--w',Math.min(1,(n[k]||0)/h));b.type='button';b.append(i);b.onclick=con_(()=>empieza(nueva(tanda(k),'pr',k)));return b}))}
 
@@ -75,6 +76,36 @@ function termina(tiempo){clearInterval(t);const s=S,p=P(),ex=s.tipo==='ex',bien=
  $('#rv').replaceChildren(...mal.map(x=>{const q=B.m.get(x.i),a=nodo('article'),d=nodo('details'),y=nodo('div',null,'exp');
   a.append(nodo('p',C()[q.c][0],'comp'),nodo('h4',q.q),con(nodo('p'),nodo('b','Correcta: '),q.o[0]),nodo('p',x.r>0?'Tú marcaste: '+q.o[x.r]:'Sin responder','tuya'),con(d,nodo('summary','Ver la explicación'),y));
   d.ontoggle=()=>{if(d.open&&!y.firstChild)y.append(...explica(q,x))};return a}));$('#rt').focus({preventScroll:true})}
+
+/* ---------- tarjetas: t[id]=[escalón de 1 a 5, día en que vuelve] ---------- */
+const PASOS=[1,3,7,16,35],MAZO=15,NUEVAS=10,hoy=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)},cuando=n=>n<1?'hoy':n===1?'mañana':`en ${n} días`;
+const T=()=>P().t??={};let Z=null;                                   // Z: {c, p:[id], n, r:[cuántas de cada], v:Set repetidas, ant}
+const tocan=c=>{const h=hoy(),t=T();return Object.keys(t).filter(i=>t[i][1]<=h&&(!c||comp(i)===c)).sort((a,b)=>t[a][1]-t[b][1])};
+/* primero las que tocan hoy; luego nuevas, empezando por las que falló al practicar */
+const mazo=c=>{const t=T(),v=P().v,a=tocan(c).filter(i=>B.m.has(i)).slice(0,MAZO),g=[[],[]];for(const q of mezcla(B.q))if(!t[q.i]&&(!c||q.c===c))g[v[q.i]===0?0:1].push(q.i);return a.concat(g.flat().slice(0,Math.min(NUEVAS,MAZO-a.length)))};
+function panel(){const t=T(),s=$('#mC'),c=s.value,n=[0,0,0,0,0];for(const i in t)if(!c||comp(i)===c)n[t[i][0]-1]++;const tot=n.reduce((a,b)=>a+b,0),d=tocan(c).length,may=Math.max(1,...n);
+ $('#mT').textContent=d?`Hoy te ${d===1?'toca 1 tarjeta':`tocan ${d} tarjetas`}.`:tot?'Hoy no te toca ninguna. Puedes adelantar con nuevas.':'Piensa la respuesta antes de darle la vuelta. Cada vez que la sabes, sube un escalón y tarda más en volver.';
+ $('#esc').replaceChildren(...PASOS.map((x,k)=>{const l=con(nodo('li'),nodo('b',n[k]),nodo('span',x===1?'1 día':x+' días'));l.style.setProperty('--k',k);l.style.setProperty('--w',n[k]/may);l.title=`${n[k]} tarjetas vuelven cada ${x===1?'día':x+' días'}`;return l}));
+ $('#bTar').textContent=d?`Repasar ${Math.min(d,MAZO)===1?'la de hoy':'las '+Math.min(d,MAZO)+' de hoy'}`:tot?`Ver ${NUEVAS} nuevas`:'Empezar con 10'}
+function abreMazo(){const c=$('#mC').value,p=mazo(c);if(!p.length)return;Z={c,p,n:0,r:[0,0,0],v:new Set(),ini:p.length,ant:null,cara:0};ve('tar');carta()}
+const vuelve=(i,k)=>{const L=(T()[i]||[0])[0],n=k===0?1:k===1?Math.max(1,Math.min(2,L-1)):Z.v.has(i)?1:Math.min(5,Math.max(2,L+1));return n};
+function carta(){const i=Z.p[Z.n],q=B.m.get(i),k=$('#carta');Z.cara=0;$('#tCu').textContent=`${Z.n+1} de ${Z.p.length}`;$('#tAv').style.transform=`scaleX(${Z.n/Z.p.length})`;$('#tDes').hidden=!Z.ant;
+ k.dataset.q=Math.min(2,Z.p.length-Z.n-1);const h=nodo('h2',q.q);h.tabIndex=-1;h.id='tP';
+ const pi=nodo('button','Ver las opciones','enl'),ul=nodo('ul',null,'tOp');pi.type='button';pi.setAttribute('aria-expanded','false');ul.hidden=true;ul.append(...mezcla(q.o).map(o=>nodo('li',o)));pi.onclick=()=>{ul.hidden=!ul.hidden;pi.setAttribute('aria-expanded',!ul.hidden);pi.textContent=ul.hidden?'Ver las opciones':'Ocultar las opciones'};
+ k.className='carta';k.replaceChildren(nodo('p',C()[q.c][0]+(Z.v.has(i)?' · otra vez':''),'comp'),h,pi,ul);$('#tVer').hidden=false;$('#tCal').hidden=true;scrollTo(0,0);h.focus({preventScroll:true})}
+function voltea(){if(!Z||Z.cara)return;Z.cara=1;const i=Z.p[Z.n],q=B.m.get(i),k=$('#carta'),pon=()=>{const d=nodo('details'),u=nodo('ul',null,'otras'),r=nodo('p',q.o[0],'tR');r.tabIndex=-1;for(const o of[1,2,3])u.append(con(nodo('li'),nodo('b',q.o[o]),nodo('span',q.w[o])));d.append(nodo('summary','Por qué no las otras'),u);
+  k.className='carta atras';k.replaceChildren(nodo('p',q.q,'tQ'),r,nodo('p',q.w[0],'tW'),...(q.d.length?[figuras(q)]:[]),con(nodo('p',null,'rec'),nodo('b','Para recordar'),q.m),d,nodo('p',`Tema del examen: ${q.t}. Pregunta ${q.i.toUpperCase()}.`,'tema'));scrollTo(0,0);r.focus({preventScroll:true})};
+ $('#tVer').hidden=true;$('#tCal').hidden=false;[...$('#tCal').children].forEach((b,x)=>b.lastChild.textContent=x===0?'otra vez hoy':cuando(PASOS[vuelve(i,x)-1]));
+ if(quieto||!k.animate)return pon();k.animate([{transform:'perspective(1400px) rotateY(0)'},{transform:'perspective(1400px) rotateY(88deg)'}],{duration:130,easing:'ease-in'}).onfinish=()=>{pon();k.animate([{transform:'perspective(1400px) rotateY(-88deg)'},{transform:'perspective(1400px) rotateY(0)'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})}}
+function califica(x){if(!Z||!Z.cara)return;const i=Z.p[Z.n],t=T(),rep=Z.v.has(i);Z.ant={n:Z.n,p:[...Z.p],r:[...Z.r],v:new Set(Z.v),t:t[i]&&[...t[i]],i};const n=vuelve(i,x);t[i]=[n,hoy()+PASOS[n-1]];if(!rep)Z.r[x]++;if(x===0){Z.v.add(i);Z.p.push(i)}
+ guarda();Z.n++;Z.n<Z.p.length?carta():finMazo()}
+function desh(){const a=Z.ant;if(!a)return;const t=T();if(a.t)t[a.i]=a.t;else delete t[a.i];guarda();Object.assign(Z,{n:a.n,p:a.p,r:a.r,v:a.v,ant:null});carta()}
+function finMazo(){const[a,b,c]=Z.r,s=Z.c,h=hoy(),t=T(),m={};for(const i of new Set(Z.p)){const d=t[i][1]-h;m[d]=(m[d]||0)+1}Z=null;ve('fmz');
+ $('#fT').textContent=`Sabías ${c} de ${a+b+c}`;$('#fD').replaceChildren(...[['La sabía',c,'bi'],['Casi',b,'ca'],['No la sabía',a,'ma']].map(([n,v,k])=>{const l=con(nodo('li',null,k),nodo('b',v),nodo('span',n));return l}));
+ $('#fV').textContent='Vuelven '+Object.keys(m).map(Number).sort((x,y)=>x-y).map(d=>`${m[d]} ${cuando(d)}`).join(', ').replace(/, ([^,]*)$/,' y $1')+'.';
+ const q=mazo(s).length;$('#fO').hidden=!q;$('#fO').textContent=`Seguir con otras ${q}`;$('#fT').focus({preventScroll:true})}
+$('#bTar').onclick=con_(abreMazo);$('#fO').onclick=con_(abreMazo);$('#fI').onclick=()=>inicio();$('#tSal').onclick=()=>{Z=null;inicio()};$('#tVer').onclick=voltea;$('#tDes').onclick=desh;[...$('#tCal').children].forEach((b,x)=>b.onclick=()=>califica(x));$('#mC').onchange=panel;
+addEventListener('keydown',e=>{if(!Z||e.ctrlKey||e.metaKey||e.altKey)return;if(!Z.cara&&e.key===' '&&!/BUTTON|SUMMARY|A/.test(document.activeElement.tagName)){e.preventDefault();voltea()}else if(Z.cara&&'123'.includes(e.key))califica(+e.key-1)});
 
 for(const b of $('#car').children)b.onclick=()=>{D.k=b.dataset.k;guarda();inicio();banco().catch(()=>{})};
 $('#car').hidden=$('#car').children.length<2;

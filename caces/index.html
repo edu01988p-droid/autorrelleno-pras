@@ -10,7 +10,7 @@
 <script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
 <meta name="description" content="Preguntas para el examen de habilitación del CACES, cada una explicada con dibujos animados. Simulacro con el mismo tiempo y reparto. Gratis y sin registro.">
-<link rel="stylesheet" href="caces.css?v=20261225f"><link rel="stylesheet" href="dibujos.css?v=20261225f">
+<link rel="stylesheet" href="caces.css?v=20261225t"><link rel="stylesheet" href="dibujos.css?v=20261225f">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -21,12 +21,16 @@
 </header>
 <main class="env cac" id="contenido">
 <section id="ini">
+ <div class="arr"><div>
  <h1>Practica para el examen del CACES</h1>
  <p class="baj">Cada pregunta viene explicada con dibujos animados: por qué es esa y por qué no las otras. Gratis y sin registro.</p>
  <div class="car" id="car" role="group" aria-label="Carrera"><button type="button" data-k="med">Medicina</button><button type="button" data-k="enf">Enfermería</button><button type="button" data-k="odo">Odontología</button></div>
  <div class="dos"><button type="button" class="b p" id="bPra">Practicar 10 preguntas</button><button type="button" class="b" id="bExa">Hacer un simulacro completo</button><button type="button" class="b" id="bRep" hidden>Repasar las que fallé</button></div>
  <p id="hist" hidden></p>
  <p class="nota">Al practicar ves la explicación apenas respondes. El simulacro tiene 100 preguntas y 2 horas con 40 minutos, como el examen, y las respuestas salen al final.</p>
+ </div>
+ <div class="maz"><h2>Repasa con tarjetas</h2><p id="mT"></p><ol class="esc" id="esc" aria-label="Tarjetas en cada escalón, según cuándo vuelven"></ol>
+  <div class="maz-b"><select id="mC" aria-label="Componente de las tarjetas"></select><button type="button" class="b p" id="bTar">Empezar con 10 tarjetas</button></div></div></div>
  <div class="avisoE" id="sinred" role="alert" hidden><p>No se pudieron cargar las preguntas. Revisa tu conexión.</p><div class="dos"><button type="button" class="b p" id="bRed">Intentar otra vez</button></div></div>
  <h2>Practica un componente</h2>
  <div class="comps" id="comps"></div>
@@ -41,10 +45,17 @@
  <div class="mapa" id="mapaP" aria-label="Ir a una pregunta"></div>
 </section>
 <section id="res" hidden><h2 id="rt" tabindex="-1"></h2><p class="baj" id="rf"></p><div class="rcomp" id="rc"></div><div class="dos"><button type="button" class="b p" id="bMas" hidden>Seguir con otras 10</button><button type="button" class="b" id="bFal">Practicar las que fallé</button><button type="button" class="b" id="bOtra">Volver al inicio</button></div><h3 id="rl"></h3><div id="rv"></div></section>
+<section id="tar" hidden>
+ <div class="barra"><button type="button" class="enl" id="tSal">Salir</button><p id="tCu"></p><button type="button" class="enl" id="tDes" hidden>Deshacer</button></div>
+ <div class="avance"><i id="tAv"></i></div>
+ <div class="carta" id="carta"></div>
+ <div class="dos abajo"><button type="button" class="b p" id="tVer">Ver la respuesta</button><div class="tCal" id="tCal" role="group" aria-label="¿La sabías?" hidden><button type="button" class="ma"><b>No la sabía</b><span></span></button><button type="button" class="ca"><b>Casi</b><span></span></button><button type="button" class="bi"><b>La sabía</b><span></span></button></div></div>
+</section>
+<section id="fmz" hidden><h2 id="fT" tabindex="-1"></h2><ul class="fD" id="fD"></ul><p class="baj" id="fV"></p><div class="dos"><button type="button" class="b p" id="fO"></button><button type="button" class="b" id="fI">Volver al inicio</button></div></section>
 </main>
 <footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
 <script src="../interior.js?v=20261224w"></script>
-<script src="indice.js?v=20261225s"></script><script src="caces.js?v=20261225f"></script>
+<script src="indice.js?v=20261225u"></script><script src="caces.js?v=20261225t"></script>
 <script defer src="dibujos.js?v=20261225f"></script><script defer src="anatomia.js?v=20261225f"></script><script defer src="anatomia2.js?v=20261225f"></script><script defer src="cuidado.js?v=20261225f"></script><script defer src="diente.js?v=20261225f"></script><script defer src="fotos.js?v=20261225f"></script>
 </body>
 </html>
