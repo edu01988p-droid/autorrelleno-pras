@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simulador del examen del CACES de Medicina · Prasy</title>
+<title>Simulador del examen del CACES · Prasy</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../img/prasy.svg">
 <link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
-<meta name="description" content="100 preguntas de Medicina con explicación, repartidas como en el examen de habilitación del CACES. Gratis y sin registro.">
-<link rel="stylesheet" href="caces.css?v=20261224c1">
+<meta name="description" content="Preguntas para el examen de habilitación del CACES, cada una explicada con dibujos animados. Simulacro con el mismo tiempo y reparto. Gratis y sin registro.">
+<link rel="stylesheet" href="caces.css?v=20261225a"><link rel="stylesheet" href="dibujos.css?v=20261225a">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -22,26 +22,29 @@
 <main class="env cac" id="contenido">
 <section id="ini">
  <h1>Practica para el examen del CACES</h1>
- <p class="baj">100 preguntas de Medicina con su explicación, repartidas por componente como en el examen de habilitación. Gratis y sin registro.</p>
- <div class="dos"><button type="button" class="b p" id="bExa">Hacer un simulacro completo</button><button type="button" class="b" id="bRep" hidden>Repasar mis falladas</button></div>
+ <p class="baj">Cada pregunta viene explicada con dibujos animados: por qué es esa y por qué no las otras. Gratis y sin registro.</p>
+ <div class="car" id="car" role="group" aria-label="Carrera"><button type="button" data-k="med">Medicina</button></div>
+ <div class="dos"><button type="button" class="b p" id="bPra">Practicar 10 preguntas</button><button type="button" class="b" id="bExa">Hacer un simulacro completo</button><button type="button" class="b" id="bRep" hidden>Repasar las que fallé</button></div>
  <p id="hist" hidden></p>
- <p class="nota">El simulacro tiene 100 preguntas y 2 horas con 40 minutos, como el examen. Ves las respuestas al final.</p>
- <h2>O practica un componente</h2><p class="baj">Aquí ves la explicación apenas respondes.</p>
+ <p class="nota">Al practicar ves la explicación apenas respondes. El simulacro tiene 100 preguntas y 2 horas con 40 minutos, como el examen, y las respuestas salen al final.</p>
+ <div class="avisoE" id="sinred" role="alert" hidden><p>No se pudieron cargar las preguntas. Revisa tu conexión.</p><div class="dos"><button type="button" class="b p" id="bRed">Intentar otra vez</button></div></div>
+ <h2>Practica un componente</h2>
  <div class="comps" id="comps"></div>
  <p class="nota fin">Estas preguntas las escribió Prasy para practicar. No son preguntas del CACES ni salieron de ningún examen. El reparto por componente, las 100 preguntas, el tiempo y el 70 % para aprobar son los que <a href="https://www.caces.gob.ec/medicina/" target="_blank" rel="noopener">publica el CACES</a>, vistos en diciembre de 2026. Si encuentras un error, <a href="https://www.instagram.com/prasy.auto" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
 </section>
 <section id="exa" hidden>
  <div class="barra"><button type="button" class="enl" id="bSalir">Salir</button><p id="cuenta"></p><p id="reloj" role="timer"></p></div>
  <div class="avance"><i id="av"></i></div>
- <div class="preg"><p class="comp" id="pc"></p><h2 id="pt" tabindex="-1"></h2><div class="ops" id="ops" role="group" aria-labelledby="pt"></div><div class="exp" id="exp" role="status"></div>
- <div class="dos"><button type="button" class="b" id="bAnt">Anterior</button><button type="button" class="b p" id="bSig">Siguiente</button><button type="button" class="b" id="bMar" aria-pressed="false">Marcar para revisar</button></div></div>
+ <div class="preg"><p class="comp" id="pc"></p><h2 id="pt" tabindex="-1"></h2><div class="ops" id="ops" role="group" aria-labelledby="pt"></div><p class="solo-voz" id="dicho" role="status"></p><div class="exp" id="exp"></div>
+ <div class="dos abajo"><button type="button" class="b" id="bAnt">Anterior</button><button type="button" class="b p" id="bSig">Siguiente</button><button type="button" class="b" id="bMar" aria-pressed="false">Marcar para revisar</button></div></div>
  <div class="avisoE" id="avisoE" role="alert" hidden><p></p><div class="dos"><button type="button" class="b p" id="bEnt">Entregar así</button><button type="button" class="b" id="bVol">Ir a la que falta</button></div></div>
  <div class="mapa" id="mapaP" aria-label="Ir a una pregunta"></div>
 </section>
-<section id="res" hidden><h2 id="rt" tabindex="-1"></h2><p class="baj" id="rf"></p><div class="rcomp" id="rc"></div><div class="dos"><button type="button" class="b p" id="bFal">Practicar las que fallé</button><button type="button" class="b" id="bOtra">Volver al inicio</button></div><h3 id="rl"></h3><div id="rv"></div></section>
+<section id="res" hidden><h2 id="rt" tabindex="-1"></h2><p class="baj" id="rf"></p><div class="rcomp" id="rc"></div><div class="dos"><button type="button" class="b p" id="bMas" hidden>Seguir con otras 10</button><button type="button" class="b" id="bFal">Practicar las que fallé</button><button type="button" class="b" id="bOtra">Volver al inicio</button></div><h3 id="rl"></h3><div id="rv"></div></section>
 </main>
 <footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
 <script src="../interior.js?v=20261224w"></script>
-<script src="preguntas.js?v=20261224c1"></script><script src="caces.js?v=20261224c2"></script>
+<script src="indice.js?v=20261225a"></script><script src="caces.js?v=20261225a"></script>
+<script defer src="dibujos.js?v=20261225a"></script><script defer src="anatomia.js?v=20261225a"></script><script defer src="anatomia2.js?v=20261225a"></script><script defer src="fotos.js?v=20261225a"></script>
 </body>
 </html>

@@ -1,0 +1,2 @@
+/* Prasy · CACES: carreras, componentes [nombre, preguntas en el examen, preguntas disponibles] y versión de cada archivo. Lo genera arma.mjs. */
+globalThis.CACES_IND={"med":{"n":"Medicina","v":"0ed6fd69","c":{"MI":["Medicina Interna",26,50],"PE":["Pediatría",21,35],"GO":["Gineco-Obstetricia",17,30],"CI":["Cirugía",14,28],"SM":["Salud Mental",8,8],"SP":["Salud Pública",8,8],"BI":["Bioética",6,6]}}};
