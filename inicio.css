@@ -820,3 +820,11 @@ html:not(.js) .c-in button{position:static;transform:none}
 @media (max-width:640px),(max-height:560px){.portada .redes{display:none}}
 .nav nav .redes a{display:inline-flex;padding:13px 22px 13px 0;border:0}
 @media (max-width:1080px){.nav nav .redes{display:block}}
+
+/* ---------- herramientas gratis ---------- */
+.herr{padding:0 0 clamp(80px,10vw,150px)}.herr .env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:34px clamp(40px,6vw,110px);align-items:start}.he-cab .lead{margin-top:16px}
+.he-l{list-style:none;margin:0;padding:0;display:grid;gap:12px}.he-l a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 34px;align-items:center;padding:28px 32px;border-radius:22px;background:#EFF5F8;color:var(--tinta);text-decoration:none;transition:background-color .2s ease,transform .2s var(--sal)}.he-l b{font-size:clamp(1.3rem,1.9vw,1.7rem);font-weight:640;line-height:1.15;letter-spacing:-.018em;text-wrap:balance}.he-l span{color:var(--tinta2);line-height:1.5}.he-l a:active{transform:scale(.99)}
+@media (hover:hover){.he-l a:hover{background:#FFE9B0}}
+@media (max-width:1080px){.herr .env{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.he-l a{grid-template-columns:minmax(0,1fr);padding:22px 20px;border-radius:18px}}
+@media (min-width:1081px) and (max-width:1240px){.nav nav{gap:13px;font-size:.95rem;white-space:nowrap}.nav nav>a[href="#ayuda"]{display:none}}
