@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Visita domiciliaria: riesgo familiar y grupos · Prasy</title>
+<meta name="description" content="Registra la familia, recorre los 18 riesgos de la ficha familiar y obtén el puntaje, los grupos de dispensarización y la próxima visita. Funciona sin internet. Gratis.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/visita/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/visita/">
+<meta property="og:title" content="Visita domiciliaria, paso a paso"><meta property="og:description" content="Riesgo familiar, grupos y próxima visita desde el celular, sin internet. Gratis, en Prasy.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/visita/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../app.css?v=20261225b">
+<link rel="stylesheet" href="visita.css?v=20261225a">
+</head>
+<body>
+<a class="saltar" href="#panel">Ir al contenido</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Visita</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../calculadoras/">Calculadoras</a><a href="../crecer/">Crecimiento</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../charlas/">Charlas</a><a href="./" aria-current="page">Visita</a><a href="../rural/">Mi rural</a><a href="../../mapa/">Mapa Rural</a><a href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="vd" id="vd" data-v="inicio">
+ <div class="lente" id="lente"><div class="mundo" id="mundo" role="img" aria-label="Casa dibujada por dentro: dormitorio, cocina y patio"><img class="base" src="casa.webp" alt="" width="2274" height="1491" fetchpriority="high">
+ <img class="capa" data-k="10" src="r10.webp" alt="" decoding="async" style="left:13.412%;top:0.0%;width:16.579%;height:35.278%">
+ <img class="capa" data-k="1" src="r1.webp" alt="" decoding="async" style="left:38.874%;top:25.486%;width:4.046%;height:4.561%">
+ <img class="capa" data-k="15" src="r15.webp" alt="" decoding="async" style="left:30.431%;top:18.243%;width:7.476%;height:10.262%">
+ <img class="capa" data-k="3" src="r3.webp" alt="" decoding="async" style="left:38.259%;top:30.785%;width:5.409%;height:7.109%">
+ <img class="capa" data-k="12" src="r12.webp" alt="" decoding="async" style="left:52.023%;top:24.346%;width:6.728%;height:9.725%">
+ <img class="capa" data-k="14" src="r14.webp" alt="" decoding="async" style="left:47.625%;top:30.651%;width:4.222%;height:10.463%">
+ <img class="capa" data-k="17" src="r17.webp" alt="" decoding="async" style="left:58.179%;top:22.602%;width:16.579%;height:31.455%">
+ <img class="capa" data-k="6" src="r6.webp" alt="" decoding="async" style="left:24.055%;top:32.73%;width:11.17%;height:17.237%">
+ <img class="capa" data-k="18" src="r18.webp" alt="" decoding="async" style="left:18.602%;top:24.614%;width:28.98%;height:36.15%">
+ <img class="capa" data-k="4" src="r4.webp" alt="" decoding="async" style="left:47.274%;top:42.254%;width:6.904%;height:9.792%">
+ <img class="capa" data-k="5" src="r5.webp" alt="" decoding="async" style="left:63.456%;top:43.394%;width:8.091%;height:17.572%">
+ <img class="capa" data-k="2" src="r2.webp" alt="" decoding="async" style="left:53.298%;top:46.345%;width:7.344%;height:7.378%">
+ <img class="capa" data-k="11" src="r11.webp" alt="" decoding="async" style="left:4.617%;top:49.765%;width:52.023%;height:21.797%">
+ <img class="capa" data-k="16" src="r16.webp" alt="" decoding="async" style="left:60.906%;top:58.753%;width:7.036%;height:9.792%">
+ <img class="capa" data-k="13" src="r13.webp" alt="" decoding="async" style="left:8.223%;top:33.602%;width:56.552%;height:47.418%">
+ <img class="capa" data-k="9" src="r9.webp" alt="" decoding="async" style="left:16.051%;top:61.301%;width:18.162%;height:13.682%">
+ <img class="capa" data-k="7" src="r7.webp" alt="" decoding="async" style="left:69.877%;top:39.638%;width:17.458%;height:28.907%">
+ <img class="capa" data-k="8" src="r8.webp" alt="" decoding="async" style="left:75.55%;top:44.534%;width:20.273%;height:29.51%">
+ <div id="puntos"></div></div></div>
+ <section class="panel" id="panel" tabindex="-1">
+  <div class="v" id="v-inicio">
+   <h1>Tu visita domiciliaria, paso a paso</h1>
+   <p class="lead">Anota la familia, recorre los 18 riesgos de la ficha y sales con el puntaje, los grupos y la próxima visita.</p>
+   <div id="medias"></div>
+   <p class="acciones"><button class="btn" type="button" id="empieza">Empezar visita</button></p>
+   <p class="nota-p">No escribas nombres ni cédulas. Todo se queda en este aparato y funciona sin internet.</p>
+   <div id="familias"></div>
+   <details class="fuentes"><summary>De dónde salen los puntajes</summary><div>
+    <p>Los 18 riesgos, la escala de 0 a 4 y los rangos (1 a 14 bajo, 15 a 34 medio, 35 a 72 alto) son los de la ficha familiar del MSP, formulario HCU-anexo 1/2008. Tú decides cada puntaje: la pista de qué mirar es una ayuda, no una norma. Si tu establecimiento usa otra versión de la ficha, manda esa.</p>
+    <p>Los grupos y las visitas al año son del <a href="https://www.kimirina.org/wp-content/uploads/2024/09/MODELO-DE-ATENCION-INTEGRAL-DE-SALUD-MAIS.pdf" target="_blank" rel="noopener">manual del MAIS-FCI</a> y las <a href="https://www.salud.gob.ec/wp-content/uploads/2023/06/DIRECTRICES_MEDICO_ESPEC_PRIMER_NIVEL-1.pdf" target="_blank" rel="noopener">directrices del MSP de 2023</a>. El hacinamiento, del <a href="https://www.ecuadorencifras.gob.ec/documentos/web-inec/Censo2022/Documento_NBI_24.09.25.pdf" target="_blank" rel="noopener">INEC</a>. El tiempo para hervir el agua, de los <a href="https://www.cdc.gov/healthywater/emergency/es/drinking/making-water-safe.html" target="_blank" rel="noopener">CDC</a>.</p></div></details>
+  </div>
+
+  <div class="v" id="v-familia" hidden>
+   <p class="paso-n">Paso 1 de 3</p><h2>La familia</h2>
+   <div class="dos-c"><label class="campo"><span>Código o número de casa</span><input id="cod" maxlength="24" autocomplete="off" placeholder="Casa 14"></label>
+   <div class="campo"><span id="ldor">Dormitorios</span><div class="cuantos" role="group" aria-labelledby="ldor"><button type="button" data-d="-1" aria-label="Uno menos">−</button><output id="dor">1</output><button type="button" data-d="1" aria-label="Uno más">+</button></div></div></div>
+   <h3 class="sub-h">Quiénes viven aquí</h3>
+   <ul class="gente" id="gente"></ul>
+   <button class="mas" type="button" id="agrega">Agregar persona</button>
+   <p class="aviso-h" id="hac" role="status"></p>
+   <div class="pie-p"><button class="btn suave" type="button" data-ir="inicio">Atrás</button><button class="btn" type="button" id="aCasa">Recorrer la casa</button></div>
+   <p class="msg mal" id="mFam" role="status"></p>
+  </div>
+
+  <div class="v" id="v-casa" hidden>
+   <div class="tira" id="tira" role="group" aria-label="Los 18 riesgos"></div>
+   <p class="paso-n" id="rN" role="status"></p><h2 id="rT" tabindex="-1"></h2>
+   <p class="mirar" id="rM"></p><p class="pista-f" id="rP" hidden></p>
+   <div class="notas" id="notas" role="radiogroup" aria-labelledby="rT"></div>
+   <div class="pie-p"><button class="btn suave" type="button" id="rAtras">Atrás</button><button class="btn suave" type="button" id="rSig">Siguiente</button></div>
+  </div>
+
+  <div class="v" id="v-fin" hidden>
+   <p class="paso-n" id="fCod"></p>
+   <div class="total"><b id="fT">0</b><div><h2 id="fN"></h2><p>de 72 puntos posibles</p></div></div>
+   <div class="regla" id="regla" aria-hidden="true"><i style="flex:14"></i><i style="flex:20"></i><i style="flex:38"></i><b id="aguja"></b><span style="left:0">1</span><span style="left:19.4%">15</span><span style="left:47.2%">35</span><span style="left:100%">72</span></div>
+   <p class="falta-r" id="fFalta" hidden></p>
+   <ul class="abc" id="abc"></ul>
+   <section class="bloque"><h3 id="fG"></h3><p id="fGt"></p><ul class="gente chica" id="fGen"></ul>
+    <label class="campo"><span>Próxima visita</span><input type="date" id="prox"></label><p class="nota-p" id="proxT"></p></section>
+   <section class="bloque" id="bPlan"><h3>Ideas para el plan</h3><p class="nota-p">Marca las que vas a hacer. Cámbialas según lo que viste.</p><div id="plan"></div>
+    <label class="campo"><span>Acuerdo con la familia</span><textarea id="acu" rows="3" maxlength="300" placeholder="El sábado tapan el tanque y sacan los charcos"></textarea></label></section>
+   <section class="bloque casita"><div><h3>Para tu mapa parlante</h3><p>La casita del manual del MAIS. Cada color dice qué tipo de riesgo hay, no cuánto. En el techo van los apellidos: ponlos a mano.</p></div><div id="casita"></div></section>
+   <div class="acc-f"><button class="btn" type="button" id="muestra">Mostrar a la familia</button><button class="btn suave" type="button" id="guardaF">Guardar en mis familias</button><button class="btn suave" type="button" id="copia">Copiar resumen</button><button class="btn suave" type="button" id="comparte" hidden>Compartir</button><button class="btn suave" type="button" id="imprime">Imprimir</button></div>
+   <p class="msg" id="mFin" role="status"></p>
+   <div class="pie-p"><button class="btn suave" type="button" id="revisa">Revisar puntajes</button><button class="btn suave" type="button" id="otra">Terminar</button></div>
+  </div>
+ </section>
+</main>
+
+<dialog class="hoja-d" id="dPer" aria-labelledby="tPer"><form method="dialog" id="fPer" novalidate>
+ <h2 id="tPer">Agregar persona</h2><button class="cerrar" type="button" aria-label="Cerrar" data-cierra></button>
+ <fieldset class="chips-f"><legend>¿Quién es?</legend><div class="chips" id="quien"></div></fieldset>
+ <div class="edad"><label class="campo"><span>Edad</span><input id="ed" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label><div class="segm" id="un" role="group" aria-label="Unidad de la edad"><button type="button" data-u="a" aria-pressed="true">Años</button><button type="button" data-u="m" aria-pressed="false">Meses</button></div></div>
+ <div id="tiene"></div>
+ <fieldset class="chips-f"><legend>Grupo</legend><div class="segm lleno-s" id="grp"><button type="button" data-g="1">I</button><button type="button" data-g="2">II</button><button type="button" data-g="3">III</button><button type="button" data-g="4">IV</button></div><p class="nota-p" id="grpT"></p></fieldset>
+ <p class="msg mal" id="mPer" role="status"></p>
+ <div class="fin"><button class="btn lleno">Guardar persona</button><button class="enlace" type="button" id="quita" hidden>Quitar de la lista</button></div>
+</form></dialog>
+
+<dialog class="fam" id="dFam" aria-labelledby="tFam">
+ <button class="cerrar" type="button" aria-label="Cerrar" data-cierra></button>
+ <div class="lente" id="lente2"></div>
+ <div class="fam-t"><button class="btn lleno" type="button" id="cambiaF" aria-pressed="false">Ver cómo la queremos</button><h2 id="tFam">Lo que vamos a hacer juntos</h2><ul id="lFam"></ul></div>
+</dialog>
+<div class="impresa" id="impresa" aria-hidden="true"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="riesgos.js?v=20261225a"></script>
+<script src="visita.js?v=20261225a"></script>
+</body>
+</html>
