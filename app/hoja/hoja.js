@@ -24,11 +24,13 @@ $('#cita').min=new Date().toLocaleDateString('en-CA');
 $('#imprime').onclick=()=>window.print();
 $('#copia').onclick=async()=>{try{await navigator.clipboard.writeText(texto(o));aviso('Copiado. Pégalo en WhatsApp o donde quieras.')}catch{aviso('El navegador no dejó copiar. Prueba con «Enviar como imagen».')}};
 let lista=null;
-$('#foto').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;aviso('Preparando la imagen…');try{const bl=await imagen($('#papel').innerHTML,'papel.css?v=20261225c','../../fuentes/mona-sans.woff2'),n=(TEMAS.find(x=>x[0]===o.k)[1]).normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-').toLowerCase()+'.png',f=new File([bl],n,{type:'image/png'});lista=bl.size;
+$('#foto').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;aviso('Preparando la imagen…');try{const bl=await imagen($('#papel').innerHTML,'papel.css?v=20261225d','../../fuentes/mona-sans.woff2'),n=(TEMAS.find(x=>x[0]===o.k)[1]).normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-').toLowerCase()+'.png',f=new File([bl],n,{type:'image/png'});lista=bl.size;
  const cel=matchMedia('(pointer:coarse)').matches;if(cel&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});aviso('')}else{const u=URL.createObjectURL(bl),a=D.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),4e3);aviso('La imagen está en tus descargas. Ya la puedes enviar.')}}
  catch(x){aviso(x&&x.name==='AbortError'?'':'Este navegador no pudo crear la imagen. Usa «Copiar como texto» o guarda el PDF.')}b.disabled=false};
 filas();const k=location.hash.slice(1);elige(TEMAS.some(x=>x[0]===k)?k:'suero',!!k);
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k!==o.k&&TEMAS.some(x=>x[0]===k))elige(k,true)});
 if(D.fonts)D.fonts.ready.then(pinta);
+/* la extensión entrega aquí los datos de la atención abierta */
+globalThis.HojaUI={o,elige,aviso,pinta,nueva,pon(d){if(d.nombre!=null)o.nombre=d.nombre;if(d.centro&&!o.centro)$('#centro').value=o.centro=d.centro;if(d.medicinas?.length){o.medicinas=d.medicinas.slice(0,6).map(m=>({...nueva(),...m}));filas()}elige(TEMAS.some(x=>x[0]===d.k)?d.k:o.k,true)}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

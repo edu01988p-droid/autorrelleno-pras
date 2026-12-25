@@ -38,7 +38,7 @@ const T=[
 {k:'tb',q:['¿Conoce a alguien con tos desde hace semanas?','¿Por qué hay que terminar todo el tratamiento?'],n:'Tuberculosis',i:'tos',t:'Tuberculosis: se cura',h:[['muestra','Tos con flema por 15 días o más: pida el examen'],['pastillas','Tome la medicina todos los días, hasta el final'],['mascarilla','Use mascarilla y cúbrase al toser'],['casa','Abra las ventanas: que entre aire y sol'],['gente','Lleve a control a quienes viven con usted'],['consulta','El examen y el tratamiento son gratuitos']],
  v:[['sangre','Tose con sangre'],['pulmon','Falta de aire'],['ojo','Se le ponen amarillos los ojos o la piel'],['vomito','Vomita la medicina']]}];
 /* cómo se dibuja cada toma */
-const FORMAS={pastilla:['Pastilla o cápsula','pastilla',''],jarabe:['Jarabe','jarabe','ml'],gotas:['Gotas','gotas','gotas'],crema:['Crema','crema','aplicación'],inhalador:['Inhalador','inhalador','inhalaciones'],inyeccion:['Inyección','jeringa','']};
+const FORMAS={pastilla:['Pastilla o cápsula','pastilla',''],jarabe:['Jarabe','jarabe','ml'],gotas:['Gotas','gotas','gotas'],crema:['Crema','crema','aplicación'],inhalador:['Inhalador','inhalador','inhalaciones'],inyeccion:['Inyección','jeringa',''],suero:['Suero oral','taza','taza']};
 const HORAS=[['amanece','Mañana'],['sol','Mediodía'],['atardece','Tarde'],['luna','Noche']];
 globalThis.HojaTemas={T,FORMAS,HORAS};
 })();
