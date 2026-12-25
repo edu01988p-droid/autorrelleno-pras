@@ -10,7 +10,7 @@
 <script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
 <meta name="description" content="Preguntas para el examen de habilitación del CACES, cada una explicada con dibujos animados. Simulacro con el mismo tiempo y reparto. Gratis y sin registro.">
-<link rel="stylesheet" href="caces.css?v=20261225a"><link rel="stylesheet" href="dibujos.css?v=20261225a">
+<link rel="stylesheet" href="caces.css?v=20261225d"><link rel="stylesheet" href="dibujos.css?v=20261225d">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -23,14 +23,14 @@
 <section id="ini">
  <h1>Practica para el examen del CACES</h1>
  <p class="baj">Cada pregunta viene explicada con dibujos animados: por qué es esa y por qué no las otras. Gratis y sin registro.</p>
- <div class="car" id="car" role="group" aria-label="Carrera"><button type="button" data-k="med">Medicina</button></div>
+ <div class="car" id="car" role="group" aria-label="Carrera"><button type="button" data-k="med">Medicina</button><button type="button" data-k="enf">Enfermería</button></div>
  <div class="dos"><button type="button" class="b p" id="bPra">Practicar 10 preguntas</button><button type="button" class="b" id="bExa">Hacer un simulacro completo</button><button type="button" class="b" id="bRep" hidden>Repasar las que fallé</button></div>
  <p id="hist" hidden></p>
  <p class="nota">Al practicar ves la explicación apenas respondes. El simulacro tiene 100 preguntas y 2 horas con 40 minutos, como el examen, y las respuestas salen al final.</p>
  <div class="avisoE" id="sinred" role="alert" hidden><p>No se pudieron cargar las preguntas. Revisa tu conexión.</p><div class="dos"><button type="button" class="b p" id="bRed">Intentar otra vez</button></div></div>
  <h2>Practica un componente</h2>
  <div class="comps" id="comps"></div>
- <p class="nota fin">Estas preguntas las escribió Prasy para practicar. No son preguntas del CACES ni salieron de ningún examen. El reparto por componente, las 100 preguntas, el tiempo y el 70 % para aprobar son los que <a href="https://www.caces.gob.ec/medicina/" target="_blank" rel="noopener">publica el CACES</a>, vistos en diciembre de 2026. Si encuentras un error, <a href="https://www.instagram.com/prasy.auto" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
+ <p class="nota fin">Estas preguntas las escribió Prasy para practicar. No son preguntas del CACES ni salieron de ningún examen. El reparto por componente, las 100 preguntas, el tiempo y el 70 % para aprobar son los que el CACES publica para <a href="https://www.caces.gob.ec/medicina/" target="_blank" rel="noopener">Medicina</a> y <a href="https://www.caces.gob.ec/enfermeria/" target="_blank" rel="noopener">Enfermería</a>, vistos en diciembre de 2026. Si quieres ver cómo pregunta el examen, la <a href="https://www.utmachala.edu.ec/archivos/filesportal/2018/ACADEMIA/OFERTA_ACADEMICA/GUIA_METODOLOGICA_DE_ORIENTACION_MEDICINA_JULIO_2018.pdf" target="_blank" rel="noopener">guía oficial de 2018</a> trae cuatro ejemplos resueltos en las páginas 23 a 26. Si encuentras un error, <a href="https://www.instagram.com/prasy.auto" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
 </section>
 <section id="exa" hidden>
  <div class="barra"><button type="button" class="enl" id="bSalir">Salir</button><p id="cuenta"></p><p id="reloj" role="timer"></p></div>
@@ -44,7 +44,7 @@
 </main>
 <footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
 <script src="../interior.js?v=20261224w"></script>
-<script src="indice.js?v=20261225a"></script><script src="caces.js?v=20261225a"></script>
-<script defer src="dibujos.js?v=20261225a"></script><script defer src="anatomia.js?v=20261225a"></script><script defer src="anatomia2.js?v=20261225a"></script><script defer src="fotos.js?v=20261225a"></script>
+<script src="indice.js?v=20261225d"></script><script src="caces.js?v=20261225d"></script>
+<script defer src="dibujos.js?v=20261225d"></script><script defer src="anatomia.js?v=20261225d"></script><script defer src="anatomia2.js?v=20261225d"></script><script defer src="cuidado.js?v=20261225d"></script><script defer src="fotos.js?v=20261225d"></script>
 </body>
 </html>
