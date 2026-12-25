@@ -9,7 +9,7 @@
 <link rel="icon" href="img/prasy.svg">
 <link rel="preload" href="fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d,h){d.className='js h-'+(h<5?'noche':h<7.5?'alba':h<11?'manana':h<15.5?'dia':h<17.75?'tarde':h<19?'ocaso':'noche')})(document.documentElement,new Date().getHours()+new Date().getMinutes()/60);(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
-<link rel="stylesheet" href="estilo.css?v=20261224w">
+<link rel="stylesheet" href="estilo.css?v=20261224w"><style>.estado .ancha{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px}.estado .ancha>div{flex:1 1 320px}.estado .ancha p{max-width:62ch}</style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -78,6 +78,10 @@
     <p id="refTxt">Comparte tu código. Tu colega tiene $2 de descuento en su primera compra y, cuando compra, tú ganas 1 semana de Premium (hasta 4).</p>
     <div class="codigo"><span class="cod" id="miCodigo">······</span><button class="btn sec chico" type="button" id="copiar">Copiar enlace</button></div>
     <p class="msg" id="refEst"></p>
+   </div>
+   <div class="tarjeta ancha"><div><h2>Cuenta tu plaza</h2>
+    <p id="plazaTxt">Cuenta en el Mapa Rural cómo es el centro donde hiciste la rural. Con 3 respuestas ganas 3 días de Premium por cada plaza (hasta 4).</p></div>
+    <a class="btn sec chico" href="mapa/">Abrir el mapa</a>
    </div>
   </div>
   <section id="pagar">
@@ -287,6 +291,7 @@
    if (r.premiados) $("refTxt").textContent = `Has ganado ${r.premiados} de 4 semanas de Premium con tus invitados. Tu colega tiene $2 de descuento en su primera compra.`;
    if (descuento) decir($("refEst"), "Tienes $2 de descuento en tu primera compra.", "bien");
   } catch (e) { $("miCodigo").textContent = "—"; }
+  rpc("mapa_mis_premios").then((g) => { const n = g.plazas.length; if (n) $("plazaTxt").textContent = `Has ganado ${g.dias} días de Premium por contar ${n === 1 ? "1 plaza" : n + " plazas"}. ` + (n < g.tope ? `Puedes contar ${g.tope - n} más.` : "Gracias por ayudar a quienes llegan."); }).catch(() => {});
   pintarPlanes();
  }
  $("copiar").onclick = async () => {
