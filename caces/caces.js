@@ -44,7 +44,7 @@ function sigue(){const s=S,u=s.p.length-1;if(s.n<u){s.n++;guarda();return pinta(
 function termina(tiempo){clearInterval(t);const s=S,ex=s.tipo==='ex',bien=s.p.filter(x=>x.r===0).length,n=s.p.length,por=Math.round(bien/n*100);
  if(ex){D.e=null;D.h=[...D.h,por].slice(-20);const f=new Set(D.f);s.p.forEach(x=>x.r?f.add(x.i):f.delete(x.i));D.f=[...f]}guarda();ve('res');
  $('#rt').textContent=ex?`${bien} de ${n}`:`Acertaste ${bien} de ${n}`;
- $('#rf').textContent=(tiempo?'Se acabó el tiempo. ':'')+(ex?(por>=70?'Pasaste la meta de 70 que usamos para practicar. Repasa lo que fallaste y vuelve a intentarlo otro día.':`Te ${70-por===1?'faltó 1 punto':'faltaron '+(70-por)+' puntos'} para la meta de 70 que usamos para practicar. Empieza por el componente más bajo.`):(bien===n?'Todo correcto.':'Las que fallaste quedaron guardadas para repasarlas.'));
+ $('#rf').textContent=(tiempo?'Se acabó el tiempo. ':'')+(ex?(por>=70?'Llegaste al 70 % que pide el examen. Esto es una práctica: repasa lo que fallaste y vuelve a intentarlo otro día.':`Te ${70-por===1?'faltó 1 punto':'faltaron '+(70-por)+' puntos'} para el 70 % que pide el examen. Empieza por el componente más bajo.`):(bien===n?'Todo correcto.':'Las que fallaste quedaron guardadas para repasarlas.'));
  const g={};for(const x of s.p){const k=porId.get(x.i)[0];(g[k]??=[0,0])[1]++;if(!x.r)g[k][0]++}
  $('#rc').replaceChildren(...(Object.keys(g).length<2?[]:Object.keys(C).filter(k=>g[k]).map(k=>{const d=nodo('div'),i=nodo('i');i.style.setProperty('--w',g[k][0]/g[k][1]);d.append(nodo('span',C[k][0]),nodo('b',`${g[k][0]} de ${g[k][1]}`),i);return d})));
  const mal=s.p.filter(x=>x.r);$('#bFal').hidden=!mal.length;$('#bFal').onclick=()=>empieza(nueva(mal.map(x=>porId.get(x.i)),'pr'));
