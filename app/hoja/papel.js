@@ -1,0 +1,33 @@
+/* Prasy · dibuja la hoja del paciente a partir de temas.js y pictos.js. La usan la web y la extensión. No guarda nada. */
+(()=>{
+const {T,FORMAS,HORAS}=globalThis.HojaTemas,P=globalThis.Pictos;
+const e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pic=(k,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 48 48" aria-hidden="true">${P[k]||''}</svg>`;
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha=f=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(f||'');if(!m)return'';const d=new Date(+m[1],m[2]-1,+m[3]);return`${DIAS[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]}`};
+const hora=h=>{const m=/^(\d\d):(\d\d)$/.exec(h||'');if(!m)return'';const n=+m[1];return`${n%12||12}:${m[2]} ${n<12?'de la mañana':n<13?'del mediodía':n<19?'de la tarde':'de la noche'}`};
+const cant=v=>{const t=String(v||'').trim().replace(',','.').replace(/^1\/2$/,'½').replace(/^(\d+)\s*(?:y\s*)?1\/2$/,'$1½').replace(/^0?\.5$/,'½').replace(/^(\d+)\.5$/,'$1½').replace('.',',');return t};
+const toma=(v,f)=>{const t=cant(v),[,ic,un]=FORMAS[f]||FORMAS.pastilla;if(!t)return'';const m=/^(\d*)(½?)$/.exec(t),n=m?+(m[1]||0):0;
+ if(f==='pastilla'&&m&&n+(m[2]?1:0)<=4&&n+(m[2]?1:0)>0){const k=n+(m[2]?1:0);return`<div class="to${k===1?' uno':''}">${pic('pastilla').repeat(n)}${m[2]?pic('media'):''}</div><em>${e(t)}</em>`}
+ return`<div class="to uno">${pic(ic)}</div><em>${e(t)}${un?`<small>${un}</small>`:''}</em>`};
+const llena=m=>m.nombre||m.tomas.some(x=>String(x||'').trim());
+/* o: {k, quita:Set('h0','v2'), centro, cita, hora, extra, medicinas:[{nombre,forma,tomas:[4],dias,nota}], prof, resp} */
+function papel(o){const med=o.k==='medicinas',t=T.find(x=>x.k===o.k)||T[0],q=o.quita||new Set(),h=med?[]:t.h.filter((_,i)=>!q.has('h'+i)),v=med?[]:t.v.filter((_,i)=>!q.has('v'+i)),M=med?(o.medicinas||[]).filter(llena):[];
+ const filas=med?[...M,...Array(Math.max(0,(M.length?0:5)-M.length)).fill(null)]:[];
+ const cuerpo=med?`<table class="pl-med"><thead><tr><th><span>Medicina</span></th>${HORAS.map(([i,n])=>`<th>${pic(i)}<span>${n}</span></th>`).join('')}</tr></thead><tbody>${filas.map(m=>m?`<tr><td><b>${e(m.nombre)}</b>${m.nota?`<p>${e(m.nota)}</p>`:''}${m.dias?`<p>Durante ${e(m.dias)}</p>`:''}</td>${m.tomas.map(x=>`<td>${toma(x,m.forma)}</td>`).join('')}</tr>`:`<tr><td></td>${'<td></td>'.repeat(4)}</tr>`).join('')}</tbody></table>`
+ :`${h.length?`<section class="pl-h${t.num&&h.length===t.h.length?' num':''}"><h3>${t.ht||'En casa'}</h3><ul>${h.map(([p,x],i)=>`<li>${t.num&&h.length===t.h.length?`<b>${i+1}</b>`:''}${pic(p)}<span>${e(x)}</span></li>`).join('')}</ul></section>`:''}${t.d&&!q.has('d')?`<p class="pl-d">${e(t.d)}</p>`:''}${v.length?`<section class="pl-v${/^Tenga|^Vaya al centro de salud si$/.test(t.vt||'')?' ojo':''}"><h3>${pic('alerta')}${t.vt||'Vaya de inmediato al centro de salud si'}</h3><ul class="${v.length===4||v.length===2?'de4':''}">${v.map(([p,x])=>`<li>${pic(p)}<span>${e(x)}</span></li>`).join('')}</ul></section>`:''}`;
+ const ci=fecha(o.cita),ho=hora(o.hora);
+ return`<div class="pl"><div class="pl-t"><h2>${med?'Cómo tomar sus medicinas':e(t.t)}</h2>${pic(med?'pastillas':t.i,'pl-i')}</div><p class="pl-n">Nombre <i></i></p><div class="pl-b">${cuerpo}${o.extra&&o.extra.trim()?`<p class="pl-x">${e(o.extra.trim())}</p>`:''}</div><div class="pl-f"><div class="pl-c">${pic('calendario')}<span>Próxima cita</span><b>${ci?e(ci)+(ho?`<br>${e(ho)}`:''):'<i></i>'}</b></div><p class="pl-m">${o.centro?`<b>${e(o.centro)}</b>`:''}Hecho con Prasy</p></div></div>`}
+/* la misma hoja en texto, para mandarla por mensaje */
+function texto(o){const L=[];if(o.k==='medicinas'){L.push('*Cómo tomar sus medicinas*','');for(const m of(o.medicinas||[]).filter(llena)){L.push(`*${m.nombre||'Medicina'}*`);HORAS.forEach(([,n],i)=>{const c=cant(m.tomas[i]),f=FORMAS[m.forma]||FORMAS.pastilla;if(c)L.push(`${n}: ${c} ${m.forma==='pastilla'?(/^(½|1)$/.test(c)?'pastilla':'pastillas'):m.forma==='inyeccion'?'':f[2]}`.trim())});if(m.nota)L.push(m.nota);if(m.dias)L.push('Durante '+m.dias);L.push('')}}
+ else{const t=T.find(x=>x.k===o.k)||T[0],q=o.quita||new Set();L.push(`*${t.t}*`,'');const h=t.h.filter((_,i)=>!q.has('h'+i)),v=t.v.filter((_,i)=>!q.has('v'+i));if(h.length)L.push(`*${t.ht||'En casa'}*`,...h.map((x,i)=>(t.num?i+1+'. ':'• ')+x[1]),'');if(t.d&&!q.has('d'))L.push(t.d,'');if(v.length)L.push(`*${t.vt||'Vaya de inmediato al centro de salud si'}*`,...v.map(x=>'• '+x[1]),'')}
+ if(o.extra&&o.extra.trim())L.push(o.extra.trim(),'');const c=fecha(o.cita);if(c)L.push(`*Próxima cita:* ${c}${hora(o.hora)?', '+hora(o.hora):''}`);if(o.centro)L.push(o.centro);return L.join('\n').trim()}
+/* la letra más grande que entre en una página */
+const ajusta=el=>{const p=el.firstElementChild,b=p&&p.querySelector('.pl-b');if(!b||!p.clientHeight)return true;const med=!!b.querySelector('.pl-med'),pie=p.querySelector('.pl-f'),entra=()=>{const r=p.getBoundingClientRect(),k=r.width/794;return pie.getBoundingClientRect().bottom<=r.bottom-26*k&&pie.getBoundingClientRect().top>=b.getBoundingClientRect().bottom-1};for(let z=med?1.1:1.3;z>.72;z-=.04){b.style.fontSize=z.toFixed(2)+'em';if(entra()&&b.scrollWidth<=b.clientWidth+1)return true}return false};
+/* la hoja como imagen PNG */
+async function imagen(html,css,fuente){const px=await(async()=>{if(!fuente)return'';try{const b=await(await fetch(fuente)).blob();return await new Promise(r=>{const l=new FileReader();l.onload=()=>r(l.result);l.readAsDataURL(b)})}catch{return''}})();
+ const estilo=(await(await fetch(css)).text()),w=794,h=1122,doc=new DOMParser().parseFromString(`<div class="papel">${html}</div>`,'text/html').body.firstChild,x=new XMLSerializer().serializeToString(doc);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}"><foreignObject width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml"><style><![CDATA[${px?`@font-face{font-family:"Mona Sans";src:url(${px}) format("woff2");font-weight:200 900;font-stretch:75% 125%}`:''}${estilo}]]></style>${x}</div></foreignObject></svg>`;
+ const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();if(px)await new Promise(r=>setTimeout(r,120));const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('sin imagen')),'image/png'))}
+globalThis.HojaPapel={papel,texto,ajusta,imagen,pic,fecha,hora,e};
+})();

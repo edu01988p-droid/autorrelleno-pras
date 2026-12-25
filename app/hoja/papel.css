@@ -1,0 +1,24 @@
+/* Prasy · la hoja que se imprime. Todo en em: 1em = 10 px cuando mide 794 px de ancho (A4). La usan la web y la extensión */
+.papel{container-type:inline-size;width:100%;aspect-ratio:794/1122;background:#fff;color:#0A2233;overflow:hidden;font-family:"Mona Sans",Arial,sans-serif}
+.papel .pl{font-size:calc(100cqw/79.4);height:100%;box-sizing:border-box;padding:4.200em 4.600em 3em;display:flex;flex-direction:column;line-height:1.24}
+.papel svg{fill:none;display:block;flex:none}.papel ul{list-style:none;margin:0;padding:0}.papel h2,.papel h3,.papel p{margin:0;letter-spacing:-.012em;color:inherit;max-width:none}
+.pl-t{display:flex;justify-content:space-between;align-items:flex-start;gap:2em}.papel h2{font-size:4.300em;font-weight:750;line-height:1.05;text-wrap:balance}
+.pl-t .pl-i{width:8.400em;height:8.400em}
+.pl-n{font-size:1.900em;margin-top:.7em!important;display:flex;gap:.5em;align-items:baseline;font-weight:560}.pl-n i{flex:1;border-bottom:.09em solid #0A2233;height:1.1em}
+.papel h3{font-size:2.350em;font-weight:720;line-height:1.15}
+.pl-b{min-width:0;flex:none;padding-bottom:.2em}.pl-h{margin-top:2em}.pl-h ul{display:grid;grid-template-columns:1fr 1fr;gap:1.200em 2.600em;margin-top:1.100em}
+.pl-h li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:1.300em;align-items:center;min-height:7.200em}.pl-h li svg{width:7em;height:7em}.pl-h.num li{grid-template-columns:9.200em minmax(0,1fr)}.pl-h.num li svg{margin-left:2.200em}.pl-h li span{font-size:2.050em;font-weight:560;line-height:1.2}
+.pl-h.num li{position:relative}.pl-h.num li b{position:absolute;left:-.1em;top:-.15em;width:1.500em;line-height:1.5em;text-align:center;border-radius:50%;background:#0A2233;color:#fff;font-size:1.550em;font-weight:720}
+.pl-d{font-size:1.800em;line-height:1.35;margin-top:.85em!important;font-weight:520}
+.pl-v{margin-top:2em;border:.45em solid #B3261A;border-radius:1.800em;overflow:hidden}.pl-v h3{background:#B3261A;color:#fff;padding:.42em .8em .5em;display:flex;align-items:center;gap:.45em;margin:-.02em}.pl-v h3 svg{width:1.250em;height:1.250em}
+.pl-v ul{display:grid;grid-template-columns:repeat(3,1fr);gap:1.500em 1.800em;padding:1.500em 1.800em 1.700em}.pl-v ul.de4{grid-template-columns:repeat(4,1fr);gap:1.400em}.pl-v li{text-align:center}.pl-v li svg{width:6.600em;height:6.600em;margin:0 auto .7em}.pl-v li span{display:block;font-size:1.800em;font-weight:600;line-height:1.18}
+.pl-v.ojo{border-color:#0A2233}.pl-v.ojo h3{background:#0A2233}
+.pl-x{font-size:2.050em;font-weight:560;margin-top:.85em!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.pl-f{margin-top:auto;flex:none;padding-top:1.600em;display:flex;align-items:flex-end;justify-content:space-between;gap:2em}
+.pl-c{display:grid;grid-template-columns:5.400em auto;gap:0 1.200em;align-items:center}.pl-c svg{width:5.400em;height:5.400em;grid-row:1/3}.pl-c span{font-size:1.700em;font-weight:560}.pl-c b{font-size:2.500em;font-weight:730;line-height:1.12}.pl-c b i{display:inline-block;width:11em;border-bottom:.07em solid #0A2233;height:1em}
+.pl-m{text-align:right;font-size:1.450em;line-height:1.35;color:#33505F;max-width:18em}.pl-m b{display:block;font-weight:650;color:#0A2233;overflow-wrap:anywhere}
+/* tabla de medicinas */
+.pl-med{margin-top:2.200em;border-collapse:collapse;width:100%;table-layout:fixed}.pl-med th{font-size:1em;font-weight:inherit;padding:0 .3em 1em;vertical-align:bottom}.pl-med th span{display:block;font-size:1.750em;font-weight:660;line-height:1.1}.pl-med th svg{width:5.200em;height:5.200em;margin:0 auto .6em}.pl-med th:first-child{width:30em;text-align:left}
+.pl-med td{border:.18em solid #0A2233;height:9.600em;padding:.7em;text-align:center;vertical-align:middle}.pl-med td:first-child{text-align:left;padding:.9em 1.200em}
+.pl-med td b{display:block;font-size:2.150em;font-weight:720;line-height:1.12;overflow-wrap:anywhere}.pl-med td p{font-size:1.600em;margin-top:.3em;line-height:1.25}
+.pl-med .to{display:flex;justify-content:center;gap:.45em;flex-wrap:wrap}.pl-med .to svg{width:3.400em;height:3.400em}.pl-med .to.uno svg{width:4.600em;height:4.600em}.pl-med em{display:block;font-style:normal;font-size:1.900em;font-weight:680;margin-top:.25em}.pl-med em small{display:block;font-size:.72em;font-weight:560}
