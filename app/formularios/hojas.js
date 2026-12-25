@@ -59,6 +59,26 @@ function h012(o){const V=2.1,R=2;
  +bl('E. RESUMEN CLÍNICO ACTUAL','cuadro',ren(6,R,o.resumen,'resumen'),'REGISTRAR DE MANERA OBLIGATORIA EL CUADRO CLÍNICO ACTUAL DEL PACIENTE')
  +dx('F',o,'dx',1.9)+prof('G',o,'firma',2,2.1,5)+pie('012A','IMAGENOLOGÍA - SOLICITUD'))}
 
+/* Receta: un medicamento por receta, con las indicaciones para recortar (Acuerdo Ministerial 1124, reformado por el 4912) */
+const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'],DE=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'],CI=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+const letras=n=>n<30?U[n]:n<100?DE[n/10|0]+(n%10?' y '+U[n%10]:''):n===100?'cien':n<1000?CI[n/100|0]+(n%100?' '+letras(n%100):''):(n<2000?'mil':letras(n/1000|0).replace(/uno$/,'ún')+' mil')+(n%1000?' '+letras(n%1000):'');
+const VERBO={Oral:'Tomar','Sublingual':'Poner debajo de la lengua',Tópica:'Aplicar en la piel',Oftálmica:'Poner en el ojo',Ótica:'Poner en el oído',Nasal:'Poner en la nariz',Inhalatoria:'Inhalar',Vaginal:'Poner en la vagina',Rectal:'Poner en el recto',Intramuscular:'Inyectar en el músculo',Subcutánea:'Inyectar bajo la piel',Intravenosa:'Inyectar en la vena'};
+const cada=h=>!h?'':h==='24'?'una vez al día':h==='D'?'dosis única':h==='N'?'en la noche, al acostarse':h==='S'?'una vez por semana':h==='P'?'cada 8 horas, solo si hay dolor o fiebre':`cada ${h} horas`,dura=r=>!r.t||r.h==='D'?'':r.t==='C'?'de forma continua':`por ${r.t} ${+r.t===1?'día':'días'}`;
+const pauta=r=>[r.d,cada(r.h),dura(r)].filter(Boolean).join(', '),indica=r=>r.d||r.h?`${VERBO[r.v]||'Usar'} ${[r.d,cada(r.h),dura(r)].filter(Boolean).join(' ')}.`:'';
+const HOR=[['m','Mañana','<path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0M12 4v4M9.8 6 12 3.8 14.2 6M4.6 10.6l1.6 1.2M19.4 10.6l-1.6 1.2"/>'],['d','Mediodía','<circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/>'],['t','Tarde','<path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0M12 3.6v4M9.8 5.6 12 7.8l2.2-2.2M4.6 10.6l1.6 1.2M19.4 10.6l-1.6 1.2"/>'],['n','Noche','<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>']];
+function hrx(o){const l=o.rx.length?o.rx:[{}],V=1.9,nom=[o.ap1,o.ap2,o.no1,o.no2].filter(Boolean).join(' '),em=o.serv==='E',cie=o.dx.map(x=>x.c).join(', '),fe=(o.fecha||'').split('-').reverse().join('/'),med=[o.mn,o.ma1,o.ma2].filter(Boolean).join(' ');
+ const una=r=>{const q=+r.q>0?+r.q:0,H=r.hm||'';return`<div class="rc ${em?'em':''}"><div class="ra">
+<div class="rt"><b>RECETA MÉDICA</b><span>${em?'EMERGENCIA':'CONSULTA EXTERNA'}</span></div>`
+ +`<section class="bl" data-p="firma">${f([150,240,300],[c('PROVINCIA',o.pv),c('UNIDAD EJECUTORA',o.ue),c('UNIDAD OPERATIVA',o.cn)],1.05,V)}${f([190,150,350],[c('FECHA (dd/mm/aaaa)',fe),c('No. DE RECETA'),c(em?'No. HOJA 008':'No. HISTORIA CLÍNICA',em?o.hoja8:o.hc)],1.05,V)}</section>`
+ +`<section class="bl" data-p="paciente">${f([1],[c('APELLIDOS Y NOMBRES DEL PACIENTE',nom,'i')],1.05,V)}${f([220,180,60,60,170],[c('CÉDULA O PASAPORTE',o.hc),c('EDAD (años y meses)',o.edadl),c('M',o.sexo==='H'?'X':''),c('F',o.sexo==='M'?'X':''),c('CIE-10',cie)],1.05,V)}</section>`
+ +`<section class="bl" data-p="pide">${f([1],[c('MEDICAMENTO (NOMBRE GENÉRICO)',r.n,'i gr')],1.05,2.6)}${f([1,1],[c('CONCENTRACIÓN',r.c),c('FORMA FARMACÉUTICA',r.f)],1.05,V)}${f([200,490],[c('CANTIDAD EN NÚMEROS',q||''),c('CANTIDAD EN LETRAS',q?letras(q):'')],1.05,V)}<h3>PAUTA<small>DOSIS, FRECUENCIA Y DURACIÓN</small></h3>${ren(2,2,pauta(r),'pauta')}</section>`
+ +`<section class="bl fi" data-p="firma"><div><u>FIRMA Y SELLO DEL PRESCRIPTOR</u></div><p>${e(med)}</p></section></div><div class="rb">
+<div class="rt"><b>INDICACIONES</b><span>PARA EL PACIENTE</span></div>`
+ +`<section class="bl" data-p="paciente">${f([1],[c('NOMBRE',nom,'i')],1.05,V)}${f([1,1],[c('FECHA',fe),c('No. DE RECETA')],1.05,V)}</section>`
+ +`<section class="bl" data-p="pide">${f([1],[c('MEDICAMENTO',[r.n,r.c].filter(Boolean).join(' '),'i')],1.05,2.2)}<h3>CÓMO USARLO</h3>${ren(4,2,indica(r),'pauta')}<div class="ho">${HOR.map(([k,n,d])=>`<div class="${H.includes(k)?'hs':''}"><svg viewBox="0 0 24 24">${d}</svg><u>${n}</u><q>${H.includes(k)?'X':''}</q></div>`).join('')}</div>${f([110,390],[sl('VÍA'),va(r.v)],0,V)}<h3>ADVERTENCIAS</h3>${ren(3,1.9,r.w,'adv')}</section>`
+ +`<section class="bl fi"><div><u>FIRMA Y SELLO</u></div></section></div></div>`};
+ let s='';for(let i=0;i<l.length;i+=2)s+=`<div class="fo rx"><div class="h">${una(l[i])}${l[i+1]?una(l[i+1]):''}</div></div>`;return s}
+
 /* Acomoda el texto en una caja de 794 px y devuelve qué campos no caben. Todo queda en em: sirve igual en pantalla y en papel */
 function cabe(caja){const mal=new Set();
  caja.querySelectorAll('.ren').forEach(r=>{const p=r.querySelector('p'),n=+r.dataset.n,a=+r.dataset.a,H=n*a,rot=r.querySelector('u');let m=n,ok=!p.textContent,tope=Math.max(n,Math.floor(H/.98));
@@ -69,4 +89,4 @@ function cabe(caja){const mal=new Set();
   while(pasa()&&t>.68){t-=.03;s.style.fontSize=t.toFixed(2)+'em'}
   if(pasa()){s.style.whiteSpace='normal';t=.8;do{s.style.fontSize=t.toFixed(2)+'em';t-=.03}while(pasa()&&t>.5)}});
  return mal}
-return{'053':h053,'007':h007,'012':h012,cabe,MOT,e}})();
+return{'053':h053,'007':h007,'012':h012,rx:hrx,letras,cabe,MOT,e}})();

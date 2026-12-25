@@ -16,3 +16,10 @@
 .mo .m>section{min-width:0}
 .ci{display:flex;justify-content:space-around;font-size:.95em;align-items:center;height:1.9em;flex:none}.ci span{display:flex;gap:4em;align-items:center}.ci q{width:1.7em;height:1.5em}
 .fpie{display:flex;justify-content:space-between;align-items:baseline;flex:none;font-weight:700}.fpie u{text-decoration:none;font-size:.7em}.fpie b{font-size:1.05em;font-weight:700}
+/* receta: dos por hoja, cada una con su parte para recortar */
+.rx .h{padding:0 2.6em;gap:0}.rc{--co:#cfe8f5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);height:56.1em;flex:none;padding:2.4em 0}.rc+.rc{border-top:.12em dashed #8a9399}.rc.em{--co:#fbe7a1}
+.ra,.rb{min-width:0;display:flex;flex-direction:column;gap:.55em}.ra{padding-right:1.6em}.rb{padding-left:1.6em;border-left:.12em dashed #8a9399}
+.rt{background:var(--co);display:flex;justify-content:space-between;align-items:center;padding:0 .8em;height:2.7em;flex:none}.rt b{font-size:1.35em;font-weight:700}.rt span{font-size:.8em}
+.rc .bl>h3{background:var(--co);font-size:.8em;height:1.7em;line-height:1.7em;border-top:.1em solid #7d8489}.rc .bl>h3 small{font-size:.75em}.rc .bl .c>b>u{font-size:.68em}.rc .bl .c>.v>s{font-size:1.1em}.rc .c.i>b{justify-content:flex-start;padding-left:.3em}.rc .gr>.v>s{font-size:1.5em;font-weight:700}
+.fi{flex:1!important;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;min-height:0}.fi div{order:2;border-top:.08em solid #7d8489}.fi u{text-decoration:none;font-size:.68em;line-height:1.5}.fi p{margin:0;font-size:.95em;line-height:1.5;letter-spacing:0;color:#111;max-width:none}
+.ho{display:grid;grid-template-columns:repeat(4,1fr);border-top:.08em solid #7d8489}.ho>div{display:grid;justify-items:center;gap:.15em;padding:.5em 0;opacity:.55}.ho>.hs{opacity:1}.ho>div+div{border-left:.08em solid #7d8489}.ho svg{width:2.3em;height:2.3em;fill:none;stroke:#111;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ho u{text-decoration:none;font-size:.75em}.ho q{width:1.5em;height:1.5em}
