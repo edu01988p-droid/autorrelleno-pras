@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Informe del mes desde el Excel del PRAS · Prasy</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/prasy.svg">
+<link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../estilo.css?v=20261224w">
+<meta name="description" content="Suelta el Excel de atenciones del PRAS y obtén tu informe del mes: totales, diagnósticos más frecuentes y lo que conviene revisar. Gratis y sin subir el archivo.">
+<link rel="stylesheet" href="informe.css?v=20261224i1">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34">Prasy</a>
+ <nav id="menu" aria-label="Secciones"><a href="../index.html#funciones">Funciones</a><a href="../index.html#usar">Cómo usar</a><a href="../index.html#herramientas">Herramientas</a><a href="../index.html#instalar">Instalar</a><a href="../index.html#planes">Planes</a><a href="../index.html#ayuda">Preguntas</a><a href="../mapa/">Mapa Rural</a></nav>
+ <div class="der"><a class="btn chico" href="../index.html#instalar">Instalar gratis</a><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="env inf" id="contenido">
+<div id="inicio">
+ <div><h1>Tu informe del mes, listo en segundos</h1><p>Baja del PRAS el reporte de atenciones en Excel y suéltalo aquí. Salen los totales, los diagnósticos más frecuentes y lo que conviene revisar antes de entregarlo.</p><p class="como">El archivo se lee en tu computadora. No se sube ni se guarda en ninguna parte.</p></div>
+ <div class="suelta" id="suelta"><strong>Suelta aquí el Excel del PRAS</strong><p>Puedes soltar varios a la vez.</p><label><input type="file" id="archivo" accept=".xlsx" multiple><span class="elige">Elegir el archivo</span></label><button type="button" class="enl" id="verEjemplo">Ver un ejemplo inventado</button><p class="estado" id="estado" role="status"></p></div>
+</div>
+<div id="resultado" hidden>
+ <h2 id="titular" tabindex="-1"></h2><p id="frase"></p><p id="esEjemplo" hidden>Datos inventados, solo para mostrar cómo queda</p>
+ <div class="mando"><label>Profesional<select id="fProf"></select></label><label>Especialidad<select id="fEsp"></select></label><label>Establecimiento<select id="fUni"></select></label><div class="sal"><button type="button" class="b p" id="bExcel">Descargar en Excel</button><button type="button" class="b" id="bImprimir">Imprimir o PDF</button><button type="button" class="b" id="bCopiar">Copiar el texto</button></div></div>
+ <section id="cajaDias"><h3>Atenciones por día</h3><p id="diaVer" role="status"></p><div class="dias" id="dias"></div></section>
+ <div class="rejilla">
+  <section class="todo"><h3>Edad y sexo</h3><table id="edad"></table></section>
+  <section><h3>Morbilidad más frecuente</h3><div id="morb"></div></section><section><h3>Prevención más frecuente</h3><div id="prev"></div></section>
+  <section><h3>Primera o subsecuente</h3><div id="cron"></div></section><section><h3>Prevención o morbilidad</h3><div id="tipo"></div></section><section><h3>Dónde se atendió</h3><div id="lugar"></div></section><section><h3>Grupos prioritarios</h3><div id="grp"></div></section><section><h3>Seguro</h3><div id="seg"></div></section><section><h3>Autoidentificación étnica</h3><div id="etn"></div></section>
+  <section class="todo larga"><h3>De notificación obligatoria</h3><ul class="notif" id="notif"></ul><p class="fuente">Fuente: MSP, Norma técnica del SIVE 2025, Anexo 1. Confirma el caso con tu epidemiólogo.</p></section>
+  <section class="todo larga"><h3 id="revTit"></h3><p id="revSub"></p><div class="tipos" id="revTipos" role="group" aria-label="Qué revisar"></div><ul class="revl" id="revLista"></ul><p id="revMas"></p></section>
+ </div>
+</div>
+</main>
+
+<footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
+<script src="../interior.js?v=20261224w"></script>
+<script src="tildes.js?v=20261224c1"></script><script src="reglas.js?v=20261224i1"></script><script src="notifica.js?v=20261224i1"></script><script src="leer-excel.js?v=20261224i1"></script><script src="cuentas.js?v=20261224i1"></script><script src="informe.js?v=20261224i1"></script>
+</body>
+</html>
