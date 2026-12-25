@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Actividades del mes para médicos rurales · Prasy</title>
+<meta name="description" content="Anota charlas, visitas, reuniones y jornadas de tu mes, mira cuánto falta para la meta e imprime el informe. Se guarda solo en tu aparato y funciona sin internet.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/actividades/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/actividades/">
+<meta property="og:title" content="Actividades del mes"><meta property="og:description" content="Anota charlas, visitas, reuniones y jornadas de tu mes, mira cuánto falta para la meta e imprime el informe. Se guarda solo en tu aparato y funciona sin internet.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../app.css?v=20261225e">
+<link rel="stylesheet" href="actividades.css?v=20261225e">
+</head>
+<body>
+<a class="saltar" href="#tipos">Ir a las actividades</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Actividades</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../calculadoras/">Calculadoras</a><a href="../crecer/">Crecimiento</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../charlas/">Charlas</a><a href="../visita/">Visita</a><a href="./" aria-current="page">Actividades</a><a href="../../mapa/">Mapa Rural</a><a href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="ac">
+ <div class="cabe"><h1>Actividades del mes</h1><button class="btn suave" type="button" id="metas">Poner metas</button><div class="cambia"><button type="button" id="ant" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><b id="mes" aria-live="polite"></b><button type="button" id="sig" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button></div></div>
+ <p class="suma" id="suma"></p>
+ <div class="tipos" id="tipos" role="group" aria-label="Anotar una actividad"></div>
+ <div class="abajo">
+  <div class="izq"><div class="sem" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="dias" id="dias"></div>
+   <div class="saca"><button class="btn" type="button" id="imprime">Imprimir o PDF</button><button class="btn suave" type="button" id="excel">Excel</button><button class="btn suave" type="button" id="copia">Copiar</button></div>
+   <p class="nota-p">Se guarda solo en este aparato. No escribas nombres de pacientes. Descarga el Excel cada mes como respaldo.</p></div>
+  <div class="der-l"><div class="tl"><h2 id="tLista"></h2><button class="enlace" type="button" id="todas" hidden>Ver todo el mes</button></div><div class="aviso-l"><p class="msg bien" id="msg" role="status"></p><button class="enlace" type="button" id="vuelve" hidden>Deshacer</button></div><ul id="lista"></ul></div>
+ </div>
+</main>
+<dialog class="hoja-d" id="dAct" aria-labelledby="tAct"><button class="cerrar" type="button" aria-label="Cerrar"></button><form method="dialog" id="fAct" novalidate><h2 id="tAct"></h2>
+ <label class="campo"><span>Actividad</span><select id="aTipo"></select></label>
+ <div class="dos-c"><label class="campo"><span>Fecha</span><input type="date" id="aFecha" required></label><label class="campo"><span>Personas</span><input type="number" inputmode="numeric" min="0" max="9999" id="aNum"></label></div>
+ <label class="campo"><span>Tema o detalle</span><input id="aDet" maxlength="90" autocomplete="off"></label>
+ <label class="campo"><span>Lugar</span><input id="aLugar" maxlength="60" autocomplete="off" placeholder="Casa comunal"></label>
+ <p class="msg mal" id="mAct" role="alert"></p>
+ <div class="fin"><button class="btn lleno">Guardar</button><button class="enlace quitar" type="button" id="aQuita">Borrar esta actividad</button></div></form></dialog>
+<dialog class="hoja-d" id="dMetas" aria-labelledby="tMetas"><button class="cerrar" type="button" aria-label="Cerrar"></button><form method="dialog" id="fMetas" novalidate><h2 id="tMetas">Metas del mes</h2><p class="sub">Pon las que te pide tu centro de salud. Valen para todos los meses.</p><div id="lMetas"></div><div class="fin"><button class="btn lleno">Guardar metas</button></div></form></dialog>
+<dialog class="hoja-d" id="dImp" aria-labelledby="tImp"><button class="cerrar" type="button" aria-label="Cerrar"></button><form method="dialog" id="fImp" novalidate><h2 id="tImp">Imprimir el informe</h2><label class="campo"><span>Centro de salud</span><input id="iCentro" maxlength="70"></label><label class="campo"><span>Responsable</span><input id="iQuien" maxlength="60" autocomplete="off"></label><div class="fin"><button class="btn lleno">Imprimir o guardar PDF</button></div></form></dialog>
+<div id="informe"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../hoja/pictos.js?v=20261225d"></script>
+<script src="../hoja/temas.js?v=20261225d"></script>
+<script src="../hoja/papel.js?v=20261225d"></script>
+<script src="../../informe/leer-excel.js?v=20261224i1"></script>
+<script src="guarda.js?v=20261225e"></script>
+<script src="actividades.js?v=20261225e"></script>
+</body>
+</html>
