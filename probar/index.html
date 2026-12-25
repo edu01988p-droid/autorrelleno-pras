@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba Prasy sin instalarlo · Prasy</title>
+<meta name="description" content="Elige un paciente inventado, aplica una plantilla y mira cómo Prasy llena la atención con su edad, sexo y signos vitales. Sin instalar nada y sin cuenta.">
+<meta name="theme-color" content="#14366a">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/probar/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/probar/">
+<meta property="og:title" content="Prueba Prasy sin instalarlo"><meta property="og:description" content="Aplica una plantilla a un paciente inventado y mira cómo se llena la atención del PRAS.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/probar/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/prasy.svg"><link rel="apple-touch-icon" href="../app/icono-180.png">
+<link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}var t=new Date().getHours();h.className+=t<5||t>18?' h-noche':t<7?'':t<11?' h-manana':t<15?' h-dia':t<17?' h-tarde':' h-ocaso';if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../app/app.css?v=20261225a">
+<link rel="stylesheet" href="probar.css?v=20261225a">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="nav clara" id="nav">
+ <a class="marca" href="../"><img src="../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Prueba</span>
+ <nav id="menu" aria-label="Secciones"><a href="./" aria-current="page">Probar Prasy</a><a href="../#funciones">Funciones</a><a href="../#plantillas">Plantillas</a><a href="../#planes">Planes</a><a href="../#ayuda">Preguntas</a><a href="../mapa/">Mapa Rural</a><a href="../app/">En el celular</a></nav>
+ <div class="der"><a class="btn chico ins-pc" href="https://chromewebstore.google.com/detail/prasy-%E2%80%93-autollenado-para/jonjpilekgdipbpdijmojalbhbjkoahf?hl=es-419" target="_blank" rel="noopener">Instalar gratis</a><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main id="contenido">
+<section class="mesa" id="mesa">
+ <div class="escena" aria-hidden="true"><i class="cielo"></i><i class="colina"></i></div>
+ <div class="g">
+  <div class="lado">
+   <h1 data-nav>Prueba Prasy sin instalarlo</h1>
+   <p class="lead">Elige un paciente inventado y aplica una plantilla.<span class="ext"> Es el mismo analizador de la extensión, y nada se guarda ni se envía.</span></p>
+   <fieldset class="pacs" id="pacs"><legend>Paciente</legend></fieldset>
+   <button class="propio" type="button" id="propio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Inventar otro paciente</span></button>
+  </div>
+  <div class="ven" id="ven">
+   <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Formulario de ejemplo con los campos del PRAS</span></div>
+   <aside class="panel" id="panel" aria-label="Panel de Prasy">
+    <div class="a-cab"><img src="../img/prasy.svg" alt="" width="34" height="34"><div><b>Prasy</b><small id="aSub">Elige la plantilla</small></div><button class="otra" type="button" id="otra" hidden>Otra plantilla</button></div>
+    <div class="a-elige" id="aElige">
+     <fieldset class="a-lista" id="lista"><legend class="solo-voz">Plantilla</legend></fieldset>
+     <button class="a-btn" type="button" id="aplica">Aplicar plantilla</button>
+    </div>
+    <div class="a-prog" id="prog" hidden><p><span>Llenando la atención</span><em id="cuenta">0 de 0</em></p><i><b id="barraP"></b></i><button class="salta" type="button" id="salta">Llenar de una vez</button></div>
+    <div class="a-res" id="res" hidden>
+     <p class="hecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span id="hecho"></span></p>
+     <div class="siq"><h2>Cambia algo del paciente</h2><div class="chips" id="chips"></div></div>
+     <div class="avis" id="avis" hidden></div>
+     <div class="hizo"><h2>Lo que adaptó Prasy</h2><ul id="hizo"></ul></div>
+     <a class="btn lleno ins-pc" href="https://chromewebstore.google.com/detail/prasy-%E2%80%93-autollenado-para/jonjpilekgdipbpdijmojalbhbjkoahf?hl=es-419" target="_blank" rel="noopener">Instalar gratis</a>
+    </div>
+   </aside>
+   <div class="pras" id="pras">
+    <div class="p-cab"><span class="cara"><img id="cara" src="img/bebe.webp" alt="" width="300" height="336"></span><div><b>Paciente de prueba</b><span id="quien"></span></div></div>
+    <form class="signos" id="signos" autocomplete="off" aria-label="Signos vitales del paciente de prueba"></form>
+    <nav class="p-tabs" id="tabs" aria-label="Partes de la atención"></nav>
+    <div class="p-form" id="form" tabindex="0" aria-label="Atención de ejemplo"></div>
+   </div>
+  </div>
+ </div>
+ <p class="solo-voz" id="voz" role="status"></p>
+</section>
+<section class="env cierre" id="cierre">
+ <div><h2>En tu consulta es igual, con el PRAS de verdad</h2><p class="lead">Prasy se instala en la computadora, en Chrome o Brave. Abres la atención, eliges la plantilla y revisas antes de guardar. Tarda más que aquí, porque Prasy espera a que se abra cada ventana del PRAS. La medicación la decides tú.</p></div>
+ <div class="botones"><a class="btn ins-pc" href="https://chromewebstore.google.com/detail/prasy-%E2%80%93-autollenado-para/jonjpilekgdipbpdijmojalbhbjkoahf?hl=es-419" target="_blank" rel="noopener">Instalar gratis</a><button class="btn ins-cel" type="button" id="envia">Enviar el enlace a mi computadora</button><a class="btn suave" href="../#plantillas">Ver las 100+ plantillas</a><p class="msg" id="mEnv" role="status"></p></div>
+</section>
+</main>
+<dialog class="hoja-d" id="dlg" aria-labelledby="tDlg"><form method="dialog" id="fDlg" novalidate>
+ <h2 id="tDlg">Inventa un paciente</h2><button class="cerrar" type="button" aria-label="Cerrar" data-cierra></button>
+ <div class="dos"><label class="campo"><span>Edad</span><input id="ed" type="text" inputmode="numeric" maxlength="3" value="2"></label><label class="campo"><span>En</span><select id="edU"><option value="a">años</option><option value="m">meses</option><option value="d">días</option></select></label></div>
+ <fieldset class="sexo"><legend>Sexo</legend><div class="segm"><label><input type="radio" name="sx" value="f" checked><span>Mujer</span></label><label><input type="radio" name="sx" value="m"><span>Hombre</span></label></div></fieldset>
+ <label class="campo" id="cSem" hidden><span>Semanas de embarazo, si está embarazada</span><input id="sem" type="text" inputmode="numeric" maxlength="2" placeholder="Vacío si no está embarazada"></label>
+ <p class="msg mal" id="mDlg" role="status"></p>
+ <div class="fin"><button class="btn lleno" id="crea">Usar este paciente</button></div>
+ <p class="ayu">El peso, la talla y los signos se ponen solos según la edad. Luego los puedes cambiar en el formulario.</p>
+</form></dialog>
+<footer class="pie"><div class="env"><a class="marca" href="../"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Pacientes inventados. Prasy es un proyecto independiente, sin afiliación con el MSP.</p><a href="https://www.tiktok.com/@prasy.auto" target="_blank" rel="noopener">TikTok @prasy.auto</a></div></footer>
+<script src="../interior.js?v=20261225a"></script>
+<script src="motor.js?v=20261225a" defer></script>
+<script src="plantillas.js?v=20261225a" defer></script>
+<script src="probar.js?v=20261225a" defer></script>
+</body>
+</html>
