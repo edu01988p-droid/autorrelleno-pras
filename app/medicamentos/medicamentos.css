@@ -1,0 +1,26 @@
+/* Prasy · medicamentos */
+body{background:#fff}
+.med{display:grid;grid-template-columns:310px minmax(0,1fr);gap:0 clamp(32px,4.5vw,76px);padding:calc(var(--nav) + 26px) var(--m) 60px}
+.med h1{font-size:clamp(1.9rem,2.8vw,2.6rem)}
+.lado{position:sticky;top:calc(var(--nav) + 26px);align-self:start;height:calc(100svh - var(--nav) - 40px);display:flex;flex-direction:column;min-width:0}
+.busca{display:block;margin-top:12px;font-weight:600;font-size:.95rem}.busca input{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border:1.5px solid #9DB4C2;border-radius:12px;font:inherit;font-size:1.05rem;background:#fff;color:var(--tinta)}
+.fil{display:flex;gap:7px;margin-top:10px}.fil button{flex:1;min-height:42px;border:0;border-radius:11px;background:var(--claro);color:var(--tinta);font:inherit;font-size:.95rem;font-weight:620;cursor:pointer;transition:background-color .16s,transform .16s var(--sal)}.fil button:active{transform:scale(.97)}.fil [aria-pressed=true]{background:var(--sol)}
+#lista{flex:1;overflow:auto;scrollbar-width:thin;margin-top:8px;padding-right:4px}#lista h2{font-size:.98rem;font-weight:560;color:var(--tinta2);margin:14px 0 3px}#lista a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;padding:5px 14px;border-radius:11px;color:var(--tinta);font-weight:600;text-decoration:none;line-height:1.25}#lista a small{font-weight:560;color:#8A5A00;font-size:.85rem;white-space:nowrap}
+#lista a[aria-current]{background:var(--mar);color:#fff}#lista a[aria-current] small{color:#fff}@media(hover:hover){#lista a:not([aria-current]):hover{background:var(--claro)}}
+#nada{color:var(--tinta2)}#nada:empty{display:none}
+#ficha{max-width:940px;min-width:0}#ficha:focus{outline:0}.volver{display:none}
+#n{font-size:clamp(2.1rem,4.2vw,3.5rem);line-height:1.04}.uso{margin-top:12px;font-size:1.18rem;color:var(--tinta2);max-width:58ch}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.dos section,.par section{border-radius:20px;padding:22px 24px;background:var(--claro)}.dos .nin{background:#CFE7F4}
+#cu h3{font-size:1.2rem;margin-bottom:7px}#cu p{max-width:60ch}
+.cal{margin-top:16px;display:grid;grid-template-columns:130px 1fr;gap:6px 14px;align-items:end}.cal .campo{margin:0}.cal .campo input{height:50px;font-weight:640}.cal output{font-size:1.45rem;font-weight:720;line-height:1.15;letter-spacing:-.01em;padding-bottom:5px}.cal output small{display:block;font-size:.98rem;font-weight:560;letter-spacing:0;color:var(--tinta2);margin-top:3px}.cal output.mal{font-size:1.02rem;color:var(--mal)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.par .s0{background:#DFF2EB}.par .s1{background:#FFF0C7}.par .s2{background:#FFE9E3}.par b{display:block;font-size:1.05rem;margin-bottom:3px}
+.txt{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;margin-top:28px}.txt .no h3{color:var(--mal)}
+.irs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.irs a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;background:var(--mal);color:#fff;font-weight:640;text-decoration:none}
+.fuentes{margin-top:28px}.fuentes ul{padding-left:1.1em;margin:10px 0}
+@media(max-width:900px){
+ .med{display:block;padding-top:calc(var(--nav) + 16px)}.lado{position:static;height:auto}.con .lado,.sinf #ficha{display:none}#lista{overflow:visible;padding:0}#lista a{min-height:52px;background:var(--claro);margin-top:7px;padding:8px 16px;font-size:1.06rem}#lista h2{margin-top:20px}
+ .volver{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;font:inherit;font-weight:620;color:var(--mar);cursor:pointer}.volver::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin:0 9px 0 3px}
+ .dos,.txt{grid-template-columns:1fr}.dos section,.par section{padding:18px}.par{gap:10px}.txt{gap:22px}.dos{gap:10px;margin-top:18px}
+}
+@media(max-width:400px){.par{grid-template-columns:1fr}.cal{grid-template-columns:112px 1fr}}
+@media print{.nav,.lado,.volver{display:none!important}.med{display:block;padding:0}}
