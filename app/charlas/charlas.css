@@ -21,7 +21,7 @@
 .puntos{height:7px;border-radius:7px;background:rgba(10,34,51,.13);overflow:hidden}.sala:is(.mal,.tapa) .puntos{background:rgba(255,255,255,.25)}.puntos i{display:block;height:100%;background:currentColor;border-radius:7px;transform-origin:0 50%;transition:transform .35s var(--sal)}
 .sala .cerrar{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;width:52px;height:52px}.sala .cerrar::before,.sala .cerrar::after{left:16px;right:16px;top:25px}
 html:not(.quieto) .lam.entra>*{animation:lam .42s var(--sal) both}html:not(.quieto) .lam.entra>*:nth-child(2){animation-delay:.07s}@keyframes lam{from{opacity:0;transform:translateX(calc(var(--s,1)*34px))}}
-.campos-r{display:grid;gap:14px}
+.campos-r{display:grid;gap:14px}.anota{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;margin-top:10px;cursor:pointer;line-height:1.3}.anota input{width:22px;height:22px;margin:0;accent-color:var(--mar)}.msg:empty{display:none}#mReg{margin:0}#mReg a{color:var(--mar)}
 @media (max-aspect-ratio:1/1){.lam{flex-direction:column;text-align:center;gap:5vh;padding-top:13vmin}.lam svg{width:min(62vw,38vh);height:min(62vw,38vh)}.lam p,.lam h2{font-size:clamp(1.900rem,min(9.600vw,6.400vh),5rem)}.lam .repasa{grid-template-columns:repeat(2,1fr)}.repasa button{height:16.500vh;font-size:clamp(.98rem,4.200vw,1.500rem)}.repasa svg{width:12.500vh;height:12.500vh}}
 @media (max-width:860px){.ch .mesa{grid-template-columns:minmax(0,1fr)}.guion{grid-template-columns:1fr 1fr}.guion button{min-height:132px}}
 /* registro para imprimir */
