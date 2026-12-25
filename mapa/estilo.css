@@ -177,7 +177,5 @@ summary small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:
 /* ---------- lo que nadie te dice ---------- */
 .cuentan{margin:0}.cuentan>div{padding:12px 0;border-top:1px solid var(--linea)}.cuentan>div:first-child{border-top:0}.cuentan dt{font-weight:660}.cuentan dd{margin:0}.cuentan dd p{margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}.cuentan small{color:var(--suave);font-size:14px;white-space:nowrap}
 #dlg .preg small{display:block}
-/* cambio de plaza y novedades */
-.cam dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.cam dt{font-size:14px;color:var(--suave)}.cam dd{margin:0;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.cam dd .volver{margin:0;padding:0;text-align:left;font-weight:650}.cam dd small{display:block;font-weight:400;font-size:14px;color:var(--suave)}.cam.par{background:var(--verde2)}
+/* novedades */
 .nove{display:grid;gap:8px;margin-bottom:18px}.nove button{display:block;width:100%;text-align:left;border:0;border-radius:16px;padding:12px 16px;background:var(--sol2);color:inherit;font:inherit}.nove b,.nove span{display:block}.nove span{font-size:15px;margin-top:2px}
-.camf .dos{align-items:end}.camf select{text-overflow:ellipsis}.camfil{margin:0 0 4px}.camfil label{font-weight:600;font-size:15px}.camfil select{display:block;width:100%;min-width:0;height:46px;margin-top:6px;padding:0 10px;border:1.5px solid #B9CAD6;border-radius:12px;background:#fff;text-overflow:ellipsis}
