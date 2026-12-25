@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curva de crecimiento para mostrar a la familia · Prasy</title>
+<meta name="description" content="Escribe el peso y la talla: ves la curva de la OMS, el puntaje Z y una pantalla con palabras sencillas para la mamá. Funciona sin internet y no guarda datos.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/crecer/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/crecer/">
+<meta property="og:title" content="La curva de crecimiento, fácil de explicar"><meta property="og:description" content="Peso y talla en la curva de la OMS, con una pantalla para mostrar a la familia. Sin internet.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../app.css?v=20261225b">
+<link rel="stylesheet" href="crecer.css?v=20261225b">
+</head>
+<body>
+<a class="saltar" href="#datos">Ir a los datos</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Crecimiento</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../calculadoras/">Calculadoras</a><a href="./" aria-current="page">Crecimiento</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../charlas/">Charlas</a><a href="../visita/">Visita</a><a href="../../mapa/">Mapa Rural</a><a href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="cr">
+ <form class="datos" id="datos" novalidate>
+  <h1>Curva de crecimiento</h1>
+  <div class="sexo" role="radiogroup" aria-label="Sexo"><label><input type="radio" name="sexo" value="f"><span>Niña</span></label><label><input type="radio" name="sexo" value="m"><span>Niño</span></label></div>
+  <label class="campo"><span>Fecha de nacimiento</span><input type="date" id="fn"></label>
+  <div class="med" id="med"></div>
+  <button class="enlace" type="button" id="otro">Agregar un control anterior</button>
+  <details class="pre"><summary>Nació antes de tiempo</summary><label class="campo"><span>Semanas al nacer</span><input id="eg" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="34"></label><p>Hasta los 2 años se usa la edad corregida.</p></details>
+  <p class="msg mal" id="err" role="status"></p>
+  <p class="nota-p" id="priv">No se guarda nada: al cerrar la página se borra. <button class="enlace" type="button" id="ej">Ver un ejemplo</button></p>
+ </form>
+ <section class="ver" aria-label="Resultado">
+  <div class="pest" id="pest" role="group" aria-label="Curva"></div>
+  <div class="graf" id="graf"></div>
+  <ul class="zs" id="zs" aria-live="polite"></ul>
+  <div class="acciones" id="acc" hidden><button class="btn" type="button" id="fam">Mostrar a la familia</button><button class="btn suave" type="button" id="copia">Copiar resultado</button></div>
+  <details class="fuentes"><summary>Cómo se calcula</summary><p>Usa los patrones de crecimiento de la <a href="https://www.who.int/tools/child-growth-standards/standards" target="_blank" rel="noopener">OMS de 2006</a> hasta los 5 años y la <a href="https://www.who.int/tools/growth-reference-data-for-5to19-years" target="_blank" rel="noopener">referencia de 2007</a> hasta los 19. Es el mismo cálculo de la extensión. Antes de los 2 años se mide acostado; desde los 2, de pie. Si el resultado sale raro, vuelve a medir. La decisión es tuya.</p></details>
+ </section>
+</main>
+<dialog class="famil" id="dFam" aria-labelledby="fT">
+ <div class="fam-in">
+  <header><img id="fCara" src="../../probar/img/bebe.webp" alt="" width="200" height="200"><div><h2 id="fT"></h2><p id="fE"></p></div><button class="cerrar" type="button" aria-label="Cerrar" id="fX"></button></header>
+  <div class="fam-g"><div class="graf" id="graf2"></div>
+  <div class="dice"><div class="pest" id="pest2" role="group" aria-label="Qué mostrar"></div><p class="gr" id="fGr" role="status"></p><p id="fEsp"></p>
+   <label class="campo prox"><span>Próximo control</span><input type="date" id="prox"></label><p class="prox-t" id="proxT"></p>
+   <button class="btn" type="button" id="imp">Imprimir o guardar en PDF</button></div></div>
+ </div>
+</dialog>
+<i hidden data-guarda="../../probar/img/nina.webp"></i><i hidden data-guarda="../../probar/img/nino.webp"></i><i hidden data-guarda="../../probar/img/joven.webp"></i><i hidden data-guarda="../../probar/img/muchacho.webp"></i>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="oms.js?v=20261225b"></script>
+<script src="crecer.js?v=20261225b"></script>
+</body>
+</html>
