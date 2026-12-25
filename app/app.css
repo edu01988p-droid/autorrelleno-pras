@@ -25,5 +25,6 @@ html:not(.quieto) dialog.hoja-d[open]{animation:hoja .36s var(--sal)}html:not(.q
 /* dentro de la app instalada sobran los enlaces para instalar la extensión */
 @media (display-mode:standalone){.solo-web{display:none!important}}
 @media (min-width:1081px) and (max-width:1270px){.nav nav{gap:10px;font-size:.885rem}}
+@media (min-width:1081px) and (max-width:1180px){.nav nav{gap:7px;font-size:.83rem}}
 @media (max-width:1080px){.nav .aqui{display:block}.nav nav{color:var(--tinta)}}
 @media (max-width:350px){.nav .aqui{font-size:.92rem;padding-left:10px}}
