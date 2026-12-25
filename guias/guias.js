@@ -1,11 +1,17 @@
 /* Prasy · guías rápidas. El peso solo se usa aquí y no se guarda. */
 (()=>{
-const $=s=>document.querySelector(s),A=[...document.querySelectorAll('.gui article')],L=[...document.querySelectorAll('#cual a')];
-function abre(foco){const k=location.hash.slice(1),a=A.find(x=>x.id===k)||A[0];for(const x of A)x.hidden=x!==a;for(const l of L)l.hash==='#'+a.id?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');
- document.title=a.querySelector('h2').textContent+' · Guías rápidas · Prasy';if(foco){a.querySelector('h2').focus({preventScroll:true});const y=$('#cual').getBoundingClientRect().top+scrollY-document.querySelector('.nav').offsetHeight;if(scrollY>y)scrollTo(0,y)}
- const l=L.find(x=>x.hasAttribute('aria-current')),c=$('#cual');c.scrollLeft=Math.max(0,l.offsetLeft-c.offsetLeft-20)}
+const $=s=>document.querySelector(s),A=[...document.querySelectorAll('.gui article')],L=[...document.querySelectorAll('#cual a')],B=document.body,ancho=matchMedia('(min-width:901px)');
+function abre(foco){const k=location.hash.slice(1),e=A.find(x=>x.id===k);B.classList.toggle('sinf',!e&&!ancho.matches);const a=e||A.find(x=>x.id===L[0].hash.slice(1));
+ for(const x of A)x.hidden=x!==a;for(const l of L)l.hash==='#'+a.id&&(e||ancho.matches)?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');
+ document.title=(e?a.querySelector('h2').textContent+' · ':'')+'Guías rápidas · Prasy';if(foco){scrollTo(0,0);if(e)a.querySelector('h2').focus({preventScroll:true})}}
 L.forEach(l=>l.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(l.hash!==location.hash)history.pushState(null,'',l.hash);abre(true)});
+$('#volver').onclick=()=>{history.pushState(null,'','./');abre(true)};ancho.addEventListener('change',()=>abre());
 addEventListener('popstate',()=>abre(true));addEventListener('hashchange',()=>abre(true));abre();
+
+/* busca en el título y dentro de cada guía */
+const lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),T=new Map(A.map(a=>[a.id,lim(a.textContent)]));
+$('#bus').oninput=()=>{const q=lim($('#bus').value).split(/\s+/).filter(Boolean);let n=0;for(const l of L){const t=T.get(l.hash.slice(1))+' '+lim(l.textContent),s=q.every(x=>t.includes(x));l.hidden=!s;n+=s}
+ for(const d of document.querySelectorAll('#cual div'))d.hidden=![...d.querySelectorAll('a')].some(a=>!a.hidden);$('#nada').hidden=!!n};
 
 /* líquidos del dengue */
 const n=x=>x.toLocaleString('es-EC',{maximumFractionDigits:x<20?1:0}),r=(kg,a,b)=>`${n(kg*a)} a ${n(kg*b)} ml por hora`;
