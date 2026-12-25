@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formulario 053, interconsulta e imagen para llenar e imprimir · Prasy</title>
+<meta name="description" content="Llena la referencia (053), la interconsulta (007) y el pedido de imagen (012A) del MSP en el celular o la computadora y sácalos listos para firmar.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/formularios/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/formularios/">
+<meta property="og:title" content="Formulario 053 listo para firmar"><meta property="og:description" content="Llena la referencia (053), la interconsulta (007) y el pedido de imagen (012A) del MSP en el celular o la computadora y sácalos listos para firmar.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="hojas.css?v=20261225h">
+<link rel="stylesheet" href="formularios.css?v=20261225h">
+</head>
+<body>
+<a class="saltar" href="#pasos">Ir al formulario</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Formularios</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="./" aria-current="page">Formularios</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../rural/">Mi rural</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="fm">
+ <h1>Formularios para imprimir</h1>
+ <div class="cual" role="group" aria-label="Formulario"><button type="button" data-f="053"><b>053</b>Referencia</button><button type="button" data-f="007"><b>007</b>Interconsulta</button><button type="button" data-f="012"><b>012A</b>Pedido de imagen</button></div>
+ <div class="mesa">
+  <div class="llena" data-guarda="cie10.js" id="llena">
+   <div class="pasos" id="pasos" role="tablist" aria-label="Partes del formulario"></div>
+   <form id="fo" autocomplete="off" novalidate>
+    <section data-p="paciente" role="tabpanel">
+     <div class="dos"><label class="campo"><span>Primer apellido</span><input data-k="ap1" maxlength="40"></label><label class="campo"><span>Segundo apellido</span><input data-k="ap2" maxlength="40"></label><label class="campo"><span>Primer nombre</span><input data-k="no1" maxlength="40"></label><label class="campo"><span>Segundo nombre</span><input data-k="no2" maxlength="40"></label></div>
+     <div class="dos"><label class="campo"><span>Cédula</span><input data-k="hc" maxlength="17" aria-describedby="mal-hc"><small class="pista" id="mal-hc"></small></label><label class="campo"><span>Nº de archivo <em>si tiene</em></span><input data-k="arch" maxlength="20"></label></div>
+     <div class="dos"><div class="campo"><span id="t-sexo">Sexo</span><div class="op" role="group" aria-labelledby="t-sexo"><label><input type="radio" name="sexo" data-k="sexo" value="M"><i>Mujer</i></label><label><input type="radio" name="sexo" data-k="sexo" value="H"><i>Hombre</i></label></div></div>
+      <label class="campo"><span>Fecha de nacimiento</span><input type="date" data-k="nac" min="1900-01-01"></label></div>
+     <div class="dos"><label class="campo"><span>Edad</span><input data-k="edad" inputmode="numeric" maxlength="3"></label><label class="campo"><span>En</span><select data-k="cond"><option value="A">Años</option><option value="M">Meses</option><option value="D">Días</option><option value="H">Horas</option></select></label></div>
+     <div data-de="053"><label class="campo"><span>Teléfono</span><input data-k="tel" inputmode="tel" maxlength="24"></label>
+      <div class="tres"><label class="campo"><span>Provincia</span><input data-k="rp" maxlength="40"></label><label class="campo"><span>Cantón</span><input data-k="rc" maxlength="40"></label><label class="campo"><span>Parroquia</span><input data-k="rq" maxlength="40"></label></div>
+      <button class="liga" type="button" id="igual" hidden>Vive donde está mi centro</button></div>
+    </section>
+    <section data-p="pide" role="tabpanel" hidden>
+     <div data-de="053"><div class="campo"><span id="t-tipo">Qué es</span><div class="op" role="group" aria-labelledby="t-tipo"><label><input type="radio" name="tipo" data-k="tipo" value="R"><i>Referencia</i></label><label><input type="radio" name="tipo" data-k="tipo" value="D"><i>Derivación</i></label></div><small class="pista">Referencia: a otro centro u hospital del MSP. Derivación: a otra red, como el IESS o una clínica privada.</small></div>
+      <label class="campo"><span>Motivo</span><select data-k="motivo" id="motivo"></select></label></div>
+     <div data-de="007 012"><div class="campo"><span id="t-serv">Dónde lo atiendes</span><div class="op" role="group" aria-labelledby="t-serv"><label><input type="radio" name="serv" data-k="serv" value="C"><i>Consulta externa</i></label><label><input type="radio" name="serv" data-k="serv" value="E"><i>Emergencia</i></label><label><input type="radio" name="serv" data-k="serv" value="H"><i>Hospitalización</i></label></div></div>
+      <label class="campo"><span>Tu especialidad</span><input data-k="espo" list="l-esp" maxlength="50"></label>
+      <div class="dos" id="camas" hidden><label class="campo"><span>Cama</span><input data-k="cama" maxlength="10"></label><label class="campo"><span>Sala</span><input data-k="sala" maxlength="20"></label></div></div>
+     <div data-de="053"><div class="campo busca"><label for="dn"><span>A qué establecimiento</span></label><input id="dn" data-k="dn" data-centro="d" maxlength="80" placeholder="Escribe el nombre"><ul class="sale" hidden></ul><small class="pista">Si el turno lo pone el agendador, déjalo vacío.</small></div>
+      <div class="dos"><label class="campo"><span>Institución</span><input data-k="di" list="l-ins" maxlength="60"></label><label class="campo"><span>Servicio</span><input data-k="ds" list="l-ser" maxlength="40"></label></div></div>
+     <label class="campo" data-de="053 007"><span>Especialidad que necesita</span><input data-k="de" list="l-esp" maxlength="50"></label>
+     <div data-de="007" class="campo"><span id="t-urg">¿Es urgente?</span><div class="op" role="group" aria-labelledby="t-urg"><label><input type="radio" name="urg" data-k="urg" value="S"><i>Sí</i></label><label><input type="radio" name="urg" data-k="urg" value="N"><i>No</i></label></div></div>
+     <div data-de="012"><label class="campo"><span>Estudio</span><select data-k="est"><option value="">Elige</option><option value="1">Rayos X</option><option value="2">Rayos X portátil</option><option value="3">Tomografía</option><option value="4">Resonancia</option><option value="5">Ecografía</option><option value="6">Mamografía</option><option value="7">Procedimiento</option><option value="8">Otro</option></select></label>
+      <label class="campo"><span>Qué parte y qué proyección</span><textarea data-k="estx" rows="2" maxlength="420" placeholder="Tórax, posteroanterior y lateral"></textarea></label>
+      <div class="campo"><span id="t-prio">Prioridad</span><div class="op" role="group" aria-labelledby="t-prio"><label><input type="radio" name="prio" data-k="prio" value="U"><i>Urgente</i></label><label><input type="radio" name="prio" data-k="prio" value="R"><i>Rutina</i></label><label><input type="radio" name="prio" data-k="prio" value="C"><i>Control</i></label></div></div>
+      <div class="dos"><div class="campo"><span id="t-sed">Necesita sedación</span><div class="op" role="group" aria-labelledby="t-sed"><label><input type="radio" name="sed" data-k="sed" value="S"><i>Sí</i></label><label><input type="radio" name="sed" data-k="sed" value="N"><i>No</i></label></div></div><div class="campo"><span id="t-cont">Paciente contaminado</span><div class="op" role="group" aria-labelledby="t-cont"><label><input type="radio" name="cont" data-k="cont" value="S"><i>Sí</i></label><label><input type="radio" name="cont" data-k="cont" value="N"><i>No</i></label></div></div></div>
+      <label class="campo" id="v-fum"><span>Última menstruación</span><input type="date" data-k="fum"></label></div>
+     <label class="campo" data-de="007 012"><span>Por qué lo pides</span><textarea data-k="motx" rows="3" maxlength="700"></textarea></label>
+    </section>
+    <section data-p="cuadro" role="tabpanel" hidden>
+     <div class="campo"><label for="resumen"><span>Resumen del cuadro clínico</span></label><textarea id="resumen" data-k="resumen" rows="9" maxlength="3000"></textarea><div class="ayu"><button class="liga" type="button" data-guia="resumen">Poner una guía para escribir</button><button class="liga" type="button" id="sig" hidden>Ir al siguiente espacio</button></div></div>
+     <label class="campo"><span>Exámenes y procedimientos</span><textarea data-k="hallazgos" rows="4" maxlength="2400" placeholder="Resultados que apoyan el diagnóstico, con su fecha"></textarea></label>
+     <label class="campo" data-de="007"><span>Tratamiento que ya recibió</span><textarea data-k="plan" rows="4" maxlength="2400"></textarea></label>
+    </section>
+    <section data-p="dx" role="tabpanel" hidden>
+     <div class="campo busca"><label for="cie"><span>Busca el diagnóstico o el código</span></label><input id="cie" maxlength="70" placeholder="Apendicitis, R10, dolor abdominal"><ul class="sale" hidden></ul></div>
+     <ol class="dxs" id="dxs"></ol>
+    </section>
+    <section data-p="firma" role="tabpanel" hidden>
+     <div class="campo busca"><label for="cn"><span>Tu centro de salud</span></label><input id="cn" data-k="cn" data-centro="c" maxlength="80" placeholder="Escribe el nombre o el unicódigo"><ul class="sale" hidden></ul></div>
+     <div class="tres"><label class="campo"><span>Institución</span><input data-k="ci" list="l-ins" maxlength="60"></label><label class="campo"><span>Unicódigo</span><input data-k="cu" maxlength="8" inputmode="numeric"></label><label class="campo"><span>Tipo</span><input data-k="ct" maxlength="24"></label></div>
+     <div class="tres"><label class="campo"><span>Tu nombre</span><input data-k="mn" maxlength="40"></label><label class="campo"><span>Primer apellido</span><input data-k="ma1" maxlength="40"></label><label class="campo"><span>Segundo apellido</span><input data-k="ma2" maxlength="40"></label></div>
+     <div class="tres"><label class="campo"><span>Tu cédula</span><input data-k="mc" maxlength="13" inputmode="numeric"></label><label class="campo"><span>Fecha</span><input type="date" data-k="fecha"></label><label class="campo"><span>Hora</span><input type="time" data-k="hora"></label></div>
+     <label class="si"><input type="checkbox" id="recuerda"><span>Recordar mi centro y mis datos en este equipo. No lo marques si es compartido.</span></label>
+     <label class="si"><input type="checkbox" id="na"><span>Escribir NA en lo que no aplica</span></label>
+     <label class="si" data-de="053"><input type="checkbox" id="dosh" checked><span>Imprimir dos: original para el paciente y copia para la historia clínica</span></label>
+    </section>
+    <div class="anda"><button class="btn suave" type="button" id="atras">Atrás</button><button class="btn" type="submit" id="sigue">Siguiente</button></div>
+    <p class="falta" id="falta" role="status"></p>
+    <div class="abajo"><button class="liga" type="button" id="borra">Borrar al paciente y empezar otro</button><button class="liga" type="button" id="deshaz" hidden>Deshacer</button></div>
+   </form>
+   <datalist id="l-ins"><option>MSP<option>IESS<option>IESS - Seguro Social Campesino<option>ISSFA<option>ISSPOL<option>Red Privada Complementaria</datalist>
+   <datalist id="l-ser"><option>Consulta externa<option>Emergencia<option>Hospitalización</datalist>
+   <datalist id="l-esp"></datalist>
+  </div>
+  <div class="vista" data-guarda="../../mapa/centros.js"><div id="papel" aria-label="Vista previa del formulario"></div></div>
+ </div>
+ <details class="fuentes"><summary>De dónde sale y qué pasa con los datos</summary><p>Los tres siguen los formularios SNS-MSP/HCU 2021 del <a href="http://www.acess.gob.ec/wp-content/uploads/2023/01/AM-00115-2021-Reglamento-e-instructivo-de-manejo-de-la-historia-clinica-unica.pdf" rel="noopener" target="_blank">Acuerdo Ministerial 00115-2021</a>, redibujados por Prasy. Prasy no es una página del Ministerio. Las firmas van con esfero azul y se adjunta copia de los resultados.</p><p>Lo que escribes del paciente se queda en esta pantalla: no se envía ni se guarda, y se borra al cerrarla. Si lo guardas en PDF, ese archivo sí queda en tu equipo. Los diagnósticos vienen del paquete libre cie10 (licencia MIT).</p></details>
+</main>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="hojas.js?v=20261225h"></script>
+<script src="formularios.js?v=20261225h"></script>
+<script src="../../buscar.js?v=20261225h" defer></script>
+</body>
+</html>

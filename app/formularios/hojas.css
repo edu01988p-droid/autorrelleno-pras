@@ -1,0 +1,18 @@
+/* Prasy · formularios oficiales de historia clínica (MSP, 2021), dibujados en em: 1em = 10 px cuando la hoja mide 794 px (A4) */
+.fo{container-type:inline-size;width:100%;aspect-ratio:794/1122;background:#fff;color:#111;overflow:hidden;font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
+.fo .h{font-size:calc(100cqw/79.4);height:100%;box-sizing:border-box;padding:var(--ar,2.4em) 3em 1.8em;display:flex;flex-direction:column;gap:var(--g,.5em);line-height:1.15}
+.fo *{box-sizing:border-box}
+.bl{border:.16em solid #7d8489;flex:none}.bl>h3{margin:0;font:700 var(--t,1.08em)/1.3em Arial,Helvetica,sans-serif;letter-spacing:0;background:#e6eaec;padding:0 .3em;display:flex;justify-content:space-between;align-items:center;color:#111;height:1.3em}.bl>h3 small{font-weight:400;font-size:.52em}
+.bl .f{display:grid;border-top:.08em solid #7d8489}.bl .c{min-width:0;display:flex;flex-direction:column;border-left:.08em solid #7d8489}.bl .c:first-child{border-left:0}
+.bl .c>b{height:var(--l,1em);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:400;line-height:1;white-space:nowrap}.bl .c>b>u{text-decoration:none;font-size:.6em}
+.bl .c>.v{height:var(--v,1.45em);border-top:.08em solid #7d8489;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 .2em}.bl .c>.v>s{text-decoration:none;font-size:.95em;white-space:nowrap;line-height:1.02;text-align:center;font-weight:600}
+.bl .c.i>.v{justify-content:flex-start}.bl .c.i>.v>s{text-align:left}
+.bl .c.solo{flex-direction:row;align-items:center;justify-content:center;height:var(--v,1.45em);overflow:hidden;padding:0 .2em}.bl .c.solo>u{text-decoration:none;font-size:.6em;text-align:center;line-height:1}.bl .c.solo>s{text-decoration:none;font-weight:600;font-size:.95em;white-space:nowrap;line-height:1.02}.bl .c.izq{justify-content:flex-start}
+.bl .x{font-weight:800!important;font-size:1.05em!important}
+.bl .cond{display:grid;grid-template-rows:auto auto}.bl .cond>b{height:calc(var(--l)*.5)}.bl .cond>div{display:grid;grid-template-columns:repeat(4,1fr);border-top:.08em solid #7d8489}.bl .cond .c>b{height:calc(var(--l)*.5 - .08em)}
+.ren{position:relative;border-top:.08em solid #7d8489;overflow:hidden}.ren>i{position:absolute;left:0;right:0;border-top:.07em solid #a3abb0}.ren>p{margin:0;position:absolute;inset:0;padding:0 .4em;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500;letter-spacing:0;color:#111;max-width:none}.ren>u{position:absolute;left:.4em;top:0;text-decoration:none;display:flex;align-items:center}.ren>u>em{font-style:normal;font-size:.6em}
+.mo{position:relative;padding:.2em .5em 0;height:100%}.mo .t{display:flex;gap:3em;justify-content:center;font-size:.8em;margin-bottom:.2em}.mo .t span{display:flex;align-items:center;gap:.8em}.mo .t q{width:1.6em;height:1.6em}.fo q{quotes:none;border:.09em solid #7d8489;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.mo .m{display:grid;grid-template-columns:1fr 1.22fr;column-gap:1.6em;font-size:.72em;line-height:1.3}.mo .m div{display:flex;justify-content:space-between;align-items:center;height:1.36em}.mo .m q{width:1.7em;height:1.36em;margin-top:-.09em}.mo .m div.n{grid-column:2;justify-content:flex-start;font-weight:700}
+.mo .m>section{min-width:0}
+.ci{display:flex;justify-content:space-around;font-size:.95em;align-items:center;height:1.9em;flex:none}.ci span{display:flex;gap:4em;align-items:center}.ci q{width:1.7em;height:1.5em}
+.fpie{display:flex;justify-content:space-between;align-items:baseline;flex:none;font-weight:700}.fpie u{text-decoration:none;font-size:.7em}.fpie b{font-size:1.05em;font-weight:700}
