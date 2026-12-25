@@ -102,5 +102,7 @@ $('#ej').onclick=()=>{const h=new Date(),f=n=>{const d=new Date(h);d.setMonth(d.
 $('#datos').addEventListener('input',calcula);$('#datos').onsubmit=e=>{e.preventDefault();D.activeElement?.blur()};$('#fn').max=iso(new Date());
 let an=0;new ResizeObserver(()=>{const w=innerWidth;if(w!==an){an=w;dF.open?familia():graf($('#graf'),cur)}}).observe(D.body);
 fila();pinta();
+/* la extensión entrega aquí los datos de la atención abierta */
+globalThis.CrecerUI={pon(d){const r=$(`[name=sexo][value=${d.sx==='m'?'m':'f'}]`);r.checked=d.sx==='m'||d.sx==='f';$('#fn').value=d.fn||'';$('#eg').value=d.eg||'';$('#med').replaceChildren();for(const x of d.med?.length?d.med:[{}])fila(x);calcula()}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

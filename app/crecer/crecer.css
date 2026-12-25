@@ -10,7 +10,7 @@ body{background:#fff}
 .fila-m{display:grid;grid-template-columns:minmax(0,1.550fr) minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:end;margin-top:14px;position:relative}
 .fila-m .campo{margin:0}.fila-m .campo input{padding:0 12px}.fila-m .campo input[type=date]{padding:0 7px 0 10px;font-size:1rem;letter-spacing:-.02em}.fila-m input::-webkit-calendar-picker-indicator{margin:0;padding:0}
 .fila-m+.fila-m{padding-top:14px;border-top:1px solid var(--linea)}
-.quita{position:absolute;right:-4px;top:6px;width:44px;height:36px;border:0;background:none;cursor:pointer;color:var(--tinta2)}.quita::before,.quita::after{content:"";position:absolute;left:15px;right:15px;top:17px;height:2px;border-radius:2px;background:currentColor;rotate:45deg}.quita::after{rotate:-45deg}
+.quita{position:absolute;right:-12px;top:6px;width:44px;height:36px;border:0;background:none;cursor:pointer;color:var(--tinta2)}.quita::before,.quita::after{content:"";position:absolute;left:15px;right:15px;top:17px;height:2px;border-radius:2px;background:currentColor;rotate:45deg}.quita::after{rotate:-45deg}
 #otro{margin-top:14px;min-height:44px}
 .pre{margin-top:4px;border-top:1px solid var(--linea)}.pre summary{cursor:pointer;padding:13px 0;font-weight:600}.pre .campo{margin:0;max-width:190px}.pre p{margin:8px 0 14px;color:var(--tinta2);font-size:.96rem}
 .nota-p{margin-top:12px;color:var(--tinta2);font-size:.97rem;line-height:1.5}
