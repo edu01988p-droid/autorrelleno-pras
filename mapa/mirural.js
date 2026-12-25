@@ -70,7 +70,7 @@ function avance(){const l=items().flatMap(x=>x[1]),h=hechos(l);$('#av').style.tr
 function vMiRural(){
   const fav=P.fav.map(k=>POR.get(k)).filter(Boolean),abiertos=new Set([...panel.querySelectorAll('details[open][id^=mr]')].map(x=>x.id));
   panel.innerHTML=`<h1>Prepara tu rural</h1><p class="sub">Tu plaza, tu lista y guías cortas. Se guarda en este aparato, sin cuenta.</p>
-  <h2 class="rot">Mi plaza</h2>${fav.length?`<ul class="lista">${fav.map(fila).join('')}</ul>${puedeSin?cSin():''}`:`<div class="vacio"><p>Busca tu plaza y toca «Guardar». Después la abres aunque no tengas internet.</p><button class="b p ch" data-buscar>Buscar mi plaza</button></div>`}
+  ${cNovedades()}<h2 class="rot">Mi plaza</h2>${fav.length?`<ul class="lista">${fav.map(fila).join('')}</ul>${puedeSin?cSin():''}`:`<div class="vacio"><p>Busca tu plaza y toca «Guardar». Después la abres aunque no tengas internet.</p><button class="b p ch" data-buscar>Buscar mi plaza</button></div>`}
   <h2 class="rot mr-t">Mi lista</h2><div class="chips carrera" role="group" aria-label="Tu carrera">${CAR.map((x,i)=>`<button class="chip" data-mcar="${i}" aria-pressed="${(MR.car??0)===i}">${x}</button>`).join('')}</div>
   <div class="avance" aria-hidden="true"><i id="av"></i></div><p class="cuenta" id="avt" role="status"></p>
   ${items().map(([t,l],i)=>`<details id="mr${i}"${abiertos.size?abiertos.has('mr'+i)?' open':'':i===0?' open':''}><summary><span>${t}<small id="gr${i}"></small></span></summary><div>${l.map(([k,x])=>`<label class="paso"><input type="checkbox" value="${k}"${MR.ok.includes(k)?' checked':''}><span>${x}</span></label>`).join('')}</div></details>`).join('')}
@@ -80,5 +80,5 @@ function vMiRural(){
   panel.querySelectorAll('[data-mcar]').forEach(b=>b.onclick=()=>{MR.car=+b.dataset.mcar;mem.poner('mapaMiRural',MR);const y=lado.scrollTop;vMiRural();lado.scrollTop=y;panel.querySelector(`[data-mcar="${MR.car}"]`).focus({preventScroll:true})});
   panel.querySelectorAll('.paso input').forEach(b=>b.onchange=()=>{MR.ok=b.checked?[...new Set([...MR.ok,b.value])]:MR.ok.filter(k=>k!==b.value);mem.poner('mapaMiRural',MR);avance()});
   const bu=panel.querySelector('[data-buscar]');if(bu)bu.onclick=()=>{ver('plazas');$('#q').focus()};
-  avance();pintar(fav.length?fav:C)}
+  avance();pintar(fav.length?fav:C);vistas()}
 document.addEventListener('click',x=>{if(x.target.closest?.('[data-sin]'))guardarSin()});
