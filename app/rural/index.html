@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuenta los días de tu rural · Prasy</title>
+<meta name="description" content="Pon el día en que empezaste la rural y mira cuántos días llevas, cuántos faltan y qué fechas vienen. Crea tu imagen para Instagram o TikTok. Gratis y sin cuenta.">
+<meta name="theme-color" content="#14366a">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/rural/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/rural/">
+<meta property="og:title" content="¿Cuántos días de rural llevas?"><meta property="og:description" content="Cuenta los días de tu rural y comparte tu imagen. Gratis, en Prasy.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov');if(localStorage.getItem('prasyRural'))h.className+=' ya'}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../app.css?v=20261225b">
+<link rel="stylesheet" href="rural.css?v=20261225a">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="nav clara" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Mi rural</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../calculadoras/">Calculadoras</a><a href="../crecer/">Crecimiento</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../charlas/">Charlas</a><a href="../visita/">Visita</a><a href="./" aria-current="page">Mi rural</a><a href="../../mapa/">Mapa Rural</a><a href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main id="contenido">
+<section class="esc" id="esc">
+ <div class="escena" aria-hidden="true"><div id="cielos"></div><div id="colinas"></div></div>
+ <div class="env dentro">
+  <form class="inicio" id="inicio" novalidate>
+   <h1 data-nav>Cuenta los días de tu rural</h1>
+   <label for="d1">¿Qué día empiezas o empezaste?</label>
+   <div class="fila"><input type="date" id="d1" min="2015-01-01" max="2040-12-31" required><button class="btn">Contar</button></div>
+   <p class="msg" id="m1" role="status">Se guarda solo en este aparato. Sin cuenta.</p>
+  </form>
+  <div class="cuenta" id="cuenta">
+   <h1 data-nav><b id="num">0</b><span id="uni">días de rural</span></h1>
+   <p id="falta"></p>
+   <canvas id="pts" role="img" aria-label="Los días de tu año rural"></canvas>
+   <p class="pista" id="pista">Desliza sobre los puntos para ver otro día</p>
+  </div>
+ </div>
+ <div class="env acc" id="acc"><a class="btn" href="#imagen">Crear mi imagen</a><button class="btn sec" type="button" id="cambia">Cambiar fechas</button></div>
+</section>
+<div id="resto">
+<section class="env taller" id="imagen">
+ <div class="vista"><canvas id="img" width="1080" height="1920" role="img" aria-label="Vista previa de tu imagen"></canvas></div>
+ <div class="mandos">
+  <h2>Haz tu imagen</h2>
+  <p class="lead">Lista para tu historia de Instagram, TikTok o WhatsApp.</p>
+  <fieldset><legend>Formato</legend><div class="segm" id="fmt"><button type="button" data-f="historia" aria-pressed="true">Historia</button><button type="button" data-f="post" aria-pressed="false">Publicación</button></div></fieldset>
+  <fieldset><legend>Paisaje</legend><div class="paisajes" id="pai"></div></fieldset>
+  <label class="campo"><span>Una frase, si quieres</span><input id="frase" maxlength="60" autocomplete="off" placeholder="Extraño el ceviche"></label>
+  <label class="marca-c" id="cPla"><input type="checkbox" id="vePla"><span>Mostrar mi plaza</span></label>
+  <div class="botones"><button class="btn" type="button" id="comp">Compartir</button><button class="btn suave" type="button" id="baja">Guardar imagen</button></div>
+  <p class="msg" id="m2" role="status"></p>
+ </div>
+</section>
+<section class="env fechas"><div><h2>Las fechas que vienen</h2><p class="lead">Para que no se te pase ninguna.</p><button class="btn suave" type="button" id="ics">Agregar a mi calendario</button></div><ol id="lista"></ol></section>
+<section class="env otras"><h2>También para tu rural</h2><p><a href="../visita/"><b>Visita domiciliaria</b><span>Riesgo familiar, grupos y próxima visita, sin internet</span></a><a href="../../mapa/"><b>Mapa Rural</b><span>Clima, acceso y contactos de cada centro de salud</span></a><a href="../../guias/"><b>Guías rápidas</b><span>Dengue, presión, diabetes, embarazo y serpientes</span></a></p></section>
+</div>
+</main>
+<dialog class="hoja-d" id="dlg" aria-labelledby="tDlg"><form method="dialog" id="fDlg" novalidate>
+ <h2 id="tDlg">Tus fechas</h2><button class="cerrar" type="button" aria-label="Cerrar" data-cierra></button>
+ <label class="campo"><span>Primer día</span><input type="date" id="fi" min="2015-01-01" max="2040-12-31"></label>
+ <label class="campo"><span>Último día</span><input type="date" id="ff" min="2015-01-01" max="2041-12-31"><small>Pusimos un año. Cámbialo si tu contrato dice otra fecha.</small></label>
+ <label class="campo"><span>Tu plaza, si quieres</span><input id="pla" list="plazas" maxlength="60" autocomplete="off" placeholder="Molleturo, Azuay"><datalist id="plazas"></datalist></label>
+ <p class="msg mal" id="m3" role="status"></p>
+ <div class="fin"><button class="btn lleno" id="guarda">Guardar</button><button class="enlace" type="button" id="borra">Borrar mis datos de este aparato</button></div>
+</form></dialog>
+<footer class="pie"><div class="env"><a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Tus fechas se quedan en este aparato. Prasy es un proyecto independiente, sin afiliación con el MSP.</p><a href="https://www.tiktok.com/@prasy.auto" target="_blank" rel="noopener">TikTok @prasy.auto</a></div></footer>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="rural.js?v=20261225a"></script>
+</body>
+</html>
