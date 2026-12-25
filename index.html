@@ -17,7 +17,8 @@
 <link rel="preload" as="image" href="img/andes/v-alba.webp" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="img/andes/vm-alba.webp" media="(max-aspect-ratio: 999/1000)">
 <script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
-<link rel="stylesheet" href="inicio.css?v=20261225e">
+<link rel="stylesheet" href="inicio.css?v=20261225g">
+<link rel="stylesheet" href="buscar.css?v=20261225c">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -251,9 +252,12 @@ Z713 · CONSULTA PARA VIGILANCIA DE LA DIETA</span></span></p></div><div class="
 
 <section class="papel herr" id="herramientas"><div class="env">
  <div class="he-cab"><h2>Herramientas para tu consulta</h2><p class="lead">Se abren en el celular o en la computadora, sin instalar nada. Casi todas funcionan sin internet.</p></div>
+ <button class="bus-g he-b" type="button" data-buscar>Busca enfermedad o medicamento</button>
  <div class="he-g">
   <a class="he-app" href="app/"><span class="he-tx"><b>Lleva Prasy en tu celular</b><span>Todo junto en una app, con los días que te faltan de rural.</span><i class="btn">Abrir la app</i></span><img src="img/app-celular.webp" alt="La app de Prasy en un celular: 116 días de rural y las herramientas" width="624" height="1280" loading="lazy"></a>
   <ul class="he-t">
+   <li class="em"><a href="app/emergencias/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5h8a4 4 0 0 1 4 4v7h7a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7v7a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4v-7H9a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4h7V9a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M10 24.500h7l3.500-7 5.500 14 4-7h8" stroke="#B3261A" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Emergencias</b><span>Qué hacer en orden, con dosis y cronómetro</span></a></li>
+   <li class="me"><a href="app/medicamentos/"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 24 24)"><rect x="4" y="14" width="40" height="20" rx="10" fill="currentColor"/><path d="M24 16.200h10a7.800 7.800 0 0 1 0 15.600H24z" fill="#fff"/><path d="M10.500 21.500c.8-1.400 2-2.300 3.500-2.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></g></svg><b>Medicamentos</b><span>Dosis, embarazo, lactancia y cuidados</span></a></li>
    <li class="ca"><a href="app/calculadoras/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="5" fill="currentColor"/><path d="M14 10h20v8H14z" fill="#FFC53D"/><g fill="#FFC53D"><circle cx="16.500" cy="25" r="2.400"/><circle cx="24" cy="25" r="2.400"/><circle cx="31.500" cy="25" r="2.400"/><circle cx="16.500" cy="32.500" r="2.400"/><circle cx="24" cy="32.500" r="2.400"/><circle cx="16.500" cy="39" r="2"/><circle cx="24" cy="39" r="2"/><rect x="29.100" y="30.100" width="4.800" height="11" rx="2.400"/></g></svg><b>Calculadoras</b><span>Dosis por peso, riesgo y escalas</span></a></li>
    <li class="cr"><a href="app/crecer/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35.5 3.58569L39.7071 7.7928C40.0976 8.18332 40.0976 8.81649 39.7071 9.20701C39.3166 9.59754 38.6834 9.59754 38.2929 9.20701L36.5 7.41412V44H34.5V7.41412L32.7071 9.20701C32.3166 9.59754 31.6834 9.59754 31.2929 9.20701C30.9024 8.81649 30.9024 8.18332 31.2929 7.7928L35.5 3.58569Z" fill="currentColor"/> <path d="M27.9999 8C27.9999 10.2091 26.2091 12 23.9999 12C21.7908 12 19.9999 10.2091 19.9999 8C19.9999 5.79086 21.7908 4 23.9999 4C26.2091 4 27.9999 5.79086 27.9999 8Z" fill="currentColor"/> <path d="M29.9999 28.8007C30.6279 28.4964 31.0751 27.8728 31.1244 27.133L31.8293 16.5597C31.9159 15.2602 30.7574 14.2218 29.4702 14.4196C27.6892 14.6933 25.3845 15 23.9999 15C22.6154 15 20.3107 14.6933 18.5297 14.4196C17.2425 14.2218 16.084 15.2602 16.1706 16.5597L16.8755 27.133C16.9248 27.8728 17.372 28.4964 17.9999 28.8007V42C17.9999 43.0747 18.8493 43.9573 19.9232 43.9985C20.9971 44.0398 21.9116 43.2249 21.994 42.1534L22.994 29.1534C22.998 29.1022 22.9999 29.051 22.9999 29H24.9999C24.9999 29.051 25.0019 29.1022 25.0058 29.1534L26.0058 42.1534C26.0883 43.2249 27.0028 44.0398 28.0767 43.9985C29.1506 43.9573 29.9999 43.0747 29.9999 42V28.8007Z" fill="currentColor"/></svg><b>Curva de crecimiento</b><span>Con una pantalla para mostrar a la familia</span></a></li>
    <li class="co"><a href="app/controles/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" fill="currentColor"/><rect x="17" y="3" width="14" height="7" rx="2.500" fill="currentColor" stroke="#fff" stroke-width="1.600"/><path d="m13.500 19 2.500 2.500 4-5M13.500 28l2.500 2.500 4-5M13.500 37l2.500 2.500 4-5M25 19.500h10M25 28.500h10M25 37.500h10" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Qué toca en cada control</b><span>Vacunas, exámenes y consejería por edad</span></a></li>
@@ -266,8 +270,7 @@ Z713 · CONSULTA PARA VIGILANCIA DE LA DIETA</span></span></p></div><div class="
   <li><a href="informe/"><b>Informe del mes</b><span>Suelta el Excel del PRAS y salen tus totales y lo que conviene corregir. El archivo no se sube.</span></a></li>
   <li><a href="caces/"><b>Simulador para el CACES</b><span>Medicina, Enfermería y Odontología, con cada respuesta explicada con dibujos y fotos. De 10 en 10 o el simulacro completo.</span></a></li>
   <li><a href="app/actividades/"><b>Actividades del mes</b><span>Anota charlas, visitas y reuniones, mira cuánto falta para tu meta e imprime el informe.</span></a></li>
-  <li><a href="guias/"><b>Guías rápidas</b><span>Dengue, hipertensión, diabetes, control prenatal y mordedura de serpiente.</span></a></li>
-  <li><a href="mapa/#cambios"><b>Cambio de plaza rural</b><span>Di qué plaza tienes y a dónde quieres ir. Se publica con tu cuenta gratis.</span></a></li>
+  <li><a href="guias/"><b>Guías rápidas</b><span>14 temas: dengue, tuberculosis, embarazo, niños, salud mental, mordeduras y más.</span></a></li>
  </ul>
 </div></section>
 
@@ -387,5 +390,6 @@ Z713 · CONSULTA PARA VIGILANCIA DE LA DIETA</span></span></p></div><div class="
     if (/Prasy-[\d.]+\.zip/.test(a.href)) reg("descarga"); else if (/chromewebstore\.google\.com/.test(a.href)) reg("tienda"); }, true);
 } catch (e) {} })();
 </script>
+<script src="buscar.js?v=20261225c" defer></script>
 </body>
 </html>
