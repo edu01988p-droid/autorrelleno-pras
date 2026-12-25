@@ -1,6 +1,6 @@
 /* La app sin internet: portada y herramientas de consulta. Siempre manda la red; lo guardado se usa si no hay señal o tarda.
    El mapa y las guías tienen su propio obrero en su carpeta. */
-const CAJA='app-4',BASE=new URL('./',location.href);
+const CAJA='app-5',BASE=new URL('./',location.href);
 const PAG=['./','calculadoras/','crecer/','controles/','hoja/','charlas/','rural/','visita/','actividades/'];
 const HORAS=['alba','manana','dia','tarde','ocaso','noche'];
 const FIJOS=['../manifest.webmanifest','../img/prasy.svg','../fuentes/mona-sans.woff2','../mapa/puntos.webp','icono-180.png','icono-192.png',
