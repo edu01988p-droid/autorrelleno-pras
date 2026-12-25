@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIE-10: busca el código y cópialo · Prasy</title>
+<meta name="description" content="Busca un diagnóstico con tus palabras y copia el código CIE-10 como lo pide el PRAS. Con los más usados en la consulta y sin internet.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/cie10/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/cie10/">
+<meta property="og:title" content="CIE-10"><meta property="og:description" content="Busca con tus palabras y copia el código. Sin internet.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="cie10.css?v=20261225a">
+</head>
+<body>
+<a class="saltar" href="#ficha">Ir a la ficha</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">CIE-10</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../laboratorio/">Laboratorio</a><a href="./" aria-current="page">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="env cie">
+ <h1>Busca el código CIE-10</h1>
+ <label class="bq"><span class="solo-voz">Diagnóstico o código</span><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej.: dolor de cabeza, J00, embarazo"></label>
+ <p id="cu" role="status"></p>
+ <div id="res"></div>
+ <p class="nota">La lista viene del paquete libre «cie10» (licencia MIT). Los códigos de tres caracteres sin divisiones llevan una X al final, como en el PRAS. Si el PRAS muestra otra descripción, vale la del PRAS.</p>
+</main>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../formularios/cie10.js"></script><script src="cie10.js?v=20261225b"></script>
+<script src="../../buscar.js?v=20261225p" defer></script>
+</body>
+</html>

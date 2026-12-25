@@ -1,0 +1,10 @@
+/* Prasy · buscador CIE-10 */
+.cie{padding-block:calc(var(--nav) + 34px) 80px;max-width:900px}.cie h1{font-size:clamp(2rem,4vw,3.2rem)}
+.solo-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bq input{width:100%;height:64px;margin-top:22px;padding:0 20px;border:1.5px solid #8FA6B5;border-radius:16px;font:inherit;font-size:1.25rem;color:var(--tinta);background:#fff}.bq input:focus{outline:3px solid var(--mar);outline-offset:0;border-color:transparent}
+#cu{min-height:1.5em;margin:14px 0 6px;color:var(--tinta2)}
+#res h2{font-size:1.25rem;margin:26px 0 6px}#res ul{list-style:none;margin:0;padding:0}#res li{border-top:1px solid var(--linea)}#res li:first-child{border:0}
+#res button{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:6px 14px;align-items:center;width:100%;min-height:58px;padding:9px 12px;border:0;border-radius:12px;background:none;color:var(--tinta);font:inherit;text-align:left;cursor:pointer}
+#res b{font-weight:720;font-size:1.1rem;letter-spacing:.01em}#res em{font-style:normal;font-weight:620;color:var(--mar);font-size:.98rem}#res .ya em{color:var(--bien)}#res button:active{background:var(--claro)}@media(hover:hover){#res button:hover{background:var(--claro)}}
+.cie .nota{margin-top:40px;color:var(--tinta2);font-size:1rem;max-width:66ch}
+@media(max-width:600px){#res button{grid-template-columns:70px minmax(0,1fr) auto;padding-inline:4px}#res em{font-size:.92rem}}
