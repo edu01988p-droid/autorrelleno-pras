@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador del examen del CACES de Medicina · Prasy</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/prasy.svg">
+<link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../estilo.css?v=20261224w">
+<meta name="description" content="100 preguntas de Medicina con explicación, repartidas como en el examen de habilitación del CACES. Gratis y sin registro.">
+<link rel="stylesheet" href="caces.css?v=20261224c1">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34">Prasy</a>
+ <nav id="menu" aria-label="Secciones"><a href="../index.html#funciones">Funciones</a><a href="../index.html#usar">Cómo usar</a><a href="../index.html#herramientas">Herramientas</a><a href="../index.html#instalar">Instalar</a><a href="../index.html#planes">Planes</a><a href="../index.html#ayuda">Preguntas</a><a href="../mapa/">Mapa Rural</a></nav>
+ <div class="der"><a class="btn chico" href="../index.html#instalar">Instalar gratis</a><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="env cac" id="contenido">
+<section id="ini">
+ <h1>Practica para el examen del CACES</h1>
+ <p class="baj">100 preguntas de Medicina con su explicación, repartidas por componente como en el examen de habilitación. Gratis y sin registro.</p>
+ <div class="dos"><button type="button" class="b p" id="bExa">Hacer un simulacro completo</button><button type="button" class="b" id="bRep" hidden>Repasar mis falladas</button></div>
+ <p id="hist" hidden></p>
+ <p class="nota">El simulacro tiene 100 preguntas y 2 horas con 40 minutos. Ves las respuestas al final.</p>
+ <h2>O practica un componente</h2><p class="baj">Aquí ves la explicación apenas respondes.</p>
+ <div class="comps" id="comps"></div>
+ <p class="nota fin">Estas preguntas las escribió Prasy para practicar. No son preguntas del CACES ni salieron de ningún examen. El reparto por componente sigue la <a href="https://www.caces.gob.ec/wp-content/uploads/2025/07/EHEP/ESTRUCTURA%20MEDICINA.pdf" target="_blank" rel="noopener">estructura que publicó el CACES en 2025</a>. El número de preguntas y el tiempo los pusimos nosotros. Si encuentras un error, <a href="https://www.instagram.com/prasy.auto" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
+</section>
+<section id="exa" hidden>
+ <div class="barra"><button type="button" class="enl" id="bSalir">Salir</button><p id="cuenta"></p><p id="reloj" role="timer"></p></div>
+ <div class="avance"><i id="av"></i></div>
+ <div class="preg"><p class="comp" id="pc"></p><h2 id="pt" tabindex="-1"></h2><div class="ops" id="ops" role="group" aria-labelledby="pt"></div><div class="exp" id="exp" role="status"></div>
+ <div class="dos"><button type="button" class="b" id="bAnt">Anterior</button><button type="button" class="b p" id="bSig">Siguiente</button><button type="button" class="b" id="bMar" aria-pressed="false">Marcar para revisar</button></div></div>
+ <div class="avisoE" id="avisoE" role="alert" hidden><p></p><div class="dos"><button type="button" class="b p" id="bEnt">Entregar así</button><button type="button" class="b" id="bVol">Ir a la que falta</button></div></div>
+ <div class="mapa" id="mapaP" aria-label="Ir a una pregunta"></div>
+</section>
+<section id="res" hidden><h2 id="rt" tabindex="-1"></h2><p class="baj" id="rf"></p><div class="rcomp" id="rc"></div><div class="dos"><button type="button" class="b p" id="bFal">Practicar las que fallé</button><button type="button" class="b" id="bOtra">Volver al inicio</button></div><h3 id="rl"></h3><div id="rv"></div></section>
+</main>
+<footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
+<script src="../interior.js?v=20261224w"></script>
+<script src="preguntas.js?v=20261224c1"></script><script src="caces.js?v=20261224c1"></script>
+</body>
+</html>
