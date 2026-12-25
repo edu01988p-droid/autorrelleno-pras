@@ -1,0 +1,31 @@
+/* Prasy · charlas para la sala de espera. Los temas y la mesa vienen de ../hoja/hoja.css */
+.ch .mesa{grid-template-columns:minmax(300px,.8fr) minmax(0,1.200fr)}
+.ch h2{font-size:clamp(1.8rem,3vw,2.9rem);line-height:1.06}
+.nota-c{color:var(--tinta2);line-height:1.5;max-width:44ch}
+.guion{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.guion button{width:100%;height:100%;min-height:150px;border:0;border-radius:20px;background:var(--claro);color:var(--tinta);padding:16px 14px;font-weight:560;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer;transition:transform .16s var(--sal),background-color .2s}
+.guion svg{width:58px;height:58px;fill:none}.guion button:active{transform:scale(.97)}.guion .preg button{background:#FFF1CC;font-size:1.06rem;font-weight:640}.guion .mal button{background:#FBE6E3}
+@media (hover:hover){.guion button:hover{background:#DFE9F0}.guion .preg button:hover{background:#FFE7A8}.guion .mal button:hover{background:#F7D6D1}}
+/* la charla */
+.sala{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#fff;color:var(--tinta);overflow:hidden}.sala[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.sala.preg{background:var(--sol)}.sala.mal{background:#8F1D14;color:#fff}.sala.tapa{background:var(--tinta);color:#fff}
+.lam{display:flex;align-items:center;justify-content:center;gap:5vmin;padding:9vmin 7vmin 3vmin;min-height:0}
+.lam svg{width:min(56vh,38vw);height:min(56vh,38vw);flex:none;fill:none}.lam p,.lam h2{margin:0;font-size:clamp(2.100rem,min(6.200vw,11vh),7rem);font-weight:680;line-height:1.08;letter-spacing:-.022em;max-width:15ch;text-wrap:balance;color:inherit}
+.lam.solo{flex-direction:column;text-align:center}.lam.solo p,.lam.solo h2{max-width:19ch}.lam.solo svg{width:min(34vh,34vw);height:min(34vh,34vw)}
+.lam small{display:block;font-size:.42em;font-weight:600;letter-spacing:0;margin-bottom:.7em;line-height:1.2}
+.lam .repasa{display:grid;grid-template-columns:repeat(4,1fr);gap:2.200vmin;width:100%;max-width:1500px;margin:0;padding:0;list-style:none}.lam.rep{flex-direction:column;gap:3.500vmin}.lam.rep h2{font-size:clamp(1.600rem,min(4.200vw,7vh),4.200rem);max-width:none;text-align:center}
+.repasa button{width:100%;height:min(27vh,24vw);border:0;border-radius:2.400vmin;background:var(--claro);color:var(--tinta);display:grid;place-items:center;padding:1.500vmin;cursor:pointer;font:inherit;font-weight:640;font-size:clamp(.95rem,min(1.700vw,3vh),1.900rem);line-height:1.15;transition:background-color .2s,transform .16s var(--sal)}.repasa button:active{transform:scale(.97)}.repasa svg{width:min(17vh,14vw);height:min(17vh,14vw)}.repasa [aria-pressed=true]{background:var(--sol)}
+.pie-s{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:22px;align-items:center;padding:10px max(20px,3vw) max(20px,env(safe-area-inset-bottom))}
+.pie-s button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(10,34,51,.09);color:inherit;display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--sal)}.pie-s button:active{transform:scale(.95)}.pie-s button:disabled{opacity:.3}.pie-s svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+.sala:is(.mal,.tapa) .pie-s button,.sala:is(.mal,.tapa) .cerrar{background:rgba(255,255,255,.18);color:#fff}.sala.preg :is(.pie-s button,.cerrar){background:rgba(10,34,51,.12)}
+.puntos{height:7px;border-radius:7px;background:rgba(10,34,51,.13);overflow:hidden}.sala:is(.mal,.tapa) .puntos{background:rgba(255,255,255,.25)}.puntos i{display:block;height:100%;background:currentColor;border-radius:7px;transform-origin:0 50%;transition:transform .35s var(--sal)}
+.sala .cerrar{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;width:52px;height:52px}.sala .cerrar::before,.sala .cerrar::after{left:16px;right:16px;top:25px}
+html:not(.quieto) .lam.entra>*{animation:lam .42s var(--sal) both}html:not(.quieto) .lam.entra>*:nth-child(2){animation-delay:.07s}@keyframes lam{from{opacity:0;transform:translateX(calc(var(--s,1)*34px))}}
+.campos-r{display:grid;gap:14px}
+@media (max-aspect-ratio:1/1){.lam{flex-direction:column;text-align:center;gap:5vh;padding-top:13vmin}.lam svg{width:min(62vw,38vh);height:min(62vw,38vh)}.lam p,.lam h2{font-size:clamp(1.900rem,min(9.600vw,6.400vh),5rem)}.lam .repasa{grid-template-columns:repeat(2,1fr)}.repasa button{height:16.500vh;font-size:clamp(.98rem,4.200vw,1.500rem)}.repasa svg{width:12.500vh;height:12.500vh}}
+@media (max-width:860px){.ch .mesa{grid-template-columns:minmax(0,1fr)}.guion{grid-template-columns:1fr 1fr}.guion button{min-height:132px}}
+/* registro para imprimir */
+@media print{.sala{display:none!important}body>*:not(.reg){display:none!important}.reg{display:block!important}}
+.reg{padding:13mm 13mm 0;color:#000;font-size:10.500pt;line-height:1.3}.reg h1{font-size:17pt;margin:0 0 3.500mm;color:#000}.reg .d{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm;margin-bottom:4mm;align-items:end}.reg .d p{margin:0;display:flex;gap:2mm;align-items:baseline;color:#000;max-width:none}.reg .d p b{white-space:nowrap}.reg .d p span{flex:1;border-bottom:.3mm solid #000;min-height:5.500mm;padding-left:1mm}.reg .d .todo{grid-column:1/-1}
+.reg table{width:100%;border-collapse:collapse;table-layout:fixed}.reg :is(th,td){border:.3mm solid #000;height:7.700mm;padding:0 1.500mm;text-align:left;font-size:9.500pt}.reg th{height:7mm;font-weight:700}.reg .f{display:grid;grid-template-columns:1fr 1fr;gap:20mm;margin-top:15mm}.reg .f p{border-top:.3mm solid #000;text-align:center;padding-top:1mm;margin:0;color:#000}
+@media (max-aspect-ratio:1/1) and (max-height:640px){.lam{padding:10vmin 6vmin 1vmin}.lam.rep{gap:12px;justify-content:flex-start}.lam.rep h2{font-size:1.500rem;max-width:12ch}.repasa button{height:13.200vh;font-size:.93rem}.repasa svg{width:9.500vh;height:9.500vh}.lam .repasa{gap:8px}.pie-s{padding-bottom:10px;grid-template-columns:52px minmax(0,1fr) 52px}.pie-s button{width:52px;height:52px}}

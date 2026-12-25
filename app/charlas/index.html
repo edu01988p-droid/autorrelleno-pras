@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charlas para la sala de espera, con dibujos · Prasy</title>
+<meta name="description" content="Quince charlas listas en pantalla completa, con dibujos grandes y preguntas para conversar. Incluye el registro de asistencia para imprimir. Sin internet.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/charlas/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/charlas/">
+<meta property="og:title" content="Charlas para la sala de espera"><meta property="og:description" content="Quince charlas listas en pantalla completa, con dibujos grandes y preguntas para conversar. Incluye el registro de asistencia para imprimir. Sin internet.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../app.css?v=20261225b">
+<link rel="stylesheet" href="../hoja/hoja.css?v=20261225c">
+<link rel="stylesheet" href="charlas.css?v=20261225c">
+</head>
+<body>
+<a class="saltar" href="#temas">Ir a los temas</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Charlas</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../calculadoras/">Calculadoras</a><a href="../crecer/">Crecimiento</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../charlas/" aria-current="page">Charlas</a><a href="../visita/">Visita</a><a href="../../mapa/">Mapa Rural</a><a href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="hj ch">
+ <h1>Charlas para la sala de espera</h1>
+ <div class="temas" id="temas" role="group" aria-label="Tema de la charla"></div>
+ <div class="mesa">
+  <div class="pon">
+   <h2 id="titulo" tabindex="-1"></h2>
+   <div class="haz"><button class="btn" type="button" id="empieza">Empezar la charla</button><button class="btn suave" type="button" id="registro">Registro de asistencia</button><a class="btn suave" id="aHoja" href="../hoja/">Hoja para repartir</a></div>
+   <p class="nota-c">Conecta el celular a un televisor, o muéstralo de cerca. Se pasa tocando la pantalla o con las flechas del teclado.</p>
+  </div>
+  <ol class="guion" id="guion"></ol>
+ </div>
+</main>
+<dialog class="sala" id="sala" aria-label="Charla"><div class="lam" id="lam" aria-live="polite"></div><div class="pie-s"><button type="button" id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><div class="puntos"><i id="va"></i></div><button type="button" id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button></div><button class="cerrar" type="button" id="sale" aria-label="Terminar la charla"></button></dialog>
+<dialog class="hoja-d" id="dReg" aria-labelledby="tReg"><button class="cerrar" type="button" aria-label="Cerrar"></button><form method="dialog"><h2 id="tReg">Registro de asistencia</h2><div class="campos-r"><label class="campo"><span>Fecha</span><input type="date" id="rFecha"></label><label class="campo"><span>Lugar</span><input id="rLugar" maxlength="60" placeholder="Sala de espera"></label><label class="campo"><span>Centro de salud</span><input id="rCentro" maxlength="70"></label><label class="campo"><span>Quién da la charla</span><input id="rQuien" maxlength="60" autocomplete="off"></label></div><div class="fin"><button class="btn" type="button" id="rImprime">Imprimir o guardar en PDF</button></div></form></dialog>
+<div class="reg" id="reg" hidden></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../hoja/pictos.js?v=20261225c"></script>
+<script src="../hoja/temas.js?v=20261225c"></script>
+<script src="../hoja/papel.js?v=20261225c"></script>
+<script src="charlas.js?v=20261225c"></script>
+</body>
+</html>
