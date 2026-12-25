@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadoras clínicas en tu celular, sin internet · Prasy</title>
+<meta name="description" content="Dosis pediátrica por peso, edad gestacional, Score MAMÁ, riesgo cardiovascular, AIEPI, vacunas y más. Funcionan en el celular sin internet.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/calculadoras/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/calculadoras/">
+<meta property="og:title" content="Calculadoras clínicas sin internet"><meta property="og:description" content="Dosis por peso, edad gestacional, Score MAMÁ, AIEPI, vacunas y más, en tu celular.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js'+(location.hash.length>1?' una':'');try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../app.css?v=20261225b">
+<link rel="stylesheet" href="calculadoras.css?v=20261225b">
+</head>
+<body>
+<a class="saltar" href="#calc">Ir a la calculadora</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Calculadoras</span>
+ <nav id="menu" aria-label="Herramientas"><a href="./" aria-current="page">Calculadoras</a><a href="../crecer/">Crecimiento</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../charlas/">Charlas</a><a href="../visita/">Visita</a><a href="../../mapa/">Mapa Rural</a><a href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="kc">
+ <section class="lista" id="lista" aria-labelledby="hL">
+  <h1 id="hL">Calculadoras</h1>
+  <label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><input type="search" id="q" placeholder="Buscar una calculadora" aria-label="Buscar una calculadora" autocomplete="off" enterkeyhint="search"></label>
+  <div class="grupos" id="grupos" role="group" aria-label="Grupos"></div>
+  <ul class="cajas" id="cajas"></ul>
+  <p class="cupo" id="cupo"></p>
+ </section>
+ <section class="calc" id="calc" tabindex="-1" aria-live="off"></section>
+</main>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="motor.js?v=20261225b"></script>
+<script src="calculadoras.js?v=20261225b"></script>
+</body>
+</html>
