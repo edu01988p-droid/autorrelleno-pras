@@ -1,0 +1,28 @@
+/* Prasy · app del celular. Parte de ../estilo.css: aquí solo lo que comparten sus páginas */
+.nav .aqui{display:none;font-weight:560;font-size:1rem;white-space:nowrap;padding-left:14px;border-left:1.5px solid currentColor;line-height:1.2}
+.nav nav a[aria-current]{font-weight:660}
+[hidden]{display:none!important}
+.campo input,.campo select{font-family:inherit;width:100%;min-width:0;height:54px;font-size:1.0625rem;padding:0 16px;border:1.5px solid #8FA6B5;border-radius:13px;background:#fff;color:var(--tinta);transition:border-color .2s}
+.campo input::placeholder{color:#5F7889;opacity:1}
+.campo :is(input,select):focus{outline:3px solid var(--mar);outline-offset:0;border-color:transparent}
+.btn svg{width:20px;height:20px;margin-right:9px;flex:none}
+.suave{background:#E3ECF2}
+@media (hover:hover){.btn.suave:hover{background:#D6E3EB}}
+
+/* ventana que sube desde abajo en el celular */
+dialog.hoja-d{border:0;padding:0;width:min(100% - 32px,480px);max-width:none;max-height:min(92dvh,760px);border-radius:24px;color:var(--tinta);background:#fff;overflow:auto;overscroll-behavior:contain}
+dialog.hoja-d::backdrop{background:rgba(3,8,23,.62)}
+.hoja-d form,.hoja-d .dentro{padding:26px 26px 24px}
+.hoja-d h2{font-size:1.6rem;margin-bottom:18px;padding-right:48px}
+.hoja-d .fin{display:grid;gap:10px;margin-top:22px}
+.cerrar{position:absolute;right:14px;top:16px;width:46px;height:46px;border:0;border-radius:12px;background:var(--claro);cursor:pointer}
+.cerrar::before,.cerrar::after{content:"";position:absolute;left:14px;right:14px;top:22px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.cerrar::after{transform:rotate(-45deg)}
+html:not(.quieto) dialog.hoja-d[open]{animation:hoja .36s var(--sal)}html:not(.quieto) dialog.hoja-d[open]::backdrop{animation:velo .3s}
+@keyframes hoja{from{opacity:0;transform:translateY(24px)}}@keyframes velo{from{opacity:0}}
+@media (max-width:600px){dialog.hoja-d{width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}@keyframes hoja{from{transform:translateY(60%)}}}
+
+/* dentro de la app instalada sobran los enlaces para instalar la extensión */
+@media (display-mode:standalone){.solo-web{display:none!important}}
+@media (max-width:1080px){.nav .aqui{display:block}.nav nav{color:var(--tinta)}}
+@media (max-width:350px){.nav .aqui{font-size:.92rem;padding-left:10px}}
