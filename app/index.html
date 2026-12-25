@@ -15,14 +15,15 @@
 <link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d,h){d.className='js h-'+(h<5?'noche':h<7.5?'alba':h<11?'manana':h<15.5?'dia':h<17.75?'tarde':h<19?'ocaso':'noche');if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)d.className+=' app'})(document.documentElement,new Date().getHours()+new Date().getMinutes()/60);(function(h,r,p,s){try{p=localStorage.getItem('prasyMov');if(localStorage.getItem('prasyRural'))h.className+=' cuenta'}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../buscar.css?v=20261225c">
 <link rel="stylesheet" href="app.css?v=20261225e">
-<link rel="stylesheet" href="portada.css?v=20261225e">
+<link rel="stylesheet" href="portada.css?v=20261225g">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir a las herramientas</a>
 <header class="nav clara" id="nav">
  <a class="marca" href="./"><img src="../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">En tu celular</span>
- <nav id="menu" aria-label="Herramientas"><a href="calculadoras/">Calculadoras</a><a href="crecer/">Crecimiento</a><a href="controles/">Controles</a><a href="hoja/">Hoja del paciente</a><a href="charlas/">Charlas</a><a href="visita/">Visita</a><a href="actividades/">Actividades</a><a href="rural/">Mi rural</a><a href="../mapa/">Mapa Rural</a><a href="../">Página de Prasy</a></nav>
+ <nav id="menu" aria-label="Herramientas"><a href="emergencias/">Emergencias</a><a href="medicamentos/">Medicamentos</a><a href="calculadoras/">Calculadoras</a><a href="../guias/">Guías</a><a href="controles/">Controles</a><a href="hoja/">Hoja del paciente</a><a href="charlas/">Charlas</a><a class="x" href="crecer/">Crecimiento</a><a class="x" href="visita/">Visita</a><a class="x" href="actividades/">Actividades</a><a class="x" href="rural/">Mi rural</a><a href="../mapa/">Mapa Rural</a><a class="x" href="../">Página de Prasy</a></nav>
  <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </header>
 <main>
@@ -38,7 +39,10 @@
  </div>
 </section>
 <section class="env tools" id="contenido" aria-label="Herramientas">
+ <button class="bus-g" type="button" data-buscar>Busca enfermedad o medicamento</button>
  <div class="cons">
+  <a class="t em" data-h="app" href="emergencias/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5h8a4 4 0 0 1 4 4v7h7a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7v7a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4v-7H9a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4h7V9a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M10 24.500h7l3.500-7 5.500 14 4-7h8" stroke="#B3261A" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="c-t"><b>Emergencias</b><span>Pasos, dosis y cronómetro</span></span></a>
+  <a class="t me" data-h="app" href="medicamentos/"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 24 24)"><rect x="4" y="14" width="40" height="20" rx="10" fill="currentColor"/><path d="M24 16.200h10a7.800 7.800 0 0 1 0 15.600H24z" fill="#fff"/><path d="M10.500 21.500c.8-1.400 2-2.300 3.500-2.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></g></svg><span class="c-t"><b>Medicamentos</b><span>Dosis, embarazo y lactancia</span></span></a>
   <a class="t ca" data-h="app" href="calculadoras/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="5" fill="currentColor"/><path d="M14 10h20v8H14z" fill="#FFC53D"/><g fill="#FFC53D"><circle cx="16.500" cy="25" r="2.400"/><circle cx="24" cy="25" r="2.400"/><circle cx="31.500" cy="25" r="2.400"/><circle cx="16.500" cy="32.500" r="2.400"/><circle cx="24" cy="32.500" r="2.400"/><circle cx="16.500" cy="39" r="2"/><circle cx="24" cy="39" r="2"/><rect x="29.100" y="30.100" width="4.800" height="11" rx="2.400"/></g></svg><span class="c-t"><b>Calculadoras</b><span>Dosis, riesgo y escalas</span></span></a>
   <a class="t cr" data-h="app" href="crecer/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35.5 3.58569L39.7071 7.7928C40.0976 8.18332 40.0976 8.81649 39.7071 9.20701C39.3166 9.59754 38.6834 9.59754 38.2929 9.20701L36.5 7.41412V44H34.5V7.41412L32.7071 9.20701C32.3166 9.59754 31.6834 9.59754 31.2929 9.20701C30.9024 8.81649 30.9024 8.18332 31.2929 7.7928L35.5 3.58569Z" fill="currentColor"/> <path d="M27.9999 8C27.9999 10.2091 26.2091 12 23.9999 12C21.7908 12 19.9999 10.2091 19.9999 8C19.9999 5.79086 21.7908 4 23.9999 4C26.2091 4 27.9999 5.79086 27.9999 8Z" fill="currentColor"/> <path d="M29.9999 28.8007C30.6279 28.4964 31.0751 27.8728 31.1244 27.133L31.8293 16.5597C31.9159 15.2602 30.7574 14.2218 29.4702 14.4196C27.6892 14.6933 25.3845 15 23.9999 15C22.6154 15 20.3107 14.6933 18.5297 14.4196C17.2425 14.2218 16.084 15.2602 16.1706 16.5597L16.8755 27.133C16.9248 27.8728 17.372 28.4964 17.9999 28.8007V42C17.9999 43.0747 18.8493 43.9573 19.9232 43.9985C20.9971 44.0398 21.9116 43.2249 21.994 42.1534L22.994 29.1534C22.998 29.1022 22.9999 29.051 22.9999 29H24.9999C24.9999 29.051 25.0019 29.1022 25.0058 29.1534L26.0058 42.1534C26.0883 43.2249 27.0028 44.0398 28.0767 43.9985C29.1506 43.9573 29.9999 43.0747 29.9999 42V28.8007Z" fill="currentColor"/></svg><span class="c-t"><b>Crecimiento</b><span>La curva de la OMS, para mostrar a la familia</span></span></a>
   <a class="t co" data-h="app" href="controles/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" fill="currentColor"/><rect x="17" y="3" width="14" height="7" rx="2.500" fill="currentColor" stroke="#fff" stroke-width="1.600"/><path d="m13.500 19 2.500 2.500 4-5M13.500 28l2.500 2.500 4-5M13.500 37l2.500 2.500 4-5M25 19.500h10M25 28.500h10M25 37.500h10" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="c-t"><b>Controles</b><span>Qué toca según la edad o las semanas</span></span></a>
@@ -48,13 +52,13 @@
  </div>
  <div class="t mapa" data-h="mapa"><a class="ir" href="../mapa/"><b>Mapa Rural</b><span>Clima, acceso, bono y contactos de casi 2.000 centros de salud</span></a><img src="../mapa/puntos.webp" alt="" width="900" height="820"><a class="tu" id="tu" hidden></a></div>
  <a class="t visita" data-h="visita" href="visita/"><b>Visita domiciliaria</b><span id="tv">Riesgo familiar y próxima visita</span><img src="visita/casa.webp" alt="" width="2274" height="1491"></a>
- <div class="t guias" data-h="guias"><b>Guías rápidas</b><ul><li><a href="../guias/#dengue">Dengue</a></li><li><a href="../guias/#hipertension">Hipertensión</a></li><li><a href="../guias/#diabetes">Diabetes tipo 2</a></li><li><a href="../guias/#prenatal">Control prenatal</a></li><li><a href="../guias/#serpiente">Serpientes</a></li></ul></div>
+ <div class="t guias" data-h="guias"><b>Guías rápidas</b><ul><li><a href="../guias/#dengue">Dengue</a></li><li><a href="../guias/#tuberculosis">Tuberculosis</a></li><li><a href="../guias/#prenatal">Control prenatal</a></li><li><a href="../guias/#diarrea-ninos">Diarrea en niños</a></li><li><a href="../guias/">Ver las 14</a></li></ul></div>
  <a class="t caces" data-h="caces" href="../caces/"><b>Simulador del CACES</b><span>Medicina, Enfermería y Odontología, con cada respuesta explicada</span><svg viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 58h70q9-15 18 0h16l7 8 10-60 11 74 8-22h22q13-24 27 0h52q9-15 18 0h16l7 8 10-60 11 74 8-22h22q13-24 27 0h52q9-15 18 0h16l7 8 10-60 11 74 8-22h22q13-24 27 0h30"/></svg></a>
 </section>
 <section class="env dos">
  <div class="sinr" id="sinr">
   <h2>Úsala sin internet</h2>
-  <p class="lead">Guarda todo en tu celular antes de viajar a tu plaza. Ocupa unos 4 MB.</p>
+  <p class="lead">Guarda todo en tu celular antes de viajar a tu plaza. Ocupa unos 5 MB.</p>
   <ul class="est" id="est"><li data-e="mapa"><b>Mapa Rural</b><span></span></li><li data-e="app"><b>Herramientas de consulta</b><span></span></li><li data-e="guias"><b>Guías rápidas</b><span></span></li></ul>
   <p class="acciones"><button class="btn" type="button" id="todo">Guardar todo</button></p>
   <p class="msg" id="mSin" role="status">El clima, los contactos del mapa y el simulador sí necesitan internet.</p>
@@ -78,5 +82,6 @@
 <footer class="pie"><div class="env"><a class="marca" href="../"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="https://www.tiktok.com/@prasy.auto" target="_blank" rel="noopener">TikTok @prasy.auto</a></div></footer>
 <script src="../interior.js?v=20261225a"></script>
 <script src="portada.js?v=20261225e"></script>
+<script src="../buscar.js?v=20261225c" defer></script>
 </body>
 </html>
