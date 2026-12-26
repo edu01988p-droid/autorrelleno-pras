@@ -53,3 +53,4 @@
 @media (max-width:900px){.dosc{grid-template-columns:minmax(0,1fr)}#caja{position:static}.esc{margin-inline:-8px;padding:12px;border-radius:22px}.cuerpo>svg,.cara>svg,.placa>svg{max-height:52svh}.casos{max-height:154px}.papel canvas{height:240px}.papel.doce canvas{height:560px}:is(.cara,.ref) .foco{position:static;order:-1;justify-self:start;max-width:100%;margin-bottom:6px;min-height:36px}.onda{height:78px}}
 @media (max-width:560px){.curvas{grid-template-columns:minmax(0,1fr)}.curvas canvas{height:230px}.foco{font-size:.95rem;padding:6px 10px}.luz{margin-left:0;width:100%}.luz input{flex:1}.prac .cab p{font-size:1rem}.ord .sua{padding:8px 12px;font-size:.97rem}}
 html.quieto .prac *{transition:none!important}
+.casos .con-c{color:var(--tinta2)}.casos .con-c svg{width:1.05em;height:1.05em;margin-left:.45em;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
