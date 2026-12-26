@@ -33,7 +33,7 @@ $('#q').oninput=lista;
 const largo=o=>o.reduce((s,[,t])=>s+t.length,0);
 function campo(k){
  if(k.tipo==='tit'){const t=k.etq.replace(/\(.*\)/,m=>m.toLowerCase());return el('h3',0,t.charAt(0)+t.slice(1).toLowerCase())}
- if(k.tipo==='chk'){const w=el('label','si'),i=el('input');i.type='checkbox';i.dataset.id=k.id;i.onchange=()=>{val[k.id]=i.checked;calcula()};val[k.id]=false;w.append(i,el('span',0,k.etq));if(k.pts!==1)w.append(el('em',0,(k.pts>0?'+':'')+k.pts));return w}
+ if(k.tipo==='chk'){const w=el('label','si'),i=el('input');i.type='checkbox';i.dataset.id=k.id;i.onchange=()=>{val[k.id]=i.checked;calcula()};val[k.id]=false;w.append(i,el('span',0,k.etq));if(k.pts!==1)w.append(el('em',0,(k.pts>0?'+':'')+String(k.pts).replace('.',',')));return w}
  if(k.tipo==='sel'){const vacia=k.ops[0][0]==='',o=vacia?k.ops.slice(1):k.ops;val[k.id]=k.ops[0][0];
   if(o.length<=5&&Math.max(...o.map(x=>x[1].length))<=44&&largo(o)<=130||o.length===11&&largo(o)<=14){const f=el('fieldset'),d=el('div','ops');f.append(el('legend',0,k.etq),d);for(const[v,t]of o){const l=el('label'),i=el('input');i.type='radio';i.name='c_'+k.id;i.value=v;i.dataset.id=k.id;i.checked=!vacia&&v===k.ops[0][0];i.onchange=()=>{val[k.id]=v;calcula()};l.append(i,el('span',0,t));d.append(l)}return f}
   const w=el('label','campo'),s=el('select');s.dataset.id=k.id;for(const[v,t]of k.ops)s.add(new Option(v===''&&t==='—'?'Elige':t.replace(/^— | —$/g,''),v));s.onchange=()=>{val[k.id]=s.value;if(k.id==='f'&&act.id==='dosis')dosis();calcula()};w.append(el('span',0,k.etq),s);return w}
@@ -55,7 +55,7 @@ function abre(id,datos){const c=L.find(x=>x.id===id),v=$('#calc');if(!c){act=nul
  if(!c.libre&&!premium()&&usos()>=TOPE){const t=el('div','tope');t.append(el('h3',0,'Usaste tus 5 cálculos de hoy'),el('p',0,'Mañana tienes otros 5. Con Premium no hay límite, aquí y en la extensión.'));const p=el('p'),a=el('a','btn','Ver Premium');a.href='../../#planes';p.append(a);t.append(p);v.append(t);fin(c);return}
  if(c.nota&&!/PRAS/.test(c.nota))v.append(el('p','nota-c',c.nota));
  const f=el('form','f cambia');f.noValidate=true;for(const e of['input','change'])f.addEventListener(e,()=>{if(!tocado){tocado=true;calcula()}});f.onsubmit=e=>{e.preventDefault();D.activeElement?.blur()};f.append(...c.campos.map(campo));v.append(f);
- const r=el('div','r vacio');r.id='r';r.setAttribute('role','status');v.append(r,el('p','avisa','Es un apoyo: confirma con la guía del MSP y tu criterio. Los datos no se guardan.'));
+ const r=el('div','r vacio');r.id='r';r.setAttribute('role','status');v.append(r,el('p','avisa','Es un apoyo: confirma con la guía del MSP y tu criterio. Los datos no se guardan.'));if(c.fuente){const p=el('p','fte','Fuente: '),a=el('a',0,c.fuente[0]);a.href=c.fuente[1];a.target='_blank';a.rel='noopener';p.append(a);v.append(p)}
  const bj=el('button','baja');bj.type='button';bj.id='baja';bj.onclick=()=>r.scrollIntoView({block:'center',behavior:H.classList.contains('quieto')?'auto':'smooth'});v.append(bj);
  if(c.id==='dosis')dosis();else empareja();
  if(datos)for(const[k,x]of Object.entries(datos)){const i=f.querySelector(`[data-id="${k}"]`);if(i&&x){tocado=true;i.value=x;val[k]=x;if(k==='f')dosis()}}
@@ -66,7 +66,7 @@ function barra(){const b=$('#baja'),r=$('#r');if(b)b.classList.toggle('ve',!vist
 const limpio=t=>t.replace(/👉|✅|⏭|ℹ️|📋/gu,'').replace(/([\d.,]+) (\p{L}+)\(s\)/gu,(m,n,p)=>`${n} ${p}${num(n)>1?/[aeiouy]$/.test(p)?'s':'es':''}`).replace(/ (más|menos) que la dosis calculada/,'. Es $1 que la dosis calculada').replace(/\s+/g,' ').trim();
 function linea(t){const ojo=/⚠️/.test(t),x=limpio(t.replace(/⚠️/g,'')),tit=/^<b>[^<]*<\/b>$/.test(x),li=el('li',tit?'t':ojo?'ojo':'');li.innerHTML=(tit?x.replace(/:<\/b>$/,'</b>'):x).replace(/^• /,'');return li}
 function calcula(){const c=act,r=$('#r');if(!c||!r)return;let o=null;if(tocado||c.libre)try{o=c.calc(val,c.campos)}catch{o=null}
- if(!o){r.className='r vacio';r.textContent=c.campos.some(k=>k.tipo==='sel'&&k.ops[0][0]===''&&k.ops.length<6)&&c.campos.length>4?'Responde todas las preguntas para ver el resultado.':'Completa los datos y aquí sale el resultado.';$('#baja').textContent='';barra();return}
+ if(!o){r.className='r vacio';r.textContent=c.campos.some(k=>k.tipo==='sel'&&k.ops[0][0]===''&&k.ops.length<6)&&c.campos.length>4?'Responde todas las preguntas para ver el resultado.':'Completa los datos y aquí sale el resultado.';if(c.campos.every(k=>k.tipo==='chk'||k.tipo==='tit')){r.textContent='Marca lo que tenga. ';const b=el('button','btn chico copia','No tiene ninguno');b.type='button';b.onclick=()=>{tocado=true;calcula();r.tabIndex=-1;r.focus({preventScroll:true})};r.append(b)}$('#baja').textContent='';barra();return}
  const listo=!/^Escribe/.test(o.lineas[0]||'');
  if(listo&&!contado&&!c.libre){if(!gasta()){r.className='r';r.textContent='Usaste tus 5 cálculos de hoy.';return}contado=true}
  r.className='r';r.replaceChildren(el('h3',0,o.titulo));

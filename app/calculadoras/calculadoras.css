@@ -1,5 +1,5 @@
 /* Prasy · calculadoras en el celular */
-:root{--sv:#DCEBF3;--nino:#CFE7F4;--emb:#FBDCE6;--adu:#DEE3F9;--enf:#CDEBE4;--odo:#FFE7AE}
+:root{--sv:#DCEBF3;--nino:#CFE7F4;--emb:#FBDCE6;--adu:#DEE3F9;--urg:#FBDDD6;--enf:#CDEBE4;--odo:#FFE7AE}
 body{background:#fff}
 .kc{padding-top:var(--nav);display:grid;grid-template-columns:minmax(330px,440px) minmax(0,1fr);gap:0 24px;align-items:start}
 .lista{padding:26px 26px 40px var(--m);position:sticky;top:var(--nav);max-height:calc(100dvh - var(--nav));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -76,3 +76,5 @@ html:not(.quieto) .cambia{animation:entra .26s var(--sal)}@keyframes entra{from{
 }
 @media (max-width:350px){.cajas{grid-template-columns:1fr 1fr}.cajas a{padding:12px}.f .mitad{grid-column:1/-1}}
 @media print{.nav,.lista,.fav,.baja,.copia,.saltar{display:none!important}.kc,.calc{display:block;padding:0}}
+
+.fte{margin-top:6px;font-size:.96rem;color:var(--tinta2)}.fte a{color:var(--mar)}
