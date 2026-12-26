@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu membrete: receta y pedido de exámenes · Prasy</title>
+<meta name="description" content="Pon tu nombre, tu logo, tu firma y tu sello una sola vez. Salen solos en tu receta, tu pedido de exámenes y tu hoja membretada, listos para imprimir.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/membrete/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/membrete/">
+<meta property="og:title" content="Tu membrete"><meta property="og:description" content="Receta y pedido de exámenes con tu logo, tu firma y tu sello.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="../campo/campo.css?v=20261226a"><link rel="stylesheet" href="membrete.css?v=20261226a"><style id="pag"></style>
+</head>
+<body>
+<a class="saltar" href="#pes">Ir a los documentos</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Tu membrete</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a class="x" href="../ficha-familiar/">Ficha familiar</a><a href="./" aria-current="page">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="ca">
+ <div class="cab-f"><h1>Tu membrete</h1><button class="btn suave" type="button" id="otro" hidden>Otro paciente</button></div>
+ <p class="in">Lo tuyo se guarda en este aparato. Lo del paciente no se guarda ni se envía: se borra al cerrar.</p>
+ <div id="pes" role="tablist" aria-label="Documentos"><button type="button" role="tab" data-t="mio" aria-controls="p-mio">Mis datos</button><button type="button" role="tab" data-t="receta" aria-controls="p-receta">Receta</button><button type="button" role="tab" data-t="examenes" aria-controls="p-examenes">Pedido de exámenes</button><button type="button" role="tab" data-t="libre" aria-controls="p-libre">Hoja membretada</button></div>
+ <section><div class="sa"><div>
+  <div class="pa" id="p-mio" role="tabpanel" aria-label="Mis datos"><h2>Quién firma</h2><div class="cu"><label class="campo"><span>Título</span><input data-m="ti" maxlength="14" autocomplete="off" list="lt"></label><label class="campo"><span>Nombre completo</span><input data-m="no" maxlength="60" autocomplete="off"></label><label class="campo"><span>Especialidad</span><input data-m="es" maxlength="50" autocomplete="off"></label><label class="campo"><span>Registro profesional</span><input data-m="re" maxlength="30" autocomplete="off"></label><label class="campo"><span>Cédula, opcional</span><input data-m="ci" maxlength="13" autocomplete="off" inputmode="numeric"></label><label class="campo"><span>Teléfono</span><input data-m="te" maxlength="30" autocomplete="off" inputmode="tel"></label><label class="campo an"><span>Dirección</span><input data-m="di" maxlength="80" autocomplete="off"></label><label class="campo an"><span>Correo, opcional</span><input data-m="co" maxlength="60" autocomplete="off" inputmode="email"></label><label class="campo an"><span>Pie de página</span><input data-m="pi" maxlength="90" autocomplete="off" placeholder="Atención de lunes a viernes, de 8:00 a 17:00"></label></div>
+   <h2>Logo, firma y sello</h2><div id="ims"></div><label class="si-m"><input type="checkbox" data-m="sf"><span>Poner mi firma y mi sello en las hojas. Si lo quitas, queda el espacio para firmar a mano.</span></label>
+   <h2>Estilo</h2><div class="es-l"><div><span>Color</span><div id="cols" role="group" aria-label="Color"></div></div><div><span>Encabezado</span><div class="sg"><button type="button" data-o="ca" data-v="lado">A un lado</button><button type="button" data-o="ca" data-v="centro">Al centro</button><button type="button" data-o="ca" data-v="franja">Con franja</button></div></div><div><span>Letra del nombre</span><div class="sg"><button type="button" data-o="le" data-v="m">Moderna</button><button type="button" data-o="le" data-v="c" class="se-l">Clásica</button></div></div><div><span>Tamaño de hoja</span><div class="sg"><button type="button" data-o="pa" data-v="a5">Media hoja (A5)</button><button type="button" data-o="pa" data-v="a4">Hoja entera (A4)</button></div></div><div><span id="tl">Tamaño del texto</span><div class="rn"><input type="range" data-m="ta" min="85" max="125" step="5" aria-labelledby="tl"><b id="taV"></b></div></div></div>
+   <button class="enlace quitar" type="button" id="bor" style="margin-top:22px;min-height:44px">Borrar mi membrete de este aparato</button></div>
+  <div id="pac" hidden><h2>Paciente</h2><div class="cu"><label class="campo an"><span>Nombres y apellidos</span><input data-p="pn" maxlength="70" autocomplete="off"></label><label class="campo"><span>Cédula</span><input data-p="pc" maxlength="13" autocomplete="off" inputmode="numeric"></label><label class="campo"><span>Edad</span><input data-p="pe" maxlength="24" autocomplete="off" placeholder="36 años"></label><label class="campo"><span>Fecha</span><input type="date" data-p="pf"></label><label class="campo"><span>Alergias</span><input data-p="al" maxlength="60" autocomplete="off"></label><label class="campo an"><span>Diagnóstico y CIE-10</span><input data-p="dx" maxlength="110" autocomplete="off"></label></div></div>
+  <div class="pa" id="p-receta" role="tabpanel" aria-label="Receta" hidden><h2>Medicinas</h2><div id="rxs"></div><datalist id="lm"></datalist><button class="btn suave" type="button" id="rxM">Agregar medicina</button><label class="campo" style="margin-top:20px"><span>Recomendaciones</span><textarea data-p="rec" rows="3" maxlength="320"></textarea></label><label class="campo" style="margin-top:12px"><span>Próximo control</span><input type="date" data-p="px"></label></div>
+  <div class="pa" id="p-examenes" role="tabpanel" aria-label="Pedido de exámenes" hidden><h2>Exámenes</h2><div class="chs" id="exP" role="group" aria-label="Grupos listos"></div><label class="campo"><span>Buscar un examen</span><input type="search" id="exb" autocomplete="off"></label><div id="exL"></div><label class="campo" style="margin-top:20px"><span>Otros, uno por línea</span><textarea data-p="exo" rows="2" maxlength="300"></textarea></label><label class="campo" style="margin-top:12px"><span>Motivo del pedido</span><textarea data-p="exr" rows="2" maxlength="240"></textarea></label></div>
+  <div class="pa" id="p-libre" role="tabpanel" aria-label="Hoja membretada" hidden><h2>Hoja membretada</h2><label class="campo"><span>Texto</span><textarea data-p="tx" rows="12" maxlength="3500"></textarea></label><p class="nota-p">Déjala vacía para imprimir hojas con tu membrete y escribir a mano.</p></div>
+ </div>
+ <div class="fijo"><div class="sg" id="tipos" role="group" aria-label="Ver cómo queda"><button type="button" data-d="rx">Receta</button><button type="button" data-d="ex">Exámenes</button><button type="button" data-d="li">Hoja</button></div><div class="fi-t"><button class="btn" type="button" id="imp">Imprimir o PDF</button></div><div class="pre" id="pre" aria-hidden="true"></div><p id="cab" role="status"></p><p class="nota-p" id="ej"></p>
+  <p class="nota-p">Es para tu consulta particular. En un centro del MSP usa los <a href="../formularios/">formularios oficiales</a>. La foto de tu firma no es una firma electrónica: para eso, guarda el PDF y fírmalo con <a href="https://www.firmadigital.gob.ec/" target="_blank" rel="noopener">FirmaEC</a>.</p></div>
+ </div></section>
+</main>
+<datalist id="lt"><option value="Dr."><option value="Dra."><option value="Md."><option value="Od."><option value="Obst."><option value="Lcda."><option value="Lcdo."><option value="Psic."></datalist>
+<div id="aviso" hidden><p id="msg" role="status"></p><button class="enlace" type="button" id="desh" hidden>Deshacer</button></div>
+<div id="papelC"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="membrete.js?v=20261226a"></script>
+<script src="../../buscar.js?v=20261226d" defer></script>
+</body>
+</html>
