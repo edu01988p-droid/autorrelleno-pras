@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrega de turno por gravedad · Prasy</title>
+<meta name="description" content="Ordena a tus pacientes por gravedad, con sus pendientes y qué hacer si algo cambia. Lista para copiar o imprimir.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://prasyec.com/app/turno/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/app/turno/">
+<meta property="og:title" content="Entrega de turno por gravedad"><meta property="og:description" content="Ordena a tus pacientes por gravedad, con sus pendientes y qué hacer si algo cambia. Lista para copiar o imprimir.">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="../actividades/actividades.css?v=20261225g"><link rel="stylesheet" href="../botiquin/botiquin.css?v=20261226s">
+<link rel="stylesheet" href="../nuevas.css?v=20261226s">
+<link rel="stylesheet" href="../dia/dia.css?v=20261226u">
+<link rel="stylesheet" href="../../premium.css?v=20261226u">
+</head>
+<body>
+<a class="saltar" href="#lis">Ir a los pacientes</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Entrega de turno</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a class="x" href="../ficha-familiar/">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../guardias/">Guardias</a><a class="x" href="../botiquin/">Botiquín</a><a class="x" href="../aiepi/">AIEPI</a><a class="x" href="../vacunas/">Vacunas</a><a class="x" href="../contador/">Contador</a><a class="x" href="../seguimiento/">Seguimiento</a><a href="./" aria-current="page">Entrega de turno</a><a class="x" href="../dia/">Tu día</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="ac bot tu-t">
+ <div class="cabe"><h1>Entrega de turno</h1><button class="btn" type="button" id="nuevo">Agregar paciente</button></div>
+ <p class="suma">Los más graves salen primero, con lo pendiente y qué hacer si algo cambia. Usa la cama, nunca el nombre.</p>
+ <ul id="res"></ul><div class="aviso-l"><p class="msg bien" id="msg" role="status"></p><button class="enlace" type="button" id="vuelve" hidden>Deshacer</button></div>
+ <ul id="lis"></ul><p class="nota-p" id="cupo"></p>
+ <div class="saca"><button class="btn suave" type="button" id="copia">Copiar entrega</button><button class="btn suave" type="button" id="imprime" data-prem="turno">Imprimir para firmar</button></div>
+ <p class="nota-p">No se guarda: al cerrar la página se borra. Cópiala o imprímela antes.</p>
+</main>
+<dialog class="hoja-d" id="dP" aria-labelledby="tP"><button class="cerrar" type="button" aria-label="Cerrar"></button><form method="dialog" id="fP" novalidate autocomplete="off"><h2 id="tP"></h2>
+ <div class="dos-c"><label class="campo"><span>Cama o código</span><input id="pC" maxlength="20" placeholder="Ej.: Cama 3"></label><label class="campo"><span>Edad</span><input id="pE" maxlength="20" placeholder="Ej.: 34 años"></label></div>
+ <p class="ch-t" id="lE">Cómo está</p><div class="ch" role="radiogroup" aria-labelledby="lE"><label class="s-i"><input type="radio" name="est" value="i">Inestable</label><label class="s-v"><input type="radio" name="est" value="v">Vigilar</label><label class="s-s"><input type="radio" name="est" value="s">Estable</label><label class="s-a"><input type="radio" name="est" value="a">Para alta</label></div>
+ <label class="campo"><span>Qué tiene</span><input id="pD" maxlength="160" placeholder="Ej.: Neumonía, segundo día de antibiótico"></label>
+ <label class="campo"><span>Ya se hizo</span><textarea id="pH" maxlength="600" rows="3" placeholder="Una cosa por línea"></textarea></label>
+ <label class="campo"><span>Pendiente</span><textarea id="pP" maxlength="600" rows="3" placeholder="Una cosa por línea. Ej.: 22:00 control de glucosa"></textarea></label>
+ <label class="campo"><span>Si algo cambia</span><textarea id="pQ" maxlength="400" rows="3" placeholder="Ej.: si la saturación baja de 90 %, oxígeno y avisar al residente"></textarea></label>
+ <p class="msg mal" id="mP" role="alert"></p><div class="fin"><button class="btn lleno">Guardar</button><button class="btn suave quitar" type="button" id="quita">Quitar</button></div></form></dialog>
+<div id="informe"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../../premium.js?v=20261226u"></script><script src="turno.js?v=20261226u"></script>
+<script src="../../buscar.js?v=20261226u" defer></script>
+</body>
+</html>

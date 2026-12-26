@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu día: guardias, visitas, controles y estudio · Prasy</title>
+<meta name="description" content="Junta en una sola lista lo que ya anotaste en Prasy: guardias, visitas, controles, estudio y lo que caduca.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://prasyec.com/app/dia/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/app/dia/">
+<meta property="og:title" content="Tu día: guardias, visitas, controles y estudio"><meta property="og:description" content="Junta en una sola lista lo que ya anotaste en Prasy: guardias, visitas, controles, estudio y lo que caduca.">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="../actividades/actividades.css?v=20261225g">
+<link rel="stylesheet" href="../nuevas.css?v=20261226s">
+<link rel="stylesheet" href="../dia/dia.css?v=20261226u">
+<link rel="stylesheet" href="../../premium.css?v=20261226u">
+</head>
+<body>
+<a class="saltar" href="#lista">Ir a tu día</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Tu día</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a class="x" href="../ficha-familiar/">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../guardias/">Guardias</a><a class="x" href="../botiquin/">Botiquín</a><a class="x" href="../aiepi/">AIEPI</a><a class="x" href="../vacunas/">Vacunas</a><a class="x" href="../contador/">Contador</a><a class="x" href="../seguimiento/">Seguimiento</a><a class="x" href="../turno/">Entrega de turno</a><a href="./" aria-current="page">Tu día</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="ac dd">
+ <section class="hoy-c"><div class="txt"><h1 id="sal"></h1><p id="cuan"></p></div>
+  <svg id="cielo" viewBox="0 0 600 230" aria-hidden="true"><path d="M48 196A252 158 0 0 1 552 196" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4" stroke-dasharray="2 13" stroke-linecap="round"/><text id="hora" x="300" y="150" text-anchor="middle"></text><g id="sol"><g class="rayos" stroke="#FFC53D" stroke-width="7" stroke-linecap="round"><path d="M0-43v-9M0 43v9M43 0h9M-43 0h-9M30-30l7-7M-30 30l-7 7M30 30l7 7M-30-30l-7-7"/></g><circle r="31" fill="#FFC53D"/><g class="luna"><circle r="32" fill="#F4F1DE"/><circle cx="-9" cy="-7" r="6" fill="#D9D3B8"/><circle cx="10" cy="9" r="8" fill="#D9D3B8"/></g></g><path d="M0 230v-22c70-40 130-44 196-16 80 34 130-24 210-18 74 6 118 34 194 16v40z" fill="#1E7F63"/><path d="M0 230v-8c120-26 210 4 300-4s190-24 300-2v14z" fill="#145C49"/></svg></section>
+ <div id="sem" role="group" aria-label="Días"></div><p class="nota-p" id="cupo"></p>
+ <h2 id="tD"></h2><ul class="lis" id="lista"></ul>
+ <div class="saca"><button class="btn suave" type="button" id="cal" data-prem="dia">Pasar mi semana al calendario</button><button class="btn suave" type="button" id="imprime" data-prem="dia">Imprimir mi semana</button></div><p class="msg bien" id="msg" role="status"></p>
+ <div id="vacio"><p>Aquí sale solo lo que anotas en las otras herramientas. Empieza por una:</p><div><a href="../guardias/">Tus guardias</a><a href="../campo/#agenda">Agenda de campo</a><a href="../seguimiento/">Seguimiento</a><a href="../../caces/plan/">Plan para el CACES</a><a href="../botiquin/">Botiquín</a></div></div>
+ <details id="atr"><summary><b id="nA"></b>Quedó pendiente</summary><ul class="lis" id="lA"></ul></details>
+ <section class="copia"><h2>Copia de tus datos</h2><p>Lo que anotas vive solo en este aparato. Descarga una copia para no perderlo, o para pasarlo del celular a la computadora. Puede incluir tus fichas familiares: cuídala como un papel del centro.</p><div class="saca"><button class="btn" type="button" id="guardaC">Descargar copia</button><button class="btn suave" type="button" id="abreC">Abrir una copia</button><input type="file" id="arch" accept=".json,application/json" hidden></div><p class="msg" id="msgC" role="status"></p></section>
+</main>
+<dialog class="hoja-d" id="dC" aria-labelledby="tC"><h2 id="tC"></h2><p class="sub">Lo que tengas en este aparato en esas mismas herramientas se cambia por lo de la copia.</p><div class="fin"><button class="btn lleno" type="button" id="siC">Usar la copia</button><button class="btn suave" type="button" id="noC">Cancelar</button></div></dialog>
+<div id="informe"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../../premium.js?v=20261226u"></script><script src="dia.js?v=20261226u"></script>
+<script src="../../buscar.js?v=20261226u" defer></script>
+</body>
+</html>
