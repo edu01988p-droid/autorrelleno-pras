@@ -1,7 +1,7 @@
 /* La app sin internet: portada y herramientas de consulta. Siempre manda la red; lo guardado se usa si no hay señal o tarda.
    El mapa y las guías tienen su propio obrero en su carpeta. */
-const CAJA='app-12',BASE=new URL('./',location.href);
-const PAG=['./','emergencias/','medicamentos/','laboratorio/','cie10/','internado-rural/','documentos/','practicar/','calculadoras/','crecer/','controles/','hoja/','formularios/','charlas/','rural/','primer-mes/','visita/','actividades/'];
+const CAJA='app-13',BASE=new URL('./',location.href);
+const PAG=['./','emergencias/','medicamentos/','laboratorio/','cie10/','internado-rural/','documentos/','practicar/','campo/','ficha-familiar/','membrete/','calculadoras/','crecer/','controles/','hoja/','formularios/','charlas/','rural/','primer-mes/','visita/','actividades/'];
 const HORAS=['alba','manana','dia','tarde','ocaso','noche'];
 const FIJOS=['../manifest.webmanifest','../img/prasy.svg','../fuentes/mona-sans.woff2','../mapa/puntos.webp','icono-180.png','icono-192.png',
   ...HORAS.flatMap(h=>[`../img/andes/vm-${h}.webp`,`../img/andes/lm-${h}.webp`])];
