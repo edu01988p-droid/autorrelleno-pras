@@ -95,3 +95,5 @@ html:not(.quieto) #paradas .aqui i{animation:late 2.200s var(--sal) infinite}@ke
  #paradas a{flex-direction:row;top:0;gap:11px;transform:translate(-22px,-50%);max-width:none;min-height:48px}#paradas i{width:44px;height:44px;flex:none}#paradas [data-l=izq] a{flex-direction:row-reverse;transform:translate(calc(-100% + 22px),-50%)}#paradas span{box-sizing:border-box;max-width:calc(85vw - 92px);text-align:left;font-size:1.02rem}
  #carro svg{transform:scale(.8)}#ruta .borde{stroke-width:34}#ruta .piso{stroke-width:27}
 }
+
+.sigue{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
