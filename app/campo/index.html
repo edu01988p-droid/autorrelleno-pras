@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../../buscar.css?v=20261225c">
 <link rel="stylesheet" href="../app.css?v=20261225h">
 <link rel="stylesheet" href="campo.css?v=20261226a">
+<link rel="stylesheet" href="../../premium.css?v=20261226p">
 </head>
 <body>
 <a class="saltar" href="#pes">Ir a las herramientas</a>
@@ -36,7 +37,7 @@
  <section id="p-conteo" role="tabpanel" aria-label="Conteo del día" hidden><div class="co">
   <div><label class="campo"><span>Día</span><input type="date" id="coF"></label><div id="coP"></div><h3>¿Es de algún grupo? Márcalo antes</h3><div id="coX"></div><h3>Toca la edad para sumar una persona</h3><div id="coE"></div></div>
   <div><div id="coV" role="group" aria-label="Qué ver"><button type="button" data-v="dia">El día</button><button type="button" data-v="mes">El mes</button></div><div class="cambia" id="coM"><button type="button" id="coA" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><b id="coMt" aria-live="polite"></b><button type="button" id="coS" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button></div><p id="coN"></p><div id="coR"></div>
-   <div class="saca"><button class="btn" type="button" id="coI">Imprimir el mes</button><button class="btn suave" type="button" id="coXl">Excel</button><button class="btn suave" type="button" id="coC">Copiar</button></div><p class="nota-p">Sirve para brigadas y para cuando el PRAS no abre. No reemplaza el registro: después pásalo al PRAS.</p></div>
+   <div class="saca"><button class="btn" type="button" id="coI" data-prem="conteo">Imprimir el mes</button><button class="btn suave" type="button" id="coXl" data-prem="conteo">Excel</button><button class="btn suave" type="button" id="coC">Copiar</button></div><p class="nota-p">Sirve para brigadas y para cuando el PRAS no abre. No reemplaza el registro: después pásalo al PRAS.</p></div>
  </div></section>
  <section id="p-sala" role="tabpanel" aria-label="Sala situacional" hidden><div class="sa">
   <form id="saF" autocomplete="off"><div class="cambia" id="saMm"><button type="button" id="saA" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><b id="saM" aria-live="polite"></b><button type="button" id="saS" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button></div>
@@ -47,7 +48,7 @@
    <details><summary>Grupos prioritarios</summary><div id="s-gru"></div></details>
    <details><summary>Problemas y acuerdos</summary><div id="s-plan"></div></details>
    <label class="campo" style="margin-top:16px"><span>Nota al pie</span><input data-s="not" maxlength="160"></label></form>
-  <div class="fijo"><div class="barraH"><button class="btn" type="button" id="saI">Imprimir o PDF</button></div><div class="pre" id="saP" aria-hidden="true"></div><p class="nota-p">Las actividades hechas salen solas de <a href="../actividades/">Actividades del mes</a>. Al pasar de mes se conservan los nombres, las metas y el plan. En coberturas, naranja es menos del 80 % y verde desde el 95 %.</p></div>
+  <div class="fijo"><div class="barraH"><button class="btn" type="button" id="saI" data-prem="sala">Imprimir o PDF</button></div><p class="nota-p" data-plan="sala" style="margin:0 0 14px"></p><div class="pre" id="saP" aria-hidden="true"></div><p class="nota-p">Las actividades hechas salen solas de <a href="../actividades/">Actividades del mes</a>. Al pasar de mes se conservan los nombres, las metas y el plan. En coberturas, naranja es menos del 80 % y verde desde el 95 %.</p></div>
  </div></section>
  <section id="p-hojas" role="tabpanel" aria-label="Hojas para llevar" hidden><div class="sa">
   <div id="hoF"><div class="cu"><label class="campo"><span>Centro de salud</span><input data-t="prasyCentro" maxlength="70" autocomplete="off"></label><label class="campo"><span>Responsable</span><input data-t="prasyQuien" maxlength="60" autocomplete="off"></label></div><div id="hoL" role="group" aria-label="Elige una hoja"></div></div>
@@ -67,7 +68,7 @@
 <div id="papelC"></div>
 <script src="../../interior.js?v=20261225a"></script>
 <script src="../hoja/pictos.js?v=20261225d"></script><script src="../hoja/temas.js?v=20261225d"></script><script src="../hoja/papel.js?v=20261225d"></script><script src="../../informe/leer-excel.js?v=20261224i1"></script><script src="../actividades/guarda.js?v=20261225e"></script>
-<script src="campo.js?v=20261226a"></script><script src="conteo.js?v=20261226a"></script><script src="sala.js?v=20261226a"></script><script src="hojas.js?v=20261226a"></script>
+<script src="../../premium.js?v=20261226p"></script><script src="campo.js?v=20261226p"></script><script src="conteo.js?v=20261226a"></script><script src="sala.js?v=20261226a"></script><script src="hojas.js?v=20261226a"></script>
 <script src="../../buscar.js?v=20261226d" defer></script>
 </body>
 </html>
