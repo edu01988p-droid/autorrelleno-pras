@@ -848,3 +848,8 @@ html:not(.js) .c-in button{position:static;transform:none}
 /* «Ingresar a Prasy»: el botón principal de la portada y el de Premium */
 .a-ing{letter-spacing:.01em}.p-ing{margin-top:18px!important}.btn.oscuro{background:var(--tinta);color:#fff}@media (hover:hover){.btn.oscuro:hover{background:#12344b}}
 @media (max-width:700px){.portada .acciones .a-ing{flex:1 0 100%;max-width:330px}.portada .acciones .sec{flex:0 1 auto}}
+
+.he-c{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.he-c a{display:grid;place-items:center;min-height:72px;border-radius:22px;font-size:1.22rem;letter-spacing:-.02em;text-decoration:none;transition:transform .18s var(--sal)}.he-c b{font-weight:680}.he-c a:active{transform:scale(.98)}.he-c .c-med{background:#B5D6EE;color:#0B4A7C}.he-c .c-enf{background:#AEDCC5;color:#084E34}.he-c .c-odo{background:#A9DCE3;color:#07515E}.he-c .c-obs{background:#EFC0D3;color:#6B1B42}.he-c+.he-g{margin-top:14px}
+@media (hover:hover){.he-c a:hover{transform:translateY(-3px)}}
+@media (max-width:700px){.he-c{grid-template-columns:1fr 1fr}.he-c a{min-height:58px;font-size:1.1rem}}
+@media (min-width:1081px) and (max-width:1239px){.nav nav{gap:11px;font-size:.93rem}.nav nav a[href="#planes"],.nav .entrar{display:none}}

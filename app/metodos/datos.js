@@ -1,0 +1,26 @@
+/* Prasy · métodos anticonceptivos. Categorías de la OMS, 6.ª edición (2025), para EMPEZAR el método. Orden: pastilla combinada, inyección mensual, pastilla de progestina, inyección trimestral, implante, T de cobre, DIU hormonal. Donde la OMS da dos (2/3 o 3/4) va la mayor. */
+globalThis.METODOS={
+fu:[['OMS, criterios médicos de elegibilidad, 6.ª edición, 2025','https://iris.who.int/server/api/core/bitstreams/9f048e30-0d14-4187-b167-9c24b9102092/content'],['MSP, instructivo de entrega de métodos (Acuerdo 2490)','https://www.salud.gob.ec/wp-content/uploads/2023/01/Instructivo_de_implementacion_del_acuerdo_ministerial_2490_aprobado.pdf']],
+m:[['pas','Pastilla combinada','Una cada día',7],['men','Inyección de cada mes','Combinada',null],['mini','Pastilla de progestina','Una cada día, a la misma hora',7],['tri','Inyección de cada 3 meses','Solo progestina',4],['imp','Implante','En el brazo, dura años',.1],['cu','T de cobre','En el útero, sin hormonas',.8],['diu','DIU hormonal','En el útero, con levonorgestrel',.4]],
+otros:[['Condón masculino',13],['Retiro',20],['Ningún método',85]],
+edad:[['','Edad'],['a','Menos de 18',[1,1,1,2,1,2,2]],['b','18 o 19',[1,1,1,1,1,2,2]],['c','20 a 39',[1,1,1,1,1,1,1]],['d','40 a 45',[2,2,1,1,1,1,1]],['e','Más de 45',[2,2,1,2,1,1,1]]],
+g:[
+['Parto y lactancia',[
+ ['lm1','Da de lactar, menos de 6 semanas',[4,4,2,2,2,0,0]],['lm2','Da de lactar, de 6 semanas a 6 meses',[3,3,1,1,1,0,0]],['lm3','Da de lactar, más de 6 meses',[2,2,1,1,1,0,0]],
+ ['pp1','No da de lactar, menos de 21 días',[4,4,1,1,1,0,0],'Es 3 si no tiene otro riesgo de coágulos.'],['pp2','No da de lactar, de 21 a 42 días',[3,3,1,1,1,0,0],'Es 2 si no tiene otro riesgo de coágulos.'],
+ ['p48','Parto hace 2 días a 4 semanas',[0,0,0,0,0,3,3],'El DIU se pone en las primeras 48 horas o desde las 4 semanas.'],['sep','Infección después del parto o de un aborto',[0,0,0,0,0,4,4]],['nul','No ha tenido hijos',[1,1,1,1,1,2,2]]]],
+['Corazón, presión y coágulos',[
+ ['ha0','Presión alta, controlada',[3,3,1,2,1,1,1]],['ha1','Presión de 140/90 a 159/99',[3,3,1,2,1,1,1]],['ha2','Presión de 160/100 o más',[4,4,2,3,2,1,2]],['pre','Presión alta en un embarazo, ahora normal',[2,2,1,1,1,1,1]],
+ ['fr','Varios riesgos: edad, tabaco, diabetes, presión',[4,4,2,3,2,1,2],'En los combinados la OMS da 3 o 4, según el caso.'],
+ ['tv1','Tuvo trombosis o embolia',[4,4,2,2,2,1,2]],['tv2','Tiene trombosis ahora',[4,4,3,3,3,1,3]],['tvf','Padre, madre o hermanos con trombosis',[2,2,1,1,1,1,1]],['cir','Cirugía mayor con reposo largo',[4,4,2,2,2,1,2]],['var','Várices',[1,1,1,1,1,1,1]],
+ ['iam','Infarto o angina',[4,4,2,3,2,1,2]],['acv','Tuvo un derrame cerebral',[4,4,2,3,2,1,2]],['val','Enfermedad de válvulas con complicaciones',[4,4,1,1,1,2,2]],['lip','Colesterol alto, sin otro riesgo',[2,2,2,2,2,1,2]]]],
+['Tabaco y peso',[
+ ['t1','Fuma y tiene menos de 35 años',[2,2,1,1,1,1,1]],['t2','35 años o más, menos de 15 cigarrillos al día',[3,2,1,1,1,1,1]],['t3','35 años o más, 15 cigarrillos o más al día',[4,3,1,1,1,1,1]],['ob','IMC de 30 o más',[2,2,1,1,1,1,1]]]],
+['Cabeza y ánimo',[
+ ['mg1','Migraña sin aura, menos de 35 años',[2,2,1,2,2,1,2]],['mg2','Migraña sin aura, 35 años o más',[3,3,1,2,2,1,2]],['mg3','Migraña con aura',[4,4,2,2,2,1,2],'Aura: ve luces, pierde parte de la visión o se le duerme un lado antes del dolor.'],['cef','Otro dolor de cabeza',[1,1,1,1,1,1,1]],['dpr','Depresión',[1,1,1,1,1,1,1]]]],
+['Útero, mamas e infecciones',[
+ ['san','Sangrado vaginal sin causa clara',[2,2,2,3,3,4,4],'Estúdialo antes de empezar.'],['abu','Reglas abundantes o largas',[1,1,2,2,2,2,1]],['mio','Miomas que deforman el útero',[1,1,1,1,1,4,4]],['epi','Infección pélvica, clamidia o gonorrea ahora',[1,1,1,1,1,4,4],'Trata primero. El DIU, después.'],['vag','Flujo por hongos, tricomonas o vaginosis',[1,1,1,1,1,2,2]],['nic','Lesión precancerosa del cuello',[2,2,1,2,2,1,2]],['cac','Cáncer de cuello que espera tratamiento',[2,2,1,2,2,4,4]],['bul','Bulto en la mama sin estudiar',[2,2,2,2,2,1,2],'Estúdialo cuanto antes.'],['cam','Cáncer de mama ahora',[4,4,4,4,4,1,4]],['cap','Tuvo cáncer de mama, 5 años sana',[3,3,3,3,3,1,3]],['vih','VIH, bien o con síntomas leves',[1,1,1,1,1,2,2],'Según el antirretroviral, el DIU puede subir a 3.'],['sid','VIH avanzado',[1,1,1,1,1,3,3]]]],
+['Otras enfermedades',[
+ ['dm1','Diabetes sin daño de órganos',[2,2,2,2,2,1,2]],['dm2','Diabetes con daño, o más de 20 años',[4,4,2,3,2,1,2],'En los combinados la OMS da 3 o 4, según el daño.'],['tir','Problema de tiroides',[1,1,1,1,1,1,1]],['vb','Piedras en la vesícula con dolor',[3,2,2,2,2,1,2]],['hep','Hepatitis viral aguda',[4,3,1,1,1,1,1],'En los combinados es 3 o 4, según la gravedad.'],['cirr','Cirrosis descompensada',[4,3,3,3,3,1,3]],['fe','Anemia por falta de hierro',[1,1,1,1,1,2,1]],['fal','Anemia falciforme',[2,2,1,1,1,2,1]],['les','Lupus con anticuerpos antifosfolípidos',[4,4,3,3,3,1,3]]]],
+['Medicinas',[
+ ['rif','Rifampicina (tuberculosis)',[3,2,3,1,2,1,1]],['anti','Fenitoína, carbamazepina, fenobarbital o topiramato',[3,2,3,1,2,1,1]],['lam','Lamotrigina',[3,3,1,1,1,1,1],'Los combinados bajan la lamotrigina: puede convulsionar.'],['efv','Efavirenz',[2,2,2,1,2,3,3],'Para el DIU la OMS da 2 o 3, según cómo esté el VIH.'],['abx','Otros antibióticos',[1,1,1,1,1,1,1]]]]]};

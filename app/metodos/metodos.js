@@ -1,0 +1,23 @@
+/* Prasy · qué método puede usar. Nada de lo que se marca se guarda. */
+(()=>{'use strict';
+const D=document,$=s=>D.querySelector(s),X=METODOS,PL=PrasyPlan,el=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const CO={};X.g.forEach(g=>g[1].forEach(c=>CO[c[0]]=c));const S=new Set();let ed='',vez=1;
+const DIB={pas:'<rect x="6" y="12" width="44" height="32" rx="7"/><g class="p">'+[0,1,2].map(f=>[0,1,2,3,4].map(c=>`<circle cx="${13+c*7.500}" cy="${20+f*8}" r="2.600"/>`).join('')).join('')+'</g>',
+men:'<path d="M10 46 20 36m-5-5 10 10M20 31l17-17 5 5-17 17zM40 16l7-7m-4-3 7 7"/>',mini:'<rect x="6" y="12" width="44" height="32" rx="7"/><g class="p">'+[0,1,2].map(f=>[0,1,2,3].map(c=>`<circle cx="${14.500+c*9}" cy="${20+f*8}" r="2"/>`).join('')).join('')+'</g>',
+tri:'<path d="M10 46 20 36m-5-5 10 10M20 31l17-17 5 5-17 17zM40 16l7-7m-4-3 7 7M27 24l5 5"/>',imp:'<path d="M8 40c10-2 14-8 17-16l5-15M22 48c10-4 16-10 19-19l6-17"/><rect class="p" x="27" y="19" width="4.500" height="18" rx="2.250" transform="rotate(20 29 28)"/>',
+cu:'<path class="g" d="M10 12h36M28 12v24M28 36c-1 6 2 8 1 12"/><path d="M24 20h8M24 25h8M24 30h8"/>',diu:'<path class="g" d="M10 12h36M28 12v24M28 36c-1 6 2 8 1 12"/><rect class="p" x="24" y="17" width="8" height="16" rx="3"/>'};
+const TX={1:['Sí','Puede usarlo sin problema'],2:['Sí','Puede usarlo. Control según el caso'],3:['Mejor no','Solo si no hay otro, con un especialista'],4:['No','No debe usarlo']};
+const filas=X.m.map(([id,n,d],i)=>{const l=el('li');l.innerHTML=`<svg viewBox="0 0 56 56" aria-hidden="true">${DIB[id]}</svg>`;const t=el('div');t.append(el('b','',n),el('span','',d));const r=el('div','res'),q=el('p','por');l.append(t,r,q);$('#met').append(l);return{l,r,q,i}});
+function pinta(){const L=[];const e=X.edad.find(x=>x[0]===ed);if(e?.[2])L.push([0,e[1]+' años',e[2]]);S.forEach(k=>L.push(CO[k]));let pue=0;
+ for(const f of filas){let c=0,por=[];for(const x of L){const v=x[2][f.i];if(v>c){c=v;por=[x[1]]}else if(v===c&&v>1)por.push(x[1])}f.l.dataset.c=L.length?c||1:0;f.r.replaceChildren();if(L.length){const v=c||1;f.r.append(el('strong','',TX[v][0]),el('small','','Categoría '+v));f.q.textContent=v===1?TX[1][1]:`${TX[v][1]}. Por: ${por.map(p=>p[0].toLowerCase()===p[0]?p:p.replace(/^[A-ZÁÉÍÓÚ](?=[a-záéíóú ])/,m=>m.toLowerCase())).join('; ').replace(/\bvIH\b/g,'VIH')}.`;if(v<3)pue++}else f.q.textContent=''}
+ $('#cuan').textContent=L.length?pue?`Puede usar ${pue===7?'los 7 métodos':pue===1?'1 de 7 métodos':pue+' de 7 métodos'}.`:'Ningún método de la lista conviene. Refiere a gineco-obstetricia y ofrece condón mientras tanto.':'Marca lo que tenga y verás qué puede usar.';
+ const no=$('#notas');no.replaceChildren();S.forEach(k=>{if(CO[k][3])no.append(el('li','',`${CO[k][1]}: ${CO[k][3].replace(/^[A-ZÁÉÍÓÚ](?=[a-z])/,m=>m)}`))});no.hidden=!no.children.length;$('#limpia').hidden=!L.length}
+const permiso=()=>PL.gasta('metodos','m'+vez);
+X.edad.forEach(([v,n])=>$('#edad').append(new Option(v?n+' años':'Elige la edad',v)));$('#edad').onchange=e=>{if(e.target.value&&!permiso()){e.target.value=ed;return}ed=e.target.value;pinta()};
+X.g.forEach(([n,L],i)=>{const d=el('details');if(i<(innerWidth<900?1:2))d.open=true;const s=el('summary','',n),c=el('div','ch'),k=el('em');s.append(k);L.forEach(([id,t])=>{const l=el('label'),b=el('input');b.type='checkbox';b.value=id;b.onchange=()=>{if(b.checked&&!permiso()){b.checked=false;return}b.checked?S.add(id):S.delete(id);const q=L.filter(x=>S.has(x[0])).length;k.textContent=q?q===1?'1 marcada':q+' marcadas':'';pinta()};l.append(b,t);c.append(l)});d.append(s,c);$('#con').append(d)});
+$('#limpia').onclick=()=>{S.clear();ed='';vez++;$('#edad').value='';D.querySelectorAll('#con input').forEach(b=>b.checked=false);D.querySelectorAll('#con em').forEach(b=>b.textContent='');pinta();$('#edad').focus()};
+/* 100 puntos: cuántas de cada 100 se embarazan en un año */
+[...X.m.filter(x=>x[3]!=null&&x[0]!=='mini').map(x=>[x[0]==='pas'?'Pastillas':x[1],x[3]]),...X.otros].sort((a,b)=>a[1]-b[1]).forEach(([n,v])=>{const f=el('figure'),k=v<1?1:Math.round(v);let g='';for(let i=0;i<100;i++){const on=i<k;g+=`<circle cx="${5+i%10*10}" cy="${5+(i/10|0)*10}" r="${on&&v<1?1.2+v*2.600:3.700}" class="${on?'on':''}" style="--i:${i}"/>`}f.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${g}</svg>`;const c=el('figcaption');c.append(el('b','',n),el('span','',v<1?`Menos de 1 de cada 100`:`${v} de cada 100`));f.append(c);$('#cien').append(f)});
+X.fu.forEach(([n,u])=>{const l=el('li'),a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';l.append(a);$('#fue').append(l)});
+pinta();
+})();
