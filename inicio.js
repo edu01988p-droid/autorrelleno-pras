@@ -90,7 +90,7 @@ const som=$('.som');function oscuro(o,y){if(!o||o[3]<=0){pon(som,'opacity',0);re
 const cabs=quieto?[]:$$('.funciones .cab>*,.planes-sec .cab>*').map(e=>({e,y:0}));
 function titulos(y){for(const o of cabs){const k=1-tr(o.y-y,VH*.67,VH*.88);pon(o.e,'opacity',Math.round(k*100)/100);pon(o.e,'transform',`translate3d(0,${((1-sale(k))*34).toFixed(1)}px,0)`)}}
 let ptX=0,ptY=0,pX=0,pY=0;
-if(raton&&!quieto)addEventListener('pointermove',e=>{ptX=e.clientX/VW*2-1;ptY=e.clientY/VH*2-1;despierta()},{passive:true});
+if(raton&&!quieto)addEventListener('pointermove',e=>{ptX=(e.clientX/VW*2-1)*.58;ptY=(e.clientY/VH*2-1)*.58;despierta()},{passive:true});
 
 /* ---------- escena 1: amanece y el PRAS se llena ---------- */
 const FI=.425,FP=.034,FV=.040,FT=.045; /* inicio del llenado, separación, vuelo y escritura de cada campo */
@@ -116,12 +116,12 @@ function marcaVuela(p){
 }
 function escena1(p,dt){
  const v=vertical,f=Q.pf,d=guia(p,dt);
- pon(portada,'transform',`translate3d(0,${(Q.bajo-sale(tr(p,0,.16))*(v?.05:.10)*VH).toFixed(1)}px,0)`);const po=1-tr(p,.008,.048);luce(portada,po);luce(mando,po*tr(T1,1.1,1.5));pon(mando,'visibility',po>0?'visible':'hidden');
+ pon(portada,'transform',`translate3d(0,${(Q.bajo-sale(tr(p,0,.16))*(v?.05:.10)*VH).toFixed(1)}px,0)`);const po=1-tr(p,.008,.048);luce(portada,po);luce(mando,po*tr(T1,.55,.92));pon(mando,'visibility',po>0?'visible':'hidden');
  const lb=ida(tr(p,0,.17));pon(loma,'transform',`translate3d(${(-pX*10).toFixed(1)}px,calc(${(lb*112).toFixed(2)}% + ${(Q.lo*(1-lb)).toFixed(1)}px),0) scale(${(1.02+lb*.30).toFixed(4)})`);ver(loma,lb<1?1:0);
  /* al abrir la página la ventana se levanta de frente, como la tapa de la laptop; luego pasa a su sitio junto a los pasos y al final la cámara entra en ella */
- const ll=1-sale(tr(T1,.12,1.35)),en=1-ida(tr(p,.018,.15)),kl=flujo?0:ida(tr(p,f+.004,f+.112)),s=(1+en*(Q.r.k-1))*(kl?mez(1,L.w/Q.w,kl):1),x=en*Q.r.x+(kl?kl*(L.cx-Q.x):0),y=en*Q.r.y+ll*VH*.10+(kl?kl*(L.y-Q.y+Q.h/2)-.6*Q.h*(1-s):0);
+ const ll=1-sale(tr(T1,.06,.9)),en=1-ida(tr(p,.018,.15)),kl=flujo?0:ida(tr(p,f+.004,f+.112)),s=(1+en*(Q.r.k-1))*(kl?mez(1,L.w/Q.w,kl):1),x=en*Q.r.x+(kl?kl*(L.cx-Q.x):0),y=en*Q.r.y+ll*Math.min(46,VH*.06)+(kl?kl*(L.y-Q.y+Q.h/2)-.6*Q.h*(1-s):0);
  const q=(1-kl)*(1-ll);
- pon(cajaV,'transform',`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(${(Q.w*1.7).toFixed(0)}px) rotateX(${(ll*26-pY*1.5*q).toFixed(2)}deg) rotateY(${(pX*2*q).toFixed(2)}deg) scale(${s.toFixed(4)})`);const lo=flujo?1:tr(kl,.05,.42);ver(cajaV,lo>=1&&!flujo?0:tr(T1,.12,.5));
+ pon(cajaV,'transform',`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(${(Q.w*1.7).toFixed(0)}px) rotateX(${(ll*11-pY*1.5*q).toFixed(2)}deg) rotateY(${(pX*2*q).toFixed(2)}deg) scale(${s.toFixed(4)})`);const lo=flujo?1:tr(kl,.05,.42);ver(cajaV,lo>=1&&!flujo?0:tr(T1,.12,.5));
  /* la biblioteca aparece en el mismo sitio y con la misma forma, y crece hasta la suya */
  if(!flujo){luce(lib,lo);const k=mez(Q.w,L.w,kl)/L.w;pon(lib,'height',kl>0&&kl<1?(mez(Q.h,L.h,kl)/k).toFixed(1)+'px':'');pon(lib,'transform',kl>=1?'none':`translate3d(${((1-kl)*(Q.x-L.cx)).toFixed(1)}px,${((1-kl)*(Q.y-Q.h/2-L.y)).toFixed(1)}px,0) scale(${k.toFixed(4)})`);
   const tx=tr(p,f+.048,f+.108);luce(plT,tx);pon(plT,'transform',tx>=1?'none':`translate3d(0,${((1-sale(tx))*30).toFixed(1)}px,0)`);biblio.gira(dt,kl>=1&&yS<J.y+J.real+4)}
@@ -217,7 +217,7 @@ const biblio=(function(){
 /* ---------- funciones: anillo de capturas ---------- */
 const ani=$('#anillo'),figs=$$('#anillo figure'),fArt=$$('.f-textos article'),fBot=$$('.f-lista button'),fLis=$('.f-lista'),NF=figs.length;
 let an={p:0,m:0,v:0,w:300,R:900,i:0,giro:0,act:0},ag=null;
-const GR=13; /* grados entre una captura y la siguiente */
+const GR=11; /* grados entre una captura y la siguiente */
 function anilloMide(){an.w=figs[0].offsetWidth||300;an.R=an.w*1.11/(2*Math.tan(GR*Math.PI/360));an.act=1}
 function funcion(i,mover=true){i=(i%NF+NF)%NF;if(mover){let d=i-((Math.round(an.m)%NF)+NF)%NF;if(d>NF/2)d-=NF;if(d<-NF/2)d+=NF;an.m=Math.round(an.m)+d}
  if(i!==an.i){const a=fArt[an.i],b=fArt[i],s=lim(Math.round(an.m)-an.ult||1,-1,1)||1;fArt.forEach(x=>{x.classList.remove('sale');x.style.setProperty('--d',s)});a.classList.remove('va');a.classList.add('sale');void b.offsetWidth;b.classList.add('va');an.i=i;elegir(fBot,i);alaVista(fLis,fBot[i])}
@@ -227,7 +227,7 @@ fBot.forEach((b,i)=>b.onclick=()=>funcion(i));flechas(fLis,fBot,funcion);
 function anillo(dt){
  if(!ag){const k=vertical?80:70;an.v+=((an.m-an.p)*k-an.v*15.5)*dt;an.p+=an.v*dt;if(Math.abs(an.m-an.p)<.0008&&Math.abs(an.v)<.002){an.p=an.m;an.v=0;an.act=0}}
  const q=an.p-an.giro;figs.forEach((f,i)=>{let d=((i-q)%NF+NF)%NF;if(d>NF/2)d-=NF;const a=Math.abs(d),mx=VW>2000?5.8:4.7;if(a>mx){ver(f,0);return}ver(f,Math.min(1,(mx-a)*1.6));
-  pon(f,'transform',`translate(-50%,-50%) translateZ(${(-an.R).toFixed(0)}px) rotateY(${(d*GR).toFixed(2)}deg) translateZ(${(an.R+Math.max(0,1-a)*44).toFixed(1)}px)`);pon(f,'zIndex',String(20-Math.round(a*4)));f.style.setProperty('--o',lim(a*.06,0,.2).toFixed(2))})}
+  pon(f,'transform',`translate(-50%,-50%) translateZ(${(-an.R).toFixed(0)}px) rotateY(${(d*GR).toFixed(2)}deg) translateZ(${(an.R+Math.max(0,1-a)*36).toFixed(1)}px)`);pon(f,'zIndex',String(20-Math.round(a*4)));f.style.setProperty('--o',lim(a*.06,0,.2).toFixed(2))})}
 if(!quieto){
  ani.addEventListener('pointerdown',e=>{if(e.button)return;ag={x:e.clientX,p:an.p,t:e.timeStamp,ux:e.clientX,v:0,m:0,id:e.pointerId}});
  ani.addEventListener('pointermove',e=>{if(!ag||e.pointerId!==ag.id)return;const dx=e.clientX-ag.x;if(!ag.m){if(Math.abs(dx)<6)return;ag.m=1;ag.x=e.clientX;ani.setPointerCapture(ag.id);ani.classList.add('agarra');return}
@@ -319,7 +319,7 @@ function cabecera(y){
 }
 let SEC=[];const secciones=()=>{SEC=enl.map(a=>({id:a.hash.slice(1),y:D.getElementById(a.hash.slice(1)).getBoundingClientRect().top+scrollY})).sort((a,b)=>a.y-b.y)};
 (function(){const b=$('.menu-b'),abre=v=>{nav.classList.toggle('menu',v);if(!quieto)marcaVuela(lim((scrollY-J.y)/J.d));b.setAttribute('aria-expanded',v);b.setAttribute('aria-label',v?'Cerrar menú':'Menú')};b.onclick=()=>abre(!nav.classList.contains('menu'));D.addEventListener('click',e=>{if(!e.target.closest('#nav')||e.target.closest('#menu a'))abre(false)});D.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('menu')){abre(false);b.focus()}})})();
-try{if(localStorage.getItem('arWeb'))for(const c of document.querySelectorAll('#topCuenta,#menu .solo'))c.textContent='Mi cuenta'}catch(e){}
+try{if(localStorage.getItem('arWeb'))for(const c of document.querySelectorAll('#topCuenta,#menu a.solo[href^=cuenta]'))c.textContent='Mi cuenta'}catch(e){}
 
 /* enlaces dentro de la página */
 D.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),s=id&&D.getElementById(id);if(!s)return;if(id==='novedades'&&s.firstElementChild)s.firstElementChild.open=true;e.preventDefault();history.pushState(null,'','#'+id);if(id==='plantillas'&&!flujo){scrollTo({top:J.y+J.d*(Q.pf+.13),behavior:'smooth'});return}s.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'});if(a.classList.contains('saltar')){s.tabIndex=-1;s.focus({preventScroll:true})}});
@@ -331,7 +331,7 @@ fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const a=$('#
 
 /* ---------- un solo reloj para todo ---------- */
 let reloj=0,corre=false,ult=0,yS=scrollY,quietos=0,par=0,lento=0,cuentaL=0;
-function despierta(){if(!corre&&vivo){corre=true;ult=performance.now();requestAnimationFrame(cuadro)}}
+function despierta(){if(quieto)return;if(!corre&&vivo){corre=true;ult=performance.now();requestAnimationFrame(cuadro)}}
 function cuadro(t){
  const dt=Math.min(.05,Math.max(.001,(t-ult)/1000)),y=scrollY,brusco=Math.abs(y-yS)>VH*5;ult=t;yS=brusco?y:yS+(y-yS)*(1-Math.exp(-dt*12));if(Math.abs(y-yS)<.4)yS=y;
  pX+=(ptX-pX)*(1-Math.exp(-dt*5));pY+=(ptY-pY)*(1-Math.exp(-dt*5));const mueve=yS!==y||Math.abs(ptX-pX)+Math.abs(ptY-pY)>.004;let sigue=mueve;
@@ -366,5 +366,14 @@ else{
 }
 /* con o sin animaciones: manda lo que elige la persona; si no elige, lo que pide su equipo */
 $$('[data-mov]').forEach(b=>{if(b.closest('.pie'))b.textContent=quieto?'Ver con animaciones':'Quitar las animaciones';b.onclick=()=>{try{localStorage.setItem('prasyMov',quieto?'si':'no')}catch(e){return}history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'instant'});location.reload()}});
+if(!quieto && 'IntersectionObserver' in window && Element.prototype.animate){
+ const entradas=new IntersectionObserver(items=>{
+  for(const item of items) if(item.isIntersecting){
+   entradas.unobserve(item.target);
+   item.target.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:580,easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+ },{rootMargin:'0px 0px -4% 0px'});
+ document.querySelectorAll('.fr-txt,.fr-caja,.ia-txt,.ia-nota,.usar .cab,.invita,.ayuda .ay-cab,.f-abajo').forEach(el=>entradas.observe(el));
+}
 H.classList.add('listo');
 })();

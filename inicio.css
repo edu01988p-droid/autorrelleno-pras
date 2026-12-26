@@ -164,12 +164,12 @@ h1{font-size:clamp(2.3rem,min(5.2vw,calc(8.4*var(--vh))),5.2rem);font-weight:660
 .js:not(.quieto) .portada .prasy{animation:llega .9s var(--sal) both}
 .js:not(.quieto) .portada .prasy svg{animation:brota 1s var(--sal) both}
 @keyframes brota{from{transform:scale(.86) rotate(-5deg)}}
-.js:not(.quieto) .ln>span{animation:sube 1.05s var(--sal) both}
+.js:not(.quieto) .ln>span{animation:sube .72s var(--sal) both}
 .js:not(.quieto) .ln+.ln>span{animation-delay:.09s}
 .js:not(.quieto) :is(.entrada,.portada .acciones,.portada .nota){animation:llega .9s .24s var(--sal) both}
 .js:not(.quieto) .portada .acciones{animation-delay:.32s}
 .js:not(.quieto) .portada .nota{animation-delay:.4s}
-@keyframes sube{from{transform:translateY(112%)}}
+@keyframes sube{from{opacity:0;transform:translateY(80%)}}
 @keyframes llega{from{opacity:0;transform:translateY(18px)}}
 
 /* pantallas anchas: a la izquierda Prasy y lo que hace; a la derecha, la extensión trabajando */
@@ -845,3 +845,6 @@ html:not(.js) .c-in button{position:static;transform:none}
 .pl-que .libre{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.pl-que .libre a{display:flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:#E9F1F6;color:inherit;font-weight:540;text-decoration:none}
 @media (hover:hover){.pl-que a:hover{text-decoration:underline;text-underline-offset:4px}}
 @media (max-width:640px){.pl-que{border-radius:26px}.pl-que table,.pl-que tbody,.pl-que tr{display:block}.pl-que thead{display:none}.pl-que tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:16px 0;border-top:1px solid var(--linea)}.pl-que tr.gru{display:block;padding:18px 0 4px;border:0}.pl-que .gru+tr{border-top:0}.pl-que :is(th,td){border:0;padding:0}.pl-que tbody .gru th{padding:0}.pl-que tbody th{grid-column:1/-1;width:auto}.pl-que table a{min-height:32px}.pl-que td{font-size:.96rem}.pl-que td::before{content:"Gratis";display:block;font-size:.84rem;color:var(--tinta2);font-weight:460}.pl-que td:last-child::before{content:"Premium"}}
+/* «Ingresar a Prasy»: el botón principal de la portada y el de Premium */
+.a-ing{letter-spacing:.01em}.p-ing{margin-top:18px!important}.btn.oscuro{background:var(--tinta);color:#fff}@media (hover:hover){.btn.oscuro:hover{background:#12344b}}
+@media (max-width:700px){.portada .acciones .a-ing{flex:1 0 100%;max-width:330px}.portada .acciones .sec{flex:0 1 auto}}

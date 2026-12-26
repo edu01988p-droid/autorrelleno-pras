@@ -4,25 +4,32 @@
 <meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan de estudio para el CACES · Prasy</title>
+<meta name="description" content="Pon la fecha de tu examen y tus días libres: el plan reparte los temas según lo que pesan y lo que más fallas, y puedes moverlos en tu calendario.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../../img/prasy.svg">
+<link rel="canonical" href="https://prasyec.com/caces/plan/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/caces/plan/">
+<meta property="og:title" content="Plan de estudio para el CACES"><meta property="og:description" content="Pon la fecha de tu examen y tus días libres: el plan reparte los temas según lo que pesan y lo que más fallas, y puedes moverlos en tu calendario.">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../app/icono-180.png">
 <link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../../estilo.css?v=20261224w">
-<meta name="description" content="Pon la fecha de tu examen y tus días libres: el plan reparte los temas según lo que pesan y lo que más fallas en el simulador.">
-<link rel="stylesheet" href="../../premium.css?v=20261226u">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
 <link rel="stylesheet" href="../../app/app.css?v=20261225h">
-<link rel="stylesheet" href="plan.css?v=20261226q">
+<link rel="stylesheet" href="../../app/actividades/actividades.css?v=20261225g">
+<link rel="stylesheet" href="../../app/nuevas.css?v=20261226s">
+<link rel="stylesheet" href="../../premium.css?v=20261226u">
+<link rel="stylesheet" href="plan.css?v=20261226zy">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header class="nav" id="nav">
- <a class="marca" href="../../index.html"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a>
- <nav id="menu" aria-label="Secciones"><a href="../../index.html#funciones">Funciones</a><a href="../../index.html#usar">Cómo usar</a><a href="../../index.html#herramientas">Herramientas</a><a href="../../index.html#instalar">Instalar</a><a href="../../index.html#planes">Planes</a><a href="../../index.html#ayuda">Preguntas</a><a href="../../mapa/">Mapa Rural</a></nav>
- <div class="der"><a class="btn chico" href="../../index.html#instalar">Instalar gratis</a><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+ <a class="marca" href="../../index.html"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Plan de estudio</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../../caces/">Simulador CACES</a><a href="../../caces/plan/" aria-current="page">Plan de estudio</a><a href="../../caces/resumenes/">Resúmenes</a><a href="../../caces/fichas/">Fichas</a><a href="../../app/">Herramientas</a><a href="../../mapa/">Mapa Rural</a><a href="../../index.html#planes">Planes</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </header>
 <main class="env pla" id="contenido">
- <div class="arr-p"><div><h1>Tu plan de estudio para el CACES</h1><p class="lead">Pon cuándo es el examen y qué días puedes. Los temas se reparten según lo que pesan en el examen y lo que más fallas en el simulador.</p><p class="tapa-p"><a href="../">Ir al simulador</a></p></div>
+ <div class="arr-p"><div><h1>Tu plan de estudio para el CACES</h1><p class="lead">Pon cuándo es el examen y qué días puedes. Los temas se reparten según lo que pesan en el examen y lo que más fallas en el simulador.</p></div>
  <form id="fPlan" novalidate>
   <fieldset><legend>Carrera</legend><div class="seg-p" id="kar"></div></fieldset>
   <label class="campo"><span>Fecha del examen</span><input type="date" id="fe"></label>
@@ -30,14 +37,17 @@
   <fieldset><legend>Preguntas por día</legend><div class="seg-p"><label><input type="radio" name="q" value="10"><span>10</span></label><label><input type="radio" name="q" value="20"><span>20</span></label><label><input type="radio" name="q" value="30"><span>30</span></label><label><input type="radio" name="q" value="50"><span>50</span></label></div></fieldset>
   <p id="mPlan" role="alert"></p><button class="btn" id="hacer">Armar mi plan</button></form></div>
  <div id="plan" hidden>
-  <section class="hoy-p"><div class="fal"><b id="fN"></b><span id="fT"></span></div><div><h2 id="hT"></h2><p id="hQ"></p><div class="av-p"><i id="va"></i></div></div><a class="btn" id="ir" href="../">Empezar</a></section>
-  <div class="tit-p"><h2>A qué le dedicas más</h2></div><div class="rep-p" id="rep"></div>
-  <div class="tit-p"><h2>Día por día</h2><button class="btn suave" type="button" id="ics" data-prem="plan">Pasar a mi calendario</button><button class="btn suave" type="button" id="impP" data-prem="plan">Imprimir</button></div>
-  <div class="sems" id="sems"></div><div id="tapa"></div>
+  <div class="cab-p"><p class="fal"><b id="fN"></b><span id="fT"></span></p><div class="tabs" role="group" aria-label="Qué quieres ver" id="tabs"><button type="button" data-t="hoy">Hoy</button><button type="button" data-t="cal">Calendario</button><button type="button" data-t="rep">Reparto</button><button type="button" data-t="log">Tu ascenso</button></div><button class="btn suave" type="button" id="edi">Cambiar mi plan</button></div>
+  <section id="t-hoy"><div id="atr" class="atr-p" hidden><p></p><button class="btn" type="button" id="repa">Repartirlos</button><button class="btn suave" type="button" id="quit">Darlos por vistos</button></div><h2 id="hT" tabindex="-1"></h2><div id="hL"></div><div class="av-p"><i id="va"></i></div><p id="hQ"></p></section>
+  <section id="t-cal" hidden><div class="cal-g"><div><div class="mes"><button type="button" id="mA" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h2 id="mT" aria-live="polite"></h2><button type="button" id="mS" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button></div><div class="dsem" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="cal" id="cal"></div></div><aside id="diaP" aria-live="polite"></aside></div>
+   <div class="tit-p"><button class="btn suave" type="button" id="ics" data-prem="plan">Pasar a mi calendario</button><button class="btn suave" type="button" id="impP" data-prem="plan">Imprimir la lista</button></div><div class="sems" id="sems" aria-hidden="true"></div><div id="tapa"></div></section>
+  <section id="t-rep" hidden><h2>A qué le dedicas más</h2><div class="rep-p" id="rep"></div></section>
+  <section id="t-log" hidden><div class="asc"><div><h2 id="aT"></h2><p id="aX"></p></div><div id="mon"></div></div><div class="med-p" id="med"></div></section>
  </div>
 </main>
-<footer class="pie"><div class="env"><a class="marca" href="../../index.html"><img src="../../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../../cuenta.html">Mi cuenta</a></div></footer>
-<script src="../../interior.js?v=20261224w"></script>
-<script src="../indice.js?v=20261225w"></script><script src="../../premium.js?v=20261226u"></script><script src="plan.js?v=20261226q"></script>
+<div id="informe"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../../premium.js?v=20261226zz"></script><script src="../indice.js?v=20261226z"></script><script src="../temas.js?v=20261226z"></script><script src="plan.js?v=20261226z"></script>
+<script src="../../buscar.js?v=20261226zz" defer></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://prasyec.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
   <url><loc>https://prasyec.com/privacidad.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
+<url><loc>https://prasyec.com/ingresar/</loc></url>
 <url><loc>https://prasyec.com/app/aiepi/</loc></url>
 <url><loc>https://prasyec.com/app/vacunas/</loc></url>
 <url><loc>https://prasyec.com/app/contador/</loc></url>
@@ -11,4 +12,9 @@
 <url><loc>https://prasyec.com/app/guardias/</loc></url>
 <url><loc>https://prasyec.com/app/botiquin/</loc></url>
 <url><loc>https://prasyec.com/caces/plan/</loc></url>
+<url><loc>https://prasyec.com/app/simuladores/</loc></url>
+<url><loc>https://prasyec.com/app/atlas/</loc></url>
+<url><loc>https://prasyec.com/app/electro/</loc></url>
+<url><loc>https://prasyec.com/caces/resumenes/</loc></url>
+<url><loc>https://prasyec.com/caces/fichas/</loc></url>
 </urlset>

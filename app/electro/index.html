@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lector de electros por foto · Prasy</title>
+<meta name="description" content="Sube la foto de un electrocardiograma: se endereza, se separa el trazo de la cuadrícula y se miden frecuencia, PR, QRS, QT, eje y ST. La foto no sale de tu teléfono.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://prasyec.com/app/electro/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/app/electro/">
+<meta property="og:title" content="Lector de electros por foto"><meta property="og:description" content="Sube la foto de un electrocardiograma: se endereza, se separa el trazo de la cuadrícula y se miden frecuencia, PR, QRS, QT, eje y ST. La foto no sale de tu teléfono.">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../app/icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../../app/app.css?v=20261225h">
+<link rel="stylesheet" href="../../app/actividades/actividades.css?v=20261225g">
+<link rel="stylesheet" href="../../app/nuevas.css?v=20261226s">
+<link rel="stylesheet" href="../../premium.css?v=20261226u">
+<link rel="stylesheet" href="electro.css?v=20261226zz">
+</head>
+<body>
+<a class="saltar" href="#ini">Ir al contenido</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../../app/"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Lector de electros</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a class="x" href="../ficha-familiar/">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../simuladores/">Simuladores</a><a class="x" href="../atlas/">Atlas 3D</a><a class="x" href="../electro/" aria-current="page">Lector de electros</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../guardias/">Guardias</a><a class="x" href="../botiquin/">Botiquín</a><a class="x" href="../aiepi/">AIEPI</a><a class="x" href="../vacunas/">Vacunas</a><a href="../contador/">Contador</a><a class="x" href="../seguimiento/">Seguimiento</a><a class="x" href="../turno/">Entrega de turno</a><a class="x" href="../dia/">Tu día</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="ek">
+ <section id="ini">
+  <div class="ekT"><h1>Lee un electro con una foto</h1><p>Separa el trazo de la cuadrícula, mide los intervalos y te dice qué hallazgos revisar.</p>
+   <div class="ekB"><label class="btn" id="subir"><input type="file" id="arc" accept="image/*">Elegir foto</label><button class="btn suave" type="button" id="ej">Probar con un ejemplo</button></div>
+   <p class="ekp">La foto no sale de tu teléfono. Tapa el nombre del paciente antes de tomarla.</p></div>
+  <canvas id="dem" role="img" aria-label="Un electro se separa de su cuadrícula"></canvas>
+ </section>
+ <section id="aju" hidden>
+  <div class="ekC"><canvas id="fo" tabindex="0" role="application" aria-label="Foto del electro. Arrastra las cuatro esquinas hasta los bordes del papel."></canvas></div>
+  <div class="ekL"><h2>Pon las esquinas en el papel</h2><p>Arrastra los cuatro puntos hasta los bordes de la cuadrícula.</p>
+   <fieldset id="fFor"><legend>¿Cómo vienen las derivaciones?</legend><div></div></fieldset>
+   <div class="ekD"><fieldset id="fVel"><legend>Velocidad</legend><div></div></fieldset><fieldset id="fGan"><legend>Altura</legend><div></div></fieldset></div>
+   <button class="btn" type="button" id="leer">Leer el electro</button><button class="btn suave" type="button" data-otra>Otra foto</button><p id="mal" role="alert" hidden></p></div>
+ </section>
+ <section id="res" hidden>
+  <div class="ekV"><div class="ekM" role="group" aria-label="Qué ves"><button type="button" data-v="limpio">Sin foto</button><button type="button" data-v="foto">Sobre la foto</button><button type="button" data-v="corregir">Corregir</button></div><div id="pap"><canvas id="ca" role="img" aria-label="Trazo leído"></canvas></div><p id="ekA" role="status"></p></div>
+  <div id="inf"></div>
+ </section>
+ <details class="ekF"><summary>Qué tan bien lee y de dónde sale</summary><div><p id="ekN"></p><ul>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/32451379/">PTB-XL, 2020: los electros públicos con los que aprendió</a> (CC BY 4.0)</li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/37179420/">PTB-XL+, 2023: medidas de referencia de los mismos electros</a> (CC BY 4.0)</li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/30571511/">Cuarta definición universal de infarto, 2018: cuánto ST es elevación</a></li>
+  </ul></div></details>
+</main>
+<div id="informe"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../../premium.js?v=20261226zz"></script><script src="medido.js?v=20261226zz"></script><script src="electro.js?v=20261226zz"></script>
+<script src="../../buscar.js?v=20261226zz" defer></script>
+</body>
+</html>
