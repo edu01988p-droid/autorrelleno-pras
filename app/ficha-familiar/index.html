@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha familiar con familiograma y riesgos · Prasy</title>
+<meta name="description" content="Llena la ficha familiar en el celular: vivienda, personas, familiograma que se dibuja solo, croquis, APGAR familiar, los 18 riesgos y el plan. Lista para imprimir.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/ficha-familiar/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/ficha-familiar/">
+<meta property="og:title" content="Ficha familiar"><meta property="og:description" content="Familiograma automático, 18 riesgos y plan, en hojas A4.">
+<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="../campo/campo.css?v=20261226a"><link rel="stylesheet" href="ficha.css?v=20261226a">
+</head>
+<body>
+<a class="saltar" href="#pes">Ir a la ficha</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Ficha familiar</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a href="./" aria-current="page">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="ca">
+ <div class="cab-f"><h1>Ficha familiar</h1><button class="btn suave" type="button" id="tra" hidden>Traer mi última visita</button><button class="btn suave" type="button" id="impB">Imprimir en blanco</button></div>
+ <p class="in">Los nombres y la dirección están solo en esta pantalla: no se guardan ni se envían. Imprime o guarda el PDF antes de cerrar.</p>
+ <div id="pes" role="tablist" aria-label="Partes de la ficha"><button type="button" role="tab" data-t="casa" aria-controls="p-casa">La casa</button><button type="button" role="tab" data-t="gente" aria-controls="p-gente">Las personas</button><button type="button" role="tab" data-t="dibujo" aria-controls="p-dibujo">Familiograma y croquis</button><button type="button" role="tab" data-t="riesgo" aria-controls="p-riesgo">Riesgos</button><button type="button" role="tab" data-t="plan" aria-controls="p-plan">Plan</button></div>
+ <section><div class="sa">
+  <div>
+   <div class="pa" id="p-casa" role="tabpanel" aria-label="La casa"><h2>Dónde vive</h2><div class="cu"><label class="campo"><span>Centro de salud</span><input data-k="prasyCentro" maxlength="70" autocomplete="off"></label><label class="campo"><span>Responsable</span><input data-k="prasyQuien" maxlength="60" autocomplete="off"></label><label class="campo"><span>Fecha</span><input type="date" id="fe"></label></div><div class="cu" id="fUb" style="margin-top:12px"></div><h2>Vivienda y servicios</h2><div class="cu" id="fVi"></div></div>
+   <div class="pa" id="p-gente" role="tabpanel" aria-label="Las personas" hidden><h2>Quiénes son</h2><ul id="gen"></ul><button class="btn suave" type="button" id="mas">Agregar persona</button><p class="nota-p" id="hac"></p><label class="campo" style="margin-top:16px"><span>El jefe o jefa y su pareja</span><select id="un"><option value="c">Están casados</option><option value="l">Viven en unión libre</option><option value="s">Están separados</option></select></label></div>
+   <div class="pa" id="p-dibujo" role="tabpanel" aria-label="Familiograma y croquis" hidden><h2>Familiograma</h2><div class="lam" id="fg"></div><p class="nota-p">Se dibuja solo con el parentesco. Cuadrado, hombre. Círculo, mujer. Doble borde, jefe o jefa. X, falleció. Línea cortada, vive fuera. Naranja, enfermedad crónica. D, discapacidad. Triángulo, embarazo.</p><h2>Croquis para llegar</h2><svg id="cq" viewBox="0 0 600 400" role="img" aria-label="Espacio para dibujar el croquis"></svg><div class="saca"><button class="btn suave" type="button" id="cqA">Borrar el último trazo</button></div><p class="nota-p">Dibújalo con el dedo junto a la familia: la casa, el camino y algo que todos conozcan. También puedes dejarlo en blanco y dibujarlo en el papel.</p></div>
+   <div class="pa" id="p-riesgo" role="tabpanel" aria-label="Riesgos" hidden><div id="tot" role="status"></div><div id="rie"></div><h2>APGAR familiar</h2><p class="nota-p" style="margin-top:0">Es opcional. Lo responde una persona de la familia, a solas y con calma.</p><div id="apg"></div><p id="apR" role="status"></p></div>
+   <div class="pa" id="p-plan" role="tabpanel" aria-label="Plan" hidden><h2>Plan con la familia</h2><div id="pla"></div><div class="saca"><button class="btn suave" type="button" id="plR">Poner ideas según los riesgos</button><button class="btn suave" type="button" id="plM">Agregar a mano</button></div><label class="campo" style="margin-top:20px"><span>Próxima visita</span><input type="date" id="px"></label><p class="nota-p">El manual del MAIS propone 1 visita al año en el grupo I, 2 en el II, 3 en el III y 4 en el IV.</p><div class="saca"><button class="btn suave" type="button" id="gua">Guardar sin nombres</button><button class="btn suave" type="button" id="otra">Empezar otra ficha</button></div><p class="nota-p">«Guardar sin nombres» deja en este aparato el código, el puntaje, el grupo y la fecha. Aparece en Mis familias, dentro de <a href="../visita/">Visita domiciliaria</a>, y en tu <a href="../campo/">agenda</a>.</p></div>
+   <div class="nav-p"><button class="btn suave" type="button" id="ant">Atrás</button><button class="btn" type="button" id="sig">Siguiente</button></div>
+  </div>
+  <div class="fijo"><div class="fi-t"><button class="btn" type="button" id="imp">Imprimir o PDF</button></div><div class="pre" id="pre" aria-hidden="true"></div><p class="nota-p">Son 3 hojas A4. Lleva datos de personas: guárdala bajo llave en tu centro.</p>
+   <details class="fuentes"><summary>De dónde sale</summary><div><p>Los 18 riesgos y sus rangos son los de la ficha familiar del MSP, formulario HCU-anexo 1/2008. Los grupos, las visitas al año y los pasos para abrir la ficha son del <a href="https://www.kimirina.org/wp-content/uploads/2024/09/MODELO-DE-ATENCION-INTEGRAL-DE-SALUD-MAIS.pdf" target="_blank" rel="noopener">manual del MAIS-FCI</a>. El APGAR familiar es de <a href="https://pubmed.ncbi.nlm.nih.gov/660126/" target="_blank" rel="noopener">Smilkstein, 1978</a>, con las preguntas dichas en palabras sencillas. Es una hoja de apoyo, no el formulario oficial: si tu centro usa otra versión, pasa los datos a esa.</p></div></details></div>
+ </div></section>
+</main>
+<div id="aviso" hidden><p id="msg" role="status"></p><button class="enlace" type="button" id="desh" hidden>Deshacer</button></div>
+<dialog class="hoja-d" id="dPer" aria-labelledby="tPer"><button class="cerrar" type="button" aria-label="Cerrar"></button><form method="dialog" id="fPer" novalidate autocomplete="off"><h2 id="tPer"></h2>
+ <label class="campo"><span>Parentesco</span><select id="pp"></select></label><label class="campo" id="deC" hidden><span></span><select id="de"></select></label>
+ <div class="dos-c"><label class="campo"><span>Nombres</span><input id="p_no" maxlength="40"></label><label class="campo"><span>Apellidos</span><input id="p_ap" maxlength="40"></label></div>
+ <div id="sx" role="group" aria-label="Sexo"><button type="button" data-s="m">Mujer</button><button type="button" data-s="h">Hombre</button></div>
+ <div class="dos-c"><label class="campo"><span>Nacimiento</span><input type="date" id="p_na"></label><label class="campo"><span>Cédula</span><input id="p_ci" inputmode="numeric" maxlength="15"></label></div><p class="msg mal" id="mCi" role="status"></p>
+ <div class="dos-c" id="edC"><label class="campo"><span>Edad, si no saben la fecha</span><input id="p_ed" inputmode="numeric" maxlength="3"></label><label class="campo"><span>En</span><select id="p_edm"><option value="0">Años</option><option value="1">Meses</option></select></label></div>
+ <div class="dos-c"><label class="campo"><span>Instrucción</span><select id="p_ins"></select></label><label class="campo"><span>Ocupación</span><input id="p_oc" maxlength="40"></label></div>
+ <div class="dos-c"><label class="campo"><span>Vacunas</span><select id="p_va"><option value="">Elegir</option><option value="s">Completas</option><option value="n">Le faltan</option></select></label><label class="campo"><span>Situación</span><select id="p_es"><option value="">Vive aquí</option><option value="fu">Vive fuera</option><option value="mu">Falleció</option></select></label></div>
+ <div id="chs"></div><label class="campo" style="margin-top:16px"><span>Grupo</span><select id="gr"></select></label>
+ <p class="msg mal" id="mPer" role="alert"></p><div class="fin"><button class="btn lleno">Guardar</button><button class="enlace quitar" type="button" id="pX">Quitar de la ficha</button></div></form></dialog>
+<div id="papelC"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../visita/riesgos.js?v=20261225a"></script><script src="ficha.js?v=20261226a"></script>
+<script src="../../buscar.js?v=20261226d" defer></script>
+</body>
+</html>
