@@ -1,17 +1,29 @@
-/* Prasy · «Ingresar a Prasy»: pestañas por grupo y estado de la cuenta */
+/* Prasy · «Ingresar a Prasy»: saludo y paisaje según la hora, menú al costado, lo último que usaste y tus favoritas */
 (()=>{'use strict';
-const D=document,$=s=>D.querySelector(s),T=[...D.querySelectorAll('#tabs a')],S=T.map(a=>$(a.hash)),K='prasyIng';
-D.querySelectorAll('.ing ul').forEach(u=>[...u.children].forEach((l,i)=>l.style.setProperty('--i',i)));
-const ver=(k,mueve)=>{let i=T.findIndex(a=>a.dataset.t===k);if(i<0)i=0;T.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));S.forEach((s,j)=>{s.hidden=j!==i;s.classList.toggle('ve',j===i&&!!mueve)});
- const c=$('#tabs'),a=T[i];c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:mueve?'smooth':'auto'});try{localStorage.setItem(K,T[i].dataset.t)}catch{}};
-$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();history.replaceState(null,'',a.hash);ver(a.dataset.t,1)});
-let g='';try{g=localStorage.getItem(K)||''}catch{}ver(location.hash.slice(1)||g,1);if(location.hash)requestAnimationFrame(()=>scrollTo(0,0));addEventListener('hashchange',()=>ver(location.hash.slice(1),1));
+const D=document,$=s=>D.querySelector(s),T=[...D.querySelectorAll('#tabs a')],S=T.map(a=>$(a.hash)),quieto=D.documentElement.classList.contains('quieto');
+const H=new Date().getHours();D.documentElement.classList.add('h-'+(H<5||H>18?'noche':H<7?'alba':H<11?'manana':H<15?'dia':H<18?'tarde':'ocaso'));$('#hola').textContent=H<5||H>18?'Buenas noches':H<12?'Buenos días':'Buenas tardes';
+/* el menú marca el grupo que se está viendo */
+let fijo=0;const marca=()=>{if(Date.now()<fijo)return;const y=innerWidth>1080?innerHeight*.38:nav.offsetHeight+130;let k=-1;S.forEach((s,i)=>{if(!s.hidden&&(k<0||s.getBoundingClientRect().top<y))k=i});if(innerHeight+scrollY>=D.documentElement.scrollHeight-4)k=S.length-1;pone(k)},nav=$('#nav');
+const pone=k=>{T.forEach((a,i)=>{if(i!==k){a.removeAttribute('aria-current');return}if(a.hasAttribute('aria-current'))return;a.setAttribute('aria-current','true');const c=$('#tabs');if(c.scrollWidth>c.clientWidth+4)c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:quieto?'auto':'smooth'})})};
+let pide=0;addEventListener('scroll',()=>{if(!pide)pide=requestAnimationFrame(()=>{pide=0;marca()})},{passive:true});
+$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();history.replaceState(null,'',a.hash);fijo=Date.now()+900;pone(T.indexOf(a));$(a.hash).scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})});
 /* arriba dice cómo está la cuenta y qué puede hacer la persona */
 const leer=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},bot=(t,h,c)=>{const a=D.createElement('a');a.className='btn'+(c||'');a.href=h;a.textContent=t;return a};
 const pinta=()=>{const e=$('#est'),c=$('#ac'),s=leer('arWeb'),p=leer('prasyPrem'),on=PrasyPlan.activo();c.replaceChildren();
  if(on){const f=p&&!p.s&&p.h?new Date(p.h):null;e.textContent='Premium activo'+(f&&!isNaN(f)?' hasta el '+f.toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'}):'')+'. Todo está abierto.'}
  else if(s){e.textContent='Tu cuenta es gratis: cada función se abre con su límite.';c.append(bot('Hazte Premium','../cuenta.html#pagar'))}
  else{e.textContent='Entra con tu cuenta para abrir todas las funciones Premium.';const b=bot('Iniciar sesión','../cuenta.html');b.onclick=()=>{try{localStorage.setItem('arVolver',JSON.stringify({u:'ingresar/',t:Date.now()}))}catch{}};c.append(b,bot('Ver planes','../index.html#planes',' sec'))}};
+/* lo tuyo: lo guarda buscar.js en este aparato cada vez que abres una función */
+const SV='<svg viewBox="0 0 24 24" aria-hidden="true">',EST=SV+'<path d="m12 4 2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg>',REL=SV+'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>',INF={};
+D.querySelectorAll('.ing [data-u]').forEach(l=>{const u=l.dataset.u;INF[u]={t:l.querySelector('b').textContent,c:getComputedStyle(l).getPropertyValue('--c'),i:l.querySelector('a>svg')?.outerHTML||REL}});
+const lee=k=>{const v=leer(k);return Array.isArray(v)?v:[]};
+const mio=()=>{const F=lee('prasyFav').filter(u=>INF[u]),R=lee('prasyUso').filter(x=>x&&typeof x.u==='string'&&/^[\w/-]+$/.test(x.u)&&!F.includes(x.u)).slice(0,Math.max(2,6-F.length)),m=$('#mio'),q=[...F.map(u=>[u,INF[u].t,'Favorita',INF[u].i,1]),...R.map(x=>[x.u,(INF[x.u]?.t||x.t||'').slice(0,60),'La abriste '+cuando(x.d),INF[x.u]?.i||REL,0])].filter(x=>x[1]);
+ m.replaceChildren(...q.map(([u,t,d,i,f])=>{const l=D.createElement('li'),a=D.createElement('a'),s=D.createElement('span'),b=D.createElement('b'),z=D.createElement('small');a.href='../'+u;if(f)a.className='f';a.innerHTML=f?EST:i;if(INF[u])a.style.setProperty('--c',INF[u].c);b.textContent=t;z.textContent=d;s.append(b,z);a.append(s);l.append(a);return l}));
+ $('#tuyo').hidden=T[0].hidden=!q.length;D.querySelectorAll('.fav').forEach(b=>b.setAttribute('aria-pressed',F.includes(b.parentElement.dataset.u)))};
+const cuando=d=>{const a=new Date(d),h=new Date();a.setHours(0,0,0,0);h.setHours(0,0,0,0);const n=Math.round((h-a)/864e5);return n<1||isNaN(n)?'hoy':n===1?'ayer':`hace ${n} días`};
+D.addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;const u=b.parentElement.dataset.u,F=lee('prasyFav'),y=b.getBoundingClientRect().top;try{localStorage.setItem('prasyFav',JSON.stringify(F.includes(u)?F.filter(x=>x!==u):[...F,u].slice(-12)))}catch{}mio();scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})});
+mio();addEventListener('pageshow',e=>{if(e.persisted)mio()});
+{const k=T.findIndex(a=>a.hash===location.hash);if(k>0){pone(k);fijo=Date.now()+500;S[k].scrollIntoView({behavior:'instant',block:'start'})}else marca()}
 /* tu avance: solo lee lo que ya guardaron las otras páginas en este aparato */
 const META=20,pl=(n,u,v)=>`${n} ${n===1?u:v}`,iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,de=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d,12)},esF=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),dif=(a,b)=>Math.round((de(b)-de(a))/864e5);
 const fila=(u,v,g,t,x)=>{const l=D.createElement('li'),a=D.createElement('a'),r=D.createElement('i'),s=D.createElement('span'),b=D.createElement('b'),m=D.createElement('small');a.href=u;r.style.setProperty('--v',Math.max(0,Math.min(1,v||0)));r.textContent=g;r.setAttribute('aria-hidden','true');b.textContent=t;m.textContent=x;s.append(b,m);a.append(r,s);l.append(a);return l};

@@ -26,6 +26,10 @@ const prasy=$('.prasy'),logoP=$('svg',prasy),marca=$('.marca',nav),logoN=$('img'
 const textos=campos.map(c=>{const p=$('p',c);return{c,p,t:p.textContent,n:-1}});
 const L1=$('.l1'),L2=$('.l2'),L3=$('.l3'),ultimo=$('.ultimo'),prasyF=$('.prasy',ultimo),VERS=(D.currentScript&&D.currentScript.src.split('?')[1])||'';
 const datos=quieto?[]:campos.map(c=>{const d=D.createElement('span');d.className='dato';d.textContent=c.dataset.c;ven.append(d);return d});
+/* otras funciones de Prasy alrededor de la ventana. Cada pantalla va pasando las suyas y es un enlace */
+const apas=$$('.apas'),todo=$('.dev-todo'),dev=$$('.dev').map((e,i)=>({e,i,L:JSON.parse(e.dataset.l),n:0,t:i*1.5,b:$('b',e),p:$('.pan',e),dx:[.10,-.05,.16][i],dy:[-.08,.14,.05][i],z:[5,9,14][i]}));
+function pasaDev(o){const x=o.L[o.n=(o.n+1)%o.L.length],a=$('img',o.p),m=a.cloneNode();m.src='img/escena/'+x[0]+'.webp';o.esp=1;m.decode().then(()=>{o.p.append(m);m.className='entra';o.e.href=x[2];o.b.textContent=x[1];setTimeout(()=>{a.remove();m.className='';o.esp=0;o.t=0},760)}).catch(()=>{o.esp=0;o.t=0})}
+function escenaDev(p,dt){const s=tr(p,.004,.062),v=s<1,td=tr(T1,1.1,1.6)*(1-tr(s,0,.5));ver(todo,td);pon(todo,'pointerEvents',td>.6?'auto':'none');dev.forEach(o=>{const n=sale(tr(T1,.5+o.i*.14,1.15+o.i*.14)),a=n*(1-tr(s,0,.8)),w=Q.ap.w;ver(o.e,a);pon(o.e,'pointerEvents',a>.6?'auto':'none');if(!v)return;const x=o.dx*w*ida(s)+pX*o.z,y=o.dy*w*ida(s)+(1-n)*36+pY*o.z*.6;pon(o.e,'transform',`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(.95+.05*n).toFixed(4)})`);if(!pausa&&s===0&&T1>2&&!o.esp&&!o.e.matches(':hover,:focus-visible')&&(o.t+=dt)>5)pasaDev(o)})}
 let VW,VH,vertical,est,flujo,J,C,F,P,M,A,Q={},L={},vivo=true;
 
 function medir(){
@@ -35,8 +39,10 @@ function medir(){
  {const n=$('.portada .nota'),mv=$('.ver-mov'),t=n.offsetHeight?n:$('.portada .acciones'),b=quieto&&mv.offsetHeight?mv:t,arr=portada.offsetTop+prasy.offsetTop,ab=portada.offsetTop+b.offsetTop+b.offsetHeight;let baja=ab;
   if(!quieto){Q.w=ven.offsetWidth;Q.h=ven.offsetHeight;let x=0,yy=0,o=cajaV;while(o&&o!==esJ){x+=o.offsetLeft;yy+=o.offsetTop;o=o.offsetParent}Q.x=x+Q.w/2;Q.y=yy+Q.h/2;
    /* cómo descansa la ventana en la primera pantalla: junto al texto, o debajo de él en las verticales */
-   let k=1,cx=0,cy;if(!vertical){k=Math.min(1,(Q.x+Q.w/2-portada.offsetLeft-prasy.offsetLeft)*.535/Q.w);cx=Q.w/2*(1-k);cy=(arr+ab)/2;baja=Math.max(ab,cy+Q.h*k/2)}
-   else{const a0=ab+Math.max(16,VH*.024);k=est?1:lim((VH*.955-a0)/Q.h,.8,1);cy=a0+Q.h*k/2}
+   let k=1,cx=0,cy;if(!vertical){k=Math.min(1,(Q.x+Q.w/2-portada.offsetLeft-prasy.offsetLeft)*.535/Q.w);cx=Q.w/2*(1-k);cy=(arr+ab)/2;baja=Math.max(ab,cy+Q.h*k/2);
+    /* la ventana deja sitio a las otras pantallas: atrás, abajo y al lado */
+    const an=Math.min(Q.w*k,(VH*.955-arr)/.98),de=Q.x+Q.w/2;Q.ap={x:de-an,y:arr,w:an};k=an*.79/Q.w;cx=de-an+Q.w*k/2-Q.x;cy=arr+an*.265+Q.h*k/2}
+   else{const a0=ab+Math.max(16,VH*.024);k=est?1:lim((VH*.955-a0)/Q.h,.8,1);cy=a0+Q.h*k/2;Q.ap={x:0,y:0,w:VW}}
    Q.r={k,x:cx,y:cy-Q.y-.1*Q.h*(1-k)};Q.ab=ab}
   Q.sol=baja+(PIE.matches?Math.max(38,VH*.045):Math.max(44,VH*.062));
   /* dónde nace el sol en la imagen; el texto se acomoda justo encima en cualquier pantalla */
@@ -51,6 +57,7 @@ function medir(){
   /* franja del cielo que se oscurece detrás de cada título */
   Q.hc=Hc;Q.oy=[1-(Q.sol+Q.bajo+VH*.03)/Hc,1-(portada.offsetTop+t.offsetTop+t.offsetHeight+Q.bajo)/Hc];Q.oy3=[1-(fin-Q.sube+VH*.10)/Hc,1-(ultimo.offsetTop+t3.offsetTop+t3.offsetHeight-Q.sube)/Hc]}
  if(quieto){pon(portada,'transform',`translate3d(0,${Q.bajo.toFixed(1)}px,0)`);biblio.mide();return}
+ apas.forEach(e=>{pon(e,'left',Q.ap.x.toFixed(1)+'px');pon(e,'top',vertical?'0px':(Q.ap.y+Q.bajo).toFixed(1)+'px');pon(e,'width',Q.ap.w.toFixed(1)+'px')});
  Q.em=parseFloat(getComputedStyle(cajaV).fontSize);Q.filas=filas.map(e=>en(e,.62,.5));Q.r.y+=Q.bajo;{const h=loma.offsetHeight*1.02;Q.lo=lim(Q.ab+Q.bajo+VH*.014-(loma.offsetTop+loma.offsetHeight-h*(PIE.matches?.78:.54)),0,h*(PIE.matches?.6:VH<760?.42:.30))}
  if(est){pon(mando,'top',(Q.y-Q.h/2+Q.r.y+Q.em*1.35-22).toFixed(1)+'px');pon(mando,'left',(Q.x-Q.w/2+Q.em*2.68-22).toFixed(1)+'px')}else{pon(mando,'top','');pon(mando,'left','')}
  Q.btn=en(aplicar,.55,.5);Q.campo=textos.map(t=>en(t.p,.02,.12));
@@ -121,7 +128,7 @@ function escena1(p,dt){
  /* al abrir la página la ventana se levanta de frente, como la tapa de la laptop; luego pasa a su sitio junto a los pasos y al final la cámara entra en ella */
  const ll=1-sale(tr(T1,.06,.9)),en=1-ida(tr(p,.018,.15)),kl=flujo?0:ida(tr(p,f+.004,f+.112)),s=(1+en*(Q.r.k-1))*(kl?mez(1,L.w/Q.w,kl):1),x=en*Q.r.x+(kl?kl*(L.cx-Q.x):0),y=en*Q.r.y+ll*Math.min(46,VH*.06)+(kl?kl*(L.y-Q.y+Q.h/2)-.6*Q.h*(1-s):0);
  const q=(1-kl)*(1-ll);
- pon(cajaV,'transform',`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(${(Q.w*1.7).toFixed(0)}px) rotateX(${(ll*11-pY*1.5*q).toFixed(2)}deg) rotateY(${(pX*2*q).toFixed(2)}deg) scale(${s.toFixed(4)})`);const lo=flujo?1:tr(kl,.05,.42);ver(cajaV,lo>=1&&!flujo?0:tr(T1,.12,.5));
+ pon(cajaV,'transform',`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(${(Q.w*1.7).toFixed(0)}px) rotateX(${(ll*11-pY*1.5*q).toFixed(2)}deg) rotateY(${(pX*2*q).toFixed(2)}deg) scale(${s.toFixed(4)})`);const lo=flujo?1:tr(kl,.05,.42);ver(cajaV,lo>=1&&!flujo?0:tr(T1,.12,.5));escenaDev(p,dt);
  /* la biblioteca aparece en el mismo sitio y con la misma forma, y crece hasta la suya */
  if(!flujo){luce(lib,lo);const k=mez(Q.w,L.w,kl)/L.w;pon(lib,'height',kl>0&&kl<1?(mez(Q.h,L.h,kl)/k).toFixed(1)+'px':'');pon(lib,'transform',kl>=1?'none':`translate3d(${((1-kl)*(Q.x-L.cx)).toFixed(1)}px,${((1-kl)*(Q.y-Q.h/2-L.y)).toFixed(1)}px,0) scale(${k.toFixed(4)})`);
   const tx=tr(p,f+.048,f+.108);luce(plT,tx);pon(plT,'transform',tx>=1?'none':`translate3d(0,${((1-sale(tx))*30).toFixed(1)}px,0)`);biblio.gira(dt,kl>=1&&yS<J.y+J.real+4)}

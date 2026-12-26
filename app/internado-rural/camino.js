@@ -8,8 +8,9 @@ const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(M))}catch{}};
 const MOM={int:[['Aún no empiezo','antes'],['Tengo guardia','guardia'],['Ya estoy rotando','rotaciones'],['Voy a presentar un caso','presentar'],['Me pinché','accidente']],
  rur:[['Recién me gradué','camino'],['Voy a postular','requisitos'],['Elijo plaza','plaza'],['Voy a firmar','contrato'],['Estoy en mi centro','deberes'],['Estoy por terminar','certificado']]};
 /* cada parada en computadora: lugar a lo ancho, vuelta del camino y ondulación */
-const X=[[.1,0,.6],[.355,0,-1],[.61,0,1],[.86,0,-.6],[.83,1,.6],[.57,1,-1],[.31,1,1],[.13,2,0],[.42,2,1],[.7,2,-1]];
+const X=[[.1,0,.6],[.355,0,-1],[.61,0,1],[.86,0,-.6],[.83,1,.6],[.57,1,-1],[.31,1,1],[.13,2,0],[.42,2,1],[.7,2,-1],[.83,3,.6],[.57,3,-1],[.31,3,1],[.13,4,0],[.42,4,1],[.7,4,-1]];
 const el=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const VU=()=>X[Math.min(X.length,par.length)-1][1];
 let G='int',elegida='',par=[],largo=[],en=0,ruta=null,hecha=null,cuadro=0;
 const subt=id=>{const u=$('#'+id+' .uso');return u?u.textContent:''};
 const actual=()=>{const e=par.findIndex(p=>p.id===elegida);if(e>=0)return e;const i=Math.max(0,par.findIndex(p=>p.id===M[G])),n=par.length;for(let k=0;k<n;k++)if(!M.v.includes(par[(i+k)%n].id))return(i+k)%n;return n-1};
@@ -30,14 +31,14 @@ function marca(){const k=actual(),h=par.filter(p=>M.v.includes(p.id)).length;
 function mide(salta){if(port.hidden||!esc.clientWidth)return;
  const pc=PC.matches,n=par.length;
  /* la primera vuelta pasa por debajo de los paneles; si la pantalla es baja, el paisaje crece */
- const y0=pc?Math.max(...$$('.alto>*').map(e=>e.offsetTop+e.offsetHeight))+52:0;esc.style.minHeight=pc?y0+368+'px':'';
- const w=esc.clientWidth,h=esc.clientHeight,vu=(h-98-y0)/2;
+ const y0=pc?Math.max(...$$('.alto>*').map(e=>e.offsetTop+e.offsetHeight))+52:0;esc.style.minHeight=pc?y0+98+135*VU()+'px':n>10?150+(n-1)*78+'px':'';
+ const w=esc.clientWidth,h=esc.clientHeight,vu=(h-98-y0)/VU();
  const pts=par.map((p,i)=>pc?[X[i][0]*w,y0+X[i][1]*vu+X[i][2]*9]:[w*(i%2?.85:.15),92+i*((h-150)/(n-1))]);
  par.forEach((p,i)=>{p.li.style.left=pts[i][0]+'px';p.li.style.top=pts[i][1]+'px';p.li.dataset.l=pc?'':i%2?'izq':'der';
   /* el rótulo se ajusta a su texto cuando ocupa dos líneas */
   const t=p.l.lastChild,r=D.createRange();t.style.width='';r.selectNodeContents(t);const m=getComputedStyle(t);t.style.width=Math.ceil(r.getBoundingClientRect().width+parseFloat(m.paddingLeft)*2+1)+'px'});
  let d;const tra=[],z=pts[n-1];
- if(pc){const s=i=>X[i][1]===1?-1:1,[a0,b0]=pts[0];
+ if(pc){const s=i=>X[i][1]%2?-1:1,[a0,b0]=pts[0];
   d='M-60 '+(b0+8)+' C'+[a0*.4,b0+8,a0*.6,b0,a0,b0].join(' ');tra.push(d);
   for(let i=1;i<n;i++){const[a,b]=pts[i-1],[c,e]=pts[i],k=s(i-1)===s(i)?Math.abs(c-a)*.45:w*.13;d+=' C'+[a+s(i-1)*k,b,c-s(i)*k,e,c,e].join(' ');tra.push(d)}
   d+=' C'+[z[0]+w*.12,z[1],w*.93,z[1]+6,w+60,z[1]+4].join(' ')}

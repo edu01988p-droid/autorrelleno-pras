@@ -183,6 +183,22 @@ h1{font-size:clamp(2.3rem,min(5.2vw,calc(8.4*var(--vh))),5.2rem);font-weight:660
 }
 @media (min-width:1081px) and (max-width:1420px){.portada .btn{padding-inline:18px;font-size:1rem}.portada .nota{font-size:.88rem}}
 @media (min-width:1240px) and (min-aspect-ratio:1/1){.js:not(.quieto) .portada .nota{white-space:nowrap}}
+/* las otras pantallas de Prasy, alrededor de la ventana */
+.apas{position:absolute;z-index:5;height:0;container-type:inline-size;pointer-events:none}.apas.ade{z-index:6}
+.dev{position:absolute;display:block;background:#0A1B2C;color:#fff;text-decoration:none;opacity:0;will-change:transform;box-shadow:0 1.6cqw 4cqw -1cqw rgba(4,14,34,.7),0 0 0 1px rgba(255,255,255,.16);font-size:1.9cqw}
+.dev .pan{display:block;position:relative;overflow:hidden;background:#fff}.dev img{display:block;width:100%;height:auto}.dev .entra{position:absolute;inset:0;animation:pasa .72s var(--sal) both}
+.dev b{display:flex;align-items:center;justify-content:space-between;gap:.6em;font-weight:640;line-height:1.1;padding:.62em .7em .5em;white-space:nowrap}.dev b::after{content:"";width:.5em;height:.5em;border:solid var(--sol);border-width:.16em .16em 0 0;transform:rotate(45deg);flex:none;margin-right:.15em}
+.dev.mon{left:33%;top:0;width:67%;padding:.8cqw;border-radius:2cqw}.mon .pan{border-radius:1.3cqw}
+.mon b{position:absolute;right:1.6cqw;top:1.6cqw;background:var(--sol);color:#0A2233;border-radius:1cqw;padding:.5em .75em}.mon b::after{border-color:currentColor}
+.dev.tab{left:38%;top:71cqw;width:37%;padding:.8cqw .8cqw 0;border-radius:1.9cqw}.tab .pan{border-radius:1.2cqw}
+.dev.fon{right:-1%;top:45cqw;width:21%;padding:.8cqw .8cqw 0;border-radius:2.8cqw}.fon .pan{border-radius:2.1cqw 2.1cqw 1cqw 1cqw}.fon b{white-space:normal;min-height:3.2em}
+.dev-todo{position:absolute;left:0;top:77cqw;width:34%;font-size:clamp(.95rem,2.5cqw,1.2rem);font-weight:680;line-height:1.2;color:#fff;text-shadow:0 1px 12px rgba(8,24,58,.75);text-underline-offset:.28em;text-decoration-thickness:2px;text-decoration-color:var(--sol);opacity:0}
+@media (hover:hover){.dev-todo:hover{color:var(--sol)}}
+@keyframes pasa{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@media (hover:hover){.dev:hover{box-shadow:0 1.6cqw 4cqw -1cqw rgba(4,14,34,.7),0 0 0 3px var(--sol)}}
+html:is(:not(.js),.quieto) .apas{display:none}
+@media (max-width:900px) and (max-aspect-ratio:3/2),(max-aspect-ratio:999/1000){.apas.atras,.dev-todo{display:none}.apas.ade{height:100%;top:0}.dev{font-size:12px}.dev.tab{left:12px;top:auto;bottom:calc(100lvh - 100svh + 12px);width:min(38%,300px);padding:4px 4px 0;border-radius:12px}.tab .pan{border-radius:9px}.dev.fon{right:12px;top:auto;bottom:calc(100lvh - 100svh + 12px);width:min(22%,170px);padding:4px 4px 0;border-radius:16px}.fon .pan{border-radius:12px 12px 6px 6px}.dev b{white-space:normal}}
+@media (max-height:600px){.apas{display:none}}
 /* pausa de lo que se mueve solo */
 .mando{position:absolute;right:max(var(--m),calc((100vw - 1480px)/2));bottom:18px;bottom:calc(100lvh - 100svh + 18px);z-index:6;display:flex;flex-direction:row-reverse;align-items:center;gap:10px}
 .mando button{position:relative;isolation:isolate;min-height:44px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:580;cursor:pointer;transition:transform .16s var(--sal),opacity .25s,visibility 0s .25s}
@@ -853,3 +869,7 @@ html:not(.js) .c-in button{position:static;transform:none}
 @media (hover:hover){.he-c a:hover{transform:translateY(-3px)}}
 @media (max-width:700px){.he-c{grid-template-columns:1fr 1fr}.he-c a{min-height:58px;font-size:1.1rem}}
 @media (min-width:1081px) and (max-width:1239px){.nav nav{gap:11px;font-size:.93rem}.nav nav a[href="#planes"],.nav .entrar{display:none}}
+/* laptops de 1366: la barra entra completa */
+@media (min-width:1240px) and (max-width:1439px){.nav{gap:14px}.nav nav{gap:15px;font-size:.94rem;white-space:nowrap}.nav .entrar{white-space:nowrap}}
+@media (min-width:1240px) and (max-width:1349px){.nav nav>a[href="#ayuda"]{display:none}}
+@media (max-width:640px) and (max-aspect-ratio:3/2){.dev.tab{display:none}}
