@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../../buscar.css?v=20261225c">
 <link rel="stylesheet" href="../app.css?v=20261225h">
 <link rel="stylesheet" href="../campo/campo.css?v=20261226a"><link rel="stylesheet" href="membrete.css?v=20261226a"><style id="pag"></style>
+<link rel="stylesheet" href="../../premium.css?v=20261226p">
 </head>
 <body>
 <a class="saltar" href="#pes">Ir a los documentos</a>
@@ -27,6 +28,7 @@
 </header>
 <main class="ca">
  <div class="cab-f"><h1>Tu membrete</h1><button class="btn suave" type="button" id="otro" hidden>Otro paciente</button></div>
+ <p class="in" data-plan="membrete"></p>
  <p class="in">Lo tuyo se guarda en este aparato. Lo del paciente no se guarda ni se envía: se borra al cerrar.</p>
  <div id="pes" role="tablist" aria-label="Documentos"><button type="button" role="tab" data-t="mio" aria-controls="p-mio">Mis datos</button><button type="button" role="tab" data-t="receta" aria-controls="p-receta">Receta</button><button type="button" role="tab" data-t="examenes" aria-controls="p-examenes">Pedido de exámenes</button><button type="button" role="tab" data-t="libre" aria-controls="p-libre">Hoja membretada</button></div>
  <section><div class="sa"><div>
@@ -39,7 +41,7 @@
   <div class="pa" id="p-examenes" role="tabpanel" aria-label="Pedido de exámenes" hidden><h2>Exámenes</h2><div class="chs" id="exP" role="group" aria-label="Grupos listos"></div><label class="campo"><span>Buscar un examen</span><input type="search" id="exb" autocomplete="off"></label><div id="exL"></div><label class="campo" style="margin-top:20px"><span>Otros, uno por línea</span><textarea data-p="exo" rows="2" maxlength="300"></textarea></label><label class="campo" style="margin-top:12px"><span>Motivo del pedido</span><textarea data-p="exr" rows="2" maxlength="240"></textarea></label></div>
   <div class="pa" id="p-libre" role="tabpanel" aria-label="Hoja membretada" hidden><h2>Hoja membretada</h2><label class="campo"><span>Texto</span><textarea data-p="tx" rows="12" maxlength="3500"></textarea></label><p class="nota-p">Déjala vacía para imprimir hojas con tu membrete y escribir a mano.</p></div>
  </div>
- <div class="fijo"><div class="sg" id="tipos" role="group" aria-label="Ver cómo queda"><button type="button" data-d="rx">Receta</button><button type="button" data-d="ex">Exámenes</button><button type="button" data-d="li">Hoja</button></div><div class="fi-t"><button class="btn" type="button" id="imp">Imprimir o PDF</button></div><div class="pre" id="pre" aria-hidden="true"></div><p id="cab" role="status"></p><p class="nota-p" id="ej"></p>
+ <div class="fijo"><div class="sg" id="tipos" role="group" aria-label="Ver cómo queda"><button type="button" data-d="rx">Receta</button><button type="button" data-d="ex">Exámenes</button><button type="button" data-d="li">Hoja</button></div><div class="fi-t"><button class="btn" type="button" id="imp" data-prem="membrete">Imprimir o PDF</button></div><div class="pre" id="pre" aria-hidden="true"></div><p id="cab" role="status"></p><p class="nota-p" id="ej"></p>
   <p class="nota-p">Es para tu consulta particular. En un centro del MSP usa los <a href="../formularios/">formularios oficiales</a>. La foto de tu firma no es una firma electrónica: para eso, guarda el PDF y fírmalo con <a href="https://www.firmadigital.gob.ec/" target="_blank" rel="noopener">FirmaEC</a>.</p></div>
  </div></section>
 </main>
@@ -47,7 +49,7 @@
 <div id="aviso" hidden><p id="msg" role="status"></p><button class="enlace" type="button" id="desh" hidden>Deshacer</button></div>
 <div id="papelC"></div>
 <script src="../../interior.js?v=20261225a"></script>
-<script src="membrete.js?v=20261226a"></script>
+<script src="../../premium.js?v=20261226p"></script><script src="membrete.js?v=20261226p"></script>
 <script src="../../buscar.js?v=20261226d" defer></script>
 </body>
 </html>
