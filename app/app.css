@@ -24,7 +24,9 @@ html:not(.quieto) dialog.hoja-d[open]{animation:hoja .36s var(--sal)}html:not(.q
 
 /* dentro de la app instalada sobran los enlaces para instalar la extensión */
 @media (display-mode:standalone){.solo-web{display:none!important}}
-@media (min-width:1081px) and (max-width:1270px){.nav nav{gap:10px;font-size:.885rem}}
+@media (min-width:1081px) and (max-width:1345px){.nav nav{gap:10px;font-size:.885rem}}
 @media (min-width:1081px) and (max-width:1180px){.nav nav{gap:7px;font-size:.83rem}}
 @media (max-width:1080px){.nav .aqui{display:block}.nav nav{color:var(--tinta)}}
-@media (max-width:350px){.nav .aqui{font-size:.92rem;padding-left:10px}}
+@media (max-width:350px){.nav .aqui{font-size:.92rem;padding-left:10px;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.35}}
+/* con nueve enlaces en la barra, «Buscar» queda como lupa hasta que quepa entero */
+@media (min-width:1081px) and (max-width:1560px){.nav .bus-b{width:44px;padding:0;font-size:0;background:none;flex:none}.nav .bus-b::before{left:14px}.nav .bus-b::after{left:25px}}
