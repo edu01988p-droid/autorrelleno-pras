@@ -17,7 +17,7 @@ const previa=c=>{const i=D.createElement('div');i.className='pre-i';c.append(i);
 const cab=(t,s)=>`<header><div><h1>${t}</h1><p>${s}</p></div><p><b>Centro de salud:</b> ${e(texto('prasyCentro'))||'<i></i>'}</p><p><b>Responsable:</b> ${e(texto('prasyQuien'))||'<i></i>'}</p></header>`;
 const baja=(b,n)=>{const a=D.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 const MOD={};globalThis.CA={D,$,$$,A,pic,e,MES,DS,dos,iso,de,mas,hoy,pl,esF,nomMes,corre,may,texto,ponT,lee,guarda,semana,cor,di,papel,previa,cab,baja,MOD};
-const va=()=>{let k=location.hash.slice(1);if(!MOD[k])k='agenda';$$('#pes [role=tab]').forEach(b=>{const s=b.dataset.k===k;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;if(s)b.scrollIntoView({block:'nearest',inline:'nearest'})});$$('main>section').forEach(s=>s.hidden=s.id!=='p-'+k);di('');MOD[k]()};
+const va=()=>{let k=location.hash.slice(1);if(!MOD[k])k=PrasyPlan.activo()?'agenda':'conteo';$$('#pes [role=tab]').forEach(b=>{const s=b.dataset.k===k;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;if(s)b.scrollIntoView({block:'nearest',inline:'nearest'})});$$('main>section').forEach(s=>s.hidden=s.id!=='p-'+k);di('');MOD[k]()};
 $('#pes').onclick=ev=>{const b=ev.target.closest('[data-k]');if(b){history.replaceState(null,'','#'+b.dataset.k);va()}};
 $('#pes').onkeydown=ev=>{const n={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!n)return;const l=$$('#pes [role=tab]'),i=l.indexOf(D.activeElement);if(i<0)return;ev.preventDefault();const b=l[(i+n+l.length)%l.length];b.click();b.focus()};
 addEventListener('hashchange',va);
@@ -57,5 +57,6 @@ const ics=l=>{const q=t=>String(t).replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\
 $('#ics').onclick=()=>{const l=lista().filter(x=>x.f>=hoy()&&!x.ok);baja(new Blob([ics(l)],{type:'text/calendar'}),'Agenda Prasy.ics');di(`Descargado con ${pl(l.length,'fecha','fechas')}. Ábrelo y tu calendario te avisará.`)};
 $('#agI').onclick=()=>{history.replaceState(null,'','#hojas');CA.cual='crono';CA.mesH=mes;va()};
 Object.assign(CA,{lista,NOM,ics,va,ponL});MOD.agenda=pinta;
+PrasyPlan.cierra('agenda',$('#p-agenda'),()=>{const l=lista();if(!l.length)return null;const b=D.createElement('button');b.type='button';b.className='enlace';b.textContent=`Descargar ${pl(l.length,'fecha que ya tenías anotada','fechas que ya tenías anotadas')}`;b.onclick=()=>baja(new Blob([ics(l)],{type:'text/calendar'}),'Agenda Prasy.ics');return b});
 addEventListener('pageshow',ev=>{if(ev.persisted)va()});if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

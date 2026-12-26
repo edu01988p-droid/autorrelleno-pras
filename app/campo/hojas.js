@@ -21,6 +21,6 @@ function pinta(){const c=CA.cual==='crono';$('#hoL').innerHTML=HO.map(([k,t,d])=
 const ve=()=>{pre=pre||previa($('#hoP'));pre(paginas()[0])};
 $('#hoL').onclick=ev=>{const b=ev.target.closest('[data-h]');if(!b)return;CA.cual=b.dataset.h;pinta();$(`[data-h="${CA.cual}"]`).focus({preventScroll:true})};
 $('#hoA').onclick=()=>{CA.mesH=corre(CA.mesH,-1);pinta()};$('#hoS').onclick=()=>{CA.mesH=corre(CA.mesH,1);pinta()};$('#hoMe').onclick=()=>{n=Math.max(1,n-1);pinta()};$('#hoMa').onclick=()=>{n=Math.min(20,n+1);pinta()};
-$('#hoI').onclick=()=>papel(paginas().join(''),HO.find(x=>x[0]===CA.cual)[1]);document.addEventListener('centro',()=>{if(pre)ve()});
+$('#hoI').onclick=()=>CA.cual==='crono'&&CA.lista().length&&!PrasyPlan.activo()?PrasyPlan.abre('agenda'):PrasyPlan.gasta('docs','campo'+CA.cual+CA.mesH+n)&&papel(paginas().join(''),HO.find(x=>x[0]===CA.cual)[1]);document.addEventListener('centro',()=>{if(pre)ve()});
 MOD.hojas=pinta;CA.HO=HO;CA.paginas=paginas;CA.va();
 })();

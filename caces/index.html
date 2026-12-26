@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../mudanza.js?v=20261226t"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulador del examen del CACES · Prasy</title>
 <meta name="theme-color" content="#ffffff">
@@ -9,9 +9,9 @@
 <link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
-<meta name="description" content="Simulador para el examen de habilitación del CACES: preguntas del temario explicadas con dibujos, por tema, con el mismo tiempo y reparto. Gratis y sin registro.">
+<meta name="description" content="Simulador para el examen de habilitación del CACES: preguntas del temario explicadas con dibujos, por tema, con el mismo tiempo y reparto. Empieza sin registrarte.">
 <link rel="stylesheet" href="caces.css?v=20261225w"><link rel="stylesheet" href="dibujos.css?v=20261225f">
-<link rel="stylesheet" href="../premium.css?v=20261226p">
+<link rel="stylesheet" href="../premium.css?v=20261226s">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -24,11 +24,12 @@
 <section id="ini">
  <div class="arr"><div>
  <h1>Practica para el examen del CACES</h1>
- <p class="baj">Simulacros con el tiempo y el reparto del examen, y preguntas explicadas con dibujos animados. </p><p class="nota" data-plan="caces"></p>
+ <p class="baj">Simulacros con el tiempo y el reparto del examen, y preguntas explicadas con dibujos animados. </p><p class="nota" data-plan="breve"></p>
  <div class="car" id="car" role="group" aria-label="Carrera"><button type="button" data-k="med">Medicina</button><button type="button" data-k="enf">Enfermería</button><button type="button" data-k="odo">Odontología</button></div>
- <div class="dos"><button type="button" class="b p" id="bPra">Practicar 10 preguntas</button><button type="button" class="b" id="bExa">Hacer un simulacro completo</button><button type="button" class="b" id="bRep" hidden>Repasar las que fallé</button></div>
+ <div class="dos"><button type="button" class="b p" id="bPra">Simulador breve de 20 preguntas</button><button type="button" class="b" id="bExa">Hacer un simulacro completo</button><button type="button" class="b" id="bRep" hidden>Repasar las que fallé</button></div>
  <p id="hist" hidden></p>
- <p class="nota">Al practicar ves la explicación apenas respondes. El simulacro tiene 100 preguntas y 2 horas con 40 minutos, como el examen, y las respuestas salen al final.</p>
+ <p class="nota"><a href="plan/">Arma tu plan de estudio hasta el día del examen</a></p>
+ <p class="nota">Al practicar ves la explicación apenas respondes. El simulacro completo tiene 100 preguntas y 2 horas con 40 minutos, como el examen, y las respuestas salen al final.</p>
  </div>
  <div class="maz"><h2>Repasa con tarjetas</h2><p id="mT"></p><ol class="esc" id="esc" aria-label="Tarjetas en cada escalón, según cuándo vuelven"></ol>
   <div class="maz-b"><select id="mC" aria-label="Componente de las tarjetas"></select><button type="button" class="b p" id="bTar">Empezar con 10 tarjetas</button></div></div></div>
@@ -69,7 +70,7 @@
 </main>
 <footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
 <script src="../interior.js?v=20261224w"></script>
-<script src="indice.js?v=20261225w"></script><script src="../premium.js?v=20261226p"></script><script src="caces.js?v=20261226p"></script>
+<script src="indice.js?v=20261225w"></script><script src="../premium.js?v=20261226s"></script><script src="caces.js?v=20261226s"></script>
 <script defer src="dibujos.js?v=20261225f"></script><script defer src="anatomia.js?v=20261225f"></script><script defer src="anatomia2.js?v=20261225f"></script><script defer src="cuidado.js?v=20261225f"></script><script defer src="diente.js?v=20261225f"></script><script defer src="fotos.js?v=20261225f"></script>
 </body>
 </html>

@@ -175,7 +175,7 @@ $('#fDlg').onsubmit=e=>{e.preventDefault();const u=$('#edU').value,n=parseInt($(
  $$('[name=pac]').forEach(x=>x.checked=false);$('#propio span').textContent=`Tu paciente: ${quien(p).charAt(0).toLowerCase()+quien(p).slice(1)}`;dlg.close();elige('propio',{n:'Tu paciente',t:'control',p,q});if(!PC.matches)$('#ven').scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})};
 
 /* en el celular: mandarse el enlace para instalarla en la computadora */
-$('#envia').onclick=async()=>{const url='https://edu01988p-droid.github.io/autorrelleno-pras/',m=$('#mEnv');try{if(navigator.share){await navigator.share({title:'Prasy',text:'Prasy llena la atención del PRAS. Se instala en la computadora, en Chrome o Brave:',url});return}await navigator.clipboard.writeText(url);m.textContent='Enlace copiado. Pégalo en un mensaje para ti.'}catch(e){if(e.name!=='AbortError')m.textContent=url}};
+$('#envia').onclick=async()=>{const url='https://prasyec.com/',m=$('#mEnv');try{if(navigator.share){await navigator.share({title:'Prasy',text:'Prasy llena la atención del PRAS. Se instala en la computadora, en Chrome o Brave:',url});return}await navigator.clipboard.writeText(url);m.textContent='Enlace copiado. Pégalo en un mensaje para ti.'}catch(e){if(e.name!=='AbortError')m.textContent=url}};
 
 elige('bebe',P.bebe);
 if(!M)$('#aSub').textContent='No se pudo cargar la prueba. Recarga la página.';

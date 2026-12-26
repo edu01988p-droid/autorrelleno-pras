@@ -1,12 +1,12 @@
 /* Prasy · guías rápidas. El peso solo se usa aquí y no se guarda. */
 (()=>{
-const $=s=>document.querySelector(s),A=[...document.querySelectorAll('.gui article')],L=[...document.querySelectorAll('#cual a')],B=document.body,ancho=matchMedia('(min-width:901px)');
-function abre(foco){const k=location.hash.slice(1),e=A.find(x=>x.id===k);B.classList.toggle('sinf',!e&&!ancho.matches);const a=e||A.find(x=>x.id===L[0].hash.slice(1));
- for(const x of A)x.hidden=x!==a;for(const l of L)l.hash==='#'+a.id&&(e||ancho.matches)?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');
- document.title=(e?a.querySelector('h2').textContent+' · ':'')+'Guías rápidas · Prasy';if(foco){scrollTo(0,0);if(e)a.querySelector('h2').focus({preventScroll:true})}}
+const $=s=>document.querySelector(s),A=[...document.querySelectorAll('.gui article')],L=[...document.querySelectorAll('#cual a')],B=document.body,ancho=matchMedia('(min-width:901px)'),PL=PrasyPlan;let W=null;
+function abre(foco){const k=location.hash.slice(1),e=A.find(x=>x.id===k);B.classList.toggle('sinf',!e&&!ancho.matches);const a=e||A.find(x=>x.id==='dengue'),libre=PL.tema('guias',a.id),h=a.querySelector('h2');W?.remove();W=null;if(!libre){W=PL.muro('guias',h.textContent);a.after(W)}
+ for(const x of A)x.hidden=x!==a||!libre;for(const l of L)l.hash==='#'+a.id&&(e||ancho.matches)?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');
+ document.title=(e?h.textContent+' · ':'')+'Guías rápidas · Prasy';if(foco){scrollTo(0,0);if(e)(W||a).querySelector('h2').focus({preventScroll:true})}}
 L.forEach(l=>l.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(l.hash!==location.hash)history.pushState(null,'',l.hash);abre(true)});
 $('#volver').onclick=()=>{history.pushState(null,'','./');abre(true)};ancho.addEventListener('change',()=>abre());
-addEventListener('popstate',()=>abre(true));addEventListener('hashchange',()=>abre(true));abre();
+addEventListener('popstate',()=>abre(true));addEventListener('hashchange',()=>abre(true));abre();PL.marca('guias',L,l=>l.hash.slice(1));let era=PL.activo();PL.alCambiar(a=>{if(a!==era){era=a;abre()}});
 
 /* busca en el título y dentro de cada guía */
 const lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),T=new Map(A.map(a=>[a.id,lim(a.textContent)]));

@@ -1,0 +1,19 @@
+/* Prasy · botiquín */
+.bot .fil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.bot .fil button{border:0;border-radius:20px;padding:15px 16px;background:var(--claro);color:var(--tinta);text-align:left;cursor:pointer;font-weight:560;line-height:1.2;transition:transform .16s var(--sal)}.bot .fil button:active{transform:scale(.97)}
+.bot .fil b{display:block;font-size:2.1rem;line-height:1;font-weight:700;letter-spacing:-.03em;margin-bottom:8px}.bot .fil [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--tinta)}
+.bot .fil .ven.si{background:var(--mal);color:#fff}.bot .fil .pro.si{background:var(--sol)}.bot .fil .fal.si{background:#FFE1D8}
+.barra-b{display:flex;gap:12px;align-items:end;margin-top:24px;flex-wrap:wrap}.barra-b .campo{flex:1 1 260px}
+#lista{list-style:none;margin:18px 0 0;padding:0}
+#lista li{display:grid;grid-template-columns:12px minmax(0,1.6fr) minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--linea)}#lista li.nada{display:block;color:var(--tinta2);padding:22px 0}
+#lista li>i{width:12px;height:44px;border-radius:9px;background:#7CC7A5}#lista .e3>i{background:var(--mal)}#lista .e2>i{background:#F08A24}#lista .e1>i{background:var(--sol)}#lista .e9>i{background:#C6D2DA}
+#lista .nom{border:0;background:none;padding:4px 0;color:inherit;text-align:left;cursor:pointer;min-width:0;min-height:44px;line-height:1.35;display:block;width:100%;font:inherit}#lista strong{display:block;font-weight:640;font-size:1.08rem;overflow-wrap:anywhere}#lista .nom span{color:#24485E}
+#lista .ve{line-height:1.35;color:#24485E}#lista .ve b{display:block;color:var(--tinta)}#lista .e3 .ve b{color:var(--mal)}
+.can-c{display:grid;grid-template-columns:46px minmax(3.2ch,auto) 46px;align-items:center;gap:6px;text-align:center}.can-c button{width:46px;height:46px;border:0;border-radius:13px;background:var(--claro);color:var(--tinta);font-size:1.5rem;font-weight:560;cursor:pointer;line-height:1}.can-c b{font-size:1.25rem}.can-c small{grid-column:1/-1;color:var(--mal);font-weight:600;font-size:.92rem}
+.bot .saca{display:flex;flex-wrap:wrap;margin-top:26px}.bot .saca .btn{width:auto;padding-inline:22px}
+@media (hover:hover){#lista .nom:hover strong{text-decoration:underline;text-underline-offset:.2em}.can-c button:hover{background:#D6E3EB}}
+@media (max-width:860px){.bot .fil{grid-template-columns:repeat(3,minmax(0,1fr))}#lista li{grid-template-columns:10px minmax(0,1fr) auto;gap:6px 14px}#lista li>i{grid-row:1/3;height:100%;min-height:60px;width:10px}#lista .ve{grid-column:2}#lista .can-c{grid-column:3;grid-row:1/3}}
+@media (max-width:480px){.bot .fil{grid-template-columns:1fr 1fr}.bot .fil button:first-child{grid-column:1/-1}.barra-b .btn,.bot .saca .btn{width:100%}.can-c{grid-template-columns:44px minmax(2.6ch,auto) 44px;gap:3px}.can-c button{width:44px}}
+.bot .fil button{display:grid;align-content:start}
+#lista .can-c button{width:46px;min-width:0;height:46px;padding:0;display:grid;grid-template-columns:auto;place-content:center;gap:0;border-radius:13px;background:var(--claro);text-align:center}
+@media (hover:hover){#lista .can-c button:hover{background:#D6E3EB}}@media (max-width:480px){#lista .can-c button{width:44px}}

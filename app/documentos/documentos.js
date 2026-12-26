@@ -85,7 +85,7 @@ caja.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  if(b.matches('.mas,.inter')){const cs=REP[k][5],o={};for(const f of cs)o[f[0]]='';if('tit'in o)o.tit=yo();if('pa'in o)o.pa='ECUADOR';if('fic'in o)o.fic='SÍ';if(k==='hijos')o.ape='';if(b.matches('.inter')){o.tip='PÚBLICA';o.pue='INTERNO/A ROTATIVO/A DE '+(CAR[V.car]||['','','MEDICINA'])[2];o.fun=HACE[V.car]||HACE.MEDICINA;o.ms='TERMINACIÓN DEL CONTRATO'}V[k].push(o);pinta(paso);const f=$$(`[data-r=${k}] fieldset`).pop();$('input,select',f).focus();sale()}
  else if(b.matches('.quita')){const i=+b.closest('fieldset').dataset.i;if(lleno({...V[k][i],pa:'',fic:'',tit:''})&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Toca otra vez para quitar';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Quitar'}},3500);return}V[k].splice(i,1);pinta(paso);sale();const m=$(`[data-r=${k}] .mas`);m&&m.focus()}
  else if(b.id==='bor'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toca otra vez para borrar todo';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Borrar todo lo que escribí'}},3500);return}V=nuevo();guardado=false;localStorage.removeItem(K);$('#papel').innerHTML='';pinta(paso);$('#gm').textContent='Listo, ya no queda nada.'}
- else if(b.dataset.b)BOT[b.dataset.b](b)});
+ else if(b.dataset.b){if(b.dataset.b!=='mod'&&!PrasyPlan.activo())return PrasyPlan.abre('papeles');BOT[b.dataset.b](b)}});
 
 /* ---------- Excel oficiales ---------- */
 const X=()=>window.EXCEL,f2=f=>f?X().serie(f):'',n2=n=>/^\d+$/.test(String(n??'').trim())?+n:M(n);

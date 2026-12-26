@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seguimiento de embarazadas, niños y crónicos · Prasy</title>
+<meta name="description" content="Mira quién viene esta semana y quién no vino a su control. Con códigos, sin nombres, y guardado solo en tu aparato.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://prasyec.com/app/seguimiento/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/app/seguimiento/">
+<meta property="og:title" content="Seguimiento de embarazadas, niños y crónicos"><meta property="og:description" content="Mira quién viene esta semana y quién no vino a su control. Con códigos, sin nombres, y guardado solo en tu aparato.">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="../actividades/actividades.css?v=20261225g"><link rel="stylesheet" href="../botiquin/botiquin.css?v=20261226s">
+<link rel="stylesheet" href="../nuevas.css?v=20261226s">
+<link rel="stylesheet" href="../../premium.css?v=20261226s">
+</head>
+<body>
+<a class="saltar" href="#lista">Ir a la lista</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Seguimiento</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a class="x" href="../ficha-familiar/">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../guardias/">Guardias</a><a class="x" href="../botiquin/">Botiquín</a><a class="x" href="../aiepi/">AIEPI</a><a class="x" href="../vacunas/">Vacunas</a><a class="x" href="../contador/">Contador</a><a href="./" aria-current="page">Seguimiento</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="ac bot sg">
+ <div class="cabe"><h1>Seguimiento</h1><button class="btn" type="button" id="nuevo">Agregar persona</button></div>
+ <p class="suma">Embarazadas, niños y crónicos: quién viene esta semana y quién no vino. Usa el código de la ficha, nunca el nombre.</p>
+ <div class="fil" id="fil" role="group" aria-label="Qué ver"></div>
+ <div class="barra-b"><label class="campo"><span>Buscar</span><input type="search" id="bus" autocomplete="off" placeholder="Código o sector"></label></div>
+ <div class="aviso-l"><p class="msg bien" id="msg" role="status"></p><button class="enlace" type="button" id="vuelve" hidden>Deshacer</button></div>
+ <ul id="lista"></ul><p class="nota-p" id="cupo"></p>
+ <div class="saca"><button class="btn suave" type="button" id="imprime" data-prem="sigue">Imprimir lista</button><button class="btn suave" type="button" id="excel" data-prem="sigue">Excel</button></div>
+ <p class="nota-p">Se guarda solo en este aparato. En niños propone la próxima cita con el cronograma de AIEPI. En los demás pone 30 días y tú la cambias.</p>
+</main>
+<dialog class="hoja-d" id="dS" aria-labelledby="tS"><button class="cerrar" type="button" aria-label="Cerrar"></button><form method="dialog" id="fS" novalidate autocomplete="off"><h2 id="tS"></h2>
+ <label class="campo"><span>Código de la ficha</span><input id="sC" maxlength="24" autocomplete="off" placeholder="Ej.: F-024"></label>
+ <label class="campo"><span>Grupo</span><select id="sT"><option value="emb">Embarazada</option><option value="nin">Niño o niña</option><option value="cro">Crónico</option><option value="otr">Otro</option></select></label>
+ <div class="dos-c"><label class="campo"><span id="sFl">Última regla</span><input type="date" id="sF"></label><label class="campo"><span>Próximo control</span><input type="date" id="sP"></label></div>
+ <label class="campo"><span>Sector</span><input id="sS" maxlength="40" autocomplete="off" placeholder="Comunidad o barrio"></label>
+ <p class="msg mal" id="mS" role="alert"></p><div class="fin"><button class="btn lleno">Guardar</button><button class="btn suave quitar" type="button" id="quita">Borrar</button></div></form></dialog>
+<div id="informe"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../../informe/leer-excel.js?v=20261224i1"></script>
+<script src="../../premium.js?v=20261226s"></script><script src="seguimiento.js?v=20261226s"></script>
+<script src="../../buscar.js?v=20261226s" defer></script>
+</body>
+</html>

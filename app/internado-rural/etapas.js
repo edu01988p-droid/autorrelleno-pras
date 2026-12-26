@@ -46,12 +46,12 @@ const PU=[['dir','Soy sustituto directo de una persona con discapacidad',4],['so
 $$('#ficha input[data-h]').forEach(i=>{i.checked=H.includes(i.dataset.h);i.onchange=()=>{H=i.checked?[...H,i.dataset.h]:H.filter(z=>z!==i.dataset.h);guarda()}});
 $$('.cop button').forEach(b=>b.onclick=async()=>{const t=b.closest('.cop').querySelector('pre').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';D.body.append(a);a.select();ok=D.execCommand('copy');a.remove();b.focus()}b.textContent=ok?'Copiado':'No se pudo';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Copiar',1800)});
 
-let G='int';
+let G='int',W=null;
 const guia=g=>{G=g;$$('.fil button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));$$('#lista>div').forEach(d=>d.hidden=d.dataset.l!==g);$('#aruta').href=g==='rur'?'#rural':'#internado'};
-function abre(foco){const h=decodeURIComponent(location.hash.slice(1));if(h==='internado'||h==='rural')guia(h==='rural'?'rur':'int');const a=POR.get(h);if(a)guia(a.dataset.g);const v=a||null;if(v){CAMINO.leida(v.id);CAMINO.fuera()}
- for(const x of ART)x.hidden=x!==v;$$('#lista a').forEach(x=>v&&x.hash==='#'+v.id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$$('#lista a').forEach(x=>x.classList.toggle('ya',CAMINO.leidas().includes(x.hash.slice(1))));B.className=v?'con':'port';D.title=(a?a.querySelector('h2').textContent+' · ':'')+'Internado y año rural · Prasy';if(!v){CAMINO.ver(G);if(foco){scrollTo(0,0);const t=$('#port h1');t.tabIndex=-1;t.focus({preventScroll:true})}return}
+function abre(foco){const h=decodeURIComponent(location.hash.slice(1));if(h==='internado'||h==='rural')guia(h==='rural'?'rur':'int');const a=POR.get(h);if(a)guia(a.dataset.g);const v=a||null;const libre=!v||PrasyPlan.tema('internado',v.id);if(v){if(libre)CAMINO.leida(v.id);CAMINO.fuera()}W?.remove();W=null;if(!libre){W=PrasyPlan.muro('internado',v.querySelector('h2').textContent);if(v.id==='accidente'){const p=D.createElement('p'),a=D.createElement('a');a.href='../../guias/#exposicion-vih';a.textContent='Abre la guía gratis de pinchazo con aguja';p.append('¿Te acaba de pasar? ',a);W.append(p)}v.after(W)}
+ for(const x of ART)x.hidden=x!==v||!libre;$$('#lista a').forEach(x=>v&&x.hash==='#'+v.id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$$('#lista a').forEach(x=>x.classList.toggle('ya',CAMINO.leidas().includes(x.hash.slice(1))));B.className=v?'con':'port';D.title=(a?a.querySelector('h2').textContent+' · ':'')+'Internado y año rural · Prasy';if(!v){CAMINO.ver(G);if(foco){scrollTo(0,0);const t=$('#port h1');t.tabIndex=-1;t.focus({preventScroll:true})}return}
  const l=ART.filter(x=>x.dataset.g===v.dataset.g),i=l.indexOf(v);[['#ant',l[i-1]],['#sig',l[i+1]]].forEach(([s,x])=>{const e=$(s);e.textContent=x?(s==='#ant'?'Antes: ':'Sigue: ')+x.querySelector('h2').textContent:'';if(x)e.href='#'+x.id;else e.removeAttribute('href')});
- if(foco){scrollTo(0,0);v.querySelector('h2').focus({preventScroll:true})}}
+ if(foco){scrollTo(0,0);(W||v).querySelector('h2').focus({preventScroll:true})}}
 const va=u=>{history.pushState(null,'',u);abre(true)};
 B.addEventListener('click',e=>{const a=e.target.closest('main a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();va(a.hash)});
 $$('.fil button').forEach(b=>b.onclick=()=>va(b.dataset.g==='rur'?'#rural':'#internado'));
@@ -59,4 +59,5 @@ $('#volver').onclick=()=>va(G==='rur'?'#rural':'#internado');
 addEventListener('popstate',()=>abre(true));addEventListener('hashchange',()=>abre(true));
 if(!location.hash)guia(CAMINO.guia()||'rur');
 abre();
+PrasyPlan.marca('internado',$$('#lista a'),a=>a.hash.slice(1));let era=PrasyPlan.activo();PrasyPlan.alCambiar(a=>{if(a!==era){era=a;abre()}});
 })();

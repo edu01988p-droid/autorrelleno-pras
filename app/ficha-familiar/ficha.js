@@ -60,7 +60,7 @@ function hojas(b){const G=b?nueva():F,per=G.per,por=12,H=[],fil=(p,i)=>p?`<tr><t
 /* vista previa a escala */
 const pre=$('#pre'),pi=D.createElement('div');pi.className='pre-i';pre.append(pi);const mide=()=>{const w=pre.clientWidth;if(!w)return;const k=w/pi.offsetWidth;pi.style.transform=`scale(${k})`;pre.style.height=pi.offsetHeight*k+'px'};new ResizeObserver(mide).observe(pre);
 const vista=()=>{const H=hojas(false);pi.innerHTML=H[ta==='casa'||ta==='gente'?0:ta==='dibujo'?H.length-2:H.length-1];mide()};
-const imprime=b=>{$('#papelC').innerHTML=hojas(b).join('');const t=D.title;D.title=b?'Ficha familiar en blanco':'Ficha familiar '+(F.u.cod||'');window.print();D.title=t;$('#papelC').innerHTML=''};$('#imp').onclick=()=>{if(PrasyPlan.gasta('docs','ficha'+(F.u.cod||JSON.stringify(F))))imprime(false)};$('#impB').onclick=()=>imprime(true);
+const imprime=b=>{$('#papelC').innerHTML=hojas(b).join('');const t=D.title;D.title=b?'Ficha familiar en blanco':'Ficha familiar '+(F.u.cod||'');window.print();D.title=t;$('#papelC').innerHTML=''};$('#imp').onclick=()=>{if(PrasyPlan.activo())imprime(false);else PrasyPlan.abre('ficha')};$('#impB').onclick=()=>PrasyPlan.activo()?imprime(true):PrasyPlan.abre('ficha');
 
 /* formulario */
 const sel=(id,t,o,v,x='')=>`<label class="campo"><span>${t}</span><select ${id}${x}><option value="">Elegir</option>${o.map((n,i)=>{const[k,m]=Array.isArray(n)?n:[n,n];return`<option value="${e(k)}"${String(v??'')===String(k)?' selected':''}>${e(m)}</option>`}).join('')}</select></label>`;
@@ -106,4 +106,5 @@ function va(k){ta=k;$$('#pes [role=tab]').forEach(b=>{const s=b.dataset.t===k;b.
 $('#pes').onclick=ev=>{const b=ev.target.closest('[data-t]');if(b)va(b.dataset.t)};$('#pes').onkeydown=ev=>{const n={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!n)return;ev.preventDefault();const l=$$('#pes [role=tab]'),b=l[(l.indexOf(D.activeElement)+n+l.length)%l.length];va(b.dataset.t);b.focus()};
 const paso=n=>{const o=$$('#pes [role=tab]').map(b=>b.dataset.t);va(o[o.indexOf(ta)+n]);$('#pes').scrollIntoView({block:'start'})};$('#ant').onclick=()=>paso(-1);$('#sig').onclick=()=>paso(1);
 window.FF={get F(){return F},hojas};forma();pinta();va('casa');if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
+PrasyPlan.cierra('ficha',D.querySelector('main'));
 })();

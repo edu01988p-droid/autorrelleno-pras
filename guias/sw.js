@@ -1,5 +1,5 @@
 /* Guías rápidas sin internet. Siempre manda la red: lo guardado se usa si no hay señal o tarda demasiado. */
-const CAJA='guias-2',BASE=new URL('./',location.href);
+const CAJA='guias-3',BASE=new URL('./',location.href);
 const FIJOS=['./','../img/prasy.svg','../fuentes/mona-sans.woff2'];
 const llave=u=>{u=new URL(u,BASE);return u.origin+u.pathname.replace(/index\.html$/,'')};
 async function guardar(){

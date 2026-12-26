@@ -1,0 +1,25 @@
+/* Prasy · plan de estudio para el CACES */
+.pla{padding-top:calc(var(--nav) + 34px);padding-bottom:80px}
+.pla h1{font-size:clamp(2.1rem,4.4vw,3.7rem);max-width:15ch}
+.arr-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,460px);gap:clamp(28px,6vw,96px);align-items:start}
+.arr-p .lead{margin-top:16px}
+#fPlan{background:var(--claro);border-radius:28px;padding:26px;display:grid;gap:20px}
+#fPlan fieldset{border:0;margin:0;padding:0;min-width:0}#fPlan legend,#fPlan .campo span{font-weight:600;padding:0;margin-bottom:8px;display:block}
+.seg-p{display:flex;flex-wrap:wrap;gap:6px}.seg-p label{position:relative;flex:1 1 auto}.seg-p input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg-p span{display:grid;place-items:center;min-height:46px;padding:6px 12px;border-radius:12px;background:#fff;font-weight:580;transition:background-color .2s}.seg-p input:checked+span{background:var(--tinta);color:#fff}.seg-p input:focus-visible+span{outline:3px solid var(--mar);outline-offset:2px}
+#mPlan{color:var(--mal);font-weight:560;min-height:0}#mPlan:empty{display:none}
+.hoy-p{margin-top:44px;background:var(--noche);color:#fff;border-radius:32px;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,60px);align-items:center}
+.hoy-p .fal b{display:block;font-size:clamp(4rem,9vw,7.5rem);line-height:.82;font-weight:760;letter-spacing:-.055em}.hoy-p .fal span{display:block;margin-top:14px;color:#D5E0EB}
+.hoy-p h2{font-size:clamp(1.5rem,2.4vw,2.2rem)}.hoy-p p{color:#D5E0EB;margin-top:10px;line-height:1.45}
+.av-p{height:10px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:20px;overflow:hidden}.av-p i{display:block;height:100%;background:var(--sol);transform:scaleX(var(--v,0));transform-origin:0 50%;transition:transform .5s var(--sal)}
+.rep-p{display:grid;gap:12px;margin-top:40px}.rep-p>div{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 7.5em;gap:16px;align-items:center;line-height:1.25}.rep-p i{height:16px;border-radius:6px;background:var(--mar);width:calc(var(--v)*100%);min-width:6px}.rep-p span{color:#24485E;text-align:right}
+.sems{margin-top:22px}.sems h3{margin:30px 0 8px;font-size:1.2rem}.sems ol{list-style:none;margin:0;padding:0}
+.sems li{display:grid;grid-template-columns:44px 7.5em minmax(0,1fr) auto;gap:14px;align-items:center;min-height:60px;border-top:1px solid var(--linea);line-height:1.3}
+.sems input{width:26px;height:26px;margin:9px;accent-color:var(--bien);cursor:pointer}.sems time{color:#24485E}.sems b{font-weight:620}.sems small{display:block;font-size:.95rem;color:#24485E}
+.sems .hecha b{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.65}.sems .es-hoy{background:#FFF3D3;border-radius:16px;border-color:transparent}
+.sems .enl-p{font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding-right:8px}
+.tit-p{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:54px}.tit-p h2{margin-right:auto}
+.tapa-p{margin-top:8px}
+@media (max-width:900px){.arr-p{grid-template-columns:minmax(0,1fr)}.hoy-p{grid-template-columns:minmax(0,1fr)}.hoy-p .btn{width:100%}}
+@media (max-width:600px){#fPlan{padding:20px 18px;border-radius:24px}.seg-p{gap:5px}.seg-p.dd label{flex:1 1 0}.seg-p.dd span{padding:6px 0}.rep-p>div{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.rep-p i{grid-column:1/-1;grid-row:2}.sems li{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 8px;padding:9px 0}.sems input{grid-row:1/3}.sems time{grid-column:2;font-size:.95rem}.sems li>div{grid-column:2;grid-row:2}.sems .enl-p{grid-column:3;grid-row:1/3}.tit-p .btn{flex:1 1 140px}}
+@media print{.nav,.pie,.arr-p,.hoy-p .btn,.tit-p .btn,.enl-p,.saltar,.tapa-p{display:none!important}.hoy-p{background:none;color:#000;padding:0;margin:0}.hoy-p :is(p,span){color:#000!important}.sems li{min-height:0;padding:4px 0}.pla{padding:0}}

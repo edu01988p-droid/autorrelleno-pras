@@ -9,8 +9,8 @@ const PC=matchMedia('(min-width:901px)');
 let grupo=leer('prasyCalcG','frec'),act=null,val={},contado=false,tocado=false;if(!U.GRUPOS.some(g=>g[0]===grupo))grupo='frec';
 const favs=()=>{const f=leer('prasyCalcFav',null);return Array.isArray(f)?f.filter(i=>L.some(c=>c.id===i)):U.FRECUENTES.slice()};
 
-/* ---------- el mismo límite de la extensión: 5 cálculos al día gratis; con Premium, sin límite ---------- */
-const TOPE=5,hoy=()=>new Date().toLocaleDateString('en-CA'),usos=()=>{const u=leer('prasyCalcU',null);return u&&u.d===hoy()?u.n:0};
+/* ---------- 3 cálculos al día gratis; con Premium, sin límite ---------- */
+const TOPE=3,hoy=()=>new Date().toLocaleDateString('en-CA'),usos=()=>{const u=leer('prasyCalcU',null);return u&&u.d===hoy()?u.n:0};
 const premium=PrasyPlan.activo,sinTope=c=>c.libre||U.grupoDe(c)==='urg';   // en una urgencia no se cuenta
 const gasta=()=>{if(premium())return true;const u=usos();if(u>=TOPE)return false;poner('prasyCalcU',{d:hoy(),n:u+1});cupo();return true};
 function cupo(){const e=$('#cupo');e.replaceChildren();if(premium()){e.textContent='Premium activo: calculadoras sin límite.';return}
@@ -48,7 +48,7 @@ function abre(id,datos){const c=L.find(x=>x.id===id),v=$('#calc');if(!c){act=nul
  fv.type='button';fv.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.300 5.900.8-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.8z"/></svg>';
  const pf=()=>{const on=favs().includes(c.id);fv.setAttribute('aria-pressed',on);fv.setAttribute('aria-label',on?'Quitar de favoritas':'Agregar a favoritas')};pf();fv.onclick=()=>{const f=favs(),i=f.indexOf(c.id);i<0?f.push(c.id):f.splice(i,1);poner('prasyCalcFav',f);pf();lista()};
  cab.append(ic,h,fv);v.append(at,cab);
- if(!sinTope(c)&&!premium()&&usos()>=TOPE){const t=el('div','tope');t.append(el('h3',0,'Usaste tus 5 cálculos de hoy'),el('p',0,'Mañana tienes otros 5. Con Premium no hay límite, aquí y en la extensión.'));const p=el('p'),a=el('a','btn','Ver Premium');a.href='../../#planes';p.append(a);t.append(p);v.append(t);fin(c);return}
+ if(!sinTope(c)&&!premium()&&usos()>=TOPE){const t=el('div','tope');t.append(el('h3',0,`Usaste tus ${TOPE} cálculos de hoy`),el('p',0,'Mañana tienes otros 3. Con Premium no hay límite, aquí y en la extensión.'));const p=el('p'),a=el('a','btn','Ver Premium');a.href='../../#planes';p.append(a);t.append(p);v.append(t);fin(c);return}
  if(c.nota&&!/PRAS/.test(c.nota))v.append(el('p','nota-c',c.nota));
  const f=el('form','f cambia');f.noValidate=true;for(const e of['input','change'])f.addEventListener(e,()=>{if(!tocado){tocado=true;calcula()}});f.onsubmit=e=>{e.preventDefault();D.activeElement?.blur()};f.append(...c.campos.map(campo));v.append(f);
  const r=el('div','r vacio');r.id='r';r.setAttribute('role','status');v.append(r,el('p','avisa','Es un apoyo: confirma con la guía del MSP y tu criterio. Los datos no se guardan.'));if(c.fuente){const p=el('p','fte','Fuente: '),a=el('a',0,c.fuente[0]);a.href=c.fuente[1];a.target='_blank';a.rel='noopener';p.append(a);v.append(p)}
@@ -64,7 +64,7 @@ function linea(t){const ojo=/⚠️/.test(t),x=limpio(t.replace(/⚠️/g,'')),t
 function calcula(){const c=act,r=$('#r');if(!c||!r)return;let o=null;if(tocado||c.libre)try{o=c.calc(val,c.campos)}catch{o=null}
  if(!o){r.className='r vacio';r.textContent=c.campos.some(k=>k.tipo==='sel'&&k.ops[0][0]===''&&k.ops.length<6)&&c.campos.length>4?'Responde todas las preguntas para ver el resultado.':'Completa los datos y aquí sale el resultado.';if(c.campos.every(k=>k.tipo==='chk'||k.tipo==='tit')){r.textContent='Marca lo que tenga. ';const b=el('button','btn chico copia','No tiene ninguno');b.type='button';b.onclick=()=>{tocado=true;calcula();r.tabIndex=-1;r.focus({preventScroll:true})};r.append(b)}$('#baja').textContent='';barra();return}
  const listo=!/^Escribe/.test(o.lineas[0]||'');
- if(listo&&!contado&&!sinTope(c)){if(!gasta()){r.className='r';r.textContent='Usaste tus 5 cálculos de hoy.';return}contado=true}
+ if(listo&&!contado&&!sinTope(c)){if(!gasta()){r.className='r';r.textContent=`Usaste tus ${TOPE} cálculos de hoy.`;return}contado=true}
  r.className='r';r.replaceChildren(el('h3',0,o.titulo));
  if(o.tabla){const u=el('ul','todas');for(const x of o.tabla){const li=el('li'),b=el('button',x.no?'no':'');b.type='button';b.append(el('b',0,x.nom),el('span',0,x.d));if(x.pr)b.append(el('small',0,x.pr));if(x.no)b.disabled=true;else b.onclick=()=>{const d={f:x.k,peso:val.peso,edad:val.edad};pasa=d;location.hash='dosis'};li.append(b);u.append(li)}r.append(u,el('p','avisa',o.nota));$('#baja').textContent='Ver las dosis para '+String(val.peso)+' kg';barra();return}
  const[p,...mas]=o.lineas,m=el('p','m'+(/⚠️/.test(p)?' ojo':''));m.innerHTML=limpio(p.replace(/⚠️/g,''));

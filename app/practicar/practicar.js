@@ -9,7 +9,7 @@ const bot=(t,f,c)=>{const b=el('button',c||'',t);b.type='button';b.onclick=f;ret
 const quieto=D.documentElement.classList.contains('quieto');
 const azar=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let H={};try{const g=JSON.parse(localStorage.getItem(LL)||'{}');if(g&&typeof g==='object'&&!Array.isArray(g))H=g}catch{}
-const GRATIS=4,abierto=(x,c)=>PrasyPlan.activo()||x.casos.indexOf(c)<GRATIS,CANDADO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>';
+const GRATIS=2,abierto=(x,c)=>PrasyPlan.activo()||x.casos.indexOf(c)<GRATIS,CANDADO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>';
 const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(H))}catch{}};
 const hechas=m=>m.casos.filter(c=>(H[m.id]||[]).includes(c.id)).length;
 const M=[];let m=null,ctl=null,caso=null,modo='ver',cola=[],bien=0,van=0,resp=false;

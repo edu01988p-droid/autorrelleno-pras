@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Curva de crecimiento para mostrar a la familia · Prasy</title>
 <meta name="description" content="Escribe el peso y la talla: ves la curva de la OMS, el puntaje Z y una pantalla con palabras sencillas para la mamá. Funciona sin internet y no guarda datos.">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/crecer/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/crecer/">
+<link rel="canonical" href="https://prasyec.com/app/crecer/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/app/crecer/">
 <meta property="og:title" content="La curva de crecimiento, fácil de explicar"><meta property="og:description" content="Peso y talla en la curva de la OMS, con una pantalla para mostrar a la familia. Sin internet.">
-<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
 <link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
@@ -17,12 +17,13 @@
 <link rel="stylesheet" href="../../buscar.css?v=20261225c">
 <link rel="stylesheet" href="../app.css?v=20261225h">
 <link rel="stylesheet" href="crecer.css?v=20261225d">
+<link rel="stylesheet" href="../../premium.css?v=20261226s">
 </head>
 <body>
 <a class="saltar" href="#datos">Ir a los datos</a>
 <header class="nav" id="nav">
  <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Crecimiento</span>
- <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a class="x" href="../ficha-familiar/">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a href="./" aria-current="page">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a class="x" href="../ficha-familiar/">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a href="./" aria-current="page">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../guardias/">Guardias</a><a class="x" href="../botiquin/">Botiquín</a><a class="x" href="../aiepi/">AIEPI</a><a class="x" href="../vacunas/">Vacunas</a><a class="x" href="../contador/">Contador</a><a class="x" href="../seguimiento/">Seguimiento</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
  <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </header>
 <main class="cr">
@@ -40,7 +41,7 @@
   <div class="pest" id="pest" role="group" aria-label="Curva"></div>
   <div class="graf" id="graf"></div>
   <ul class="zs" id="zs" aria-live="polite"></ul>
-  <div class="acciones" id="acc" hidden><button class="btn" type="button" id="fam">Mostrar a la familia</button><button class="btn suave" type="button" id="copia">Copiar resultado</button></div>
+  <div class="acciones" id="acc" hidden><button class="btn" type="button" id="fam" data-prem="crecer">Mostrar a la familia</button><button class="btn suave" type="button" id="copia" data-prem="crecer">Copiar resultado</button></div>
   <details class="fuentes"><summary>Cómo se calcula</summary><p>Usa los patrones de crecimiento de la <a href="https://www.who.int/tools/child-growth-standards/standards" target="_blank" rel="noopener">OMS de 2006</a> hasta los 5 años y la <a href="https://www.who.int/tools/growth-reference-data-for-5to19-years" target="_blank" rel="noopener">referencia de 2007</a> hasta los 19. Es el mismo cálculo de la extensión. Antes de los 2 años se mide acostado; desde los 2, de pie. Si el resultado sale raro, vuelve a medir. La decisión es tuya.</p></details>
  </section>
 </main>
@@ -56,7 +57,7 @@
 <i hidden data-guarda="../../probar/img/nina.webp"></i><i hidden data-guarda="../../probar/img/nino.webp"></i><i hidden data-guarda="../../probar/img/joven.webp"></i><i hidden data-guarda="../../probar/img/muchacho.webp"></i>
 <script src="../../interior.js?v=20261225a"></script>
 <script src="oms.js?v=20261225d"></script>
-<script src="crecer.js?v=20261225d"></script>
-<script src="../../buscar.js?v=20261226d" defer></script>
+<script src="../../premium.js?v=20261226s"></script><script src="crecer.js?v=20261225d"></script>
+<script src="../../buscar.js?v=20261226s" defer></script>
 </body>
 </html>

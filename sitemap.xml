@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://edu01988p-droid.github.io/autorrelleno-pras/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
-  <url><loc>https://edu01988p-droid.github.io/autorrelleno-pras/privacidad.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
+  <url><loc>https://prasyec.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://prasyec.com/privacidad.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
+<url><loc>https://prasyec.com/app/aiepi/</loc></url>
+<url><loc>https://prasyec.com/app/vacunas/</loc></url>
+<url><loc>https://prasyec.com/app/contador/</loc></url>
+<url><loc>https://prasyec.com/app/seguimiento/</loc></url>
+<url><loc>https://prasyec.com/app/guardias/</loc></url>
+<url><loc>https://prasyec.com/app/botiquin/</loc></url>
+<url><loc>https://prasyec.com/caces/plan/</loc></url>
 </urlset>

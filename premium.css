@@ -14,3 +14,11 @@ html:not(.quieto) dialog.pr-d[open]{animation:prEntra .28s cubic-bezier(.23,1,.3
 @media (hover:hover){.pr-b:hover{background:#FFD467}.pr-n:hover{text-decoration:underline;text-underline-offset:4px}}
 @media (max-width:600px){dialog.pr-d{width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 @media print{.pr-l,.pr-s,dialog.pr-d{display:none!important}}
+@media print{html[data-papel]:not(.es-premium):not(.pr-ok) body>*{display:none!important}html[data-papel]:not(.es-premium):not(.pr-ok)::before{content:"Prasy. " attr(data-papel);display:block;padding:20mm;font:16pt/1.5 sans-serif;color:#000}}
+.pr-m{margin-top:20px;padding:28px 26px;border-radius:26px;background:#EFF5F8;color:#0A2233;display:grid;justify-items:start;max-width:620px}.pr-m h2{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.12;margin:0 0 10px;outline:0}.pr-m p{margin:0;line-height:1.5;color:#3B586B}.pr-m .pr-b{width:auto;padding:0 30px}.pr-m .pr-e{margin-top:14px}
+.pr-k{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:8px;border-radius:7px;background:#FFC53D;vertical-align:-4px;flex:none}.pr-k svg{width:14px!important;height:14px!important;margin:0!important;fill:none!important;stroke:#0A2233!important;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pr-m,.pr-k{display:none!important}}
+.btn[data-prem]{flex-wrap:wrap;row-gap:4px;min-width:0}
+.pr-cerrada>:not(.pr-m):not(h1):not(.cab-f),.pr-cerrada>.cab-f>button{display:none!important}
+/* el candado se lee igual dentro de cualquier botón */
+#comps button .pr-k,#comps button .pr-k *{color:var(--sol)}

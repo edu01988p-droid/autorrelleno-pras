@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ficha familiar con familiograma y riesgos · Prasy</title>
 <meta name="description" content="Llena la ficha familiar en el celular: vivienda, personas, familiograma que se dibuja solo, croquis, APGAR familiar, los 18 riesgos y el plan. Lista para imprimir.">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://edu01988p-droid.github.io/autorrelleno-pras/app/ficha-familiar/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://edu01988p-droid.github.io/autorrelleno-pras/app/ficha-familiar/">
+<link rel="canonical" href="https://prasyec.com/app/ficha-familiar/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/app/ficha-familiar/">
 <meta property="og:title" content="Ficha familiar"><meta property="og:description" content="Familiograma automático, 18 riesgos y plan, en hojas A4.">
-<meta property="og:image" content="https://edu01988p-droid.github.io/autorrelleno-pras/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
 <link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
@@ -17,13 +17,13 @@
 <link rel="stylesheet" href="../../buscar.css?v=20261225c">
 <link rel="stylesheet" href="../app.css?v=20261225h">
 <link rel="stylesheet" href="../campo/campo.css?v=20261226a"><link rel="stylesheet" href="ficha.css?v=20261226a">
-<link rel="stylesheet" href="../../premium.css?v=20261226p">
+<link rel="stylesheet" href="../../premium.css?v=20261226s">
 </head>
 <body>
 <a class="saltar" href="#pes">Ir a la ficha</a>
 <header class="nav" id="nav">
  <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Ficha familiar</span>
- <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a href="./" aria-current="page">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a href="./" aria-current="page">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../guardias/">Guardias</a><a class="x" href="../botiquin/">Botiquín</a><a class="x" href="../aiepi/">AIEPI</a><a class="x" href="../vacunas/">Vacunas</a><a class="x" href="../contador/">Contador</a><a class="x" href="../seguimiento/">Seguimiento</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
  <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </header>
 <main class="ca">
@@ -39,7 +39,7 @@
    <div class="pa" id="p-plan" role="tabpanel" aria-label="Plan" hidden><h2>Plan con la familia</h2><div id="pla"></div><div class="saca"><button class="btn suave" type="button" id="plR">Poner ideas según los riesgos</button><button class="btn suave" type="button" id="plM">Agregar a mano</button></div><label class="campo" style="margin-top:20px"><span>Próxima visita</span><input type="date" id="px"></label><p class="nota-p">El manual del MAIS propone 1 visita al año en el grupo I, 2 en el II, 3 en el III y 4 en el IV.</p><div class="saca"><button class="btn suave" type="button" id="gua">Guardar sin nombres</button><button class="btn suave" type="button" id="otra">Empezar otra ficha</button></div><p class="nota-p">«Guardar sin nombres» deja en este aparato el código, el puntaje, el grupo y la fecha. Aparece en Mis familias, dentro de <a href="../visita/">Visita domiciliaria</a>, y en tu <a href="../campo/">agenda</a>.</p></div>
    <div class="nav-p"><button class="btn suave" type="button" id="ant">Atrás</button><button class="btn" type="button" id="sig">Siguiente</button></div>
   </div>
-  <div class="fijo"><div class="fi-t"><button class="btn" type="button" id="imp">Imprimir o PDF</button></div><div class="pre" id="pre" aria-hidden="true"></div><p class="nota-p" data-plan="docs"></p><p class="nota-p">Son 3 hojas A4. Lleva datos de personas: guárdala bajo llave en tu centro.</p>
+  <div class="fijo"><div class="fi-t"><button class="btn" type="button" id="imp">Imprimir o PDF</button></div><div class="pre" id="pre" aria-hidden="true"></div><p class="nota-p">Son 3 hojas A4. Lleva datos de personas: guárdala bajo llave en tu centro.</p>
    <details class="fuentes"><summary>De dónde sale</summary><div><p>Los 18 riesgos y sus rangos son los de la ficha familiar del MSP, formulario HCU-anexo 1/2008. Los grupos, las visitas al año y los pasos para abrir la ficha son del <a href="https://www.kimirina.org/wp-content/uploads/2024/09/MODELO-DE-ATENCION-INTEGRAL-DE-SALUD-MAIS.pdf" target="_blank" rel="noopener">manual del MAIS-FCI</a>. El APGAR familiar es de <a href="https://pubmed.ncbi.nlm.nih.gov/660126/" target="_blank" rel="noopener">Smilkstein, 1978</a>, con las preguntas dichas en palabras sencillas. Es una hoja de apoyo, no el formulario oficial: si tu centro usa otra versión, pasa los datos a esa.</p></div></details></div>
  </div></section>
 </main>
@@ -56,7 +56,7 @@
  <p class="msg mal" id="mPer" role="alert"></p><div class="fin"><button class="btn lleno">Guardar</button><button class="enlace quitar" type="button" id="pX">Quitar de la ficha</button></div></form></dialog>
 <div id="papelC"></div>
 <script src="../../interior.js?v=20261225a"></script>
-<script src="../visita/riesgos.js?v=20261225a"></script><script src="../../premium.js?v=20261226p"></script><script src="ficha.js?v=20261226p"></script>
-<script src="../../buscar.js?v=20261226d" defer></script>
+<script src="../visita/riesgos.js?v=20261225a"></script><script src="../../premium.js?v=20261226s"></script><script src="ficha.js?v=20261226s"></script>
+<script src="../../buscar.js?v=20261226s" defer></script>
 </body>
 </html>

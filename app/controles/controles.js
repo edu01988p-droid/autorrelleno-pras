@@ -4,6 +4,7 @@ const D=document,$=s=>D.querySelector(s),{NINOS,EMB,OTROS,CIE}=globalThis.Contro
 const el=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const GR=[['nino','Niños','bebe'],['emb','Embarazo','gestante'],['ado','Adolescente','joven'],['adu','Adulto','hombre'],['may','Adulto mayor','mayor'],['cro','Presión y diabetes','adulto']];
 let g='nino',i=6,hechas=new Set();
+const libre=k=>!globalThis.PrasyPlan||PrasyPlan.tema('controles',k);   // en la extensión no hay candado
 const lista=()=>g==='nino'?NINOS:g==='emb'?EMB:OTROS[g];
 /* vacunas y paquete del MSP que corresponden a esa edad */
 const limpia=t=>{const x=t.replace(' · ',': ').replace(/ \((primeras 24 h; si no, )/,' (primeras 24 horas; si no, ');return x.charAt(0).toUpperCase()+x.slice(1)};
@@ -27,16 +28,17 @@ function pinta(entra){const L=lista();i=Math.min(i,L.length-1);const x=L[i];
  $('#notaC').textContent=x.nota||'';const gu=$('#guia');gu.hidden=!x.guia&&g!=='emb';gu.href=x.guia||'../../guias/#prenatal';cuenta();
  try{history.replaceState(null,'','#'+g+(L.length>1?'-'+i:''))}catch{}}
 function cuenta(){const T=$('#listas').querySelectorAll('input').length,n=T-hechas.size,e=$('#van');e.textContent=n===T?`${T} cosas por revisar`:n?`Te ${n===1?'falta 1':'faltan '+n}`:'Todo revisado';e.classList.toggle('ok',!n);$('#barra').style.transform=`scaleX(${T?hechas.size/T:0})`}
-$('#grupos').append(...GR.map(([k,t,f])=>{const b=el('button'),m=el('img');b.type='button';b.dataset.g=k;m.src=`../../probar/img/${f}.webp`;m.alt='';m.width=m.height=200;b.append(m,el('span',0,t));b.onclick=()=>{if(g===k)return;g=k;i=k==='nino'?6:0;hechas.clear();pinta(true);b.scrollIntoView({inline:'center',block:'nearest',behavior:quieto?'auto':'smooth'})};return b}));
+$('#grupos').append(...GR.map(([k,t,f])=>{const b=el('button'),m=el('img');b.type='button';b.dataset.g=k;m.src=`../../probar/img/${f}.webp`;m.alt='';m.width=m.height=200;b.append(m,el('span',0,t));b.onclick=()=>{if(g===k)return;if(!libre(k))return PrasyPlan.abre('controles');g=k;i=k==='nino'?6:0;hechas.clear();pinta(true);b.scrollIntoView({inline:'center',block:'nearest',behavior:quieto?'auto':'smooth'})};return b}));
 /* con la fecha de nacimiento o las semanas, elige el control solo */
 $('#fn').max=new Date().toLocaleDateString('en-CA');
 $('#fn').onchange=e=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(e.target.value),av=$('#aviso');av.textContent='';if(!m)return;const a=new Date(+m[1],m[2]-1,+m[3]),h=new Date();let n=(h.getFullYear()-a.getFullYear())*12+h.getMonth()-a.getMonth()-(h.getDate()<a.getDate()?1:0);if(a>h){av.textContent='Esa fecha está en el futuro.';return}
+ if(n>=120&&!libre('adu'))return PrasyPlan.abre('controles');
  if(n>=240){g=n>=780?'may':'adu';i=0;av.textContent=`Tiene ${Math.floor(n/12)} años: te muestro el control del ${n>=780?'adulto mayor':'adulto'}.`}else if(n>=120){g='ado';i=0;av.textContent=`Tiene ${Math.floor(n/12)} años: te muestro el control del adolescente.`}
  else{g='nino';i=NINOS.reduce((k,x,j)=>x.m<=n?j:k,0);const x=NINOS[i],q=n<1?Math.round((h-a)/864e5)+' días':n<24?n+(n===1?' mes':' meses'):Math.floor(n/12)+' años'+(n%12?` y ${n%12} ${n%12===1?'mes':'meses'}`:'');av.textContent=`Tiene ${q.replace(/^1 días/,'1 día')}. Te muestro el ${x.t.charAt(0).toLowerCase()+x.t.slice(1)}.`}
  hechas.clear();pinta(true)};
 $('#sg').oninput=e=>{const n=parseInt(e.target.value,10),av=$('#aviso');av.textContent='';if(!(n>=1))return;if(n>42){av.textContent='Revisa las semanas: hasta 42.';return}const k=EMB.findIndex(x=>x.s&&n<=x.s[1]);if(k>=0&&k!==i){i=k;hechas.clear();pinta(true)}};
 $('#limpia').onclick=()=>{hechas.clear();pinta()};
-const m=/^#(nino|emb|ado|adu|may|cro)(?:-(\d+))?$/.exec(location.hash);if(m){g=m[1];i=+(m[2]||0)}
-pinta();
+const m=/^#(nino|emb|ado|adu|may|cro)(?:-(\d+))?$/.exec(location.hash);if(m){if(libre(m[1])){g=m[1];i=+(m[2]||0)}else PrasyPlan.abre('controles')}
+pinta();globalThis.PrasyPlan?.marca('controles',$('#grupos').children,b=>b.dataset.g);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

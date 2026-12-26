@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contador de respiraciones, pulso, goteo y contracciones · Prasy</title>
+<meta name="description" content="Cuenta respiraciones, pulso y contracciones tocando la pantalla, y calcula el goteo del suero con una gota que marca el ritmo.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://prasyec.com/app/contador/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/app/contador/">
+<meta property="og:title" content="Contador de respiraciones, pulso, goteo y contracciones"><meta property="og:description" content="Cuenta respiraciones, pulso y contracciones tocando la pantalla, y calcula el goteo del suero con una gota que marca el ritmo.">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261225c">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="../actividades/actividades.css?v=20261225g">
+<link rel="stylesheet" href="../nuevas.css?v=20261226s">
+<link rel="stylesheet" href="../../premium.css?v=20261226s">
+</head>
+<body>
+<a class="saltar" href="#pes">Ir al contador</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Contador</span>
+ <nav id="menu" aria-label="Herramientas"><a href="../emergencias/">Emergencias</a><a href="../medicamentos/">Medicamentos</a><a href="../calculadoras/">Calculadoras</a><a href="../../guias/">Guías</a><a href="../controles/">Controles</a><a href="../hoja/">Hoja del paciente</a><a href="../formularios/">Formularios</a><a class="x" href="../internado-rural/">Internado y rural</a><a class="x" href="../documentos/">Documentos</a><a class="x" href="../laboratorio/">Laboratorio</a><a class="x" href="../campo/">Campo</a><a class="x" href="../ficha-familiar/">Ficha familiar</a><a class="x" href="../membrete/">Tu membrete</a><a class="x" href="../practicar/">Practicar</a><a class="x" href="../cie10/">CIE-10</a><a class="x" href="../charlas/">Charlas</a><a class="x" href="../crecer/">Crecimiento</a><a class="x" href="../visita/">Visita</a><a class="x" href="../actividades/">Actividades</a><a class="x" href="../guardias/">Guardias</a><a class="x" href="../botiquin/">Botiquín</a><a class="x" href="../aiepi/">AIEPI</a><a class="x" href="../vacunas/">Vacunas</a><a href="./" aria-current="page">Contador</a><a class="x" href="../seguimiento/">Seguimiento</a><a class="x" href="../rural/">Mi rural</a><a class="x" href="../primer-mes/">Primer mes</a><a href="../../mapa/">Mapa Rural</a><a class="x" href="../../">Página de Prasy</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="ac cn">
+ <h1>Contador</h1><p class="suma">Cuenta tocando la pantalla, sin mirar el reloj.</p>
+ <div id="pes" role="tablist" aria-label="Qué contar"><button type="button" role="tab" data-k="resp" aria-controls="p-resp">Respiraciones</button><button type="button" role="tab" data-k="pulso" aria-controls="p-pulso">Pulso</button><button type="button" role="tab" data-k="goteo" aria-controls="p-goteo">Goteo</button><button type="button" role="tab" data-k="contra" aria-controls="p-contra">Contracciones</button></div>
+ <section id="p-resp" role="tabpanel" aria-label="Respiraciones"><button class="gor" type="button" id="rB"><b id="rN">0</b><span id="rS"></span></button><div class="lado"><label class="campo"><span>Edad</span><select id="rE"><option value="a">Menor de 2 meses</option><option value="b" selected>De 2 a 11 meses</option><option value="c">De 1 a 4 años</option><option value="d">5 años o más</option></select></label><div class="sale" id="rR" role="status"></div><button class="btn suave" type="button" id="rX">Empezar de nuevo</button><p class="nota-p">Toca una vez por cada respiración durante un minuto. El niño tiene que estar tranquilo. Los límites son los de AIEPI.</p></div></section>
+ <section id="p-pulso" role="tabpanel" aria-label="Pulso" hidden><button class="gor" type="button" id="uB"><b id="uN">0</b><span id="uS">Toca con cada latido</span></button><div class="lado"><button class="btn suave" type="button" id="uX">Empezar de nuevo</button><p class="nota-p">Saca el promedio de tus últimos 16 toques. Si el pulso es irregular, cuéntalo un minuto entero.</p></div></section>
+ <section id="p-goteo" role="tabpanel" aria-label="Goteo" hidden><svg id="gt" viewBox="0 0 160 300" role="img" aria-label="Cámara de goteo"><path d="M80 0v34" stroke="#0A2233" stroke-width="10"/><path d="M50 34h60v16H50z" fill="#0A2233"/><path d="M42 50h76v190a22 22 0 0 1-22 22H64a22 22 0 0 1-22-22z" fill="#EDF4F8" stroke="#0A2233" stroke-width="6"/><path d="M45 215h70v25a19 19 0 0 1-19 19H64a19 19 0 0 1-19-19z" fill="#8CC4E8"/><path d="M75 50h10v14H75z" fill="#0A2233"/><path class="go" d="M80 64c6 9 9 13 9 18a9 9 0 0 1-18 0c0-5 3-9 9-18z" fill="#12609C"/><path d="M80 262v38" stroke="#0A2233" stroke-width="10"/></svg><div class="lado"><label class="campo"><span>Volumen en mL</span><input id="gV" inputmode="decimal" maxlength="6" value="500"></label><label class="campo"><span>Horas</span><input id="gH" inputmode="decimal" maxlength="5" value="8"></label><label class="campo"><span>Equipo</span><select id="gF"><option value="20">Normal, 20 gotas por mL</option><option value="15">15 gotas por mL</option><option value="10">10 gotas por mL</option><option value="60">Microgotero, 60 por mL</option></select></label><div class="sale" id="gR" role="status"></div><button class="btn" type="button" id="gB">Ver el ritmo</button><p class="nota-p">Mira cuántas gotas por mL dice el empaque. Pon el ritmo junto a la cámara y ajusta la llave hasta que caigan igual.</p></div></section>
+ <section id="p-contra" role="tabpanel" aria-label="Contracciones" hidden><button class="gor" type="button" id="cB"><b id="cN">0 s</b><span id="cS"></span></button><div class="lado"><div class="sale" id="cR"></div><ul id="cL"></ul><button class="btn suave" type="button" id="cX">Empezar de nuevo</button><p class="nota-p">Toca cuando empieza y cuando termina, con la mano en el fondo del útero.</p></div></section>
+</main>
+<div id="informe"></div>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../../premium.js?v=20261226s"></script><script src="contador.js?v=20261226s"></script>
+<script src="../../buscar.js?v=20261226s" defer></script>
+</body>
+</html>

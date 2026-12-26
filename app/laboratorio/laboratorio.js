@@ -21,7 +21,7 @@ function calcula(){const d=A,o=$('#res'),v={...V};let falta=0,mal='';
  if(falta){o.replaceChildren();return}
  if(d.r){const R=d.r(v).sort((a,b)=>b[0]-a[0]);o.replaceChildren(...R.map(carta));if(!R.length&&d.b)o.replaceChildren();return}
  const x=d.x?d.x(v):v.v,T=d.t(v),i=T.findIndex(t=>x<t[0]),t=T[i<0?T.length-1:i],r=[];if(d.xt)r.push(el('p','xt',`${d.xt}: ${num(x)} ${d.u}`));r.push(barra(T,x),carta(t.slice(1)));o.replaceChildren(...r)}
-function pinta(d){A=d;V={};$('#n').textContent=d.n;const c=$('#cu'),f=el('div','camps');c.replaceChildren();
+function pinta(d){A=d;V={};$('#n').textContent=d.n;const c=$('#cu'),f=el('div','camps'),libre=PrasyPlan.tema('lab',d.id);c.replaceChildren();$('.fuentes').hidden=!libre;if(!libre)return c.append(PrasyPlan.muro('lab'));
  for(const s of d.s||[]){V[s.k]=s.o[0][0];const l=el('label','campo'),e=el('select');l.append(el('span','',s.l),e);for(const[k,t]of s.o){const o=el('option','',t);o.value=k;e.append(o)}e.onchange=()=>{V[s.k]=e.value;calcula()};f.append(l)}
  for(const k of d.c||[]){const l=el('label','campo num'),i=el('input');l.append(el('span','',k.l+(k.u?`, ${k.u}`:'')+(k.op?' (opcional)':'')),i);i.inputMode='decimal';i.autocomplete='off';i.maxLength=9;i.placeholder='Ej.: '+k.p.replace('.',',');i.oninput=()=>{V[k.k]=i.value;calcula()};f.append(l)}
  if(f.children.length)c.append(f);
@@ -33,5 +33,5 @@ function abre(foco){const id=decodeURIComponent(location.hash.slice(1)),d=M.find
  if(!d&&!PC.matches){B.className='sinf';D.title='Laboratorio · Prasy';return}B.className='con';pinta(d||M[0]);D.title=(d?d.n+' · ':'')+'Laboratorio · Prasy';if(foco){scrollTo(0,0);$('#ficha').focus({preventScroll:true})}}
 $('#lista').onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.pushState(null,'',a.hash);abre(true)};
 $('#volver').onclick=()=>{history.pushState(null,'','./');abre();scrollTo(0,0)};
-addEventListener('popstate',()=>abre(true));addEventListener('hashchange',()=>abre(true));PC.addEventListener('change',()=>abre());abre();
+addEventListener('popstate',()=>abre(true));addEventListener('hashchange',()=>abre(true));PC.addEventListener('change',()=>abre());abre();PrasyPlan.marca('lab',L.map(x=>x.a),a=>a.hash.slice(1));let era=PrasyPlan.activo();PrasyPlan.alCambiar(a=>{if(a!==era){era=a;abre()}});
 })();

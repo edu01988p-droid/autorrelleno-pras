@@ -1,18 +1,37 @@
 /* Prasy · qué es gratis y qué es Premium en la web. Todo el reparto está en REPARTO: para cambiarlo, se cambia aquí y nada más.
    dia: cuántas veces al día es gratis (0 = solo Premium). Lo que no aparece aquí es gratis y sin límite.
-   En el HTML: data-prem="membrete" pone el candado a un botón; data-plan="docs" escribe cuánto queda. */
+   En el HTML: data-prem="membrete" pone el candado a un botón; data-plan="docs" escribe cuánto queda.
+   <html data-papel="aviso"> evita que Ctrl+P imprima lo que tiene límite: sale el aviso. */
 (()=>{'use strict';
 const REPARTO={
- caces:{dia:20,t:'Ya respondiste tus 20 preguntas de hoy',x:'Mañana tienes otras 20. Con Premium practicas las que quieras, armas simulacros a tu medida y repites el simulacro completo.',n:['pregunta','preguntas','otras']},
- simulacro:{dia:0,t:'Ya hiciste tu simulacro gratis',x:'El primero de 100 preguntas es gratis. Con Premium haces todos los que quieras, y cada vez salen preguntas distintas.'},
- armar:{dia:0,t:'Armar tu simulacro es Premium',x:'Eliges el tema, cuántas preguntas y si van con reloj. Gratis puedes practicar 20 preguntas al día de cualquier componente.'},
- practicar:{dia:0,t:'Este caso es Premium',x:'Los 4 primeros casos de cada entrenador son gratis. Con Premium se abren los 87.'},
- docs:{dia:5,t:'Ya imprimiste tus 5 documentos de hoy',x:'Mañana tienes otros 5. Con Premium imprimes formularios y fichas familiares sin límite.',n:['documento','documentos','otros']},
+ caces:{dia:0,t:'Practicar sin límite es Premium',x:'Gratis tienes un simulador breve de 20 preguntas al día. Con Premium practicas por tema, repasas con tarjetas y repites lo que fallaste.'},
+ breve:{dia:1,t:'Ya hiciste tu simulador breve de hoy',x:'Mañana tienes otro. Con Premium practicas las preguntas que quieras y haces el simulacro completo de 100.',n:['simulador breve','simuladores breves','otro, solo']},
+ simulacro:{dia:0,t:'El simulacro completo es Premium',x:'Son 100 preguntas con el tiempo del examen. Gratis tienes un simulador breve de 20 preguntas al día.'},
+ armar:{dia:0,t:'Armar tu simulacro es Premium',x:'Eliges el tema, cuántas preguntas y si van con reloj. Gratis tienes un simulador breve de 20 preguntas al día.'},
+ plan:{dia:0,tope:3,t:'El plan de estudio completo es Premium',x:'Gratis ves los 3 primeros días. Con Premium ves todos hasta tu examen, los pasas a tu calendario y los imprimes.'},
+ practicar:{dia:0,t:'Este caso es Premium',x:'Los 2 primeros casos de cada entrenador son gratis. Con Premium se abren los 87.'},
+ guias:{dia:0,t:'Esta guía es Premium',x:'Dengue, serpiente, mordedura, pinchazo o violencia sexual, y depresión y suicidio son gratis. Con Premium se abren las 14.'},
+ lab:{dia:0,t:'Este examen es Premium',x:'Hemoglobina, plaquetas, glucosa, potasio y dengue son gratis. Con Premium se abren los 26.'},
+ internado:{dia:0,t:'Este tema es Premium',x:'Los 20 temas del internado y del año rural se abren con Premium.'},
+ agenda:{dia:0,t:'La agenda de campo es Premium',x:'Anotas visitas, brigadas y vacunación, ves tu mes y pasas los avisos a tu calendario.'},
+ ficha:{dia:0,t:'La ficha familiar es Premium',x:'Llenas la casa, las personas y los riesgos. El familiograma se dibuja solo y la imprimes lista para firmar.'},
+ charlas:{dia:0,t:'Presentar esta charla es Premium',x:'Suero oral, dengue y embarazo son gratis. Con Premium presentas las 15 a pantalla completa.'},
+ controles:{dia:0,t:'Este control es Premium',x:'Niños y embarazo son gratis. Con Premium se abren adolescente, adulto, adulto mayor, y presión y diabetes.'},
+ crecer:{dia:0,t:'Mostrar y copiar la curva es Premium',x:'Ver la curva y el resultado es gratis. Con Premium la muestras a la familia en palabras sencillas, la imprimes y copias el resultado.'},
+ docs:{dia:3,t:'Ya sacaste tus 3 documentos de hoy',x:'Mañana tienes otros 3. Con Premium sacas formularios, hojas para el paciente y visitas sin límite.',n:['documento','documentos','otros']},
+ papeles:{dia:0,t:'Bajar tus papeles llenos es Premium',x:'La lista, los pasos y los textos para copiar son gratis. Con Premium bajas tu ficha SIITH, tu declaración de domicilio, tu borrador y tu hoja de vida.'},
  membrete:{dia:0,t:'Imprimir con tu membrete es Premium',x:'Puedes armarlo y ver cómo queda. Con Premium lo imprimes con tu logo, tu firma y tu sello. La receta sin membrete está en Formularios.',p:'Arma tu membrete y mira cómo queda. Para imprimirlo necesitas Premium.'},
  sala:{dia:0,t:'Imprimir la sala situacional es Premium',x:'Puedes llenarla y verla completa en la pantalla. Con Premium la imprimes o la guardas en PDF.',p:'Llenarla y verla es gratis. Imprimirla es Premium.'},
  conteo:{dia:0,t:'El informe del conteo es Premium',x:'Contar y ver tus totales es gratis, y también copiarlos. Con Premium imprimes el mes o lo bajas en Excel.'},
+ guardias:{dia:0,t:'Sacar tus guardias es Premium',x:'Anotarlas, ver tus horas y copiarlas es gratis. Con Premium las pasas al calendario de tu celular con aviso, las imprimes o las bajas en Excel.'},
+ botiquin:{dia:0,tope:10,t:'El botiquín completo es Premium',x:'Gratis llevas hasta 10 productos y copias el pedido. Con Premium agregas todos, imprimes el inventario y lo bajas en Excel.'},
+ aiepi:{dia:2,t:'Ya hiciste tus 2 clasificaciones de hoy',x:'Mañana tienes otras 2. Con Premium clasificas a todos los niños que veas. Lo que sale grave nunca se bloquea.',n:['clasificación','clasificaciones','otras']},
+ vacunas:{dia:0,t:'Llevarte las citas es Premium',x:'Ver qué vacunas le tocan es gratis. Con Premium copias el mensaje para la familia, pasas las citas al calendario y las imprimes.'},
+ sigue:{dia:0,tope:5,t:'El seguimiento completo es Premium',x:'Gratis llevas hasta 5 personas. Con Premium agregas a todas, imprimes la lista y la bajas en Excel.'},
  informe:{dia:0,t:'Descargar el informe es Premium',x:'Ver tus totales, lo que conviene corregir y copiar el texto es gratis. Con Premium lo bajas en Excel o lo imprimes.'},
- excel:{dia:0,t:'El Excel es Premium',x:'Imprimir y copiar es gratis. Con Premium lo bajas en Excel, listo para mandarlo.'}};
+ excel:{dia:0,t:'Imprimir y bajar el Excel es Premium',x:'Anotar tus actividades, ver tus metas y copiar el resumen es gratis. Con Premium lo imprimes listo para firmar o lo bajas en Excel.'}};
+/* temas que se abren sin Premium. Lo que alguien puede necesitar en una urgencia se queda aquí */
+const LIBRES={guias:['dengue','serpiente','mordedura-rabia','exposicion-vih','depresion'],lab:['hemoglobina','plaquetas','glucosa','potasio','dengue'],internado:[],charlas:['suero','dengue','embarazo'],controles:['nino','emb']};
 const D=document,RAIZ=new URL('./',D.currentScript.src).href,US='prasyUsos';
 const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},poner=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const el=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -22,11 +41,18 @@ const usos=id=>{const u=leer(US,null);return u&&u.d===hoy()&&u.u?u.u[id]||0:0};
 const quedan=id=>activo()?Infinity:Math.max(0,REPARTO[id].dia-usos(id));
 const suma=(id,n=1)=>{if(activo())return;const u=leer(US,null),m=u&&u.d===hoy()&&u.u||{};m[id]=(m[id]||0)+n;poner(US,{d:hoy(),u:m});pinta()};
 /* volver a imprimir lo mismo no gasta otro. La marca vive solo en la página abierta: puede salir de datos de un paciente */
-const ya=new Set();
-const gasta=(id,marca)=>{if(activo())return true;if(marca&&ya.has(marca))return true;if(!quedan(id)){abre(id);return false}if(marca)ya.add(marca);suma(id);return true};
+const ya=new Set(),sale=()=>{D.documentElement.classList.add('pr-ok');clearTimeout(sale.t);sale.t=setTimeout(()=>D.documentElement.classList.remove('pr-ok'),12e4)};   // pr-ok: el permiso para imprimir lo que ya se contó
+const gasta=(id,marca)=>{if(activo())return true;if(marca&&ya.has(marca)){sale();return true}if(!quedan(id)){abre(id);return false}if(marca)ya.add(marca);suma(id);sale();return true};
 
 const LL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>';
 let dl=null,vuelve=null;
+/* temas: tema() dice si está abierto, muro() es lo que se ve en lugar del contenido y marca() pone el candado en la lista */
+const tema=(id,k)=>activo()||LIBRES[id].includes(k),listas=[];
+const muro=(id,tit)=>{const r=REPARTO[id],m=el('section','pr-m'),i=el('span','pr-i'),h=el('h2','',tit||r.t),b=el('a','pr-b','Ver planes');i.innerHTML=LL;h.tabIndex=-1;b.href=RAIZ+'index.html#planes';m.append(i,h,el('p','',tit?r.t+'. '+r.x:r.x),b);if(!leer('arWeb',null)){const e=el('p','pr-e','¿Ya tienes Premium? '),a=el('a','','Entra con tu cuenta');a.href=RAIZ+'cuenta.html';e.append(a);m.append(e)}return m};
+/* cierra una sección entera: queda el título y, debajo, el muro */
+const cierra=(id,caja,extra)=>{const f=()=>{const a=activo();caja.classList.toggle('pr-cerrada',!a);const m=caja.querySelector(':scope>.pr-m');if(a)m?.remove();else if(!m){const w=muro(id,REPARTO[id].t);w.querySelector('p').textContent=REPARTO[id].x;if(extra){const x=extra();if(x)w.append(x)}const h=caja.querySelector(':scope>.cab-f,:scope>h1');h?h.after(w):caja.prepend(w)}};oyen.push(f);f()};
+const candados=()=>{for(const[id,L,k]of listas)for(const a of L){const v=!tema(id,k(a)),s=a.querySelector(':scope>.pr-k');if(!v)s?.remove();else if(!s){const x=el('span','pr-k');x.innerHTML=LL.replace('aria-hidden="true"','role="img" aria-label="Premium"');a.append(x)}}};
+const marca=(id,L,k)=>{listas.push([id,[...L],k]);candados()};
 function abre(id){const r=REPARTO[id],s=leer('arWeb',null);vuelve=D.activeElement;
  if(!dl){dl=el('dialog','pr-d');dl.setAttribute('aria-labelledby','prT');dl.onclick=e=>{if(e.target===dl)dl.close()};dl.onclose=()=>{vuelve?.isConnected&&vuelve.focus({preventScroll:true})};D.body.append(dl)}
  const c=el('div','pr-c'),i=el('span','pr-i'),h=el('h2','',r.t),b=el('a','pr-b','Ver planes'),n=el('button','pr-n','Ahora no');i.innerHTML=LL;h.id='prT';b.href=RAIZ+'index.html#planes';n.type='button';n.onclick=()=>dl.close();
@@ -40,14 +66,14 @@ function pinta(){const a=activo();D.documentElement.classList.toggle('es-premium
  for(const b of D.querySelectorAll('[data-prem]')){const s=b.querySelector(':scope>.pr-s');if(a)s?.remove();else if(!s){const x=el('span','pr-s');x.innerHTML=LL;x.append(el('span','',' Premium'));b.append(x)}}
  for(const p of D.querySelectorAll('[data-plan]')){const r=REPARTO[p.dataset.plan],q=quedan(p.dataset.plan);p.classList.add('pr-l');p.replaceChildren();if(a){p.textContent='Premium activo: sin límite.';continue}
   const v=el('a','','Ver Premium');v.href=RAIZ+'index.html#planes';p.append((r.dia?q?`Gratis: hoy te ${q===1?'queda':'quedan'} ${q} ${r.n[q===1?0:1]}.`:`${r.t}. Mañana tienes ${r.n[2]} ${r.dia}.`:r.p)+' ',v)}
- for(const f of oyen)f(a)}
+ candados();for(const f of oyen)f(a)}
 /* pregunta al servidor si la cuenta tiene Premium; sin internet vale lo último que se supo */
 async function revisa(){const s=leer('arWeb',null),g=leer('prasyPrem',null);if(!s){if(g){try{localStorage.removeItem('prasyPrem')}catch{}pinta()}return}
  if(!navigator.onLine||activo()&&Date.now()-(g.v||0)<18e5)return;const K={apikey:'sb_publishable_nANdvYJ9tKUXiJP82235LA_zgfOBOKC','Content-Type':'application/json'},B='https://vvmyvaxudplwkcdzphll.supabase.co';
  try{let t=s.access_token;if(Date.now()/1000>(s.expires_at||0)-60){const r=await fetch(B+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:K,body:JSON.stringify({refresh_token:s.refresh_token})});if(!r.ok)return;const d=await r.json();d.expires_at??=Math.floor(Date.now()/1000)+ +(d.expires_in||3600);poner('arWeb',d);t=d.access_token}
   const r=await fetch(B+'/rest/v1/rpc/estado_cuenta',{method:'POST',headers:{...K,Authorization:'Bearer '+t},body:JSON.stringify({p_dispositivo:'web'})});if(!r.ok)return;const p=await r.json();if(!p)return;
   poner('prasyPrem',{s:!!(p.permanente||p.es_admin),h:p.premium_hasta||0,v:Date.now()});pinta()}catch{}}
-globalThis.PrasyPlan={activo,quedan,gasta,suma,abre,pinta,alCambiar:f=>oyen.push(f),REPARTO};
+globalThis.PrasyPlan={activo,quedan,gasta,suma,abre,pinta,alCambiar:f=>oyen.push(f),REPARTO,tema,muro,marca,cierra};
 addEventListener('storage',e=>{if(e.key==='arWeb'||e.key==='prasyPrem'){pinta();if(e.key==='arWeb')revisa()}else if(e.key===US)pinta()});
 pinta();D.readyState==='loading'?D.addEventListener('DOMContentLoaded',()=>{pinta();revisa()}):revisa();
 })();
