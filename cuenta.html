@@ -275,7 +275,7 @@
      $("planDet").after(a); }
    $("planDet").textContent = duenio ? "Eres el propietario de Prasy: acceso total, sin fecha de vencimiento." : p && p.permanente ? "Premium sin fecha de vencimiento." : prem ? "Vence el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + ". Si compras otro plan, se suma a esta fecha."
     : hasta ? "Tu Premium venció el " + hasta.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }) + "." : "Pasa a Premium para usarla sin límites.";
-   $("pagarSub").textContent = prem ? "Renueva cuando quieras: los días se suman a tu fecha actual." : "Llenados, frases y calculadoras sin límite. Se activa al instante.";
+   $("pagarSub").textContent = prem ? "Renueva cuando quieras: los días se suman a tu fecha actual." : "Sin límites en la extensión y en la web: llenados, CACES, calculadoras, formularios y membrete. Se activa al instante.";
   } catch (err) { if (err.status === 401) { guardar(null); return mostrar(); } $("plan").textContent = "—"; $("planDet").textContent = traducir(err.message); }
   // código de invitación pendiente
   let pend = ""; try { pend = localStorage.getItem("arRef") || ""; } catch (e) {}
