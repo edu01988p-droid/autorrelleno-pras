@@ -119,7 +119,7 @@ function escena1(p,dt){
  pon(portada,'transform',`translate3d(0,${(Q.bajo-sale(tr(p,0,.16))*(v?.05:.10)*VH).toFixed(1)}px,0)`);const po=1-tr(p,.008,.048);luce(portada,po);luce(mando,po*tr(T1,1.1,1.5));pon(mando,'visibility',po>0?'visible':'hidden');
  const lb=ida(tr(p,0,.17));pon(loma,'transform',`translate3d(${(-pX*10).toFixed(1)}px,calc(${(lb*112).toFixed(2)}% + ${(Q.lo*(1-lb)).toFixed(1)}px),0) scale(${(1.02+lb*.30).toFixed(4)})`);ver(loma,lb<1?1:0);
  /* al abrir la página la ventana se levanta de frente, como la tapa de la laptop; luego pasa a su sitio junto a los pasos y al final la cámara entra en ella */
- const ll=1-sale(tr(T1,.12,1.35)),en=1-ida(tr(p,.018,.15)),kl=flujo?0:ida(tr(p,f+.004,f+.112)),s=(1+en*(Q.r.k-1))*(kl?mez(1,L.w/Q.w,kl):1),x=en*Q.r.x+kl*(L.cx-Q.x),y=en*Q.r.y+ll*VH*.10+(kl?kl*(L.y-Q.y+Q.h/2)-.6*Q.h*(1-s):0);
+ const ll=1-sale(tr(T1,.12,1.35)),en=1-ida(tr(p,.018,.15)),kl=flujo?0:ida(tr(p,f+.004,f+.112)),s=(1+en*(Q.r.k-1))*(kl?mez(1,L.w/Q.w,kl):1),x=en*Q.r.x+(kl?kl*(L.cx-Q.x):0),y=en*Q.r.y+ll*VH*.10+(kl?kl*(L.y-Q.y+Q.h/2)-.6*Q.h*(1-s):0);
  const q=(1-kl)*(1-ll);
  pon(cajaV,'transform',`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(${(Q.w*1.7).toFixed(0)}px) rotateX(${(ll*26-pY*1.5*q).toFixed(2)}deg) rotateY(${(pX*2*q).toFixed(2)}deg) scale(${s.toFixed(4)})`);const lo=flujo?1:tr(kl,.05,.42);ver(cajaV,lo>=1&&!flujo?0:tr(T1,.12,.5));
  /* la biblioteca aparece en el mismo sitio y con la misma forma, y crece hasta la suya */
