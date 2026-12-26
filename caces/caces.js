@@ -31,7 +31,9 @@ function inicio(){clearInterval(t);S=null;ve('ini');const p=P();$('#sinred').hid
  const n={};for(const i in p.v)if(p.v[i])n[comp(i)]=(n[comp(i)]||0)+1;
  $('#comps').replaceChildren(...Object.entries(C()).filter(([,x])=>x[2]).map(([k,[m,,h]])=>{const b=con(nodo('button'),nodo('b',m),nodo('span',n[k]?`${Math.min(n[k],h)} de ${h} dominadas`:`${h} preguntas`)),i=nodo('i');i.style.setProperty('--w',Math.min(1,(n[k]||0)/h));b.type='button';b.append(i);b.onclick=con_(()=>empieza(nueva(tanda(k),'pr',k)));return b}))}
 
-function empieza(s){S=s;clearInterval(t);if(s.tipo==='ex'||s.z){P().e=s;guarda();if(s.fin)t=setInterval(reloj,1000)}ve('exa');$('#reloj').textContent='';$('#exa').classList.toggle('practica',s.tipo!=='ex');
+/* el plan gratis: 20 respuestas al día entre práctica y tarjetas, y un simulacro completo */
+const PL=PrasyPlan;
+function empieza(s){if(s.tipo==='pr'&&!s.z){const q=PL.quedan('caces');if(!q)return PL.abre('caces');s.p=s.p.slice(0,q)}S=s;clearInterval(t);if(s.tipo==='ex'||s.z){P().e=s;guarda();if(s.fin)t=setInterval(reloj,1000)}ve('exa');$('#reloj').textContent='';$('#exa').classList.toggle('practica',s.tipo!=='ex');
  $('#mapaP').replaceChildren(...s.p.map((_,k)=>{const b=nodo('button',k+1);b.type='button';b.onclick=()=>{S.n=k;pinta(true)};return b}));reloj();pinta()}
 function reloj(){if(!S||!S.fin)return;const q=S.fin-Date.now();if(q<=0)return termina(true);const m=Math.ceil(q/6e4),r=$('#reloj');r.textContent=m>1?`Quedan ${m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'}`:'Queda menos de 1 minuto';r.classList.toggle('poco',m<=10)}
 
@@ -59,7 +61,7 @@ function pinta(foco){const s=S,x=s.p[s.n],q=B.m.get(x.i),pr=s.tipo==='pr',hecha=
  [...$('#mapaP').children].forEach((b,k)=>{const y=s.p[k];b.className=(y.r>=0?(pr?(y.r?'no':'si'):'ya'):'')+(y.m?' mar':'');k===s.n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');b.setAttribute('aria-label',`Pregunta ${k+1}${y.r>=0?(pr?(y.r?', fallada':', correcta'):', respondida'):''}${y.m?', marcada':''}`)});
  $('#avisoE').hidden=true;if(foco){$('#pt').focus({preventScroll:true});scrollTo(0,0)}}
 function responde(o){const x=S.p[S.n],pr=S.tipo==='pr',k=[...$('#ops').children].indexOf(document.activeElement);if(pr&&x.r>=0)return;x.r=!pr&&x.r===o?-1:o;
- if(pr)P().v[x.i]=o?0:1;guarda();pinta();
+ if(pr){P().v[x.i]=o?0:1;PL.suma('caces')}guarda();pinta();
  if(pr){$('#bSig').focus({preventScroll:true});const y=$('#exp').getBoundingClientRect().top,m=innerHeight*.52;if(y>m)scrollBy({top:y-m,behavior:quieto?'auto':'smooth'})}
  else if(k>=0)$('#ops').children[k].focus({preventScroll:true})}
 function sigue(){const s=S,u=s.p.length-1;if(s.n<u){s.n++;guarda();return pinta(true)}
@@ -88,13 +90,13 @@ function panel(){const t=T(),s=$('#mC'),c=s.value,n=[0,0,0,0,0];for(const i in t
  $('#mT').textContent=d?`Hoy te ${d===1?'toca 1 tarjeta':`tocan ${d} tarjetas`}.`:tot?'Hoy no te toca ninguna. Puedes adelantar con nuevas.':'Piensa la respuesta antes de darle la vuelta. Cada vez que la sabes, sube un escalón y tarda más en volver.';
  $('#esc').replaceChildren(...PASOS.map((x,k)=>{const l=con(nodo('li'),nodo('b',n[k]),nodo('span',x===1?'1 día':x+' días'));l.style.setProperty('--k',k);l.style.setProperty('--w',n[k]/may);l.title=`${n[k]} tarjetas vuelven cada ${x===1?'día':x+' días'}`;return l}));
  $('#bTar').textContent=d?`Repasar ${Math.min(d,MAZO)===1?'la de hoy':'las '+Math.min(d,MAZO)+' de hoy'}`:tot?`Ver ${NUEVAS} nuevas`:'Empezar con 10'}
-function abreMazo(){const c=$('#mC').value,p=mazo(c);if(!p.length)return;Z={c,p,n:0,r:[0,0,0],v:new Set(),ini:p.length,ant:null,cara:0};ve('tar');carta()}
+function abreMazo(){const q=PL.quedan('caces');if(!q)return PL.abre('caces');const c=$('#mC').value,p=mazo(c).slice(0,q);if(!p.length)return;Z={c,p,n:0,r:[0,0,0],v:new Set(),ini:p.length,ant:null,cara:0};ve('tar');carta()}
 const vuelve=(i,k)=>{const L=(T()[i]||[0])[0],n=k===0?1:k===1?Math.max(1,Math.min(2,L-1)):Z.v.has(i)?1:Math.min(5,Math.max(2,L+1));return n};
 function carta(){const i=Z.p[Z.n],q=B.m.get(i),k=$('#carta');Z.cara=0;$('#tCu').textContent=`${Z.n+1} de ${Z.p.length}`;$('#tAv').style.transform=`scaleX(${Z.n/Z.p.length})`;$('#tDes').hidden=!Z.ant;
  k.dataset.q=Math.min(2,Z.p.length-Z.n-1);const h=nodo('h2',q.q);h.tabIndex=-1;h.id='tP';
  const pi=nodo('button','Ver las opciones','enl'),ul=nodo('ul',null,'tOp');pi.type='button';pi.setAttribute('aria-expanded','false');ul.hidden=true;ul.append(...mezcla(q.o).map(o=>nodo('li',o)));pi.onclick=()=>{ul.hidden=!ul.hidden;pi.setAttribute('aria-expanded',!ul.hidden);pi.textContent=ul.hidden?'Ver las opciones':'Ocultar las opciones'};
  k.className='carta';k.replaceChildren(nodo('p',C()[q.c][0]+(Z.v.has(i)?' · otra vez':''),'comp'),h,pi,ul);$('#tVer').hidden=false;$('#tCal').hidden=true;scrollTo(0,0);h.focus({preventScroll:true})}
-function voltea(){if(!Z||Z.cara)return;Z.cara=1;const i=Z.p[Z.n],q=B.m.get(i),k=$('#carta'),pon=()=>{const d=nodo('details'),u=nodo('ul',null,'otras'),r=nodo('p',q.o[0],'tR');r.tabIndex=-1;for(const o of[1,2,3])u.append(con(nodo('li'),nodo('b',q.o[o]),nodo('span',q.w[o])));d.append(nodo('summary','Por qué no las otras'),u);
+function voltea(){if(!Z||Z.cara)return;Z.cara=1;if(!Z.v.has(Z.p[Z.n]))PL.suma('caces');const i=Z.p[Z.n],q=B.m.get(i),k=$('#carta'),pon=()=>{const d=nodo('details'),u=nodo('ul',null,'otras'),r=nodo('p',q.o[0],'tR');r.tabIndex=-1;for(const o of[1,2,3])u.append(con(nodo('li'),nodo('b',q.o[o]),nodo('span',q.w[o])));d.append(nodo('summary','Por qué no las otras'),u);
   k.className='carta atras';k.replaceChildren(nodo('p',q.q,'tQ'),r,nodo('p',q.w[0],'tW'),...(q.d.length?[figuras(q)]:[]),con(nodo('p',null,'rec'),nodo('b','Para recordar'),q.m),d,nodo('p',`Tema del examen: ${q.t}. Pregunta ${q.i.toUpperCase()}.`,'tema'));scrollTo(0,0);r.focus({preventScroll:true})};
  $('#tVer').hidden=true;$('#tCal').hidden=false;[...$('#tCal').children].forEach((b,x)=>b.lastChild.textContent=x===0?'otra vez hoy':cuando(PASOS[vuelve(i,x)-1]));
  if(quieto||!k.animate)return pon();k.animate([{transform:'perspective(1400px) rotateY(0)'},{transform:'perspective(1400px) rotateY(88deg)'}],{duration:130,easing:'ease-in'}).onfinish=()=>{pon();k.animate([{transform:'perspective(1400px) rotateY(-88deg)'},{transform:'perspective(1400px) rotateY(0)'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})}}
@@ -114,7 +116,7 @@ const A={c:new Set(),b:'',q:'t',n:25,r:'f',l:true};let Ak='',eA=0;     // c: com
 const totP=()=>Object.values(C()).reduce((a,x)=>a+x[2],0);
 function pinArma(){$('#aTot').textContent=mil(totP());$('#aDes').textContent='Escritas para el temario del CACES. Cada opción explica por qué sí o por qué no.';
  $('#aIde').replaceChildren(...({med:['Embarazo','Dengue','Diabetes','Neumonía','Vacunas'],enf:['Signos vitales','Heridas','Vacunas','Insulina','Lactancia'],odo:['Caries','Conducto','Anestesia','Periodontitis','Extracción']})[D.k].map(x=>{const b=nodo('button',x);b.type='button';b.onclick=()=>abreArma(x);return b}))}
-const abreArma=b=>con_(()=>{if(Ak!==D.k){Ak=D.k;A.c.clear()}A.b=b??'';$('#aB').value=A.b;ve('arm');pinta_();$('#aT').focus({preventScroll:true})})();
+const abreArma=b=>!PL.activo()?PL.abre('armar'):con_(()=>{if(Ak!==D.k){Ak=D.k;A.c.clear()}A.b=b??'';$('#aB').value=A.b;ve('arm');pinta_();$('#aT').focus({preventScroll:true})})();
 function hay(){const w=sinT(A.b).split(/\s+/).filter(x=>x.length>1),p=P(),g=p.g||{};return B.q.filter(q=>(!w.length||w.every(x=>(q.s??=sinT([q.t,q.q,...q.o,...q.w,q.m].join(' '))).includes(x)))&&(A.q==='t'||(A.q==='n'?p.v[q.i]===undefined:A.q==='f'?p.v[q.i]===0:g[q.i])))}
 /* reparto como en el examen: cada componente pesa lo que pesa en el CACES; lo que no alcanza se completa con los otros. Primero las que no ha visto */
 function elige(L,n){const v=P().v,g={},o=i=>v[i]===undefined?0:v[i]===0?1:2;for(const q of mezcla(L))(g[q.c]??=[]).push(q);const k=Object.keys(g),t=k.reduce((a,c)=>a+C()[c][1],0),m={};n=Math.min(n,L.length);
@@ -139,7 +141,7 @@ $('#aForm').onsubmit=e=>{e.preventDefault();abreArma($('#aIn').value.trim())};
 for(const b of $('#car').children)b.onclick=()=>{D.k=b.dataset.k;guarda();inicio();banco().catch(()=>{})};
 $('#car').hidden=$('#car').children.length<2;
 $('#bPra').onclick=con_(()=>empieza(nueva(tanda(),'pr')));
-$('#bExa').onclick=con_(()=>{const p=P();if(viva(p.e)&&p.e.p.every(x=>B.m.has(x.i)))return empieza(p.e);const qs=[];for(const k in C())qs.push(...mezcla(B.q.filter(q=>q.c===k)).slice(0,C()[k][1]));empieza(nueva(mezcla(qs),'ex'))});
+$('#bExa').onclick=con_(()=>{const p=P();if(viva(p.e)&&p.e.p.every(x=>B.m.has(x.i)))return empieza(p.e);if(!PL.activo()&&D.x)return PL.abre('simulacro');if(!PL.activo())D.x=1;const qs=[];for(const k in C())qs.push(...mezcla(B.q.filter(q=>q.c===k)).slice(0,C()[k][1]));empieza(nueva(mezcla(qs),'ex'))});
 $('#bRep').onclick=con_(()=>{const f=falladas().filter(i=>B.m.has(i));if(f.length)empieza(nueva(mezcla(f).slice(0,TANDA*2).map(i=>B.m.get(i)),'pr'))});
 $('#bRed').onclick=()=>{$('#sinred').hidden=true;banco().catch(()=>$('#sinred').hidden=false)};
 $('#bSalir').onclick=()=>{guarda();inicio()};$('#bOtra').onclick=inicio;$('#bAnt').onclick=()=>{if(S.n){S.n--;pinta(true)}};$('#bSig').onclick=sigue;
