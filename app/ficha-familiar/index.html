@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../../buscar.css?v=20261225c">
 <link rel="stylesheet" href="../app.css?v=20261225h">
 <link rel="stylesheet" href="../campo/campo.css?v=20261226a"><link rel="stylesheet" href="ficha.css?v=20261226a">
+<link rel="stylesheet" href="../../premium.css?v=20261226p">
 </head>
 <body>
 <a class="saltar" href="#pes">Ir a la ficha</a>
@@ -38,7 +39,7 @@
    <div class="pa" id="p-plan" role="tabpanel" aria-label="Plan" hidden><h2>Plan con la familia</h2><div id="pla"></div><div class="saca"><button class="btn suave" type="button" id="plR">Poner ideas según los riesgos</button><button class="btn suave" type="button" id="plM">Agregar a mano</button></div><label class="campo" style="margin-top:20px"><span>Próxima visita</span><input type="date" id="px"></label><p class="nota-p">El manual del MAIS propone 1 visita al año en el grupo I, 2 en el II, 3 en el III y 4 en el IV.</p><div class="saca"><button class="btn suave" type="button" id="gua">Guardar sin nombres</button><button class="btn suave" type="button" id="otra">Empezar otra ficha</button></div><p class="nota-p">«Guardar sin nombres» deja en este aparato el código, el puntaje, el grupo y la fecha. Aparece en Mis familias, dentro de <a href="../visita/">Visita domiciliaria</a>, y en tu <a href="../campo/">agenda</a>.</p></div>
    <div class="nav-p"><button class="btn suave" type="button" id="ant">Atrás</button><button class="btn" type="button" id="sig">Siguiente</button></div>
   </div>
-  <div class="fijo"><div class="fi-t"><button class="btn" type="button" id="imp">Imprimir o PDF</button></div><div class="pre" id="pre" aria-hidden="true"></div><p class="nota-p">Son 3 hojas A4. Lleva datos de personas: guárdala bajo llave en tu centro.</p>
+  <div class="fijo"><div class="fi-t"><button class="btn" type="button" id="imp">Imprimir o PDF</button></div><div class="pre" id="pre" aria-hidden="true"></div><p class="nota-p" data-plan="docs"></p><p class="nota-p">Son 3 hojas A4. Lleva datos de personas: guárdala bajo llave en tu centro.</p>
    <details class="fuentes"><summary>De dónde sale</summary><div><p>Los 18 riesgos y sus rangos son los de la ficha familiar del MSP, formulario HCU-anexo 1/2008. Los grupos, las visitas al año y los pasos para abrir la ficha son del <a href="https://www.kimirina.org/wp-content/uploads/2024/09/MODELO-DE-ATENCION-INTEGRAL-DE-SALUD-MAIS.pdf" target="_blank" rel="noopener">manual del MAIS-FCI</a>. El APGAR familiar es de <a href="https://pubmed.ncbi.nlm.nih.gov/660126/" target="_blank" rel="noopener">Smilkstein, 1978</a>, con las preguntas dichas en palabras sencillas. Es una hoja de apoyo, no el formulario oficial: si tu centro usa otra versión, pasa los datos a esa.</p></div></details></div>
  </div></section>
 </main>
@@ -55,7 +56,7 @@
  <p class="msg mal" id="mPer" role="alert"></p><div class="fin"><button class="btn lleno">Guardar</button><button class="enlace quitar" type="button" id="pX">Quitar de la ficha</button></div></form></dialog>
 <div id="papelC"></div>
 <script src="../../interior.js?v=20261225a"></script>
-<script src="../visita/riesgos.js?v=20261225a"></script><script src="ficha.js?v=20261226a"></script>
+<script src="../visita/riesgos.js?v=20261225a"></script><script src="../../premium.js?v=20261226p"></script><script src="ficha.js?v=20261226p"></script>
 <script src="../../buscar.js?v=20261226d" defer></script>
 </body>
 </html>
