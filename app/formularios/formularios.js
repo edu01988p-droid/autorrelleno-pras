@@ -33,7 +33,7 @@ function va(k,foco){paso=k;$$('#fo section').forEach(s=>{s.hidden=s.dataset.p!==
 $('#pasos').onclick=ev=>{const b=ev.target.closest('button');if(b)va(b.dataset.p)};
 $('#pasos').onkeydown=ev=>{const i=PASOS.findIndex(x=>x[0]===paso),n=ev.key==='ArrowRight'?i+1:ev.key==='ArrowLeft'?i-1:-1;if(PASOS[n]){ev.preventDefault();va(PASOS[n][0],'tab')}};
 $('#atras').onclick=()=>va(PASOS[PASOS.findIndex(x=>x[0]===paso)-1][0],true);
-fo.onsubmit=ev=>{ev.preventDefault();const i=PASOS.findIndex(x=>x[0]===paso);if(i<PASOS.length-1)return va(PASOS[i+1][0],true);pinta();
+fo.onsubmit=ev=>{ev.preventDefault();const i=PASOS.findIndex(x=>x[0]===paso);if(i<PASOS.length-1)return va(PASOS[i+1][0],true);pinta();if(!PrasyPlan.gasta('docs',JSON.stringify([f,o])))return;
  const t=D.title;D.title=f==='rx'?`Receta ${o.fecha}`:`Formulario ${f==='012'?'012A':f} ${o.fecha}`;addEventListener('afterprint',()=>D.title=t,{once:true});print()};
 
 /* lo que falta */
