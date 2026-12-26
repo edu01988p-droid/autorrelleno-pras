@@ -1,0 +1,13 @@
+/* Arreglos a mano del modo oscuro (lo demás se genera) */
+html.noche{color-scheme:dark;background:#0a141d}
+html.noche body{background-color:#0a141d}
+html.noche .nav .btn:not(.sec){color:#0A2233}
+html.noche :is(.qr,.qr *,#qr){background-color:#fff;color:#0A2233}
+html.noche .bb-e [aria-pressed=true] :is(span,b){color:#0A2233}
+html.noche :is(.opcion .insignia,.fo,.papel,.mb){color:#0A2233}
+html.noche #tren svg text[fill="#0A2233"]{fill:#e5eef6}
+html.noche .credito{color:#b3cbdc}html.noche .credito a{color:#7ac1ff}
+html.noche #paradas .aqui span{color:#0A2233}
+html.noche .disco text,html.noche .rueda text{fill:#0A2233}
+html.noche .cal button[class]{color:#fff}html.noche .cal button.c-dia{color:#0A2233}html.noche .cal .hoy:not([class*=c-]){background:#2a3f50}
+html.noche .pin .c-g24::before{background:#e5eef6}
