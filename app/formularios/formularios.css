@@ -29,3 +29,5 @@ body{background:#fff}
 @media (max-width:480px){.tres{grid-template-columns:1fr 1fr}.tres>:first-child{grid-column:1/-1}.op i{padding:0 5px;font-size:.96rem}}
 @page{size:A4;margin:0}
 @media print{html,body{background:#fff!important;margin:0!important;padding:0!important}body>*:not(main),main>*:not(.mesa),.llena{display:none!important}.fm,.mesa,.vista,#papel{display:block!important;margin:0!important;padding:0!important;background:none!important;border-radius:0!important}.vista .fo{width:210mm;height:296.5mm;aspect-ratio:auto;box-shadow:none;border-radius:0;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.vista .fo:last-child{break-after:auto}.copia{display:block}.vista .aqui-va{outline:0;background:none}}
+
+.nota-p{margin:10px 0 0;line-height:1.45;color:var(--tinta2)}
