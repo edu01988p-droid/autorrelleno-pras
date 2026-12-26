@@ -9,8 +9,8 @@
 <link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
-<meta name="description" content="Simulador para el examen de habilitación del CACES: preguntas explicadas con dibujos y de exámenes oficiales, por tema, con el mismo tiempo y reparto. Gratis y sin registro.">
-<link rel="stylesheet" href="caces.css?v=20261225v"><link rel="stylesheet" href="dibujos.css?v=20261225f">
+<meta name="description" content="Simulador para el examen de habilitación del CACES: preguntas del temario explicadas con dibujos, por tema, con el mismo tiempo y reparto. Gratis y sin registro.">
+<link rel="stylesheet" href="caces.css?v=20261225w"><link rel="stylesheet" href="dibujos.css?v=20261225f">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -36,14 +36,13 @@
   <div class="arma-b"><label for="aIn">Escribe un tema o déjalo vacío para mezclar todos</label><div><input type="search" id="aIn" placeholder="Por ejemplo, preeclampsia" autocomplete="off"><button type="submit" class="b p">Armar simulacro</button></div><div class="ide" id="aIde" aria-label="Temas frecuentes"></div></div></form>
  <h2>Practica un componente</h2>
  <div class="comps" id="comps"></div>
- <p class="nota fin">Las preguntas explicadas las escribió Prasy. Las de exámenes oficiales son de España, publicadas por su Ministerio de Sanidad entre 2013 y 2026, y elegimos solo las que tratan temas del temario del CACES (<a href="FUENTES.txt" target="_blank" rel="noopener">fuentes y licencias</a>). Ninguna es una pregunta del CACES. El reparto por componente, las 100 preguntas, el tiempo y el 70 % para aprobar son los que el CACES publica para <a href="https://www.caces.gob.ec/medicina/" target="_blank" rel="noopener">Medicina</a>, <a href="https://www.caces.gob.ec/enfermeria/" target="_blank" rel="noopener">Enfermería</a> y <a href="https://www.caces.gob.ec/odontologia/" target="_blank" rel="noopener">Odontología</a>, vistos en diciembre de 2026. Si quieres ver cómo pregunta el examen, la <a href="https://www.utmachala.edu.ec/archivos/filesportal/2018/ACADEMIA/OFERTA_ACADEMICA/GUIA_METODOLOGICA_DE_ORIENTACION_MEDICINA_JULIO_2018.pdf" target="_blank" rel="noopener">guía oficial de Medicina de 2018</a> trae cuatro ejemplos resueltos en las páginas 23 a 26. Si encuentras un error, <a href="https://www.instagram.com/prasy.auto" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
+ <p class="nota fin">Las preguntas las escribió Prasy siguiendo el temario del CACES. Ninguna es una pregunta del examen real. El reparto por componente, las 100 preguntas, el tiempo y el 70 % para aprobar son los que el CACES publica para <a href="https://www.caces.gob.ec/medicina/" target="_blank" rel="noopener">Medicina</a>, <a href="https://www.caces.gob.ec/enfermeria/" target="_blank" rel="noopener">Enfermería</a> y <a href="https://www.caces.gob.ec/odontologia/" target="_blank" rel="noopener">Odontología</a>, vistos en diciembre de 2026. Si quieres ver cómo pregunta el examen, la <a href="https://www.utmachala.edu.ec/archivos/filesportal/2018/ACADEMIA/OFERTA_ACADEMICA/GUIA_METODOLOGICA_DE_ORIENTACION_MEDICINA_JULIO_2018.pdf" target="_blank" rel="noopener">guía oficial de Medicina de 2018</a> trae cuatro ejemplos resueltos en las páginas 23 a 26. Si encuentras un error, <a href="https://www.instagram.com/prasy.auto" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
 </section>
 <section id="arm" hidden>
  <button type="button" class="enl" id="aSal">Volver</button>
  <h2 id="aT" tabindex="-1">Arma tu simulacro</h2>
  <div class="armG"><form id="armF">
   <fieldset><legend>Tema</legend><label class="solo-voz" for="aB">Buscar un tema</label><input type="search" id="aB" placeholder="Busca un tema o deja vacío para todos" autocomplete="off"><div class="cmp" id="aC" role="group" aria-label="Componentes del examen"></div></fieldset>
-  <fieldset id="aFf"><legend>De dónde salen</legend><div class="car seg" id="aF"><button type="button" data-v="t">Todas</button><button type="button" data-v="p">De Prasy</button><button type="button" data-v="o">Oficiales</button></div><p id="aFn" class="nota"></p></fieldset>
   <fieldset><legend>Cuáles</legend><div class="car seg" id="aQ"><button type="button" data-v="t">Todas</button><button type="button" data-v="n">Nuevas</button><button type="button" data-v="f">Falladas</button><button type="button" data-v="m">Marcadas</button></div></fieldset>
   <div class="dosF"><fieldset><legend>Cuántas</legend><div class="car seg" id="aN"><button type="button" data-v="10">10</button><button type="button" data-v="25">25</button><button type="button" data-v="50">50</button><button type="button" data-v="100">100</button></div></fieldset><fieldset><legend>Respuestas</legend><div class="car seg" id="aR"><button type="button" data-v="f">Al final</button><button type="button" data-v="m">Al momento</button></div></fieldset></div>
   <label class="relo"><input type="checkbox" id="aRl"><span>Con reloj</span></label>
@@ -69,7 +68,7 @@
 </main>
 <footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
 <script src="../interior.js?v=20261224w"></script>
-<script src="indice.js?v=20261225v"></script><script src="caces.js?v=20261225v"></script>
+<script src="indice.js?v=20261225w"></script><script src="caces.js?v=20261225w"></script>
 <script defer src="dibujos.js?v=20261225f"></script><script defer src="anatomia.js?v=20261225f"></script><script defer src="anatomia2.js?v=20261225f"></script><script defer src="cuidado.js?v=20261225f"></script><script defer src="diente.js?v=20261225f"></script><script defer src="fotos.js?v=20261225f"></script>
 </body>
 </html>

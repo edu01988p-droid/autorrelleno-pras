@@ -6,17 +6,16 @@ if(D.f||D.h)D={med:{v:{},h:D.h||[],e:null}};                       // formato de
 if(!IND[D.k])D.k='med';
 const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch{}};
 const P=()=>{const p=D[D.k]&&typeof D[D.k]==='object'?D[D.k]:D[D.k]={};p.v??={};p.h??=[];p.e??=null;return p};   // v: última respuesta (1 bien, 0 mal), h: simulacros, e: simulacro en curso
-const C=()=>IND[D.k].c,comp=i=>i.split(/[-\d]/)[0].toUpperCase(),esOf=i=>i.includes('-'),deOf=s=>s.p.some(x=>esOf(x.i)),viva=e=>e&&(!e.fin||e.fin>Date.now());   // las oficiales llevan guion: mi-m16072
+const C=()=>IND[D.k].c,comp=i=>i.split(/[-\d]/)[0].toUpperCase(),viva=e=>e&&(!e.fin||e.fin>Date.now());
+for(const k in IND){const p=D[k];if(!p||typeof p!=='object')continue;const x=i=>String(i).includes('-');for(const m of['v','g','t'])for(const i in p[m]||{})if(x(i))delete p[m][i];if(p.e?.p?.some(y=>x(y.i)))p.e=null}   // limpia lo guardado de preguntas que ya no están
 const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const nodo=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const con=(p,...h)=>{p.append(...h);return p};
 const pedidos={};                                                    // el banco de cada carrera se baja una sola vez
 const banco=(k=D.k)=>pedidos[k]??=new Promise((si,no)=>{const s=nodo('script');s.src=`${k}.js?v=${IND[k].v}`;s.onload=()=>{const b=CACES[k];b.m=new Map(b.q.map(q=>[q.i,q]));si(b)};s.onerror=()=>{delete pedidos[k];s.remove();no()};document.head.append(s)});
 let B=null,S=null,t=0;                                               // S: sesión {tipo:'ex'|'pr', c:componente, p:[{i,o,r,m}], n, fin}
-/* preguntas de exámenes oficiales: se bajan solo si hacen falta. Se guarda la correcta en 0, como en las propias, y z recuerda el orden del examen */
-const ofi={},ofic=(k=D.k)=>IND[k].of?ofi[k]??=banco(k).then(b=>new Promise((si,no)=>{const s=nodo('script');s.src=`of-${k}.js?v=${IND[k].ov}`;s.onload=()=>{b.of=CACES['of_'+k];for(const q of b.of){const r=q.r;q.z=q.o.map((_,j)=>j===r?0:j<r?j+1:j);q.o=[q.o[r],...q.o.filter((_,j)=>j!==r)];q.d=[];b.m.set(q.i,q)}si(b)};s.onerror=()=>{s.remove();no()};document.head.append(s)})).catch(e=>{delete ofi[k];throw e}):banco(k);
-const con_=(f,g)=>async()=>{const k=D.k;let b;try{b=await banco();if(g&&g())await ofic(k)}catch{$('#sinred').hidden=false;return}if(k===D.k){B=b;f()}};
-const nueva=(qs,tipo,c,min=MIN)=>({tipo,c,n:0,fin:tipo==='ex'&&min?Date.now()+min*6e4:0,p:qs.map(q=>({i:q.i,o:q.z?[...q.z]:mezcla([0,1,2,3]),r:-1,m:0}))});
+const con_=f=>async()=>{const k=D.k;let b;try{b=await banco()}catch{$('#sinred').hidden=false;return}if(k===D.k){B=b;f()}};
+const nueva=(qs,tipo,c,min=MIN)=>({tipo,c,n:0,fin:tipo==='ex'&&min?Date.now()+min*6e4:0,p:qs.map(q=>({i:q.i,o:mezcla([0,1,2,3]),r:-1,m:0}))});
 const ve=x=>{for(const k of['ini','arm','exa','res','tar','fmz'])$('#'+k).hidden=k!==x;document.body.classList.toggle('en-sesion',x==='exa'||x==='tar');scrollTo(0,0)};
 const falladas=()=>Object.keys(P().v).filter(i=>P().v[i]===0);
 /* tanda de práctica: primero las que no ha visto, luego las falladas y al final las que ya acertó */
@@ -24,12 +23,12 @@ const tanda=c=>{const v=P().v,g=[[],[],[]];for(const q of mezcla(B.q))if(!c||q.c
 
 function inicio(){clearInterval(t);S=null;ve('ini');const p=P();$('#sinred').hidden=true;
  for(const b of $('#car').children)b.setAttribute('aria-pressed',b.dataset.k===D.k);
- const e=viva(p.e)?p.e:null;if(p.e&&!e){con_(()=>{if(!p.e)return;S=p.e;if(S.p.every(x=>B.m.has(x.i)))termina(true);else{p.e=null;guarda()}},()=>deOf(p.e))()}pinArma();
+ const e=viva(p.e)?p.e:null;if(p.e&&!e){con_(()=>{if(!p.e)return;S=p.e;if(S.p.every(x=>B.m.has(x.i)))termina(true);else{p.e=null;guarda()}})()}pinArma();
  $('#bExa').textContent=e?`Seguir mi simulacro (${e.p.filter(x=>x.r>=0).length} de ${e.p.length})`:'Hacer un simulacro completo';
  const f=falladas().length;$('#bRep').hidden=!f;$('#bRep').textContent=f===1?'Repasar la que fallé':`Repasar las ${f} que fallé`;
  $('#hist').hidden=!p.h.length;$('#hist').textContent=p.h.length?`Tu último simulacro: ${p.h.at(-1)} de 100${p.h.length>1?`. El mejor: ${Math.max(...p.h)}`:''}.`:'';
  if($('#mC').dataset.k!==D.k){$('#mC').dataset.k=D.k;$('#mC').replaceChildren(new Option('Todos los temas',''),...Object.entries(C()).filter(([,x])=>x[2]).map(([k,[m]])=>new Option(m,k)))}panel();
- const n={};for(const i in p.v)if(p.v[i]&&!esOf(i))n[comp(i)]=(n[comp(i)]||0)+1;
+ const n={};for(const i in p.v)if(p.v[i])n[comp(i)]=(n[comp(i)]||0)+1;
  $('#comps').replaceChildren(...Object.entries(C()).filter(([,x])=>x[2]).map(([k,[m,,h]])=>{const b=con(nodo('button'),nodo('b',m),nodo('span',n[k]?`${Math.min(n[k],h)} de ${h} dominadas`:`${h} preguntas`)),i=nodo('i');i.style.setProperty('--w',Math.min(1,(n[k]||0)/h));b.type='button';b.append(i);b.onclick=con_(()=>empieza(nueva(tanda(k),'pr',k)));return b}))}
 
 function empieza(s){S=s;clearInterval(t);if(s.tipo==='ex'||s.z){P().e=s;guarda();if(s.fin)t=setInterval(reloj,1000)}ve('exa');$('#reloj').textContent='';$('#exa').classList.toggle('practica',s.tipo!=='ex');
@@ -38,12 +37,7 @@ function reloj(){if(!S||!S.fin)return;const q=S.fin-Date.now();if(q<=0)return te
 
 /* explicación completa: por qué sí, dibujos, por qué no las otras y qué recordar */
 function figuras(q){const c=nodo('div',null,'figs'),pon=()=>{const g=q.d.map(d=>{try{return dibujo(d)}catch{return null}}).filter(Boolean);g.length?c.replaceChildren(...g):c.remove()};globalThis.dibujo?pon():addEventListener('load',pon,{once:true});return c}
-/* pregunta de un examen oficial: trae la respuesta, no el porqué. Debajo va la explicación propia del mismo tema, si la hay */
-function oficial(q,x,le){const L=[],ver=nodo('p',null,'ver'),e=q.e&&B.m.get(q.e);
- if(x.r===0)L.push(con(ver,nodo('b','Correcto.','ok')));else L.push(con(ver,...(x.r>0?[nodo('b','No es esa.','mal'),' ']:[]),nodo('b',`${le(0)?'Es la '+le(0):'Respuesta oficial: '}${q.o[0]}`,'ok')));
- if(e){const d=nodo('details',null,'rep'),y=nodo('div',null,'exp');d.append(nodo('summary',`Repasa este tema: ${e.t}`),y);d.ontoggle=()=>{if(d.open&&!y.firstChild)y.append(nodo('p',e.q),con(nodo('p',null,'ver'),nodo('b',e.o[0]+'.','ok'),' ',e.w[0]),...(e.d.length?[figuras(e)]:[]),con(nodo('p',null,'rec'),nodo('b','Para recordar'),e.m))};L.push(d)}
- L.push(con(nodo('p',null,'tema'),`Tema del temario: ${q.t}. Respuesta oficial de la pregunta ${q.n}: ${q.f}. ${q.a<2020?'Tiene unos años: si la norma cambió, vale la guía vigente del MSP. ':''}`,enlace('¿Ves un error? Escríbenos','https://www.instagram.com/prasy.auto')));return L}
-function explica(q,x,letras){const L=[],le=o=>letras?'ABCDE'[x.o.indexOf(o)]+'. ':'',ver=nodo('p',null,'ver');if(!q.w)return oficial(q,x,le);
+function explica(q,x,letras){const L=[],le=o=>letras?'ABCDE'[x.o.indexOf(o)]+'. ':'',ver=nodo('p',null,'ver');
  if(x.r===0)L.push(con(ver,nodo('b','Correcto.','ok'),' ',q.w[0]));
  else{if(x.r>0)L.push(con(ver,nodo('b','No es esa.','mal'),' ',q.w[x.r]));L.push(con(nodo('p',null,'ver'),nodo('b',`Es ${letras?'la '+le(0):''}${q.o[0]}.`,'ok'),' ',q.w[0]))}
  if(q.d.length)L.push(figuras(q));
@@ -53,7 +47,7 @@ function explica(q,x,letras){const L=[],le=o=>letras?'ABCDE'[x.o.indexOf(o)]+'. 
 const enlace=(x,h)=>{const a=nodo('a',x);a.href=h;a.target='_blank';a.rel='noopener';return a};
 
 function pinta(foco){const s=S,x=s.p[s.n],q=B.m.get(x.i),pr=s.tipo==='pr',hecha=x.r>=0;
- $('#cuenta').textContent=`Pregunta ${s.n+1} de ${s.p.length}`;$('#pc').textContent=C()[q.c][0]+(q.f?' · '+q.f:'');$('#pt').textContent=q.q;
+ $('#cuenta').textContent=`Pregunta ${s.n+1} de ${s.p.length}`;$('#pc').textContent=C()[q.c][0];$('#pt').textContent=q.q;
  $('#av').style.transform=`scaleX(${s.p.filter(y=>y.r>=0).length/s.p.length})`;
  $('#ops').replaceChildren(...x.o.map((o,k)=>{const b=con(nodo('button'),nodo('i','ABCDE'[k]),nodo('span',q.o[o]));b.type='button';b.setAttribute('aria-pressed',x.r===o);
   if(pr&&hecha){b.disabled=true;if(o===0){b.className='si';b.append(nodo('em','Correcta'))}else if(o===x.r){b.className='no';b.append(nodo('em','Tu respuesta'))}}
@@ -116,29 +110,27 @@ addEventListener('keydown',e=>{if(!Z||e.ctrlKey||e.metaKey||e.altKey)return;if(!
 
 /* ---------- armar un simulacro a medida ---------- */
 const sinT=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
-const A={f:'t',c:new Set(),b:'',q:'t',n:25,r:'f',l:true};let Ak='',eA=0;     // f: fuente, c: componentes quitados, b: búsqueda, q: cuáles, n: cuántas, r: respuestas al final o al momento, l: reloj
-const totO=()=>Object.values(IND[D.k].of||{}).reduce((a,b)=>a+b,0),totP=()=>Object.values(C()).reduce((a,x)=>a+x[2],0);
-function pinArma(){const o=totO(),p=totP();$('#aTot').textContent=mil(o+p);$('#aDes').textContent=o?`${mil(p)} explicadas por Prasy y ${mil(o)} de exámenes oficiales de España, solo de temas que están en el temario del CACES.`:`Todas explicadas por Prasy. Para ${IND[D.k].n} todavía no hay exámenes oficiales con permiso de uso.`;
- $('#aIde').replaceChildren(...({med:['Preeclampsia','Dengue','Diabetes','Neumonía','Vacunas'],enf:['Signos vitales','Úlceras por presión','Vacunas','Insulina','Puerperio'],odo:['Caries','Pulpitis','Anestesia','Periodontitis','Exodoncia']})[D.k].map(x=>{const b=nodo('button',x);b.type='button';b.onclick=()=>abreArma(x);return b}))}
-const abreArma=b=>con_(()=>{if(Ak!==D.k){Ak=D.k;A.c.clear();A.f='t'}A.b=b??'';$('#aB').value=A.b;ve('arm');pinta_();$('#aT').focus({preventScroll:true})},()=>true)();
-const fuente=()=>A.f==='p'?B.q:A.f==='o'?B.of||[]:B.q.concat(B.of||[]);
-function hay(){const w=sinT(A.b).split(/\s+/).filter(x=>x.length>1),p=P(),g=p.g||{};return fuente().filter(q=>(!w.length||w.every(x=>(q.s??=sinT(q.t+' '+q.q+' '+q.o[0])).includes(x)))&&(A.q==='t'||(A.q==='n'?p.v[q.i]===undefined:A.q==='f'?p.v[q.i]===0:g[q.i])))}
+const A={c:new Set(),b:'',q:'t',n:25,r:'f',l:true};let Ak='',eA=0;     // c: componentes quitados, b: búsqueda, q: cuáles, n: cuántas, r: respuestas al final o al momento, l: reloj
+const totP=()=>Object.values(C()).reduce((a,x)=>a+x[2],0);
+function pinArma(){$('#aTot').textContent=mil(totP());$('#aDes').textContent='Escritas para el temario del CACES. Cada opción explica por qué sí o por qué no.';
+ $('#aIde').replaceChildren(...({med:['Embarazo','Dengue','Diabetes','Neumonía','Vacunas'],enf:['Signos vitales','Heridas','Vacunas','Insulina','Lactancia'],odo:['Caries','Conducto','Anestesia','Periodontitis','Extracción']})[D.k].map(x=>{const b=nodo('button',x);b.type='button';b.onclick=()=>abreArma(x);return b}))}
+const abreArma=b=>con_(()=>{if(Ak!==D.k){Ak=D.k;A.c.clear()}A.b=b??'';$('#aB').value=A.b;ve('arm');pinta_();$('#aT').focus({preventScroll:true})})();
+function hay(){const w=sinT(A.b).split(/\s+/).filter(x=>x.length>1),p=P(),g=p.g||{};return B.q.filter(q=>(!w.length||w.every(x=>(q.s??=sinT([q.t,q.q,...q.o,...q.w,q.m].join(' '))).includes(x)))&&(A.q==='t'||(A.q==='n'?p.v[q.i]===undefined:A.q==='f'?p.v[q.i]===0:g[q.i])))}
 /* reparto como en el examen: cada componente pesa lo que pesa en el CACES; lo que no alcanza se completa con los otros. Primero las que no ha visto */
 function elige(L,n){const v=P().v,g={},o=i=>v[i]===undefined?0:v[i]===0?1:2;for(const q of mezcla(L))(g[q.c]??=[]).push(q);const k=Object.keys(g),t=k.reduce((a,c)=>a+C()[c][1],0),m={};n=Math.min(n,L.length);
  for(const c of k){g[c].sort((a,b)=>o(a.i)-o(b.i));m[c]=Math.min(g[c].length,Math.floor(n*C()[c][1]/t))}
  for(let f=n-k.reduce((a,c)=>a+m[c],0);f>0;f--){const c=k.filter(c=>m[c]<g[c].length).sort((a,b)=>(n*C()[b][1]/t-m[b])-(n*C()[a][1]/t-m[a]))[0];m[c]++}
  return{m,q:()=>mezcla(k.flatMap(c=>g[c].slice(0,m[c])))}}
 let H=null;
-function pinta_(){const o=totO(),L=hay(),n={};for(const q of L)n[q.c]=(n[q.c]||0)+1;const V=L.filter(q=>!A.c.has(q.c));H=elige(V,A.n);const tot=Math.min(A.n,V.length),min=Math.round(tot*1.6),ks=Object.keys(C());
- for(const[id,v]of[['aF',A.f],['aQ',A.q],['aN',String(A.n)],['aR',A.r]])for(const b of $('#'+id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
- $('#aFf').hidden=!o;$('#aFn').textContent=A.f==='o'?'De exámenes de España. Traen la respuesta oficial, sin explicación larga.':A.f==='p'?'Explican por qué es esa y por qué no las otras, con dibujos.':'Mezcla las explicadas por Prasy con las de exámenes oficiales de España. Cada una dice de dónde viene.';
+function pinta_(){const L=hay(),n={};for(const q of L)n[q.c]=(n[q.c]||0)+1;const V=L.filter(q=>!A.c.has(q.c));H=elige(V,A.n);const tot=Math.min(A.n,V.length),min=Math.round(tot*1.6),ks=Object.keys(C());
+ for(const[id,v]of[['aQ',A.q],['aN',String(A.n)],['aR',A.r]])for(const b of $('#'+id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
  $('#aC').replaceChildren(...ks.map((k,j)=>{const b=con(nodo('button'),nodo('b',C()[k][0]),nodo('span',mil(n[k]||0)));b.type='button';b.style.setProperty('--c',TINTE[j]);b.setAttribute('aria-pressed',!A.c.has(k));b.disabled=!n[k];b.onclick=()=>{A.c.has(k)?A.c.delete(k):A.c.add(k);pinta_();$('#aC').children[j].focus()};return b}));
  $('#aRl').disabled=A.r==='m';$('#aRl').checked=A.l&&A.r!=='m';
  const hoja=[];ks.forEach((k,j)=>{for(let x=0;x<(H.m[k]||0);x++){const i=nodo('i');i.style.background=TINTE[j];hoja.push(i)}});$('#aH').replaceChildren(...hoja);$('#aH').dataset.n=A.n;
  $('#aX').textContent=tot===1?'1 pregunta':`${tot} preguntas`;$('#aY').textContent=!tot?(A.b?'Ninguna pregunta trata ese tema con lo que elegiste. Prueba con otra palabra.':'Ninguna cumple lo que elegiste.'):(A.r==='m'?'Sin reloj. Ves la respuesta al contestar.':(A.l?`${min>=60?Math.floor(min/60)+' h '+(min%60?min%60+' min':''):min+' min'}, el mismo ritmo del CACES. `:'Sin reloj. ')+'Ves las respuestas al final.')+(V.length>tot?` Salen de ${mil(V.length)}.`:'');
  $('#aGo').disabled=!tot;const e=viva(P().e)?P().e:null;$('#aE').hidden=!e;if(e)$('#aE span').textContent=`Tienes uno a medias: ${e.p.filter(x=>x.r>=0).length} de ${e.p.length}. Si empiezas otro, ese se borra.`}
 const TINTE=['#12609C','#E2573B','#0B8F63','#F2A900','#7A4FB5','#1BA3B8','#C2417C','#6B7F2A','#8A5A3C'];
-for(const[id,k,f]of[['aF','f',x=>x],['aQ','q',x=>x],['aN','n',Number],['aR','r',x=>x]])for(const b of $('#'+id).children)b.onclick=()=>{A[k]=f(b.dataset.v);pinta_()};
+for(const[id,k,f]of[['aQ','q',x=>x],['aN','n',Number],['aR','r',x=>x]])for(const b of $('#'+id).children)b.onclick=()=>{A[k]=f(b.dataset.v);pinta_()};
 $('#aRl').onchange=e=>{A.l=e.target.checked;pinta_()};$('#aB').oninput=e=>{A.b=e.target.value;clearTimeout(eA);eA=setTimeout(pinta_,140)};
 $('#armF').onsubmit=e=>{e.preventDefault();clearTimeout(eA);pinta_();$('#aB').blur()};$('#aSal').onclick=()=>inicio();$('#aSe').onclick=()=>$('#bExa').click();
 $('#aGo').onclick=()=>{clearTimeout(eA);pinta_();const q=H.q();if(!q.length)return;const ex=A.r!=='m',s=nueva(q,ex?'ex':'pr',null,ex&&A.l?Math.max(1,Math.round(q.length*1.6)):0);s.z=1;empieza(s)};
@@ -147,8 +139,8 @@ $('#aForm').onsubmit=e=>{e.preventDefault();abreArma($('#aIn').value.trim())};
 for(const b of $('#car').children)b.onclick=()=>{D.k=b.dataset.k;guarda();inicio();banco().catch(()=>{})};
 $('#car').hidden=$('#car').children.length<2;
 $('#bPra').onclick=con_(()=>empieza(nueva(tanda(),'pr')));
-$('#bExa').onclick=con_(()=>{const p=P();if(viva(p.e)&&p.e.p.every(x=>B.m.has(x.i)))return empieza(p.e);const qs=[];for(const k in C())qs.push(...mezcla(B.q.filter(q=>q.c===k)).slice(0,C()[k][1]));empieza(nueva(mezcla(qs),'ex'))},()=>viva(P().e)&&deOf(P().e));
-$('#bRep').onclick=con_(()=>{const f=falladas().filter(i=>B.m.has(i));if(f.length)empieza(nueva(mezcla(f).slice(0,TANDA*2).map(i=>B.m.get(i)),'pr'))},()=>falladas().some(esOf));
+$('#bExa').onclick=con_(()=>{const p=P();if(viva(p.e)&&p.e.p.every(x=>B.m.has(x.i)))return empieza(p.e);const qs=[];for(const k in C())qs.push(...mezcla(B.q.filter(q=>q.c===k)).slice(0,C()[k][1]));empieza(nueva(mezcla(qs),'ex'))});
+$('#bRep').onclick=con_(()=>{const f=falladas().filter(i=>B.m.has(i));if(f.length)empieza(nueva(mezcla(f).slice(0,TANDA*2).map(i=>B.m.get(i)),'pr'))});
 $('#bRed').onclick=()=>{$('#sinred').hidden=true;banco().catch(()=>$('#sinred').hidden=false)};
 $('#bSalir').onclick=()=>{guarda();inicio()};$('#bOtra').onclick=inicio;$('#bAnt').onclick=()=>{if(S.n){S.n--;pinta(true)}};$('#bSig').onclick=sigue;
 $('#bMar').onclick=()=>{const x=S.p[S.n];x.m=x.m?0:1;const g=P().g??={};if(x.m)g[x.i]=1;else delete g[x.i];guarda();pinta()};$('#bEnt').onclick=()=>termina();$('#bVol').onclick=()=>{S.n=S.p.findIndex(y=>y.r<0);pinta(true)};
