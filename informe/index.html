@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
 <meta name="description" content="Suelta el Excel de atenciones del PRAS y obtén tu informe del mes: totales, diagnósticos más frecuentes y lo que conviene revisar. Gratis y sin subir el archivo.">
 <link rel="stylesheet" href="informe.css?v=20261224i1">
+<link rel="stylesheet" href="../premium.css?v=20261226p">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -26,7 +27,7 @@
 </div>
 <div id="resultado" hidden>
  <h2 id="titular" tabindex="-1"></h2><p id="frase"></p><p id="esEjemplo" hidden>Datos inventados, solo para mostrar cómo queda</p>
- <div class="mando"><label>Profesional<select id="fProf"></select></label><label>Especialidad<select id="fEsp"></select></label><label>Establecimiento<select id="fUni"></select></label><div class="sal"><button type="button" class="b p" id="bExcel">Descargar en Excel</button><button type="button" class="b" id="bImprimir">Imprimir o PDF</button><button type="button" class="b" id="bCopiar">Copiar el texto</button></div></div>
+ <div class="mando"><label>Profesional<select id="fProf"></select></label><label>Especialidad<select id="fEsp"></select></label><label>Establecimiento<select id="fUni"></select></label><div class="sal"><button type="button" class="b p" id="bExcel" data-prem="informe">Descargar en Excel</button><button type="button" class="b" id="bImprimir" data-prem="informe">Imprimir o PDF</button><button type="button" class="b" id="bCopiar">Copiar el texto</button></div></div>
  <section id="cajaDias"><h3>Atenciones por día</h3><p id="diaVer" role="status"></p><div class="dias" id="dias"></div></section>
  <div class="rejilla">
   <section class="todo"><h3>Edad y sexo</h3><table id="edad"></table></section>
@@ -40,6 +41,6 @@
 
 <footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
 <script src="../interior.js?v=20261224w"></script>
-<script src="tildes.js?v=20261224c1"></script><script src="reglas.js?v=20261224i1"></script><script src="notifica.js?v=20261224i1"></script><script src="leer-excel.js?v=20261224i1"></script><script src="cuentas.js?v=20261224i1"></script><script src="informe.js?v=20261224i1"></script>
+<script src="tildes.js?v=20261224c1"></script><script src="reglas.js?v=20261224i1"></script><script src="notifica.js?v=20261224i1"></script><script src="leer-excel.js?v=20261224i1"></script><script src="cuentas.js?v=20261224i1"></script><script src="../premium.js?v=20261226p"></script><script src="informe.js?v=20261224i1"></script>
 </body>
 </html>
