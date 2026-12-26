@@ -1,7 +1,7 @@
 /* La app sin internet: portada y herramientas de consulta. Siempre manda la red; lo guardado se usa si no hay señal o tarda.
    El mapa y las guías tienen su propio obrero en su carpeta. */
-const CAJA='app-10',BASE=new URL('./',location.href);
-const PAG=['./','emergencias/','medicamentos/','laboratorio/','cie10/','internado-rural/','calculadoras/','crecer/','controles/','hoja/','formularios/','charlas/','rural/','primer-mes/','visita/','actividades/'];
+const CAJA='app-11',BASE=new URL('./',location.href);
+const PAG=['./','emergencias/','medicamentos/','laboratorio/','cie10/','internado-rural/','documentos/','calculadoras/','crecer/','controles/','hoja/','formularios/','charlas/','rural/','primer-mes/','visita/','actividades/'];
 const HORAS=['alba','manana','dia','tarde','ocaso','noche'];
 const FIJOS=['../manifest.webmanifest','../img/prasy.svg','../fuentes/mona-sans.woff2','../mapa/puntos.webp','icono-180.png','icono-192.png',
   ...HORAS.flatMap(h=>[`../img/andes/vm-${h}.webp`,`../img/andes/lm-${h}.webp`])];
@@ -9,7 +9,7 @@ const llave=u=>{u=new URL(u,BASE);return u.origin+u.pathname.replace(/index\.htm
 async function guardar(){
   const caja=await caches.open(CAJA),otros=new Set(FIJOS.map(u=>new URL(u,BASE).href));
   const pags=await Promise.all(PAG.map(async p=>{const r=await fetch(new URL(p,BASE),{cache:'no-cache'});if(!r.ok)throw 0;const d=new URL(p,BASE),t=await r.clone().text();
-    for(const m of t.matchAll(/(?:src|href|data-guarda)="([^"#]+\.(?:js|css|svg|woff2|webp)(?:\?[^"]*)?)"/g)){const u=new URL(m[1],d);if(u.origin===location.origin)otros.add(u.href)}
+    for(const m of t.matchAll(/(?:src|href|data-guarda)="([^"#]+\.(?:js|css|svg|woff2|webp|xlsx)(?:\?[^"]*)?)"/g)){const u=new URL(m[1],d);if(u.origin===location.origin)otros.add(u.href)}
     return[p,r]}));
   /* de a pocos: en una señal débil, cuarenta pedidos juntos se estorban */
   const cola=[...otros];await Promise.all(Array.from({length:6},async()=>{while(cola.length){const u=cola.pop(),r=await fetch(u);if(!r.ok)throw 0;await caja.put(llave(u),r)}}));
