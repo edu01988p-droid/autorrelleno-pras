@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../../buscar.css?v=20261225c">
 <link rel="stylesheet" href="../app.css?v=20261225h">
 <link rel="stylesheet" href="actividades.css?v=20261225e">
+<link rel="stylesheet" href="../../premium.css?v=20261226p">
 </head>
 <body>
 <a class="saltar" href="#tipos">Ir a las actividades</a>
@@ -31,7 +32,7 @@
  <div class="tipos" id="tipos" role="group" aria-label="Anotar una actividad"></div>
  <div class="abajo">
   <div class="izq"><div class="sem" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="dias" id="dias"></div>
-   <div class="saca"><button class="btn" type="button" id="imprime">Imprimir o PDF</button><button class="btn suave" type="button" id="excel">Excel</button><button class="btn suave" type="button" id="copia">Copiar</button></div>
+   <div class="saca"><button class="btn" type="button" id="imprime">Imprimir o PDF</button><button class="btn suave" type="button" id="excel" data-prem="excel">Excel</button><button class="btn suave" type="button" id="copia">Copiar</button></div>
    <p class="nota-p">Se guarda solo en este aparato. No escribas nombres de pacientes. Descarga el Excel cada mes como respaldo.</p></div>
   <div class="der-l"><div class="tl"><h2 id="tLista"></h2><button class="enlace" type="button" id="todas" hidden>Ver todo el mes</button></div><div class="aviso-l"><p class="msg bien" id="msg" role="status"></p><button class="enlace" type="button" id="vuelve" hidden>Deshacer</button></div><ul id="lista"></ul></div>
  </div>
@@ -52,7 +53,7 @@
 <script src="../hoja/papel.js?v=20261225d"></script>
 <script src="../../informe/leer-excel.js?v=20261224i1"></script>
 <script src="guarda.js?v=20261225e"></script>
-<script src="actividades.js?v=20261225e"></script>
+<script src="../../premium.js?v=20261226p"></script><script src="actividades.js?v=20261226p"></script>
 <script src="../../buscar.js?v=20261226d" defer></script>
 </body>
 </html>
