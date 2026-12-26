@@ -1,0 +1,24 @@
+/* Prasy · resúmenes del CACES: componente, tema y lo que hay que recordar. Solo guarda en este equipo cuántas veces repasaste cada tema. */
+(()=>{'use strict';
+const D=document,$=s=>D.querySelector(s),PL=PrasyPlan,IND=CACES_IND,TE=CACES_TEMAS,TIN=['#12609C','#B93E26','#0B6F4E','#8A5A00','#6A41A3','#0F7386','#A8326B','#566521','#7B4C30'],quieto=D.documentElement.classList.contains('quieto');
+const lee=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const el=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},bot=(x,f,c)=>{const b=el('button',c||'',x);b.type='button';b.onclick=f;return b},dia=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+let k=lee('prasyCaces').k,c='',V=lee('prasyResu');if(!TE[k])k='med';
+const vez=(q,i)=>V[`${k}-${q}-${i}`]?.[0]||0,libre=i=>PL.activo()||i===0,color=()=>TIN[Object.keys(TE[k]).indexOf(c)];
+const banco=q=>window.RESU?.[q]?Promise.resolve():new Promise((si,no)=>{const s=el('script');s.src=`${q}.js?v=${IND[q].v}`;s.onload=si;s.onerror=()=>{s.remove();no()};D.head.append(s)});
+function menu(){$('#kar').replaceChildren(...Object.keys(TE).map(x=>{const b=bot(IND[x].n,()=>{k=x;c='';const p=lee('prasyCaces');p.k=k;pon('prasyCaces',p);location.hash=x});b.setAttribute('aria-pressed',x===k);return b}));
+ $('#com').replaceChildren(...Object.entries(TE[k]).map(([q,L],j)=>{const n=L.filter((_,i)=>vez(q,i)).length,b=bot('',()=>location.hash=`${k}-${q}`);b.style.setProperty('--c',TIN[j]);b.style.setProperty('--v',n/L.length);if(q===c)b.setAttribute('aria-current','true');b.append(el('b','',IND[k].c[q][0]),el('span','',`${n} de ${L.length}`),el('i'));return b}));$('#com [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})}
+const SI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>',CA='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>';
+function lista(){$('#lee').hidden=true;const z=$('#lis');z.hidden=false;const L=TE[k][c],x=IND[k].c[c],g=el('div','tem');
+ L.forEach(([n,f,q],i)=>{const b=bot('',()=>libre(i)?location.hash=`${k}-${c}-${i}`:PL.abre('resumenes')),v=vez(c,i);b.style.setProperty('--c',color());if(v||!libre(i)){const e=el('em');e.innerHTML=v?SI:CA;e.append(v?(v===1?'Repasado 1 vez':`Repasado ${v} veces`):'Premium');b.append(e)}b.append(el('b','',n),el('span','',`${f} ideas y ${q} preguntas`));g.append(b)});
+ z.replaceChildren(el('h2','',x[0]),el('p','',`${x[1]} de las 100 preguntas del examen salen de aquí.`),g)}
+async function abre(i){try{await banco(k)}catch{$('#lis').replaceChildren(el('p','','No se pudo abrir el resumen. Revisa tu internet y vuelve a tocarlo.'));return}
+ const[n,F]=RESU[k][c][i],z=$('#lee');$('#lis').hidden=true;z.hidden=false;z.className='';z.style.setProperty('--c',color());const h=el('h2','',n);h.tabIndex=-1;const u=el('ul','fra');
+ F.forEach(([m,t])=>{const l=el('li'),b=bot('',()=>l.classList.toggle('ve'));b.append(el('b','',t||n),el('p','',m));l.append(b);u.append(l)});
+ const ta=bot('Tapar para memorizar',()=>{const on=z.classList.toggle('tapa');ta.setAttribute('aria-pressed',on);ta.textContent=on?'Destapar todo':'Tapar para memorizar';u.querySelectorAll('.ve').forEach(x=>x.classList.remove('ve'));av.hidden=!on},'btn suave'),av=el('p','','Di la idea de memoria y tócala para comprobar.');av.hidden=true;av.setAttribute('role','status');
+ const pr=el('a','btn','Practicar este tema');pr.href=`../#tema-${k}-${c}-${i}`;const im=bot('Imprimir',()=>PL.activo()?print():PL.abre('resumenes'),'btn suave'),ac=el('div','acc');ac.append(pr,ta,im);
+ const fi=el('div','finr'),tx=el('p'),ma=bot('Ya lo repasé',()=>{const q=`${k}-${c}-${i}`,o=V[q]||[0,0];V[q]=[o[0]+(o[1]===dia()?0:1),dia()];pon('prasyResu',V);menu();dic();ma.disabled=true},'btn'),dic=()=>{const o=V[`${k}-${c}-${i}`];tx.textContent=!o?'Cuando termines, márcalo para saber cuáles te faltan.':`Lo repasaste ${o[0]===1?'una vez':o[0]+' veces'}. La última, ${o[1]===dia()?'hoy':dia()-o[1]===1?'ayer':'hace '+(dia()-o[1])+' días'}.`};dic();ma.disabled=V[`${k}-${c}-${i}`]?.[1]===dia();fi.append(tx,ma);const sg=TE[k][c][i+1];if(sg)fi.append(bot('Siguiente: '+sg[0],()=>libre(i+1)?location.hash=`${k}-${c}-${i+1}`:PL.abre('resumenes'),'btn suave'));
+ const he=el('header');he.append(bot('Todos los temas de '+IND[k].c[c][0],()=>location.hash=`${k}-${c}`,'atr'),h);z.replaceChildren(he,ac,av,u,fi);scrollTo({top:0,behavior:quieto?'auto':'smooth'});h.focus({preventScroll:true})}
+function ruta(){const[a,b,i]=location.hash.slice(1).split('-');if(TE[a])k=a;c=TE[k][b]?b:Object.keys(TE[k])[0];menu();if(i!==undefined&&TE[k][c][+i]){if(libre(+i))return abre(+i);PL.abre('resumenes')}lista()}
+addEventListener('hashchange',ruta);PL.alCambiar(ruta);ruta();
+})();
