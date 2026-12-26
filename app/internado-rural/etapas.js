@@ -1,6 +1,6 @@
 /* Prasy · guía del internado y del año rural. Lo marcado queda solo en este aparato. */
 (()=>{'use strict';
-const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)],B=D.body,PC=matchMedia('(min-width:901px)'),LL='prasyEtapas';
+const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)],B=D.body,LL='prasyEtapas';
 const el=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let H=[];try{const g=JSON.parse(localStorage.getItem(LL)||'[]');if(Array.isArray(g))H=g}catch{}
 const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(H))}catch{}};
@@ -47,16 +47,16 @@ $$('#ficha input[data-h]').forEach(i=>{i.checked=H.includes(i.dataset.h);i.oncha
 $$('.cop button').forEach(b=>b.onclick=async()=>{const t=b.closest('.cop').querySelector('pre').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';D.body.append(a);a.select();ok=D.execCommand('copy');a.remove();b.focus()}b.textContent=ok?'Copiado':'No se pudo';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Copiar',1800)});
 
 let G='int';
-const guia=g=>{G=g;$$('.fil button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));$$('#lista>div').forEach(d=>d.hidden=d.dataset.l!==g)};
-function abre(foco){const h=decodeURIComponent(location.hash.slice(1));if(h==='internado'||h==='rural')guia(h==='rural'?'rur':'int');const a=POR.get(h);if(a)guia(a.dataset.g);const v=a||(PC.matches?ART.find(x=>x.dataset.g===G):null);
- for(const x of ART)x.hidden=x!==v;$$('#lista a').forEach(x=>v&&x.hash==='#'+v.id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));B.className=v?'con':'sinf';D.title=(a?a.querySelector('h2').textContent+' · ':'')+'Internado y año rural · Prasy';if(!v)return;
+const guia=g=>{G=g;$$('.fil button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));$$('#lista>div').forEach(d=>d.hidden=d.dataset.l!==g);$('#aruta').href=g==='rur'?'#rural':'#internado'};
+function abre(foco){const h=decodeURIComponent(location.hash.slice(1));if(h==='internado'||h==='rural')guia(h==='rural'?'rur':'int');const a=POR.get(h);if(a)guia(a.dataset.g);const v=a||null;if(v){CAMINO.leida(v.id);CAMINO.fuera()}
+ for(const x of ART)x.hidden=x!==v;$$('#lista a').forEach(x=>v&&x.hash==='#'+v.id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$$('#lista a').forEach(x=>x.classList.toggle('ya',CAMINO.leidas().includes(x.hash.slice(1))));B.className=v?'con':'port';D.title=(a?a.querySelector('h2').textContent+' · ':'')+'Internado y año rural · Prasy';if(!v){CAMINO.ver(G);if(foco){scrollTo(0,0);const t=$('#port h1');t.tabIndex=-1;t.focus({preventScroll:true})}return}
  const l=ART.filter(x=>x.dataset.g===v.dataset.g),i=l.indexOf(v);[['#ant',l[i-1]],['#sig',l[i+1]]].forEach(([s,x])=>{const e=$(s);e.textContent=x?(s==='#ant'?'Antes: ':'Sigue: ')+x.querySelector('h2').textContent:'';if(x)e.href='#'+x.id;else e.removeAttribute('href')});
  if(foco){scrollTo(0,0);v.querySelector('h2').focus({preventScroll:true})}}
 const va=u=>{history.pushState(null,'',u);abre(true)};
 B.addEventListener('click',e=>{const a=e.target.closest('main a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();va(a.hash)});
-$$('.fil button').forEach(b=>b.onclick=()=>{guia(b.dataset.g);if(PC.matches)va('#'+(b.dataset.g==='rur'?'rural':'internado'));else history.replaceState(null,'','#'+(b.dataset.g==='rur'?'rural':'internado'))});
-$('#volver').onclick=()=>{history.pushState(null,'','#'+(G==='rur'?'rural':'internado'));abre();scrollTo(0,0)};
-addEventListener('popstate',()=>abre(true));addEventListener('hashchange',()=>abre(true));PC.addEventListener('change',()=>abre());
-if(!location.hash){let r=null;try{r=JSON.parse(localStorage.getItem('prasyRural')||'null')}catch{}guia(r&&r.i?'rur':'int')}
+$$('.fil button').forEach(b=>b.onclick=()=>va(b.dataset.g==='rur'?'#rural':'#internado'));
+$('#volver').onclick=()=>va(G==='rur'?'#rural':'#internado');
+addEventListener('popstate',()=>abre(true));addEventListener('hashchange',()=>abre(true));
+if(!location.hash)guia(CAMINO.guia()||'rur');
 abre();
 })();
