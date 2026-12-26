@@ -1,5 +1,4 @@
 /* Prasy · calculadoras en el celular */
-:root{--sv:#DCEBF3;--nino:#CFE7F4;--emb:#FBDCE6;--adu:#DEE3F9;--urg:#FBDDD6;--enf:#CDEBE4;--odo:#FFE7AE}
 body{background:#fff}
 .kc{padding-top:var(--nav);display:grid;grid-template-columns:minmax(330px,440px) minmax(0,1fr);gap:0 24px;align-items:start}
 .lista{padding:26px 26px 40px var(--m);position:sticky;top:var(--nav);max-height:calc(100dvh - var(--nav));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -78,3 +77,10 @@ html:not(.quieto) .cambia{animation:entra .26s var(--sal)}@keyframes entra{from{
 @media print{.nav,.lista,.fav,.baja,.copia,.saltar{display:none!important}.kc,.calc{display:block;padding:0}}
 
 .fte{margin-top:6px;font-size:.96rem;color:var(--tinta2)}.fte a{color:var(--mar)}
+
+/* un solo tono: el color queda para lo elegido y para el resultado */
+.cajas a{background:var(--claro)}.cajas svg{width:28px;height:28px;color:var(--mar)}.cajas a:hover{box-shadow:none}.cajas [aria-current],.cajas a[aria-current]:hover{background:var(--tinta);color:#fff;box-shadow:none}.cajas [aria-current] svg{color:var(--sol)}@media (hover:hover){.cajas a:not([aria-current]):hover{background:#DCE9F1}}
+html:not(.quieto) .cajas li{animation:entra .28s var(--sal) backwards}html:not(.quieto) .cajas li:nth-child(n+3){animation-delay:40ms}html:not(.quieto) .cajas li:nth-child(n+5){animation-delay:80ms}html:not(.quieto) .cajas li:nth-child(n+7){animation-delay:120ms}
+.cab .ic{background:var(--tinta);color:var(--sol)}
+.r{background:radial-gradient(130% 120% at 0 0,#164872,#061526 78%);color:#fff;padding:24px 26px 26px}.r h3{color:#C3D8E6}.r .m{color:var(--sol);font-size:clamp(1.6rem,2.5vw,2.15rem)}.r .m.ojo,.r li.ojo{color:#FFB3A4}.r ul,.r li{border-color:rgba(255,255,255,.18)}.r.vacio{color:#DCE9F2}.r .copia{color:var(--tinta)}.r .avisa{color:#C3D8E6}.r .todas button{color:#fff}.r .todas small{color:#C3D8E6}.r .todas .no{color:#A9BFCE}.r a{color:#fff}
+@media (min-width:1240px){.calc{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);column-gap:34px;align-content:start}.calc>*{grid-column:1}.calc>.cab{grid-column:1/-1}.calc>.r{grid-column:2;grid-row:2/12;align-self:start;position:sticky;top:calc(var(--nav) + 22px);margin-top:22px;min-height:190px}.calc>.r.vacio{display:grid;align-content:center;font-size:1.15rem;line-height:1.4}}

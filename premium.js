@@ -84,7 +84,7 @@ D.addEventListener('click',e=>{const b=e.target.closest?.('[data-prem]');if(!b||
 function pinta(){const a=activo();D.documentElement.classList.toggle('es-premium',a);
  for(const b of D.querySelectorAll('[data-prem]')){const s=b.querySelector(':scope>.pr-s');if(a)s?.remove();else if(!s){const x=el('span','pr-s');x.innerHTML=LL;x.append(el('span','',' Premium'));b.append(x)}}
  for(const p of D.querySelectorAll('[data-plan]')){const r=REPARTO[p.dataset.plan],q=quedan(p.dataset.plan);p.classList.add('pr-l');p.replaceChildren();if(a){p.textContent='Premium activo: sin límite.';continue}
-  const v=el('a','','Ver Premium');v.href=RAIZ+'index.html#planes';p.append((r.dia?q?`Gratis: hoy te ${q===1?'queda':'quedan'} ${q} ${r.n[q===1?0:1]}.`:`${r.t}. Mañana tienes ${r.n[2]} ${r.dia}.`:r.p)+' ',v)}
+  const v=el('a','','Ver Premium');v.href=RAIZ+'index.html#planes';p.append((r.dia?q?`Gratis: hoy te ${q===1?'queda':'quedan'} ${q} ${r.n[q===1?0:1]}.`:`${r.t}. Mañana tienes ${r.n[2]} ${r.dia}.`:r.p||r.x)+' ',v)}
  candados();for(const f of oyen)f(a)}
 /* pregunta al servidor si la cuenta tiene Premium; sin internet vale lo último que se supo */
 async function revisa(){const s=leer('arWeb',null),g=leer('prasyPrem',null);if(!s){if(g){try{localStorage.removeItem('prasyPrem')}catch{}pinta()}return}

@@ -1,0 +1,39 @@
+/* Prasy · contador: cada cosa que se cuenta tiene su escena, y la escena responde a cada toque */
+.cn{max-width:1240px}
+.cn>section{grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:clamp(20px,3vw,44px);align-items:stretch;margin-top:20px}
+.cn .lado{align-self:center}
+.pan{--g:0;position:relative;display:block;width:100%;min-height:clamp(420px,62vh,600px);border:0;border-radius:28px;overflow:hidden;background:var(--fo,#0A2233);color:#fff;font:inherit;text-align:left;padding:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pan:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
+.pan>svg,.pan>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pan .num{position:absolute;left:clamp(20px,3vw,34px);top:clamp(18px,3vw,30px);right:20px;z-index:2;pointer-events:none}
+.pan .num b{display:block;font-size:clamp(4.4rem,10vw,7.4rem);line-height:.92;letter-spacing:-.05em;font-weight:720;font-variant-numeric:tabular-nums}
+#cB .num b{font-size:clamp(3rem,7vw,5rem)}
+.pan .num span{display:block;margin-top:10px;font-weight:600;font-size:1.12rem;line-height:1.3;max-width:19ch}
+.pan .barra{position:absolute;left:0;right:0;bottom:0;height:12px;background:rgba(255,255,255,.18);z-index:2}.pan .barra::after{content:"";position:absolute;inset:0;background:var(--sol);transform:scaleX(var(--g));transform-origin:0 50%;transition:transform .2s linear}
+.dedo{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid var(--sol);pointer-events:none;z-index:3;animation:dedo .6s var(--sal) forwards}@keyframes dedo{to{transform:scale(5);opacity:0}}
+#rB{--fo:linear-gradient(180deg,#12507A 0,#0E3A5C 62%,#0A2B45 100%)}
+#uB{--fo:radial-gradient(120% 90% at 72% 40%,#5B1420 0,#2A0A18 58%,#170711 100%)}
+#p-goteo .pan{--fo:linear-gradient(180deg,#DCEEF7 0,#C3DFEE 100%);color:var(--tinta);cursor:default}
+#cB{--fo:linear-gradient(180deg,#4A1F4E 0,#2C1236 100%)}
+/* el bebé: el pecho sube y baja con cada toque */
+.pecho,.barri{transform-box:fill-box;transform-origin:50% 100%}
+.sube .pecho{animation:sube .62s var(--sal)}.sube .barri{animation:sube .62s .05s var(--sal)}.sube .brazo{animation:brazo .62s var(--sal)}
+@keyframes sube{35%{transform:scale(1.045,1.13)}}@keyframes brazo{35%{transform:translateY(-5px)}}
+html:not(.quieto) .espera .pecho,html:not(.quieto) .espera .barri{animation:sube 2.4s ease-in-out infinite}
+.aire{opacity:0}.sube .aire{animation:aire .7s var(--sal)}@keyframes aire{20%{opacity:.9}100%{opacity:0;transform:translate(-26px,-20px)}}
+/* el corazón late cuando tocas */
+.lat{transform-box:fill-box;transform-origin:50% 55%}.late .lat{animation:lat .36s var(--sal)}@keyframes lat{30%{transform:scale(1.13)}60%{transform:scale(.97)}}
+.on1,.on2{transform-box:fill-box;transform-origin:50% 50%;opacity:0}.late .on1{animation:onda .8s var(--sal)}.late .on2{animation:onda .8s .12s var(--sal)}@keyframes onda{0%{opacity:.6;transform:scale(.8)}100%{opacity:0;transform:scale(1.7)}}
+/* goteo */
+#gt{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}#gt .go{opacity:0;transform-box:fill-box}#gt.cae .go{animation:caeg .46s cubic-bezier(.55,0,.9,.4)}@keyframes caeg{0%{opacity:1;transform:translateY(-3px) scale(.5)}28%{transform:translateY(0) scale(1);opacity:1}99%{opacity:1;transform:translateY(118px)}100%{opacity:0;transform:translateY(118px)}}
+#gt .rip{opacity:0;transform-box:fill-box;transform-origin:50% 50%}#gt.cae .rip{animation:rip .6s .42s var(--sal)}@keyframes rip{0%{opacity:.9;transform:scaleX(.2)}100%{opacity:0;transform:scaleX(1.5)}}
+#gt .baja{transition:transform .8s var(--sal);transform-box:fill-box;transform-origin:50% 100%}
+#p-goteo .num b{font-size:clamp(4rem,9vw,6.6rem)}
+/* contracciones */
+.vien{transform-box:fill-box;transform-origin:50% 60%;transition:transform 1.2s ease-in-out}.en .vien{transform:scale(1.05,.97)}
+.apr{opacity:0;transition:opacity .8s}.en .apr{opacity:1}
+html:not(.quieto) .en .apr path{animation:apr 1.4s ease-in-out infinite}@keyframes apr{50%{transform:translateX(var(--x,6px))}}
+.cn .lado .sale{margin-top:0;min-height:5.2em;padding:18px 20px;border-radius:20px;background:var(--claro)}.cn .lado .campo+.sale{margin-top:16px}.cn .lado .sale:empty::before{content:attr(data-v);color:var(--tinta2);line-height:1.45}
+.cn .sale.mal{background:var(--mal);color:#fff}.cn .sale.ok{background:#DFF2EB}
+@media (max-width:900px){.cn>section{grid-template-columns:1fr}.pan{min-height:min(58vh,440px)}.cn .lado{align-self:auto}}
+@media (max-width:480px){.pan{border-radius:22px;min-height:min(54vh,400px)}.pan .num span{font-size:1rem;max-width:15ch}}

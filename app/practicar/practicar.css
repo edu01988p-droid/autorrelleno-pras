@@ -54,3 +54,8 @@
 @media (max-width:560px){.curvas{grid-template-columns:minmax(0,1fr)}.curvas canvas{height:230px}.foco{font-size:.95rem;padding:6px 10px}.luz{margin-left:0;width:100%}.luz input{flex:1}.prac .cab p{font-size:1rem}.ord .sua{padding:8px 12px;font-size:.97rem}}
 html.quieto .prac *{transition:none!important}
 .casos .con-c{color:var(--tinta2)}.casos .con-c svg{width:1.05em;height:1.05em;margin-left:.45em;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* fondo de ojo, oído y marcha */
+.e-ojo,.e-oido,.e-marcha{background:var(--noche);color:#fff}.fon canvas{display:block;width:100%;height:min(56svh,520px);border-radius:16px;touch-action:none;cursor:crosshair}.e-oido .fon canvas{touch-action:pan-y;cursor:default}.fon canvas:focus-visible{outline:3px solid var(--sol);outline-offset:3px}.e-oido .nota,.e-marcha .nota{color:#C3D2E0}:is(.e-ojo,.e-oido,.e-marcha) .sua{box-shadow:none}
+.mar{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:10px}.mar figure{margin:0;position:relative}.mar figcaption{position:absolute;left:12px;top:10px;font-weight:640;color:#C3D2E0}.mar canvas{display:block;width:100%;height:min(54svh,480px);border-radius:16px;background:linear-gradient(#0C2440,#071527)}
+@media (max-width:900px){.fon canvas{height:46svh}.mar canvas{height:42svh}}@media (max-width:560px){.mar{gap:6px}.mar figcaption{left:8px;top:6px;font-size:.92rem}}
+.ref .foco{position:static;order:-1;justify-self:start;max-width:100%;margin-bottom:4px;min-height:36px}

@@ -36,7 +36,8 @@ function pinta(){const l=lista(),h=hoy(),s=semana(h);$('#se').textContent=`Hoy e
  let g=[];if(dia)g=[[cuando(dia),l.filter(x=>x.f===dia)]];else{const p=l.filter(x=>x.f<h&&!x.ok&&x.f>=mas(h,-60));if(p.length)g.push(['Quedaron pendientes',p]);const v=l.filter(x=>x.f>=h).slice(0,40);for(const x of v){const c=cuando(x.f),u=g[g.length-1];u&&u[0]===c?u[1].push(x):g.push([c,[x]])}}
  $('#agT').textContent=dia?'Ese día':'Lo que viene';$('#agTodo').hidden=!dia;
  $('#agL').innerHTML=g.length&&g.some(x=>x[1].length)?g.map(([t,x])=>`<h3${t==='Quedaron pendientes'?' class="pen"':''}>${t}</h3><ul>${x.map(y=>fila(y)).join('')}</ul>`).join(''):`<p class="nada">${dia?'Ese día está libre.':'No tienes nada anotado. Empieza con tu próxima visita, la charla de la escuela o el día en que entregas el informe.'}</p>`;
- $('#ics').disabled=!l.some(x=>x.f>=h&&!x.ok)}
+ $('#ics').disabled=!l.some(x=>x.f>=h&&!x.ok);
+ PrasyCampoDib.ruta($('#p-agenda .ag'),l.filter(x=>!x.ok&&x.f>=mas(h,-60)).slice(0,12).map(x=>({id:x.id,c:x.f===h?'Hoy'+(x.h?' '+x.h:''):x.f===mas(h,1)?'Mañana':`${may(DS[de(x.f).getDay()].slice(0,3))} ${+x.f.slice(8)}`,n:x.l||x.d||NOM[x.t],i:IC[x.t],tar:x.f<h})),pic,id=>abre(lista().find(y=>y.id===id)))}
 $('#ant').onclick=()=>{mes=corre(mes,-1);pinta()};$('#sig').onclick=()=>{mes=corre(mes,1);pinta()};$('#agTodo').onclick=()=>{dia='';pinta()};
 $('#dias').onclick=ev=>{const b=ev.target.closest('[data-d]');if(!b)return;const f=b.dataset.d;dia=dia===f?'':f;pinta();$(`[data-d="${f}"]`).focus({preventScroll:true})};
 $('#agL').onchange=ev=>{const id=ev.target.dataset.ok;if(!id)return;const l=lista(),x=l.find(y=>y.id===id),ok=ev.target.checked;if(!x)return;x.ok=ok?1:0;ponL(l);let t=ok?'Hecha.':'Vuelve a estar pendiente.';

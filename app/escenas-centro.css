@@ -1,0 +1,45 @@
+/* Prasy · escenas de Botiquín, Seguimiento y Entrega de turno: lo que anotas se ve dibujado, no solo en una lista */
+.vit,.qui,.sala{margin-top:22px;border-radius:28px;position:relative;overflow:hidden}
+.ej-n{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;color:var(--tinta);border-radius:999px;padding:10px 20px;font-weight:600;line-height:1.3;text-align:center;box-shadow:0 10px 30px rgba(3,8,23,.22);width:max-content;max-width:calc(100% - 36px)}
+/* botiquín: vitrina con repisas */
+.vit{background:linear-gradient(180deg,#0F4C75,#0A3454);padding:22px 22px 26px}
+.vit::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.13) 30% 38%,transparent 38% 42%,rgba(255,255,255,.08) 42% 45%,transparent 45%);pointer-events:none;z-index:2}
+.rep{display:flex;align-items:flex-end;gap:10px;height:158px;padding:0 14px;border-bottom:30px solid #DDEBF3;border-radius:0 0 8px 8px;box-shadow:0 12px 14px -8px rgba(0,0,0,.4)}.rep+.rep{margin-top:20px}
+.fra{--c:#7CC7A5;position:relative;flex:0 1 92px;min-width:0;border:0;background:none;padding:0;cursor:pointer;color:var(--tinta);font:inherit;display:grid;justify-items:center;transition:transform .22s var(--sal)}
+.fra svg{width:100%;height:112px;display:block;overflow:visible}.fra span{position:absolute;left:-4px;right:-4px;top:100%;height:30px;line-height:30px;font-size:.84rem;font-weight:640;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fra.e1{--c:#FFC53D}.fra.e2{--c:#F08A24}.fra.e3{--c:#D9483B}.fra.e9{--c:#A9BCC8}.fra .nv{fill:var(--c)}
+.fra em{position:absolute;right:2px;top:-4px;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:#fff;font-style:normal;font-weight:700;font-size:.85rem;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.vit.ej .fra{pointer-events:none;opacity:.55}
+html:not(.quieto) .vit .fra{animation:pone .5s calc(var(--i)*45ms) var(--sal) both}@keyframes pone{from{opacity:0;transform:translateY(-34px)}}
+html:not(.quieto) .vit.ej .fra{animation-name:ponej}@keyframes ponej{from{opacity:0;transform:translateY(-34px)}to{opacity:.55}}
+html:not(.quieto) .fra.e3 svg{animation:tiem 2.6s 1.2s ease-in-out infinite}@keyframes tiem{0%,86%,100%{transform:none}89%,95%{transform:rotate(-4deg)}92%,98%{transform:rotate(4deg)}}
+.vit-l{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;color:#fff;font-size:.95rem;font-weight:560;position:relative;z-index:3}.vit-l i{display:inline-block;width:13px;height:13px;border-radius:4px;background:var(--c);margin-right:7px;vertical-align:-1px}
+/* seguimiento: camino de dos semanas hasta el centro de salud */
+.qui{background:linear-gradient(180deg,#BFE3F6 0,#E3F3FA 46%,#A9D48A 46%,#8CC16C 100%);height:330px}
+.qui>svg{position:absolute;inset:0;width:100%;height:100%}
+.dia14{position:absolute;inset:0;display:grid;grid-template-columns:1.5fr repeat(14,1fr);padding:0 14px}
+.dia14>div{position:relative;min-width:0}.dia14 time{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:.86rem;font-weight:620;color:#17330E;line-height:1.15}.dia14 .h time{background:var(--tinta);color:#fff;border-radius:12px;padding:6px 2px;bottom:8px}.dia14 .f time{opacity:.62}
+.dia14 .tarde{background:rgba(179,38,26,.12);border-right:2px dashed rgba(179,38,26,.5);margin-left:-14px;padding-left:14px}.dia14 .tarde time{color:#8E1C12;font-weight:680}
+.pers{position:absolute;left:50%;bottom:calc(66px + var(--k)*80px);width:54px;margin-left:-27px;height:64px;border:0;background:none;padding:0;cursor:pointer;transition:transform .2s var(--sal)}.pers svg{width:100%;height:100%;overflow:visible;display:block}
+.dia14 .tarde .pers{left:calc(24% + var(--j)*48%)}
+.pers small{position:absolute;left:50%;top:-15px;transform:translateX(-50%);background:#fff;border-radius:8px;padding:1px 6px;font-size:.74rem;font-weight:680;white-space:nowrap;color:var(--tinta);max-width:84px;overflow:hidden;text-overflow:ellipsis}
+html:not(.quieto) .pers{animation:llegap .7s calc(var(--i)*70ms) var(--sal) both}@keyframes llegap{from{opacity:0;transform:translateX(60px)}}
+html:not(.quieto) .pers svg{animation:paso 1.5s calc(var(--i)*-190ms) ease-in-out infinite}@keyframes paso{50%{transform:translateY(-4px)}}
+.vit .ej-n{position:relative;left:0;bottom:0;transform:none;margin:0 0 16px;box-shadow:none}.qui .ej-n{bottom:auto;top:18px}.qui.ej .pers{pointer-events:none;opacity:.7}.mas-n{position:absolute;left:50%;transform:translateX(-50%);top:8px;font-weight:700;background:var(--tinta);color:#fff;border-radius:99px;padding:3px 9px;font-size:.82rem}
+/* entrega de turno: la sala de noche */
+.sala{background:linear-gradient(180deg,#0B1B3A 0,#14305A 64%,#29456B 64%,#1D3557 100%);padding:26px 22px 24px;color:#fff;min-height:300px}
+.sala .ven-n{position:absolute;right:34px;top:22px;width:150px;height:104px;border-radius:14px;background:linear-gradient(180deg,#1E3F78,#4A6FA8);border:6px solid #DDEBF3;overflow:hidden}.sala .ven-n::before{content:"";position:absolute;left:24px;top:18px;width:34px;height:34px;border-radius:50%;background:#FFF1C4;box-shadow:0 0 26px 6px rgba(255,241,196,.5)}.sala .ven-n::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#DDEBF3}
+.sala>p{margin:0;font-weight:640;font-size:1.25rem;line-height:1.25;max-width:calc(100% - 190px)}.sala>p small{display:block;font-weight:520;font-size:1rem;color:#C6D8EA;margin-top:4px}
+.camas{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:18px;margin-top:70px}
+.cama{--c:#7CC7A5;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;min-width:0}.cama svg{display:block;width:100%;height:auto;overflow:visible}.cama .col{fill:var(--c)}.cama .tz{stroke:var(--c)}.cama b{display:block;font-size:1.08rem;font-weight:680;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cama span{color:#D5E3F0;font-size:.95rem}
+.cama.s-i{--c:#FF6B5A}.cama.s-v{--c:#FFC53D}.cama.s-a{--c:#8CC9EA}
+.cama .tz{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+html:not(.quieto) .cama .tz{animation:traza var(--v,2.4s) linear infinite}@keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:-1}}.cama.s-i{--v:1.1s}.cama.s-v{--v:1.7s}
+html:not(.quieto) .cama .col{transform-box:fill-box;transform-origin:50% 100%;animation:resp calc(var(--v,2.4s)*1.6) ease-in-out infinite}@keyframes resp{50%{transform:scaleY(1.06)}}
+html:not(.quieto) .cama.s-i .foco{animation:foco 1.1s steps(2,jump-none) infinite}@keyframes foco{to{opacity:.25}}
+.sala.ej .cama{opacity:.5;pointer-events:none}.sala.ej{padding-bottom:86px}
+@media (hover:hover){.fra:hover{transform:translateY(-6px)}.pers:hover{transform:translateY(-5px)}.cama:hover b{text-decoration:underline;text-underline-offset:.2em}}
+.fra:focus-visible,.pers:focus-visible,.cama:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:12px}
+@media (max-width:760px){.vit{padding:16px 12px 20px;border-radius:22px}.rep{gap:8px;padding:0 6px;height:140px;border-bottom-width:28px}.fra svg{height:98px}.fra span{height:28px;line-height:28px;font-size:.8rem}
+ .qui{border-radius:22px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.qui>svg,.dia14{width:900px;right:auto}.qui .ej-n{position:sticky;left:16px;top:16px;transform:none;display:inline-block;margin:16px 0 0 16px;max-width:300px}
+ .sala{border-radius:22px;padding:20px 16px}.sala .ven-n{right:16px;top:16px;width:96px;height:78px}.sala>p{max-width:calc(100% - 118px);font-size:1.12rem}.camas{grid-template-columns:1fr 1fr;gap:16px 14px;margin-top:44px}}

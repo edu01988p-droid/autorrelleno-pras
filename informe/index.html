@@ -10,7 +10,7 @@
 <script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
 <meta name="description" content="Suelta el Excel de atenciones del PRAS y obtén tu informe del mes: totales, diagnósticos más frecuentes y lo que conviene revisar. Sin subir el archivo.">
-<link rel="stylesheet" href="informe.css?v=20261224i1">
+<link rel="stylesheet" href="informe.css?v=20261226v">
 <link rel="stylesheet" href="../premium.css?v=20261226u">
 </head>
 <body>
@@ -23,7 +23,7 @@
 <main class="env inf" id="contenido">
 <div id="inicio">
  <div><h1>Tu informe del mes, listo en segundos</h1><p>Baja del PRAS el reporte de atenciones en Excel y suéltalo aquí. Salen los totales, los diagnósticos más frecuentes y lo que conviene revisar antes de entregarlo.</p><p class="como">El archivo se lee en tu computadora. No se sube ni se guarda en ninguna parte.</p></div>
- <div class="suelta" id="suelta"><strong>Suelta aquí el Excel del PRAS</strong><p>Puedes soltar varios a la vez.</p><label><input type="file" id="archivo" accept=".xlsx" multiple><span class="elige">Elegir el archivo</span></label><button type="button" class="enl" id="verEjemplo">Ver un ejemplo inventado</button><p class="estado" id="estado" role="status"></p></div>
+ <div class="suelta" id="suelta"><svg class="maq" viewBox="0 0 480 230" aria-hidden="true"><path d="M176 40H456C466 40 472 46 472 56V204C472 214 466 220 456 220H176C166 220 160 214 160 204V56C160 46 166 40 176 40Z" fill="#fff"/><path d="M182 196H450" stroke="#C6D6E0" stroke-width="3" stroke-linecap="round"/><g fill="#12609C"><rect class="bar" x="194" y="126" width="30" height="70" rx="5"/><rect class="bar" x="236" y="96" width="30" height="100" rx="5"/><rect class="bar" x="278" y="112" width="30" height="84" rx="5" fill="#FFC53D"/><rect class="bar" x="320" y="72" width="30" height="124" rx="5"/><rect class="bar" x="362" y="104" width="30" height="92" rx="5"/><rect class="bar" x="404" y="62" width="30" height="134" rx="5" fill="#0F7C66"/></g><g class="hoj"><path d="M22 30H102L132 60V176C132 184 126 190 118 190H22C14 190 8 184 8 176V44C8 36 14 30 22 30Z" fill="#1E7A4C"/><path d="M102 30L132 60H110C105 60 102 57 102 52Z" fill="#A9DDBF"/><path d="M28 84H112V168H28ZM28 105H112M28 126H112M28 147H112M56 84V168M84 84V168" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g><g class="ok"><circle cx="446" cy="46" r="24" fill="#FFC53D"/><path d="M435 46l8 8 14-16" fill="none" stroke="#0A2233" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><strong>Suelta aquí el Excel del PRAS</strong><p>Puedes soltar varios a la vez.</p><label><input type="file" id="archivo" accept=".xlsx" multiple><span class="elige">Elegir el archivo</span></label><button type="button" class="enl" id="verEjemplo">Ver un ejemplo inventado</button><p class="estado" id="estado" role="status"></p></div>
 </div>
 <div id="resultado" hidden>
  <h2 id="titular" tabindex="-1"></h2><p id="frase"></p><p id="esEjemplo" hidden>Datos inventados, solo para mostrar cómo queda</p>
@@ -41,6 +41,6 @@
 
 <footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
 <script src="../interior.js?v=20261224w"></script>
-<script src="tildes.js?v=20261224c1"></script><script src="reglas.js?v=20261224i1"></script><script src="notifica.js?v=20261224i1"></script><script src="leer-excel.js?v=20261224i1"></script><script src="cuentas.js?v=20261224i1"></script><script src="../premium.js?v=20261226p1"></script><script src="informe.js?v=20261224i1"></script>
+<script src="tildes.js?v=20261224c1"></script><script src="reglas.js?v=20261224i1"></script><script src="notifica.js?v=20261224i1"></script><script src="leer-excel.js?v=20261224i1"></script><script src="cuentas.js?v=20261224i1"></script><script src="../premium.js?v=20261226w"></script><script src="informe.js?v=20261224i1"></script>
 </body>
 </html>

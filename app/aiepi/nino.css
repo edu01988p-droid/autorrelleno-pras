@@ -1,0 +1,22 @@
+/* Prasy · AIEPI: el niño muestra lo que vas marcando */
+.ai{grid-template-areas:"f n" "f r";grid-template-rows:auto 1fr}.ai>form{grid-area:f}.ai>.nin{grid-area:n}.ai>.der{grid-area:r;min-width:0}
+.nin{position:sticky;top:calc(var(--nav) + 14px);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#0F4C75,#0A2F4E);color:#fff;transition:background-color .3s}
+.nin.grave{background:linear-gradient(180deg,#8E1C12,#4C0D0A)}
+.nin.con{position:relative;top:0}
+.nin svg{display:block;width:100%;height:min(520px,calc(100dvh - var(--nav) - 130px));min-height:340px}
+.nin p{margin:0;padding:14px 20px 18px;min-height:4.2em;line-height:1.35;font-weight:560;background:rgba(3,14,28,.42)}
+.nin .zo{cursor:pointer;outline:none}.nin .zo .pt{fill:rgba(255,197,61,.26);stroke:#FFC53D;stroke-width:3}.nin .zo .pc{fill:#FFC53D}.nin .zo.ya .pt{stroke:#FF7B6B;fill:rgba(255,123,107,.3)}.nin .zo.ya .pc{fill:#FF7B6B}.nin .zo:focus-visible .pt{stroke:#fff;stroke-width:5}
+.nin .zo text{font-size:15px;font-weight:640;fill:#fff}.nin .zo line{stroke:rgba(255,255,255,.5);stroke-width:2}
+html:not(.quieto) .nin .pt{transform-box:fill-box;transform-origin:50% 50%;animation:npt 2.4s ease-in-out infinite}@keyframes npt{50%{transform:scale(1.18)}}
+.nin [data-s]{opacity:0;transition:opacity .35s}.nin [data-s].v{opacity:1}
+.nin .to{transform-box:fill-box;transform-origin:50% 100%}
+html:not(.quieto) .nin .to{animation:nre var(--r,2s) ease-in-out infinite}@keyframes nre{45%{transform:scale(1.025,1.03)}}
+.nin .ti{transform-box:fill-box;transform-origin:50% 0}html:not(.quieto) .nin .ti.v{animation:nti var(--r,1.1s) ease-in-out infinite}@keyframes nti{45%{transform:translateY(7px) scale(.94,1.1)}}
+html:not(.quieto) .nin .temb{animation:ntem .16s linear infinite}@keyframes ntem{0%{transform:translate(-3px,1px) rotate(-.6deg)}50%{transform:translate(3px,-1px) rotate(.6deg)}100%{transform:translate(-3px,1px) rotate(-.6deg)}}
+html:not(.quieto) .nin .so.v path{animation:nso 1.2s ease-out infinite}.nin .so path:nth-child(2){animation-delay:.2s!important}@keyframes nso{0%{opacity:0}40%{opacity:1}100%{opacity:0;transform:translateX(var(--x,10px))}}
+html:not(.quieto) .nin .go2.v{animation:ngo 1.5s ease-in infinite}@keyframes ngo{0%{opacity:0;transform:translateY(-4px)}30%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
+.nin .ojA,.nin .ojC{transition:opacity .2s}html:not(.quieto) .nin .ojA{transform-box:fill-box;transform-origin:50% 50%;animation:npa 4.6s infinite}@keyframes npa{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.nin .mer{transition:transform .6s var(--sal);transform-box:fill-box;transform-origin:50% 100%}
+.nin .cue{transition:transform .5s var(--sal);transform-origin:200px 520px}
+@media (max-width:900px){.ai{grid-template-areas:"n" "f" "r";grid-template-rows:none}.nin{position:relative;top:0}.nin svg{height:min(400px,56dvh)}}
+@media (max-width:480px){.nin{border-radius:22px}.nin .zo text{font-size:17px}}

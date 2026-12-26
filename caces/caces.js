@@ -71,7 +71,11 @@ function evidencia(q){
 function explica(q,x,letras){
  if(dudosa(q))return [nodo('p','Clave en revisión. Compara las opciones con la fuente.','ver'),evidencia(q)];
 const L=[],le=o=>letras?'ABCDE'[x.o.indexOf(o)]+'. ':'',ver=nodo('p',null,'ver');
- if(x.r===0)L.push(con(ver,nodo('b','Correcto.','ok'),' ',q.w[0]));
+ if(q.e){                                                              // explicación completa: tarjeta con la respuesta, el porqué paso a paso y su dibujo
+  L.push(x.r===0?con(ver,nodo('b','Correcto.','ok')):x.r>0?con(ver,nodo('b','No es esa.','mal'),' ',q.w[x.r]):ver);if(x.r<0)ver.append(nodo('b','No la respondiste.','mal'));
+  const k=con(nodo('div',null,'compl'),con(nodo('p',null,'compl-t'),nodo('span','La respuesta correcta es'),nodo('b',le(0)+q.o[0])),nodo('p',q.w[0]));
+  for(const y of q.e){const m=y.match(/^([^:.]{3,34}): (.+)$/);k.append(m?con(nodo('p'),nodo('b',m[1]+'. '),m[2][0].toUpperCase()+m[2].slice(1)):nodo('p',y))}L.push(k)}
+ else if(x.r===0)L.push(con(ver,nodo('b','Correcto.','ok'),' ',q.w[0]));
  else{if(x.r>0)L.push(con(ver,nodo('b','No es esa.','mal'),' ',q.w[x.r]));L.push(con(nodo('p',null,'ver'),nodo('b',`Es ${letras?'la '+le(0):''}${q.o[0]}.`,'ok'),' ',q.w[0]))}
  if(q.d.length)L.push(figuras(q));
  const u=nodo('ul',null,'otras');for(const o of x.o)if(o&&o!==x.r)u.append(con(nodo('li'),nodo('b',le(o)+q.o[o]),nodo('span',q.w[o])));

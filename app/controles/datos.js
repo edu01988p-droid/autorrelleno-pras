@@ -33,7 +33,7 @@ N(54,'4 años y medio','Control de 4 años y medio',['Dibuja una persona con 3 a
 N(60,'5 años','Control de 5 años',['Salta alternando los pies','Copia un triángulo','Se viste solo','Habla claro y de corrido'],H5,'En 1 año'),
 N(72,'6 a 9 años','Control escolar, de 6 a 9 años',['Habla de corrido','Lee y escribe según su grado','Buena coordinación','Se lleva bien con otros niños'],H6,'En 1 año')];
 /* lo que se mira y se mide según la edad */
-for(const x of NINOS){const m=x.m;x.mira=[(m<24?'Peso, talla (acostado) y perímetro cefálico':'Peso y talla (de pie)')+'|../crecer/',...(m>=36?['Presión arterial|../calculadoras/#pa']:[]),...(m<=15?['Reflejo rojo en los dos ojos','Fontanela']:[]),...(m<=6?['Caderas: Ortolani y Barlow']:[]),...(m>=12?['Cómo camina']:[]),...(m>=18?['Dientes y caries']:[]),...(x.mira||[]),'Tamizaje de violencia'];
+for(const x of NINOS){const m=x.m;x.mira=[(m<24?'Peso, talla (acostado) y perímetro cefálico':'Peso y talla (de pie)')+'|../crecer/',...(m>=36?['Presión arterial|../calculadoras/#pa']:[]),...(m<=15?['Reflejo rojo en los dos ojos','Fontanela']:[]),...(m<3?['Caderas: Ortolani y Barlow']:m<15?['Caderas: abducción y altura de las rodillas']:[]),...(m>=12?['Cómo camina']:[]),...(m>=18?['Dientes y caries']:[]),...(x.mira||[]),'Tamizaje de violencia'];
  if(m>24&&m<60)x.pide=['Vitamina A y desparasitación, según la norma'];if(m>=60)x.pide=['Desparasitación, según la norma']}
 
 const PEL='Señales de peligro: sangrado, pérdida de líquido, dolor de cabeza fuerte, visión borrosa, hinchazón de cara o manos, fiebre, o si el bebé se mueve menos',CO=['Comida variada y agua segura','Nada de alcohol, tabaco ni automedicación',PEL],PA=['Peso','Presión arterial|../calculadoras/#score_mama'],BE=['Altura uterina','Latido del bebé'];

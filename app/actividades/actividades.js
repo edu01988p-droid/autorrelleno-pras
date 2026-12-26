@@ -16,7 +16,7 @@ function pinta(){const l=delMes(),M=A.metas(),con=T.filter(t=>+M[t[0]]>0);
  $('#dias').innerHTML='<i></i>'.repeat(n0)+Array.from({length:N},(_,i)=>{const f=`${mes}-${dos(i+1)}`,c=l.filter(x=>x.f===f).length;return`<button type="button" data-d="${f}" class="${c?'hay':''}${f===hoy()?' hoy':''}" aria-pressed="${f===dia}" aria-label="${DS[de(f).getDay()]} ${i+1}: ${c?pl(c,'actividad','actividades'):'sin actividades'}">${i+1}${c>1?`<em>${c}</em>`:''}</button>`}).join('');
  const v=dia?l.filter(x=>x.f===dia):l;$('#tLista').textContent=dia?`${DS[de(dia).getDay()]} ${+dia.slice(8)}`:'Todo el mes';$('#todas').hidden=!dia;
  $('#lista').innerHTML=v.length?v.map(x=>`<li><button type="button" data-id="${e(x.id)}"><time datetime="${x.f}"><b>${+x.f.slice(8)}</b>${DS[de(x.f).getDay()].slice(0,3)}</time><span><strong>${NOM[x.t]}</strong>${[x.d,x.l].filter(Boolean).map(e).join('. ')||'Toca para agregar el detalle'}</span><em>${x.n?pl(x.n,'persona','personas'):''}</em></button></li>`).join(''):`<li class="nada">${dia?'Ese día no tiene actividades.':'Toca una actividad para anotar la primera.'}</li>`;
- for(const b of['#imprime','#excel','#copia'])$(b).disabled=!l.length}
+ for(const b of['#imprime','#excel','#copia'])$(b).disabled=!l.length;PrasyCampoDib.pueblo($('#tipos'),l.length)}
 /* anotar o corregir */
 const dA=$('#dAct'),dM=$('#dMetas'),dI=$('#dImp');for(const d of[dA,dM,dI]){d.querySelector('.cerrar').onclick=()=>d.close();d.addEventListener('click',ev=>{if(ev.target===d)d.close()})}
 $('#aTipo').innerHTML=T.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
