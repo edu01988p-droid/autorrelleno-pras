@@ -1,0 +1,56 @@
+/* Prasy · gases arteriales. Se calcula en el aparato: no se guarda ni se envía nada.
+   Reglas: Manual MSD (trastornos ácido-básicos). Sierra: Univ Méd Pinareña 2023;19:e970 (percentiles 2,5 y 97,5 en 236 adultos sanos de Quito, 2.805 m). */
+(()=>{'use strict';const D=document,$=s=>D.querySelector(s),PL=globalThis.PrasyPlan,f1=x=>x.toLocaleString('es-EC',{maximumFractionDigits:1}),f2=x=>x.toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2});
+const N={mar:{ph:[7.35,7.45],c:[35,45,40],b:[22,26,24],o:[80,100]},sierra:{ph:[7.38,7.46],c:[27,36,32],b:[18,22.4,20.3],o:[60,90]}};
+const CA={ma1:['Diabetes con cetonas: mide glucosa y cetonas','Lactato alto: sepsis, choque, convulsión reciente','Riñón que no elimina ácidos','Metanol u otro tóxico: pregunta por licor adulterado'],ma0:['Diarrea abundante','Mucho suero fisiológico','Acidosis tubular renal'],ma:['Con diarrea: suele ser pérdida de bicarbonato','Con choque o diabetes: suele ser lactato o cetonas','Pide sodio y cloro para separarlas'],
+ mk:['Vómito repetido o sonda gástrica','Diuréticos','Potasio bajo'],ra:['EPOC o crisis de asma con cansancio','Sedantes, opioides o alcohol','Debilidad de los músculos que respiran','Neumonía extensa'],rk:['Dolor, fiebre o ansiedad','Falta de oxígeno: neumonía, embolia','Embarazo: es normal que respire más','Sepsis que empieza']};
+const NO={ma:'Acidosis metabólica',mk:'Alcalosis metabólica',ra:'Acidosis respiratoria',rk:'Alcalosis respiratoria',n:'Dentro de lo normal',x:'No hay un trastorno claro'};
+const lee=v=>{const s=String(v).trim().replace(',','.');return s!==''&&isFinite(s)?+s:null};
+function mira(v,z){const n=N[z],p=v.ph,c=v.c,b=v.b,m=(n.ph[0]+n.ph[1])/2,r={t:'n',mas:[],n};
+ const cal=.0307*c*10**(p-6.1);r.cal=cal;r.mal=Math.abs(cal-b)>Math.max(3,b*.15);
+ const cb=c<n.c[0]?-1:c>n.c[1]?1:0,bb=b<n.b[0]?-1:b>n.b[1]?1:0,lado=p<n.ph[0]?-1:p>n.ph[1]?1:0;r.lado=lado;r.cb=cb;r.bb=bb;const s=lado||(p<m?-1:1);
+ if(!lado&&!cb&&!bb)return r;
+ if(s<0)r.t=bb<0?'ma':cb>0?'ra':'x';else r.t=bb>0?'mk':cb<0?'rk':'x';
+ if(r.t==='x')return r;
+ if(r.t==='ma'||r.t==='mk'){let e=r.t==='ma'?(z==='mar'?1.5*b+8:n.c[2]-1.2*(n.b[2]-b)):Math.min(55,n.c[2]+.7*(b-n.b[2])),k=r.t==='ma'&&z==='mar'?2:4;r.e=e;r.k=k;r.que='CO₂';r.hay=c;if(c>e+k)r.mas.push('ra');else if(c<e-k)r.mas.push('rk')}
+ else{const d=(c-n.c[2])/10,ac=r.t==='ra'?1:2,cr=r.t==='ra'?3.5:4.5,A=n.b[2]+ac*d,C=n.b[2]+cr*d,lo=Math.min(A,C),hi=Math.max(A,C);r.que='Bicarbonato';r.hay=b;r.e2=[lo,hi];if(b<lo-2.5)r.mas.push('ma');else if(b>hi+2.5)r.mas.push('mk');else r.tiempo=Math.abs(b-A)<Math.abs(b-C)?'aguda: parece de horas':'crónica: parece de varios días'}
+ return r}
+function brecha(v,n){if(v.na==null||v.cl==null)return null;const g=v.na-v.cl-v.b,a=v.alb==null?g:g+2.5*(4-v.alb);return{g,a,alta:a>12,mucho:a>16,pot:a>12?v.b+a-12:null}}
+globalThis.GASES={mira,brecha,N};if(!$('#ga-e'))return;
+/* ---------- la balanza ---------- */
+const G=globalThis.GENTE;$('#ga-e').innerHTML=`<svg class="ge" viewBox="0 0 760 430" role="img" aria-labelledby="ga-al"><title id="ga-al">Balanza entre el CO₂ y el bicarbonato</title><rect width="760" height="430" fill="#DCEBF0"/><rect y="352" width="760" height="78" fill="#C2A77E"/>
+<g class="ga-arco" fill="none" stroke-width="20"><path d="M216 176A170 170 0 0 1 338 71" stroke="#D9574B"/><path d="M344 69A170 170 0 0 1 416 69" stroke="#3E9E72"/><path d="M422 71A170 170 0 0 1 544 176" stroke="#5470C9"/></g><g font-weight="700" font-size="21" fill="#0A2233"><text x="150" y="112" text-anchor="middle">Ácido</text><text x="612" y="112" text-anchor="middle">Alcalino</text></g>
+<g id="ga-ag"><path d="m380 78 9 146h-18z" fill="#0A2233"/></g><path d="M364 226h32l14 130h-60z" fill="#0A2233"/><rect x="306" y="350" width="148" height="16" rx="8" fill="#0A2233"/>
+<g id="ga-br"><rect x="150" y="219" width="460" height="14" rx="7" fill="#21465C"/><circle cx="380" cy="226" r="17" fill="#FFC53D"/></g>
+<g id="ga-i"><path d="M160 226 112 304M160 226l48 78" stroke="#21465C" stroke-width="4"/><path d="M96 302h128q-10 26-64 26t-64-26z" fill="#21465C"/><g class="ga-p" id="ga-pc"><circle cx="160" cy="266" r="36" fill="#D9574B"/><text x="160" y="274" text-anchor="middle" fill="#fff" font-weight="750" font-size="22">CO₂</text></g></g>
+<g id="ga-d"><path d="M600 226l-48 78M600 226l48 78" stroke="#21465C" stroke-width="4"/><path d="M536 302h128q-10 26-64 26t-64-26z" fill="#21465C"/><g class="ga-p" id="ga-pb"><rect x="564" y="232" width="72" height="70" rx="15" fill="#5470C9"/><text x="600" y="275" text-anchor="middle" fill="#fff" font-weight="750" font-size="20">HCO₃</text></g></g>
+<g class="ga-pul" id="ga-pu" fill="#E58C87"><path d="M46 372q-30 6-28 48 2 8 26 0 8-4 8-40zM60 372q30 6 28 48-2 8-26 0-8-4-8-40z" transform="translate(6 -14)"/></g><text x="104" y="400" id="ga-pt" font-size="17" font-weight="620" fill="#0A2233"></text></svg>`;
+const EJ=[['Normal','mar',[7.4,40,24,95,140,104,4]],['Diabetes con cetonas','mar',[7.18,22,8,98,134,98,4]],['Diarrea fuerte','mar',[7.28,29,13.5,94,138,114,4]],['Vómito repetido','mar',[7.52,47,37.5,88,136,86,4]],['EPOC','mar',[7.36,58,32,58,140,98,4]],['Opioides','mar',[7.22,68,27,55,140,103,4]],['Crisis de ansiedad','mar',[7.54,26,22,104,140,106,4]],['Cetonas y vómito','mar',[7.4,40,24,94,140,84,4]],['Sano en Quito','sierra',[7.42,32,20.3,72,140,108,4]]];
+const I=['ph','c','b','o','na','cl','alb'].map(k=>$('#ga-'+k)),K=['ph','c','b','o','na','cl','alb'];let zona='mar',ej=1;
+const li=L=>'<ul>'+L.map(x=>`<li>${x}</li>`).join('')+'</ul>',dir=x=>x<0?'bajo':x>0?'alto':'normal';
+const LIM={ph:[6.7,7.8],c:[8,130],b:[2,60],o:[20,600],na:[100,180],cl:[60,150],alb:[1,6]};
+function pinta(){const v=Object.fromEntries(K.map((k,i)=>[k,lee(I[i].value)])),fuera=K.filter((k,i)=>v[k]!=null&&(v[k]<LIM[k][0]||v[k]>LIM[k][1])||v[k]==null&&I[i].value.trim());I.forEach((x,i)=>x.setAttribute('aria-invalid',fuera.includes(K[i])));
+ const n=N[zona];$('#ga-ref').textContent=`Normal aquí: pH ${f2(n.ph[0])} a ${f2(n.ph[1])}, CO₂ ${n.c[0]} a ${n.c[1]}, bicarbonato ${n.b[0]} a ${f1(n.b[1])}, oxígeno ${n.o[0]} a ${n.o[1]}.`;
+ const R=$('#ga-r');if(fuera.length||v.ph==null||v.c==null||v.b==null){R.innerHTML=`<p class="ga-av">${fuera.length?'Revisa los campos marcados: ese número no es posible o tiene un error al escribir.':'Escribe pH, CO₂ y bicarbonato.'}</p>`;return}
+ const r=mira(v,zona),g=brecha(v,n),oculta=!!g?.mucho&&r.t!=='ma'&&!r.mas.includes('ma'),mid=(n.ph[0]+n.ph[1])/2,a=Math.max(-1,Math.min(1,(v.ph-mid)/.28));
+ $('#ga-ag').style.transform=`rotate(${a*62}deg)`;$('#ga-br').style.transform=`rotate(${a*13}deg)`;$('#ga-i').style.transform=`translate(${a>0?a*5:-a*5}px,${-a*50}px)`;$('#ga-d').style.transform=`translate(${-Math.abs(a)*5}px,${a*50}px)`;
+ const t=(x,m)=>Math.max(.62,Math.min(1.32,Math.sqrt(x/m)));$('#ga-pc').style.transform=`scale(${t(v.c,n.c[2])})`;$('#ga-pb').style.transform=`scale(${t(v.b,n.b[2])})`;
+ $('#ga-pu').style.animationDuration=(v.c<n.c[0]?1.3:v.c>n.c[1]?5:3)+'s';$('#ga-pt').textContent=v.c<n.c[0]?'Elimina mucho CO₂':v.c>n.c[1]?'Elimina poco CO₂':'Respira normal';
+ const ur=[];if(v.ph<7.2)ur.push('pH menor de 7,20');if(v.ph>7.6)ur.push('pH mayor de 7,60');if(v.c>n.c[1]+10&&v.ph<7.25)ur.push('no está ventilando bien');if(v.o!=null&&v.o<50)ur.push('oxígeno muy bajo');
+ let h=ur.length?`<p class="ga-ur"><b>Es urgente:</b> ${ur.join(', ')}. Atiende al paciente primero y coordina la referencia.</p>`:'';
+ if(r.mal)h+=`<p class="ga-av">Los números no cuadran entre sí: con ese pH y ese CO₂, el bicarbonato sería cerca de ${f1(r.cal)}. Revisa si están bien copiados antes de decidir.</p>`;
+ const cierto=!'nx'.includes(r.t);const nom=oculta&&!cierto?'Acidosis metabólica escondida':NO[r.t]+(r.mas.length?' y '+NO[r.mas[0]].toLowerCase():'')+(oculta?' y acidosis metabólica':'');h+=`<h2>${nom}</h2>`+(oculta?`<p class="ga-av">La brecha aniónica está muy alta. Hay ácidos de más aunque el bicarbonato no lo muestre${cierto?'':', porque otro problema lo sube, como el vómito'}. Mide glucosa, cetonas y lactato.</p>`:'')+`<p class="ga-s">${r.lado?'':cierto?'El pH está normal: o el cuerpo ya compensó, o hay dos problemas que se anulan. ':''}${oculta&&!cierto?'':r.t==='n'?'pH, CO₂ y bicarbonato están en su rango para esta altura.':r.t==='x'?'Un valor sale un poco del rango, pero no forma un patrón. Mira al paciente y repite si hace falta.':r.tiempo?'Se ve '+r.tiempo+'.':''}</p>`;
+ const paso=[['pH '+f2(v.ph),r.lado<0?'Hay acidemia':r.lado>0?'Hay alcalemia':'Está normal'],['CO₂ '+f1(v.c)+', bicarbonato '+f1(v.b),`CO₂ ${dir(r.cb)} y bicarbonato ${dir(r.bb)}`+(r.t==='ma'||r.t==='mk'?': el cambio viene del bicarbonato':r.t==='ra'||r.t==='rk'?': el cambio viene del CO₂':'')]];
+ if(r.e!=null)paso.push([`CO₂ esperado: ${f1(r.e-r.k)} a ${f1(r.e+r.k)}`,r.mas.length?`Tiene ${f1(v.c)}: hay otro problema a la vez, ${NO[r.mas[0]].toLowerCase()}`:`Tiene ${f1(v.c)}: los pulmones compensan bien`]);
+ if(r.e2)paso.push([`Bicarbonato esperado: ${f1(r.e2[0])} a ${f1(r.e2[1])}`,r.mas.length?`Tiene ${f1(v.b)}: hay otro problema a la vez, ${NO[r.mas[0]].toLowerCase()}`:`Tiene ${f1(v.b)}: cuadra`]);
+ if(g)paso.push([`Brecha aniónica: ${f1(g.a)}`+(v.alb!=null&&v.alb!==4?' con la albúmina':''),g.alta&&!g.mucho&&r.t!=='ma'?'Apenas alta: repítela si hay dudas':g.alta?'Está alta: hay ácidos de más'+(r.t==='ma'&&g.pot>n.b[1]+3?'. También hay alcalosis metabólica escondida':r.t==='ma'&&g.pot<n.b[0]-3?'. También pierde bicarbonato por otro lado':''):'No está alta']);
+ if(v.o!=null)paso.push([`Oxígeno ${f1(v.o)}, sin oxígeno puesto`,v.o<n.o[0]?'Bajo para esta altura':v.o>n.o[1]+15?'Muy alto para aire ambiente: ¿tenía oxígeno puesto?':'Normal para esta altura']);
+ const PRE=PL.activo(),ver=PRE?paso:paso.filter((x,i)=>i<2||/^Oxígeno/.test(x[0])),tapa=paso.length-ver.length;h+='<ol class="ga-pa">'+ver.map(([x,y],i)=>`<li style="--i:${i}"><b>${x}</b><span>${y}</span></li>`).join('')+'</ol>';
+ if(cierto){const k=r.t==='ma'?(g?g.alta?'ma1':'ma0':'ma'):r.t;h+=PL.activo()?`<h3>Qué suele causarlo</h3>${li(CA[k])}${r.mas.length?`<h3>Y ${NO[r.mas[0]].toLowerCase()}</h3>${li(CA[r.mas[0]])}`:''}`:`<div class="ga-mu" data-n="${tapa}"></div>`}else if(oculta&&PL.activo())h+=`<h3>Qué suele causarlo</h3>${li(CA.ma1)}`
+ R.innerHTML=h;const m=R.querySelector('.ga-mu');if(m){const b=D.createElement('button');b.type='button';b.className='btn suave';b.textContent=+m.dataset.n?'Ver la compensación y las causas':'Ver qué suele causarlo';b.onclick=()=>PL.abre('gases');m.append(b)}}
+function pon(k){ej=k;const[,z,v]=EJ[k];zona=z;I.forEach((x,i)=>x.value=String(v[i]).replace('.',','));marcas();pinta()}
+function marcas(){D.querySelectorAll('#ga-ej button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ej));D.querySelectorAll('#ga-z button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zona))}
+EJ.forEach(([t],i)=>{const b=D.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>pon(i);$('#ga-ej').append(b)});
+D.querySelectorAll('#ga-z button').forEach(b=>b.onclick=()=>{zona=b.dataset.z;ej=-1;marcas();pinta()});
+I.forEach(x=>x.oninput=()=>{ej=-1;marcas();pinta()});$('#ga-va').onclick=()=>{I.forEach(x=>x.value='');ej=-1;marcas();pinta();I[0].focus()};
+PL.alCambiar(pinta);pon(1)})();

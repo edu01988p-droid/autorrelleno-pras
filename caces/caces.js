@@ -46,7 +46,7 @@ function empieza(s){if((s.tipo==='pr'||s.q)&&!s.z&&!PL.activo())return PL.abre('
 function reloj(){if(!S||!S.fin)return;const q=S.fin-Date.now();if(q<=0)return termina(true);const m=Math.ceil(q/6e4),r=$('#reloj');r.textContent=m>1?`Quedan ${m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'}`:'Queda menos de 1 minuto';r.classList.toggle('poco',m<=10)}
 
 /* explicación completa: por qué sí, dibujos, por qué no las otras y qué recordar */
-function figuras(q){const c=nodo('div',null,'figs'),pon=()=>{const g=q.d.map(d=>{try{return dibujo(d)}catch{return null}}).filter(Boolean);g.length?c.replaceChildren(...g):c.remove()};globalThis.dibujo?pon():addEventListener('load',pon,{once:true});return c}
+function figuras(q){const c=nodo('div',null,'figs'),pon=()=>{const g=q.d.map(d=>{try{return dibujo(d)}catch{return null}}).filter(Boolean);const k=g.length&&globalThis.dibujaCaso?.(q.q);if(k)g.unshift(k);g.length?c.replaceChildren(...g):c.remove()};globalThis.dibujo?pon():addEventListener('load',pon,{once:true});return c}
 function dudosa(q){return q?.f?.startsWith('REVISAR ')}
 function fuentes(q){
  const list=nodo('div',null,'tema');
