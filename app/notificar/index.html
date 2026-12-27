@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" data-papel="Para imprimir, llega al último paso y toca «Imprimir o guardar en PDF».">
+<head>
+<meta charset="utf-8"><script src="../../mudanza.js?v=20261226t"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notificación obligatoria: qué se avisa, EPI 1 y ficha para imprimir · Prasy</title>
+<meta name="description" content="Busca la enfermedad y mira si se notifica en 24 horas o cada lunes. Llena el EPI 1 individual y la ficha de investigación una sola vez, listos para firmar.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://prasyec.com/app/notificar/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://prasyec.com/app/notificar/">
+<meta property="og:title" content="¿Esto se notifica? EPI 1 y ficha de investigación"><meta property="og:description" content="Busca la enfermedad y mira si se notifica en 24 horas o cada lunes. Llena el EPI 1 individual y la ficha de investigación una sola vez, listos para firmar.">
+<meta property="og:image" content="https://prasyec.com/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/prasy.svg"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h,r,p,s){h.className='js';try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else{h.className+=' mueve';if(r){s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../../estilo.css?v=20261224w">
+<link rel="stylesheet" href="../../buscar.css?v=20261227e">
+<link rel="stylesheet" href="../app.css?v=20261225h">
+<link rel="stylesheet" href="../formularios/hojas.css?v=20261227a">
+<link rel="stylesheet" href="../formularios/formularios.css?v=20261227a">
+<link rel="stylesheet" href="epi.css?v=1">
+<link rel="stylesheet" href="notificar.css?v=2">
+<link rel="stylesheet" href="../../premium.css?v=20261227e"><script src="../../noche.js?v=20261227p"></script>
+</head>
+<body class="vl">
+<a class="saltar" href="#busca">Ir al buscador</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../"><img src="../../img/prasy.svg" alt="" width="34" height="34">Prasy</a><span class="aqui">Notificar</span>
+ <nav id="menu" aria-label="Módulos"><a href="../../app/#rural">Rural</a><a href="../../app/#internado">Internado</a><a href="../../app/#caces">CACES</a><a href="../../app/#consulta" aria-current="true">Consulta</a><a href="../../index.html#planes">Planes</a><a href="../../cuenta.html">Mi cuenta</a></nav>
+ <div class="der"><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="fm">
+ <h1>¿Esto se notifica?</h1>
+ <div class="cual" role="group" aria-label="Qué quieres hacer"><button type="button" data-f="lista">Qué se notifica</button><button type="button" data-f="epi1"><b>EPI 1</b>individual</button><button type="button" data-f="ficha"><b>Ficha</b>de investigación</button><button type="button" data-f="dos">Las dos juntas</button></div>
+ <div class="lst" id="lst">
+  <aside class="sem" id="sem" aria-label="Semana epidemiológica"></aside>
+  <div class="bus">
+   <div class="campo"><label for="busca"><span>Enfermedad, síntoma o código</span></label><input id="busca" type="search" maxlength="60" placeholder="Hepatitis, mordedura, B15" autocomplete="off"></div>
+   <div class="op fil" role="group" aria-label="Cuándo se notifica"><label><input type="radio" name="cu" value="" checked><i>Todas</i></label><label><input type="radio" name="cu" value="I"><i>En 24 horas</i></label><label><input type="radio" name="cu" value="S"><i>Cada lunes</i></label></div>
+   <p class="nota-p" id="cuantas" role="status"></p>
+   <div id="res"></div>
+  </div>
+ </div>
+ <div class="mesa" id="mesa" hidden>
+  <div class="llena" id="llena">
+   <div class="pasos" id="pasos" role="tablist" aria-label="Partes del formulario"></div>
+   <form id="fo" autocomplete="off" novalidate>
+    <div id="cuerpo"></div>
+    <div class="anda"><button class="btn suave" type="button" id="atras">Atrás</button><button class="btn" type="submit" id="sigue">Siguiente</button></div><p class="nota-p" data-plan="docs"></p>
+    <p class="falta" id="falta" role="status"></p>
+    <div class="abajo"><button class="liga" type="button" id="borra">Borrar al paciente y empezar otro</button><button class="liga" type="button" id="deshaz" hidden>Deshacer</button></div>
+   </form>
+  </div>
+  <div class="vista"><div id="papel" aria-label="Vista previa de las hojas"></div></div>
+ </div>
+ <details class="fuentes"><summary>De dónde sale y qué pasa con los datos</summary><p>Qué se notifica, cuándo y con qué formulario sale del Anexo 1 de la <a href="https://www.salud.gob.ec/wp-content/uploads/2025/09/NORMA-TECNICA-DEL-SISTEMA-INTEGRADO-DE-VIGILANCIA-EPIDEMIOLOGICA-SIVE-2025.pdf" rel="noopener" target="_blank">Norma técnica del SIVE</a> (Registro Oficial, 21 de agosto de 2025). Donde la lista del Manual SIVE-Alerta Acción de 2021 dice otra cosa, lo ves en esa misma enfermedad. Tu distrito puede tener una indicación más nueva: manda esa.</p><p>Las casillas siguen el EPI 1 individual y la ficha de investigación del Ministerio, redibujados por Prasy, y su <a href="https://www.salud.gob.ec/wp-content/uploads/2025/09/Manual-de-Procedimientos-del-Subsistema-Alerta-Accion-SIVE-Alerta-2014-1.pdf" rel="noopener" target="_blank">manual de llenado</a>. Prasy no es una página del Ministerio. Las hojas no reemplazan el registro en el sistema: sirven para avisar, pedir la muestra y dejar copia en la historia clínica.</p><p>No están la vigilancia de infecciones del hospital ni la de resistencia a antibióticos, que usan sus propios formularios.</p><p>Lo que escribes del paciente se queda en esta pantalla: no se envía ni se guarda, y se borra al cerrarla. Si lo guardas en PDF, ese archivo sí queda en tu equipo.</p></details>
+</main>
+<script src="../../interior.js?v=20261225a"></script>
+<script src="../formularios/hojas.js?v=20261227a"></script>
+<script src="lista.js?v=1"></script>
+<script src="epi.js?v=1"></script>
+<script src="../../premium.js?v=20261227e"></script><script src="notificar.js?v=1"></script>
+<script src="../../buscar.js?v=20261227e" defer></script>
+</body>
+</html>

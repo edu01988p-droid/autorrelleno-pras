@@ -11,3 +11,5 @@ html.noche #paradas .aqui span{color:#0A2233}
 html.noche .disco text,html.noche .rueda text{fill:#0A2233}
 html.noche .cal button[class]{color:#fff}html.noche .cal button.c-dia{color:#0A2233}html.noche .cal .hoy:not([class*=c-]){background:#2a3f50}
 html.noche .pin .c-g24::before{background:#e5eef6}
+html.noche .pasos [aria-selected=true]::after{background:#7ac1ff}
+html.noche .sale{background:#1b2c39;box-shadow:0 0 0 1px #3f5564,0 14px 44px rgba(0,0,0,.6)}

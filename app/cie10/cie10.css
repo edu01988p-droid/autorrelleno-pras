@@ -8,3 +8,4 @@
 #res b{font-weight:720;font-size:1.1rem;letter-spacing:.01em}#res em{font-style:normal;font-weight:620;color:var(--mar);font-size:.98rem}#res .ya em{color:var(--bien)}#res button:active{background:var(--claro)}@media(hover:hover){#res button:hover{background:var(--claro)}}
 .cie .nota{margin-top:40px;color:var(--tinta2);font-size:1rem;max-width:66ch}
 @media(max-width:600px){#res button{grid-template-columns:70px minmax(0,1fr) auto;padding-inline:4px}#res em{font-size:.92rem}}
+#res .av{display:inline-block;margin:-4px 0 10px;padding:9px 12px 9px 112px;font-weight:600;font-size:.97rem;color:var(--mar)}#res .av.i{color:#9A2C12}@media(max-width:600px){#res .av{padding-left:88px}}

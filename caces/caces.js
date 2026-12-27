@@ -46,7 +46,7 @@ function empieza(s){if((s.tipo==='pr'||s.q)&&!s.z&&!PL.activo())return PL.abre('
 function reloj(){if(!S||!S.fin)return;const q=S.fin-Date.now();if(q<=0)return termina(true);const m=Math.ceil(q/6e4),r=$('#reloj');r.textContent=m>1?`Quedan ${m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'}`:'Queda menos de 1 minuto';r.classList.toggle('poco',m<=10)}
 
 /* explicación completa: por qué sí, dibujos, por qué no las otras y qué recordar */
-function figuras(q){const c=nodo('div',null,'figs'),pon=()=>{const g=q.d.map(d=>{try{return dibujo(d)}catch{return null}}).filter(Boolean);g.length?c.replaceChildren(...g):c.remove()};globalThis.dibujo?pon():addEventListener('load',pon,{once:true});return c}
+function figuras(q){const c=nodo('div',null,'figs'),pon=()=>{let l=null;try{l=globalThis.PrasyLamina?.(q)}catch{}const g=q.d.filter(d=>!l||!PrasyLamina.sobra(d)).map(d=>{try{return dibujo(d)}catch{return null}}).filter(Boolean);if(l)g.unshift(l);g.length?c.replaceChildren(...g):c.remove()};globalThis.dibujo?pon():addEventListener('load',pon,{once:true});return c}
 function dudosa(q){return q?.f?.startsWith('REVISAR ')}
 function fuentes(q){
  const list=nodo('div',null,'tema');
@@ -77,7 +77,7 @@ const L=[],le=o=>letras?'ABCDE'[x.o.indexOf(o)]+'. ':'',ver=nodo('p',null,'ver')
   for(const y of q.e){const m=y.match(/^([^:.]{3,34}): (.+)$/);k.append(m?con(nodo('p'),nodo('b',m[1]+'. '),m[2][0].toUpperCase()+m[2].slice(1)):nodo('p',y))}L.push(k)}
  else if(x.r===0)L.push(con(ver,nodo('b','Correcto.','ok'),' ',q.w[0]));
  else{if(x.r>0)L.push(con(ver,nodo('b','No es esa.','mal'),' ',q.w[x.r]));L.push(con(nodo('p',null,'ver'),nodo('b',`Es ${letras?'la '+le(0):''}${q.o[0]}.`,'ok'),' ',q.w[0]))}
- const anim=globalThis.prasyFisio?.(q.i);if(anim)L.push(anim);else if(q.d.length)L.push(figuras(q));
+ const anim=globalThis.prasyFisio?.(q.i);if(anim)L.push(anim);else if(q.d.length||globalThis.PrasyLamina?.elige(q))L.push(figuras(q));
  const u=nodo('ul',null,'otras');for(const o of x.o)if(o&&o!==x.r)u.append(con(nodo('li'),nodo('b',le(o)+q.o[o]),nodo('span',q.w[o])));
  L.push(nodo('h3',x.r>0?'Por qué tampoco las otras':'Por qué no las otras'),u,con(nodo('p',null,'rec'),nodo('b','Para recordar'),q.m));
  if(q.f)L.push(fuentes(q));

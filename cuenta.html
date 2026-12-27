@@ -162,6 +162,8 @@
   : /already registered|already been registered/i.test(m) ? "Ese correo ya tiene cuenta. Inicia sesión."
   : /Password should be/i.test(m) ? "La contraseña debe tener al menos 6 caracteres."
   : /provider is not enabled|Unsupported provider/i.test(m) ? "El inicio con Google aún no está activado. Usa tu correo."
+  : /JWT|token is|refresh token/i.test(m) ? "Tu sesión venció. Cierra sesión y vuelve a entrar."
+  : /Failed to fetch|NetworkError/i.test(m) ? "No hay conexión. Revisa tu internet e intenta otra vez."
   : /codigo_no_existe/.test(m) ? "Ese código de invitación no existe."
   : /codigo_propio/.test(m) ? "No puedes usar tu propio código."
   : /ya_referido/.test(m) ? "Ya usaste un código de invitación."

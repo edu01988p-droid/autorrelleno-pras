@@ -89,4 +89,4 @@ function cabe(caja){const mal=new Set();
   while(pasa()&&t>.68){t-=.03;s.style.fontSize=t.toFixed(2)+'em'}
   if(pasa()){s.style.whiteSpace='normal';t=.8;do{s.style.fontSize=t.toFixed(2)+'em';t-=.03}while(pasa()&&t>.5)}});
  return mal}
-return{'053':h053,'007':h007,'012':h012,rx:hrx,letras,cabe,MOT,e}})();
+return{'053':h053,'007':h007,'012':h012,rx:hrx,letras,cabe,MOT,e,u:{e,cols,f,c,sl,va,eq,cond,bl,ren,dx,prof,pag,pie}}})();

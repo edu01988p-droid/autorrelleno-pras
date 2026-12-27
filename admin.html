@@ -219,6 +219,7 @@
       <div class="caja"><h2>Extensión <span class="g" style="font-weight:400">· cuentas con sesión iniciada</span></h2>
       <div class="kpis">${kpi(x.cuentas, "Cuentas creadas")}${kpi(x.nuevas7, "Nuevas en 7 días")}${kpi(x.nuevas30, "Nuevas en 30 días")}${kpi(x.activos_hoy, "Usaron hoy")}${kpi(x.activos7, "Usaron en 7 días")}${kpi(x.activos30, "Usaron en 30 días")}${kpi(x.premium, "Premium activos")}${kpi(x.llenados30, "Llenados en 30 días")}</div>
       ${grafico("Personas que usaron la extensión por día", x.activos_por_dia || [])}
+      <div class="nota">Cómo se cuentan los llenados en el plan gratis: en medicina, uno por uno; en enfermería, cada 2 cuentan como 1; las frases rápidas, cada 3 cuentan como 1.</div>
       <div class="nota">El total de instalaciones (incluye a quienes aún no crean cuenta) está en la Chrome Web Store → Análisis → Usuarios.</div></div>`;
   }
   $("recEst").onclick = cargarEst;
@@ -239,7 +240,7 @@
       tr.innerHTML = `<td>${u.es_admin ? "" : `<input type="checkbox" data-s aria-label="Seleccionar ${esc(u.email)}">`}</td>
         <td><b>${esc(u.nombre || "—")}</b><br><span class="g">${esc(u.email)}</span><br><span class="g">desde ${fd(u.creado)}</span>${u.baneado ? `<br><span class="chip b">Baneada</span> <span class="g">${esc(u.baneado_motivo || "")}</span>` : ""}</td>
         <td>${plan}</td>
-        <td>${u.llenados30 ?? 0} llenados <span class="g">en 30 días</span><br><span class="g">Último uso: ${fd(u.ultimo_uso)}</span>${u.dispositivo_nombre ? `<br><span class="g">${esc(u.dispositivo_nombre)}</span>` : ""}</td>
+        <td>${!u.llenados30 && !u.ultimo_uso && !u.dispositivo_nombre ? '<b>Aún no entra en la extensión</b><br><span class="g">Solo creó su cuenta en la web</span>' : `${u.llenados30 ?? 0} llenados <span class="g">en 30 días</span><br><span class="g">${u.ultimo_uso ? "Último uso: " + fd(u.ultimo_uso) : "Entró en la extensión, pero no ha llenado"}</span>${u.dispositivo_nombre ? `<br><span class="g">${esc(u.dispositivo_nombre)}</span>` : ""}`}</td>
         <td class="acc"></td>`;
       const acc = tr.querySelector(".acc");
       const menu = (titulo, items) => {
