@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://prasyec.com/probar/portada.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/prasy.svg"><link rel="apple-touch-icon" href="../app/icono-180.png">
 <link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}var t=new Date().getHours();h.className+=t<5||t>18?' h-noche':t<7?'':t<11?' h-manana':t<15?' h-dia':t<17?' h-tarde':' h-ocaso';if(p=='no')h.className+=' quieto';else if(r){h.className+=' mueve';s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}var t=new Date().getHours();h.className+=t<5||t>18?' h-noche':t<7?'':t<11?' h-manana':t<15?' h-dia':t<17?' h-tarde':' h-ocaso';if(p=='no')h.className+=' quieto';else{h.className+=' mueve';if(r){s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <link rel="stylesheet" href="../estilo.css?v=20261224w">
 <link rel="stylesheet" href="../app/app.css?v=20261225a">
 <link rel="stylesheet" href="probar.css?v=20261225a">
