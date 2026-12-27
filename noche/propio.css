@@ -13,3 +13,7 @@ html.noche .cal button[class]{color:#fff}html.noche .cal button.c-dia{color:#0A2
 html.noche .pin .c-g24::before{background:#e5eef6}
 html.noche .pasos [aria-selected=true]::after{background:#7ac1ff}
 html.noche .sale{background:#1b2c39;box-shadow:0 0 0 1px #3f5564,0 14px 44px rgba(0,0,0,.6)}
+html.noche .fe input{background:#111d28;color:#e5eef6;border-color:#6f8a9b;color-scheme:dark}html.noche .fe small{color:#b3cbdc}
+
+/* boletos de Mis programas */
+html.noche #mios li{background:radial-gradient(circle at 104px 0,transparent 9px,#18242c 9.500px) top/100% 51% no-repeat,radial-gradient(circle at 104px 100%,transparent 9px,#18242c 9.500px) bottom/100% 50% no-repeat}

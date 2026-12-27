@@ -232,6 +232,7 @@
     const tb = $("filasCue"); tb.innerHTML = '<tr><td colspan="5" class="g">Cargando…</td></tr>'; sel.clear(); contarSel(); $("todos").checked = false;
     try { listaCue = await rpc("admin_usuarios", { p_texto: $("qCue").value.trim(), p_filtro: $("fCue").value }); }
     catch (e) { tb.innerHTML = `<tr><td colspan="5">⚠️ ${errTxt(e)}</td></tr>`; return; }
+    let CA = {}; try { for (const c of await rpc("admin_caces_lista")) CA[c.usuario] = c.hasta; } catch (e) { CA = null; } // sin el SQL del plan CACES, el menú no sale
     $("nCue").textContent = `${listaCue.length}${listaCue.length >= 200 ? " (máx. 200, usa el buscador)" : ""}`;
     tb.innerHTML = listaCue.length ? "" : '<tr><td colspan="5" class="g">Sin resultados.</td></tr>';
     for (const u of listaCue) {
@@ -239,7 +240,7 @@
       const plan = u.es_admin ? '<span class="chip o">Propietario</span>' : u.permanente ? '<span class="chip p">Permanente</span>' : u.premium ? `<span class="chip p">Premium</span><br><span class="g">hasta ${fd(u.premium_hasta)}</span>` : `<span class="chip">Gratis</span>${u.premium_hasta ? `<br><span class="g">venció ${fd(u.premium_hasta)}</span>` : ""}`;
       tr.innerHTML = `<td>${u.es_admin ? "" : `<input type="checkbox" data-s aria-label="Seleccionar ${esc(u.email)}">`}</td>
         <td><b>${esc(u.nombre || "—")}</b><br><span class="g">${esc(u.email)}</span><br><span class="g">desde ${fd(u.creado)}</span>${u.baneado ? `<br><span class="chip b">Baneada</span> <span class="g">${esc(u.baneado_motivo || "")}</span>` : ""}</td>
-        <td>${plan}</td>
+        <td>${plan}${CA && CA[u.id] ? `<br><span class="chip o">CACES</span><br><span class="g">hasta ${fd(CA[u.id] + "T12:00:00")}</span>` : ""}</td>
         <td>${!u.llenados30 && !u.ultimo_uso && !u.dispositivo_nombre ? '<b>Aún no entra en la extensión</b><br><span class="g">Solo creó su cuenta en la web</span>' : `${u.llenados30 ?? 0} llenados <span class="g">en 30 días</span><br><span class="g">${u.ultimo_uso ? "Último uso: " + fd(u.ultimo_uso) : "Entró en la extensión, pero no ha llenado"}</span>${u.dispositivo_nombre ? `<br><span class="g">${esc(u.dispositivo_nombre)}</span>` : ""}`}</td>
         <td class="acc"></td>`;
       const acc = tr.querySelector(".acc");
@@ -275,6 +276,7 @@
       };
       if (!u.es_admin) {
         menu("Premium ▾", [["+1 mes", () => darPlan(u, "mensual")], ["+3 meses", () => darPlan(u, "trimestral")], ["+1 año", () => darPlan(u, "anual")], ["Permanente", () => darPlan(u, "permanente")], ["Dar tiempo…", darTiempo], "-", ["Quitar Premium", () => darPlan(u, "quitar"), "rojo"]]);
+        if (CA) menu("CACES ▾", [[CA[u.id] ? "Cambiar la fecha…" : "Activar hasta su examen…", () => darCaces(u, CA[u.id])], ...(CA[u.id] ? ["-", ["Quitar CACES", () => quitarCaces(u), "rojo"]] : [])]);
         menu("⋯", [["Liberar dispositivo", liberar], [u.baneado ? "Quitar baneo" : "Banear", banear, u.baneado ? "" : "rojo"], "-", ["Eliminar cuenta", () => eliminar([u]), "rojo"]]);
         tr.querySelector("[data-s]").onchange = (e) => { e.target.checked ? sel.add(u.id) : sel.delete(u.id); contarSel(); };
       } else if (u.dispositivo_nombre) menu("⋯", [["Liberar dispositivo", liberar]]);
@@ -299,6 +301,16 @@
       $("monto").value = ""; $("nota").value = "";
       $("msgCue").textContent = `✅ ${u.email}: ${r.permanente ? "Premium permanente" : r.premium_hasta ? "Premium hasta el " + fd(r.premium_hasta) : "plan gratis"}.`; cargarCue();
     } catch (e) { alert(errTxt(e)); }
+  }
+  async function darCaces(u, hay) {
+    const r = prompt(`¿Qué día es el examen del CACES de ${u.email}?\nEl simulador queda abierto hasta ese día. Escribe día/mes/año:`, hay ? hay.split("-").reverse().join("/") : ""); if (r === null) return;
+    const m = r.trim().match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{4})$/), f = m && `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`, d = f && new Date(f + "T12:00:00");
+    if (!d || isNaN(d) || d.getDate() !== +m[1]) return alert("No entendí la fecha. Escríbela así: 15/03/2027.");
+    try { await rpc("admin_caces", { p_usuario: u.id, p_hasta: f }); $("msgCue").textContent = `✅ ${u.email}: CACES abierto hasta el ${fd(d.toISOString())}.`; cargarCue(); } catch (e) { alert(errTxt(e)); }
+  }
+  async function quitarCaces(u) {
+    if (!confirm(`¿Quitar el simulador del CACES a ${u.email}?`)) return;
+    try { await rpc("admin_caces", { p_usuario: u.id, p_hasta: null }); $("msgCue").textContent = `✅ ${u.email}: CACES cerrado.`; cargarCue(); } catch (e) { alert(errTxt(e)); }
   }
   async function eliminar(us) {
     const txt = us.length === 1 ? us[0].email : `${us.length} cuentas`;

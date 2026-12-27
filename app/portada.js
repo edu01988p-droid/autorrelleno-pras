@@ -19,6 +19,7 @@ dias();
 const pz=leer('mapaPlazas',[]);if(Array.isArray(pz)&&pz.length&&Array.isArray(pz[0])){const a=$('#tu');a.hidden=false;a.textContent=pz.length>1?`Tus ${pz.length} plazas guardadas`:'Tu plaza: '+pz[0][1];a.href=pz.length>1?'../mapa/#mirural':'../mapa/#p='+encodeURIComponent(pz[0][0])}
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const ac=leer('prasyActividades',[]);if(Array.isArray(ac)){const h=new Date(),m=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0'),n=ac.filter(x=>String(x?.f).startsWith(m)).length;if(n)$('#ta').textContent=`${n} en ${MES[h.getMonth()]}`}
+const pr=Object.keys(leer('prasyProg',{})?.mio||{}).length;if(pr&&$('#tpr'))$('#tpr').textContent=pr===1?'Te tocó 1':`Te tocaron ${pr}`;
 const vis=leer('prasyFamilias',[]);if(Array.isArray(vis)&&vis.length){const s=vis.filter(x=>/^\d{4}-/.test(x?.p)).sort((a,b)=>a.p<b.p?-1:1)[0];if(s){const f=fecha(s.p);$('#tv').textContent=`Próxima: ${String(s.c).slice(0,24)}, ${f.getDate()} de ${MES[f.getMonth()]}`}}
 
 /* ---------- guardar para usar sin internet: cada carpeta tiene su propio obrero ---------- */

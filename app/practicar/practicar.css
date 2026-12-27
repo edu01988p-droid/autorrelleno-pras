@@ -59,3 +59,7 @@ html.quieto .prac *{transition:none!important}
 .mar{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:10px}.mar figure{margin:0;position:relative}.mar figcaption{position:absolute;left:12px;top:10px;font-weight:640;color:#C3D2E0}.mar canvas{display:block;width:100%;height:min(54svh,480px);border-radius:16px;background:linear-gradient(#0C2440,#071527)}
 @media (max-width:900px){.fon canvas{height:46svh}.mar canvas{height:42svh}}@media (max-width:560px){.mar{gap:6px}.mar figcaption{left:8px;top:6px;font-size:.92rem}}
 .ref .foco{position:static;order:-1;justify-self:start;max-width:100%;margin-bottom:4px;min-height:36px}
+
+/* con qué se escucha */
+.conque{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.16)}.prac .conque button{border:0;min-height:44px;padding:8px 16px;border-radius:999px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}.prac .conque [aria-pressed=true]{background:#fff;color:#0A2233}.conque button:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.mar{position:relative}.mar .avi{position:absolute;inset:auto 0 18px;margin:0;text-align:center;color:#C3D2E0;pointer-events:none}.e-marcha .gir{display:flex;align-items:center;gap:12px;flex:1 1 220px;min-height:46px;color:#fff;font-weight:620}.e-marcha .gir input{flex:1;min-width:110px;height:34px;accent-color:var(--sol);cursor:pointer}
