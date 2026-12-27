@@ -1,6 +1,6 @@
 /* La app sin internet: portada y herramientas de consulta. Siempre manda la red; lo guardado se usa si no hay señal o tarda.
    El mapa y las guías tienen su propio obrero en su carpeta. */
-const CAJA='app-29',BASE=new URL('./',location.href);
+const CAJA='app-30',BASE=new URL('./',location.href);
 const PAG=['./','emergencias/','medicamentos/','laboratorio/','cie10/','internado-rural/','documentos/','vive/','gases/','preinternado/','sutura/','oficios/','dichos/','despues/','finanzas/','practicar/','campo/','ficha-familiar/','membrete/','calculadoras/','crecer/','controles/','hoja/','formularios/','charlas/','rural/','primer-mes/','visita/','actividades/','guardias/','botiquin/','programas/','algoritmos/','tecnicas/','metodos/','odontograma/','aiepi/','vacunas/','contador/','seguimiento/','turno/','dia/','llenar/','biblioteca/'];
 const HORAS=['alba','manana','dia','tarde','ocaso','noche'];
 const FIJOS=['../manifest.webmanifest','../img/prasy.svg','../fuentes/mona-sans.woff2','../mapa/puntos.webp','simuladores/img/pecho.webp','atlas/portada.webp','icono-180.png','icono-192.png',
