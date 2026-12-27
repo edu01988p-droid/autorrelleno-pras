@@ -97,3 +97,5 @@ html:not(.quieto) #paradas .aqui i{animation:late 2.200s var(--sal) infinite}@ke
 }
 
 .sigue{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+/* dos guías */
+#port .cual,.lado .fil{display:none}

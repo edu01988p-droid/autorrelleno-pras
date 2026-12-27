@@ -46,7 +46,7 @@ function empieza(s){if((s.tipo==='pr'||s.q)&&!s.z&&!PL.activo())return PL.abre('
 function reloj(){if(!S||!S.fin)return;const q=S.fin-Date.now();if(q<=0)return termina(true);const m=Math.ceil(q/6e4),r=$('#reloj');r.textContent=m>1?`Quedan ${m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'}`:'Queda menos de 1 minuto';r.classList.toggle('poco',m<=10)}
 
 /* explicación completa: por qué sí, dibujos, por qué no las otras y qué recordar */
-function figuras(q){const c=nodo('div',null,'figs'),pon=()=>{const g=q.d.map(d=>{try{return dibujo(d)}catch{return null}}).filter(Boolean);const k=g.length&&globalThis.dibujaCaso?.(q.q);if(k)g.unshift(k);g.length?c.replaceChildren(...g):c.remove()};globalThis.dibujo?pon():addEventListener('load',pon,{once:true});return c}
+function figuras(q){const c=nodo('div',null,'figs'),pon=()=>{const g=q.d.map(d=>{try{return dibujo(d)}catch{return null}}).filter(Boolean);g.length?c.replaceChildren(...g):c.remove()};globalThis.dibujo?pon():addEventListener('load',pon,{once:true});return c}
 function dudosa(q){return q?.f?.startsWith('REVISAR ')}
 function fuentes(q){
  const list=nodo('div',null,'tema');
@@ -93,7 +93,7 @@ function pinta(foco){const s=S,x=s.p[s.n],q=B.m.get(x.i),pr=s.tipo==='pr',hecha=
  $('#exp').replaceChildren(...(pr&&hecha?explica(q,x,true):[]));$('#dicho').textContent=pr&&hecha?(x.r?`No es esa. Es ${q.o[0]}.`:'Correcto.'):'';
  $('#bAnt').disabled=!s.n;const ult=s.n===s.p.length-1,falta=s.p.some(y=>y.r<0);
  $('#bSig').textContent=ult?(pr&&!s.z?(falta?'Ir a la que falta':'Ver mi resultado'):'Entregar'):'Siguiente';
- $('#bMar').hidden=pr&&!s.z;$('#bMar').setAttribute('aria-pressed',!!x.m);$('#bMar').textContent=x.m?'Quitar la marca':'Marcar para revisar';
+ $('#bMar').hidden=pr&&!s.z;$('#bMar').setAttribute('aria-pressed',!!x.m);$('#bMar').textContent=x.m?'Quitar la marca':'Marcar para revisar';$('#bFin').hidden=pr&&!s.z?!s.p.some(y=>y.r>=0)||(ult&&!falta):ult;
  [...$('#mapaP').children].forEach((b,k)=>{const y=s.p[k];b.className=(y.r>=0?(pr?(y.r?'no':'si'):'ya'):'')+(y.m?' mar':'');k===s.n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');b.setAttribute('aria-label',`Pregunta ${k+1}${y.r>=0?(pr?(y.r?', fallada':', correcta'):', respondida'):''}${y.m?', marcada':''}`)});
  $('#avisoE').hidden=true;if(foco){$('#pt').focus({preventScroll:true});scrollTo(0,0)}}
 function responde(o){const x=S.p[S.n],pr=S.tipo==='pr',k=[...$('#ops').children].indexOf(document.activeElement);if(pr&&x.r>=0)return;x.r=!pr&&x.r===o?-1:o;
@@ -102,7 +102,10 @@ function responde(o){const x=S.p[S.n],pr=S.tipo==='pr',k=[...$('#ops').children]
  else if(k>=0)$('#ops').children[k].focus({preventScroll:true})}
 function sigue(){const s=S,u=s.p.length-1;if(s.n<u){s.n++;guarda();return pinta(true)}
  const falta=s.p.filter(y=>y.r<0).length;if(s.tipo==='pr'&&!s.z){if(falta){s.n=s.p.findIndex(y=>y.r<0);return pinta(true)}return termina()}
- if(falta&&$('#avisoE').hidden){$('#avisoE').hidden=false;$('#avisoE p').textContent=`Te ${falta===1?'falta 1 pregunta':'faltan '+falta+' preguntas'} sin responder. Cuentan como falladas.`;return $('#bEnt').focus()}termina()}
+ if(falta&&$('#avisoE').hidden){$('#bEnt').textContent='Entregar así';$('#bVol').textContent='Ir a la que falta';$('#avisoE').hidden=false;$('#avisoE p').textContent=`Te ${falta===1?'falta 1 pregunta':'faltan '+falta+' preguntas'} sin responder. Cuentan como falladas.`;return $('#bEnt').focus()}termina()}
+/* terminar antes de la última: el simulacro pide confirmar; la práctica se queda con las que respondió */
+function fin(){const s=S,falta=s.p.filter(y=>y.r<0).length;if(s.tipo==='pr'&&!s.z){s.p=s.p.filter(y=>y.r>=0);s.n=0;return termina()}
+ $('#avisoE').hidden=false;$('#avisoE p').textContent=falta?`Te ${falta===1?'falta 1 pregunta':'faltan '+falta+' preguntas'} sin responder. Cuentan como falladas.`:'Respondiste todas. ¿Quieres terminar ahora?';$('#bEnt').textContent=falta?'Terminar así':'Terminar';$('#bVol').textContent=falta?'Seguir respondiendo':'Seguir revisando';$('#bEnt').focus({preventScroll:true});$('#avisoE').scrollIntoView({block:'center',behavior:quieto?'auto':'smooth'})}
 function termina(tiempo){clearInterval(t);const s=S,p=P(),ex=s.tipo==='ex',bien=s.p.filter(x=>x.r===0).length,n=s.p.length,por=Math.round(bien/n*100);
  if((ex&&!s.q)||s.z)p.e=null;if(s.z)p.s=[...p.s||[],[hoy(),bien,n]].slice(-20);if(ex){suma(s.p.filter(x=>x.r>=0).length);if(!s.z&&!s.q)p.h=[...p.h,por].slice(-20);s.p.forEach(x=>p.v[x.i]=x.r===0?1:0)}else if(s.z)s.p.forEach(x=>p.v[x.i]=x.r===0?1:0);guarda();ve('res');
  $('#rt').textContent=ex?`${bien} de ${n}${n===100?'':`: ${por} %`}`:`Acertaste ${bien} de ${n}`;const mal=s.p.filter(x=>x.r);
@@ -183,7 +186,7 @@ $('#bExa').onclick=con_(()=>{const p=P();if(viva(p.e)&&(PL.activo()||!p.e.b)&&p.
 $('#bRep').onclick=con_(()=>{const f=falladas().filter(i=>B.m.has(i));if(f.length)empieza(prac(mezcla(f).slice(0,TANDA*2).map(i=>B.m.get(i))))});
 $('#bRed').onclick=()=>{$('#sinred').hidden=true;banco().catch(()=>$('#sinred').hidden=false)};
 $('#bSalir').onclick=()=>{guarda();inicio()};$('#bOtra').onclick=inicio;$('#bAnt').onclick=()=>{if(S.n){S.n--;pinta(true)}};$('#bSig').onclick=sigue;
-$('#bMar').onclick=()=>{const x=S.p[S.n];x.m=x.m?0:1;const g=P().g??={};if(x.m)g[x.i]=1;else delete g[x.i];guarda();pinta()};$('#bEnt').onclick=()=>termina();$('#bVol').onclick=()=>{S.n=S.p.findIndex(y=>y.r<0);pinta(true)};
+$('#bMar').onclick=()=>{const x=S.p[S.n];x.m=x.m?0:1;const g=P().g??={};if(x.m)g[x.i]=1;else delete g[x.i];guarda();pinta()};$('#bEnt').onclick=()=>termina();$('#bVol').onclick=()=>{const f=S.p.findIndex(y=>y.r<0);if(f>=0&&S.p[S.n].r>=0)S.n=f;pinta(true)};$('#bFin').onclick=fin;
 addEventListener('keydown',e=>{if($('#exa').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k='abcde'.indexOf(e.key.toLowerCase());if(k>=0&&e.key.length===1){const b=$('#ops').children[k];if(b&&!b.disabled)b.click()}else if(e.key==='ArrowRight'&&S.n<S.p.length-1)sigue();else if(e.key==='ArrowLeft')$('#bAnt').click()});
 inicio();let eraP=PL.activo();PL.alCambiar(a=>{if(a!==eraP){eraP=a;if(!$('#ini').hidden)inicio()}});banco().then(b=>B??=b).catch(()=>{});
 /* enlaces del plan de estudio: abren directo lo que toca ese día */
