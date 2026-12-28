@@ -7,7 +7,7 @@ const antes={diente:R.diente,piel:R.piel,arcada:R.arcada};let N=0;
 const im=(k,x,y,w,h,o='')=>`<image href="${AQUI}c_${k.replaceAll('+','_')}.webp?v=2" x="${x}" y="${y}" width="${w}" height="${h}" ${o}/>`;
 const apar=(s,k)=>`<g class="ap" style="${i(k)}">${s}</g>`;
 /* muela por dentro */
-R.diente=({x='',r})=>{const T=x.split('+').filter(Boolean),SOB=['frio','fractura','fisura'],b=T.filter(t=>!SOB.includes(t)),igual=[...HAY].find(h=>h.split('+').length===b.length&&b.every(t=>h.split('+').includes(t)));
+R.diente=({x='',r})=>{if(x==='necrosis+absceso')x='absceso';const T=x.split('+').filter(Boolean),SOB=['frio','fractura','fisura'],b=T.filter(t=>!SOB.includes(t)),igual=[...HAY].find(h=>h.split('+').length===b.length&&b.every(t=>h.split('+').includes(t)));
  if(b.length&&!igual)return antes.diente({x,r});const X=new Set(T);
  const P={esmalte:[72,46],dentina:[72,82],pulpa:[115,76],encia:[34,108],hueso:X.has('perio')?[192,166]:[30,176],cemento:[73,140],ligamento:[163,156],conducto:[91,160],apice:[88,212],surco:[115,36],furca:X.has('furca')?[115,164]:[115,146],caries:X.has('interprox')?[164,75]:[115,40],bolsa:[172,126],sarro:[173,98],absceso:[88,212],cuello:[163,100],munon:[115,64],mta:[115,90],poste:[91,120],corona:[72,40]};
  let h=im('muela_sana',0,0,230,240)+(b.length?apar(im('muela_'+igual,0,0,230,240),1.4):'');

@@ -17,11 +17,11 @@ const pedidos={};                                                    // el banco
 const banco=(k=D.k)=>pedidos[k]??=new Promise((si,no)=>{const s=nodo('script');s.src=`${k}.js?v=${IND[k].v}`;s.onload=()=>{const b=CACES[k];b.m=new Map(b.q.map(q=>[q.i,q]));b.revision=b.q.filter(dudosa);b.q=b.q.filter(q=>!dudosa(q));si(b)};s.onerror=()=>{delete pedidos[k];s.remove();no()};document.head.append(s)});
 let B=null,S=null,t=0;                                               // S: sesión {tipo:'ex'|'pr', c:componente, p:[{i,o,r,m}], n, fin}
 const con_=f=>async()=>{const k=D.k;let b;try{b=await banco()}catch{$('#sinred').hidden=false;return}if(k===D.k){B=b;f()}};
-const nueva=(qs,tipo,c,min=MIN)=>({tipo,c,n:0,fin:tipo==='ex'&&min?Date.now()+min*6e4:0,p:qs.map(q=>({i:q.i,o:mezcla([0,1,2,3]),r:-1,m:0}))});
+const nueva=(qs,tipo,c,min=MIN)=>({tipo,c,n:0,fin:tipo==='ex'&&min?Date.now()+min*6e4:0,p:qs.map(q=>({i:q.i,o:mezcla(q.o.map((_,k)=>k)),r:-1,m:0}))});
 const ve=x=>{for(const k of['ini','arm','exa','res','tar','fmz'])$('#'+k).hidden=k!==x;document.body.classList.toggle('en-sesion',x==='exa'||x==='tar');scrollTo(0,0)};
 /* D.m: cuándo quiere ver la explicación. 'm' al responder, 'f' al final. Sin elegir: al responder, salvo el simulacro completo */
 const prac=(qs,c)=>{const s=nueva(qs,D.m==='f'?'ex':'pr',c,0);if(D.m==='f')s.q=1;return s};   // q: práctica con respuestas al final, no reemplaza al simulacro a medias
-const enRevision=new Set(["bi57", "bi58", "bi64", "ci195", "go193", "go302", "go363", "go378", "mi608", "mo30", "op07", "op205", "pd26", "pd51", "pd87", "pe678"]);const falladas=()=>Object.keys(P().v).filter(i=>P().v[i]===0&&!enRevision.has(i));
+const enRevision=new Set(["bi57", "bi58", "bi64", "ci195", "go193", "go302", "go363", "go378", "mi608", "mo30", "op205", "pd26", "pd51", "pd87", "pe678"]);const falladas=()=>Object.keys(P().v).filter(i=>P().v[i]===0&&!enRevision.has(i));
 /* repaso inteligente (repaso.js): cada pregunta fallada vuelve cuando está por olvidarse, y nunca después del examen de tu plan */
 const RP=PrasyRepaso,DIA=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)},examen=()=>{try{const f=JSON.parse(localStorage.getItem('prasyPlanE')||'null')?.f;return/^\d{4}-\d\d-\d\d$/.test(f||'')?Math.floor(Date.parse(f+'T00:00:00Z')/864e5):0}catch{return 0}};
 const anota=(i,ok)=>RP.nota(P(),i,ok,DIA(),examen());
@@ -67,15 +67,18 @@ function reloj(){if(!S||!S.fin)return;const q=S.fin-Date.now();if(q<=0)return te
 /* explicación completa: por qué sí, dibujos, por qué no las otras y qué recordar */
 function figuras(q,mc){const c=nodo('div',null,'figs'),pon=()=>{let l=null,ya=false;try{const e=globalThis.PrasyLamina?.elige(q);ya=!!(mc&&e&&PrasyMeca.repite.has(e[1]));l=ya?null:globalThis.PrasyLamina?.(q)}catch{}const g=q.d.filter(d=>!(l||ya)||!PrasyLamina.sobra(d)).map(d=>{try{return dibujo(d)}catch{return null}}).filter(Boolean);if(l)g.unshift(l);g.length?c.replaceChildren(...g):c.remove()};globalThis.dibujo?pon():addEventListener('load',pon,{once:true});return c}
 /* apoyo visual: [animación de la fisiopatología, láminas y dibujos]. La animación nueva acompaña a las figuras; la antigua (fisio.js) las reemplaza */
-function apoyo(q){const m=globalThis.PrasyMeca?.(q.i),a=m||globalThis.prasyFisio?.(q.i)||null;return[a,(m||!a)&&(q.d.length||globalThis.PrasyLamina?.elige(q))?figuras(q,!!m):null]}
+function apoyo(q){const m=globalThis.PrasyMeca?.(q.i),a=m||!globalThis.PrasyLamina?.elige(q)&&globalThis.prasyFisio?.(q.i)||null;return[a,(m||!a)&&(q.d.length||globalThis.PrasyLamina?.elige(q))?figuras(q,!!m):null]}
 /* lo que se ve gratis: las imágenes y animaciones de 3 preguntas al día. La marca va en la pregunta, así volver a mirarla no gasta otra */
 const LLANO=new Set('compara pasos cadena lista linea barras rangos tabla2 cuenta escala curvas principios intervalo personas genograma'.split(' '));
 function apoyoDe(q,x){const m=globalThis.PrasyMeca?.de[q.i],l=globalThis.PrasyLamina?.elige(q),v=m||l||globalThis.PrasyMeca&&q.d.some(d=>!LLANO.has(d[0]));
  if(!v||PL.tiene('visual')||x.vi)return apoyo(q);if(PL.quedan('visual')){x.vi=1;PL.suma('visual');guarda();return apoyo(q)}
- const c=nodo('section',null,'cie'),i=nodo('div',null,'cie-i'),s=nodo('div',null,'cie-t'),b=nodo('button','Ver el plan CACES');i.setAttribute('aria-hidden','true');const u=m?`meca/${m}.webp`:l?`lam/${PrasyLamina.lista[l[1]].f||l[1]}.webp`:'lam/corazon.webp';i.append(Object.assign(new Image(),{src:u,alt:'',decoding:'async'}));
+ const c=nodo('section',null,'cie'),i=nodo('div',null,'cie-i'),s=nodo('div',null,'cie-t'),b=nodo('button','Ver el plan CACES');i.setAttribute('aria-hidden','true');const u=m?`lam/m-${m}.webp`:l?`lam/${PrasyLamina.lista[l[1]].f||l[1]}.webp`:'lam/corazon.webp';i.append(Object.assign(new Image(),{src:u,alt:'',decoding:'async'}));
  b.type='button';b.className='b p';b.onclick=()=>PL.abre('visual');s.append(nodo('h3',m?PrasyMeca.lista[m].t:l?PrasyLamina.lista[l[1]].t:'Imagen de esta explicación'),nodo('p',`${m?'Esta animación':'Esta imagen'} se abre con el plan CACES. Gratis ves las de 3 preguntas al día.`),b);c.append(i,s);
  const g=q.d.filter(d=>LLANO.has(d[0]));const h=nodo('div',null,'figs');for(const d of g)try{const e=dibujo(d);if(e)h.append(e)}catch{}return[c,h.firstChild?h:null]}
 /* el porqué de la correcta ya está dentro de la explicación completa: no se escribe dos veces */
+const rec=q=>q.m?con(nodo('p',null,'rec'),nodo('b','Para recordar'),q.m):'';
+/* la pregunta puede llegar antes que su explicación: se dice, y no quedan huecos */
+const pelada=q=>!q.e&&!q.z&&!q.w.some(Boolean),espera=()=>con(nodo('p',null,'esp'),nodo('b','Explicación en camino. '),'La respuesta correcta ya está marcada. El porqué lo estamos escribiendo.');
 function repite(q){const w=q.w[0].replace(/\.$/,'').toLowerCase();return!!q.e?.some(x=>x.toLowerCase().includes(w))}
 function dudosa(q){return q?.f?.startsWith('REVISAR ')}
 function fuentes(q){
@@ -95,20 +98,23 @@ function evidencia(q){
  box.append(nodo('p',q.q,'tQ'));
  const op=nodo('ul',null,'otras');
  q.o.forEach((o,j)=>op.append(con(nodo('li'),nodo('b',(j?'':'Clave original · ')+o),nodo('span',q.w[j]))));
- box.append(op,con(nodo('p',null,'rec'),nodo('b','Para recordar'),q.m),fuentes(q));
+ box.append(op,rec(q),fuentes(q));
  return box
 }
 const VIS='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="',cap=s=>s[0].toUpperCase()+s.slice(1);
 const apunte=q=>globalThis.PrasyApuntes?[PrasyApuntes.caja(q,D.k,'')]:[];
 /* cuándo vuelve esta pregunta. Si la acertó por suerte, lo dice y vuelve mañana */
 function vuelta(q,x){if(x.u===undefined||S?.tipo!=='pr')return null;const n=x.u===0?-1:x.u===null?null:x.u-DIA(),e=nodo('em',n===null?'':n<0?'Ya quedó fija: sale de tu repaso.':`Vuelve a tu repaso ${cuando(n)}.`,'vu');if(x.r===0&&!x.a){const b=nodo('button','La adiviné');b.type='button';b.title='Cuenta como fallada y vuelve mañana';b.onclick=()=>{const p=P();if(x.b)p.b[x.i]=x.b;else delete p.b?.[x.i];if(x.u===0)p.fx=Math.max(0,(p.fx||1)-1);p.v[x.i]=0;x.a=1;x.u=anota(x.i,false);guarda();e.textContent='Anotado: vuelve a tu repaso mañana.'};e.append(' ',b)}return e.childNodes.length?e:null}
+/* repaso del tema: donde la pregunta solo marca la correcta, se explica el tema con una pregunta propia (tema.js) */
+function repasoTema(q,x){const k=globalThis.CACES_TEMA?.[q.i],p=k&&B?.m.get(k);if(!p||q.e&&q.d.length)return null;const s=nodo('section',null,'rt'),[an,fi]=apoyoDe(p,x),d=nodo('dl',null,'pq');s.append(nodo('h3','Repaso del tema: '+p.t),nodo('p','Esta explicación la escribió Prasy para otra pregunta del mismo tema.','rt-n'));
+ if(an||fi)s.append(an||fi);if(p.z)d.append(llega(p));for(const y of p.e||[]){const m=y.match(/^([^:.]{3,34}): (.+)$/);d.append(con(nodo('div'),...(m?[nodo('dt',m[1]),nodo('dd',cap(m[2]))]:[nodo('dd',y)])))}if(p.z||p.e)s.append(d);if(an&&fi)s.append(fi);s.append(con(nodo('p',null,'rec'),nodo('b','Para recordar'),p.m));return s}
 /* el razonamiento: de los datos del caso a la respuesta */
 const llega=q=>con(nodo('div',null,'zz'),nodo('dt','Cómo se llega'),nodo('dd',q.z));
 function panelExp(q,x){const ok=x.r===0,v=nodo('div',null,'vd '+(ok?'bi':'ma'));v.innerHTML=VIS+(ok?'m14 25 7 7 14-16':'m17 17 14 14M31 17 17 31')+'"/></svg>';v.append(con(nodo('p'),nodo('b',ok?'¡Correcto!':'No es esa'),nodo('span',ok?q.o[0]:`Es la ${'ABCDE'[x.o.indexOf(0)]}: ${q.o[0]}`)));const L=[v],[an,fi]=apoyoDe(q,x),vu=vuelta(q,x);if(vu)v.lastChild.append(vu);
  if(an)L.push(an);else if(fi)L.push(fi);
  if(q.e||q.z){const k=nodo('dl',null,'pq');if(q.z)k.append(llega(q));for(const y of q.e||[]){const m=y.match(/^([^:.]{3,34}): (.+)$/);k.append(con(nodo('div'),...(m?[nodo('dt',m[1]),nodo('dd',cap(m[2]))]:[nodo('dd',y)])))}L.push(k)}
  if(an&&fi)L.push(fi);
- L.push(con(nodo('p',null,'rec'),nodo('b','Para recordar'),q.m));if(q.f)L.push(fuentes(q));
+ if(pelada(q))L.push(espera());const rt=repasoTema(q,x);if(!rt||q.e)L.push(rec(q));if(rt)L.push(rt);if(q.f)L.push(fuentes(q));
  L.push(con(nodo('p',null,'tema'),`Tema del examen: ${q.t.split(' · Banco ')[0]}. Pregunta ${q.i.toUpperCase()}. `,enlace('¿Ves un error? Escríbenos','https://www.instagram.com/prasyec')),...apunte(q));return L}
 function explica(q,x,letras){
  if(letras&&!dudosa(q))return panelExp(q,x);
@@ -122,8 +128,8 @@ const L=[],le=o=>letras?'ABCDE'[x.o.indexOf(o)]+'. ':'',ver=nodo('p',null,'ver')
  else{if(x.r>0)L.push(con(ver,nodo('b','No es esa.','mal'),' ',q.w[x.r]));L.push(con(nodo('p',null,'ver'),nodo('b',`Es ${letras?'la '+le(0):''}${q.o[0]}.`,'ok'),' ',q.w[0]))}
  L.push(...apoyoDe(q,x).filter(Boolean));
  const u=nodo('ul',null,'otras');for(const o of x.o)if(o&&o!==x.r)u.append(con(nodo('li'),nodo('b',le(o)+q.o[o]),nodo('span',q.w[o])));
- L.push(nodo('h3',x.r>0?'Por qué tampoco las otras':'Por qué no las otras'),u,con(nodo('p',null,'rec'),nodo('b','Para recordar'),q.m));
- if(q.f)L.push(fuentes(q));
+ if(pelada(q))L.push(espera());else L.push(nodo('h3',x.r>0?'Por qué tampoco las otras':'Por qué no las otras'),u);L.push(rec(q));
+ {const rt=repasoTema(q,x);if(rt)L.push(rt)}if(q.f)L.push(fuentes(q));
  L.push(con(nodo('p',null,'tema'),`Tema del examen: ${q.t.split(' · Banco ')[0]}. Pregunta ${q.i.toUpperCase()}. `,enlace('¿Ves un error? Escríbenos','https://www.instagram.com/prasyec')),...apunte(q));return L}
 const enlace=(x,h)=>{const a=nodo('a',x);a.href=h;a.target='_blank';a.rel='noopener';return a};
 
@@ -131,7 +137,7 @@ function pinta(foco){const s=S,x=s.p[s.n],q=B.m.get(x.i),pr=s.tipo==='pr',hecha=
  $('#cuenta').textContent=`Pregunta ${s.n+1} de ${s.p.length}`;$('#pc').textContent=C()[q.c][0];$('#pt').textContent=q.q;
  $('#av').style.transform=`scaleX(${s.p.filter(y=>y.r>=0).length/s.p.length})`;
  $('#ops').replaceChildren(...x.o.map((o,k)=>{const b=con(nodo('button'),nodo('i','ABCDE'[k]),nodo('span',q.o[o]));b.type='button';b.setAttribute('aria-pressed',x.r===o);b.style.setProperty('--i',k);
-  if(pr&&hecha){b.disabled=true;b.className=o===0?'si':o===x.r?'no':'ot';if(!o||o===x.r)b.append(nodo('em',o?'Tu respuesta':'Correcta'));if(!dudosa(q)&&!(o===0&&repite(q)))b.append(nodo('small',q.w[o]))}
+  if(pr&&hecha){b.disabled=true;b.className=o===0?'si':o===x.r?'no':'ot';if(!o||o===x.r)b.append(nodo('em',o?'Tu respuesta':'Correcta'));if(q.w[o]&&!dudosa(q)&&!(o===0&&repite(q)))b.append(nodo('small',q.w[o]))}
   b.onclick=()=>responde(o);return b}));
  $('#exp').replaceChildren(...(pr&&hecha?explica(q,x,true):[]));$('#exa').classList.toggle('con-exp',pr&&hecha);$('#dicho').textContent=pr&&hecha?(x.r?`No es esa. Es ${q.o[0]}.`:'Correcto.'):'';
  $('#bAnt').disabled=!s.n;const ult=s.n===s.p.length-1,falta=s.p.some(y=>y.r<0);
@@ -179,8 +185,8 @@ function carta(){const i=Z.p[Z.n],q=B.m.get(i),k=$('#carta');Z.cara=0;$('#tCu').
  k.dataset.q=Math.min(2,Z.p.length-Z.n-1);const h=nodo('h2',q.q);h.tabIndex=-1;h.id='tP';
  const pi=nodo('button','Ver las opciones','enl'),ul=nodo('ul',null,'tOp');pi.type='button';pi.setAttribute('aria-expanded','false');ul.hidden=true;ul.append(...mezcla(q.o).map(o=>nodo('li',o)));pi.onclick=()=>{ul.hidden=!ul.hidden;pi.setAttribute('aria-expanded',!ul.hidden);pi.textContent=ul.hidden?'Ver las opciones':'Ocultar las opciones'};
  k.className='carta';k.replaceChildren(nodo('p',C()[q.c][0]+(Z.v.has(i)?' · otra vez':''),'comp'),h,pi,ul);$('#tVer').hidden=false;$('#tCal').hidden=true;scrollTo(0,0);h.focus({preventScroll:true})}
-function voltea(){if(!Z||Z.cara)return;Z.cara=1;const i=Z.p[Z.n],q=B.m.get(i),k=$('#carta'),pon=()=>{const d=nodo('details'),u=nodo('ul',null,'otras'),r=nodo('p',q.o[0],'tR');r.tabIndex=-1;for(const o of[1,2,3])u.append(con(nodo('li'),nodo('b',q.o[o]),nodo('span',q.w[o])));d.append(nodo('summary','Por qué no las otras'),u);
-  k.className='carta atras';k.replaceChildren(nodo('p',q.q,'tQ'),r,nodo('p',q.w[0],'tW'),...(q.z?[con(nodo('dl',null,'pq'),llega(q))]:[]),...apoyo(q).filter(Boolean),con(nodo('p',null,'rec'),nodo('b','Para recordar'),q.m),d,fuentes(q),nodo('p',`Tema del examen: ${q.t.split(' · Banco ')[0]}. Pregunta ${q.i.toUpperCase()}.`,'tema'));scrollTo(0,0);r.focus({preventScroll:true})};
+function voltea(){if(!Z||Z.cara)return;Z.cara=1;const i=Z.p[Z.n],q=B.m.get(i),k=$('#carta'),pon=()=>{const d=nodo('details'),u=nodo('ul',null,'otras'),r=nodo('p',q.o[0],'tR');r.tabIndex=-1;for(let o=1;o<q.o.length;o++)u.append(con(nodo('li'),nodo('b',q.o[o]),nodo('span',q.w[o])));d.append(nodo('summary',pelada(q)?'Las otras opciones':'Por qué no las otras'),u);
+  k.className='carta atras';k.replaceChildren(nodo('p',q.q,'tQ'),r,pelada(q)?espera():nodo('p',q.w[0],'tW'),...(q.z?[con(nodo('dl',null,'pq'),llega(q))]:[]),...apoyo(q).filter(Boolean),rec(q),d,fuentes(q),nodo('p',`Tema del examen: ${q.t.split(' · Banco ')[0]}. Pregunta ${q.i.toUpperCase()}.`,'tema'));scrollTo(0,0);r.focus({preventScroll:true})};
  $('#tVer').hidden=true;$('#tCal').hidden=false;[...$('#tCal').children].forEach((b,x)=>b.lastChild.textContent=x===0?'otra vez hoy':cuando(PASOS[vuelve(i,x)-1]));
  if(quieto||!k.animate)return pon();k.animate([{transform:'perspective(1400px) rotateY(0)'},{transform:'perspective(1400px) rotateY(88deg)'}],{duration:130,easing:'ease-in'}).onfinish=()=>{pon();k.animate([{transform:'perspective(1400px) rotateY(-88deg)'},{transform:'perspective(1400px) rotateY(0)'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})}}
 function califica(x){if(!Z||!Z.cara)return;const i=Z.p[Z.n],t=T(),rep=Z.v.has(i);Z.ant={n:Z.n,p:[...Z.p],r:[...Z.r],v:new Set(Z.v),t:t[i]&&[...t[i]],i};const n=vuelve(i,x);t[i]=[n,hoy()+PASOS[n-1]];if(!rep){Z.r[x]++;suma(1)}if(x===0){Z.v.add(i);Z.p.push(i)}
