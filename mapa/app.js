@@ -10,7 +10,7 @@ const CIU={Ambato:[-1.2417,-78.6197],Azogues:[-2.7397,-78.8486],Babahoyo:[-1.802
 const ROL={estuve:'Ya estuvo aquí',estoy:'Está aquí ahora',voy:'Le tocó ir aquí',busco:'Busca a alguien de aquí'};
 const CAR=['Medicina','Enfermería','Odontología','Obstetricia'];
 const CLI={frio:['Frío','#2f6fc4'],templado:['Templado','#7aa52a'],calor:['Caluroso','#e8661b']};
-const OPI={buena:['Buena opción','#12915f'],regular:['Opción regular','#f0a500'],mala:['Mala opción','#d5372c'],sin:['Sin reseñas','#74899c']};
+const OPI={buena:'Muy recomendada',regular:'Opiniones divididas',mala:'Poco recomendada',pocas:'Pocas opiniones',sin:'Sin opiniones'};
 /* qué tan aislado está el centro, calculado con datos (puntaje.js) y dicho con palabras: la nota del 1 al 5 es solo la de las reseñas */
 const PUN=window.PUNTAJE||{},NIV={facil:['Bien comunicada','#3fae7f'],media:['Intermedia','#eeb23c'],dura:['Más aislada','#e2705f']};
 const pun=c=>PUN[c.cod]?.[0]/10||null,nivel=c=>{const p=pun(c);return p==null?null:p>=3.7?'facil':p>=2.7?'media':'dura'},num=v=>v.toFixed(1).replace('.',','),grado=(c,i,t)=>{const v=PUN[c.cod][i]/10;return v>=3.7?[t[0],'facil']:v>=2.7?[t[1],'media']:[t[2],'dura']};
@@ -78,14 +78,18 @@ const km=(a,b,c,d)=>{const r=Math.PI/180,s=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*
 const dis=(a,b)=>km(a.y,a.x,b.y,b.x),kmt=v=>v<1?Math.max(50,Math.round(v*20)*50)+' m':(v<10?v.toFixed(1).replace('.',','):Math.round(v))+' km';
 const ok=x=>x.estado==='aprobado';
 const de=(k,cod)=>D[k].filter(x=>x.cod===cod&&ok(x));
-const nota=c=>{const r=de('resenas',c.cod);return r.length?{v:r.reduce((s,x)=>s+ +x.nota,0)/r.length,k:r.length}:null};
-function valoracion(c){
-  const o=nota(c);
-  return o?'★ '+o.v.toFixed(1).replace('.',',')+' / 5 · '+o.k+(o.k===1?' reseña':' reseñas'):'Sin reseñas';
-}
-/* cinco estrellas que se llenan según la nota; sin reseñas quedan vacías */
+/* las estrellas: las que ponen en Prasy y las que rurales ya habían puesto en otros mapas (otros.js trae solo cuántas de cada una) */
+const OM=window.OTROSMAPAS||{c:{},w:[]},cuantas=k=>k===1?'1 opinión':k.toLocaleString('es-EC')+' opiniones';
+const votos=c=>{const v=[...(OM.c[c.cod]||[0,0,0,0,0])];de('resenas',c.cod).forEach(x=>v[Math.min(5,Math.max(1,Math.round(+x.nota)))-1]++);return v};
+const nota=c=>{const v=votos(c),k=v.reduce((a,b)=>a+b,0);return k?{v:v.reduce((a,b,i)=>a+b*(i+1),0)/k,k}:null};
+/* qué tanto la recomiendan: cuántas de cada cien personas le pusieron 4 o 5. Con menos de tres opiniones no se saca conclusión */
+const recom=c=>{const v=votos(c),k=v.reduce((a,b)=>a+b,0);if(!k)return null;const p=Math.round((v[3]+v[4])*100/k);return{p,k,v:k<3?'pocas':p>=70?'buena':p>=40?'regular':'mala'}};
+const valoracion=c=>{const o=nota(c);return o?'★ '+num(o.v)+' de 5 · '+cuantas(o.k):'Sin opiniones todavía'};
+/* para ordenar: una sola nota de 5 no pasa por encima de diez notas de 4,6 */
+const peso=c=>{const o=nota(c);return o?(o.v*o.k+2.9*3)/(o.k+3):0};
+/* cinco estrellas que se llenan según la nota; sin opiniones quedan vacías */
 const estr=v=>`<i class="es" style="--v:${v?(v*20).toFixed(0):0}%" aria-hidden="true"></i>`;
-const opinion=c=>{const o=nota(c);return !o?'sin':o.v>=4?'buena':o.v>=2.5?'regular':'mala'};
+const opinion=c=>recom(c)?.v||'sin';
 const pend=()=>Object.keys(D).flatMap(k=>D[k].filter(x=>!ok(x)||x.rep).map(x=>({k,x}))),mios=()=>Object.keys(D).flatMap(k=>D[k].filter(x=>x.mio).map(x=>({k,x})));
 const opt=(v,t,s)=>`<option value="${e(v)}"${String(s)===String(v)?' selected':''}>${e(t)}</option>`;
 const lugar=c=>[c.can,c.prov].filter(Boolean).join(', ');
@@ -109,16 +113,28 @@ enmarcar(CONT,{animate:false});
 /* el gesto de acercar funciona solo dentro del mapa: fuera de él no agranda la página */
 addEventListener('wheel',x=>{if(x.ctrlKey&&!x.target.closest?.('#mapa'))x.preventDefault()},{passive:false});
 addEventListener('gesturestart',x=>{if(!x.target.closest?.('#mapa'))x.preventDefault()},{passive:false});
-/* solo Ecuador: se tapa el resto del mundo y se dibuja su borde */
+/* de lejos se ve un mapa propio: el país por regiones, con sus provincias y todos sus centros; al acercarse aparecen las calles */
 mapa.createPane('tapa').style.zIndex=350;mapa.getPane('tapa').style.pointerEvents='none';
-{const rend=L.svg({pane:'tapa',padding:1});L.polygon([[[60,-150],[60,-20],[-60,-20],[-60,-150]],...ECUADOR],{pane:'tapa',renderer:rend,stroke:false,fillColor:'#d5eaf0',fillOpacity:1,interactive:false}).addTo(mapa);
-const bo=L.polygon(ECUADOR.map(p=>[p]),{pane:'tapa',renderer:rend,fill:false,color:'#86b3bd',weight:1.6,interactive:false}).addTo(mapa);
+{const rend=L.svg({pane:'tapa',padding:1});L.polygon([[[60,-150],[60,-20],[-60,-20],[-60,-150]],...ECUADOR],{pane:'tapa',renderer:rend,stroke:false,className:'mar',fillOpacity:1,interactive:false}).addTo(mapa);
+const bo=L.polygon(ECUADOR.map(p=>[p]),{pane:'tapa',renderer:rend,fill:false,className:'costa',weight:1.4,interactive:false}).addTo(mapa);
 /* de cerca, el borde simplificado cortaría el mar: se apaga */mapa.on('zoomend',()=>bo.setStyle({opacity:mapa.getZoom()<8.5?1:0}))}
 // El contorno sigue visible si las imágenes de las calles tardan o fallan.
 mapa.createPane('baseLocal').style.zIndex=150;
 mapa.getPane('baseLocal').style.pointerEvents='none';
-L.polygon(ECUADOR.map(p=>[p]),{pane:'baseLocal',renderer:L.svg({pane:'baseLocal'}),interactive:false,stroke:false,fillOpacity:1,fillColor:'#f4f5ec'}).addTo(mapa);
-const calles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Centros: Ministerio de Salud Pública'}).addTo(mapa);
+L.polygon(ECUADOR.map(p=>[p]),{pane:'baseLocal',renderer:L.svg({pane:'baseLocal'}),interactive:false,stroke:false,fillOpacity:1,className:'suelo'}).addTo(mapa);
+const LEJOS=8.5,lejos=()=>mapa.getZoom()<LEJOS,PRO={},LEMA=n=>n==='Santo Domingo de los Tsáchilas'?'Santo Domingo':n;
+mapa.createPane('pais').style.zIndex=360;
+{const r=L.svg({pane:'pais',padding:1}),o={pane:'pais',renderer:r},capa=L.layerGroup().addTo(mapa);
+ const suelo=L.polygon(ECUADOR.map(p=>[p]),{...o,className:'suelo',stroke:false,fillOpacity:1,interactive:false}).addTo(capa);
+ const A=PROVS.a.map(v=>{const l=[];let x=0,y=0;for(let i=0;i<v.length;i+=2)x+=v[i],y+=v[i+1],l.push([y/1000,x/1000]);return l});
+ const an=PROVS.p.map(p=>p[2].map(a=>[a.flatMap(k=>(k>=0?A[k]:[...A[~k]].reverse()).slice(0,-1))]));
+ /* el borde de las provincias es más sencillo que el del país: un trazo ancho del mismo color llega hasta la costa y el contorno lo recorta */
+ PROVS.p.forEach((p,i)=>L.polygon(an[i],{...o,className:'pv ancho '+p[1],weight:26,opacity:1,fill:false,interactive:false}).addTo(capa));
+ PROVS.p.forEach((p,i)=>{PRO[p[0]]=L.polygon(an[i],{...o,className:'pv '+p[1],stroke:false,fillOpacity:1}).on('click',ev=>poniendo||elegirProv(p[0],ev)).addTo(capa);if(matchMedia('(hover:hover)').matches)PRO[p[0]].bindTooltip(()=>dichoProv(p[0]),{sticky:true,direction:'top',offset:[0,-14]})});
+ L.polyline(A.filter((_,i)=>PROVS.i[i]),{...o,className:'lim',weight:1.3,interactive:false}).addTo(capa);
+ suelo._path.id='ecuSuelo';const d=document.createElementNS('http://www.w3.org/2000/svg','defs');d.innerHTML='<clipPath id="ecuCorte"><use href="#ecuSuelo"/></clipPath>';r._container.prepend(d);
+ r._container.querySelectorAll('.pv,.lim').forEach(x=>x.setAttribute('clip-path','url(#ecuCorte)'))}
+const calles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:8,maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Centros: Ministerio de Salud Pública'}).addTo(mapa);
 const avisoCalles=L.control({position:'bottomright'});
 avisoCalles.onAdd=()=>{
  const box=L.DomUtil.create('div','sincalles');
@@ -140,44 +156,80 @@ const ir=L.control({position:'bottomleft'});ir.onAdd=()=>{const d=L.DomUtil.crea
   const t=d.firstChild;t.onclick=()=>{movido=false;mover(()=>enmarcar(CONT))};mapa.on('moveend',()=>t.hidden=!enGal()&&mapa.getZoom()<mapa.getBoundsZoom(CONT)+1);L.DomEvent.disableClickPropagation(d);return d};ir.addTo(mapa);
 const CERCA=7.98,isla=c=>c.x<-85,islas=L.layerGroup(),irGal=()=>mover(()=>enmarcar(GAL));
 mapa.createPane('islas').style.zIndex=450;const trazo=L.svg({pane:'islas',padding:.5});
-L.rectangle([[.74,-83.78],[-1.6,-81.13]],{pane:'islas',renderer:trazo,color:'#7fa9b8',weight:1.2,dashArray:'5 5',fillColor:'#fff',fillOpacity:.28}).on('click',irGal).addTo(islas);
-L.polygon(ECUADOR.filter(p=>p[0][1]<-85&&p[0][0]<.9).map(p=>[p.map(q=>[q[0],q[1]+CERCA])]),{pane:'islas',renderer:trazo,color:'#86b3bd',weight:1.4,fillColor:'#cbe6c0',fillOpacity:1}).on('click',irGal).addTo(islas);
+L.rectangle([[.74,-83.78],[-1.6,-81.13]],{pane:'islas',renderer:trazo,className:'marco',weight:1,fillOpacity:1}).on('click',irGal).addTo(islas);
+L.polygon(ECUADOR.filter(p=>p[0][1]<-85&&p[0][0]<.9).map(p=>[p.map(q=>[q[0],q[1]+CERCA])]),{pane:'islas',renderer:trazo,className:'pv g costa',weight:1,fillOpacity:1}).on('click',irGal).addTo(islas);
 L.marker([-1.6,-82.455],{title:'Ver Galápagos de cerca',alt:'Ver Galápagos de cerca',icon:L.divIcon({className:'',iconSize:[120,26],iconAnchor:[60,-3],html:'<div class="nomgal">Galápagos</div>'})}).on('click',irGal).addTo(islas);
 mapa.on('dragstart',()=>movido=true);mapa.getContainer().addEventListener('wheel',()=>movido=true,{passive:true});
 mapa.on('resize',()=>{if(!movido&&!sel&&!enGal()&&mapa.getZoom()<8.5)mover(()=>enmarcar(CONT,{animate:false}))});
-const racimo={animate:!quieto,maxClusterRadius:z=>z<6.5?64:46,disableClusteringAtZoom:11,showCoverageOnHover:false,iconCreateFunction:g=>{const k=g.getChildCount(),s=k<20?34:k<100?42:50;return L.divIcon({html:'<div class="gr">'+k+'</div>',className:'',iconSize:[s,s]})}},grupo=L.markerClusterGroup(racimo).addTo(mapa);
-const grupoI=L.markerClusterGroup({...racimo,zoomToBoundsOnClick:false,spiderfyOnMaxZoom:false}).on('clusterclick',irGal).addTo(islas);
+/* al acercarse, los centros vecinos se juntan en una etiqueta con su cantidad */
+const CRUZ='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.200 2h3.600v4.200H14v3.600H9.800V14H6.200V9.800H2V6.200h4.200z"/></svg>';
+/* el alejamiento máximo no es un número entero y la librería lo compara con niveles enteros: sin esto se perdían los centros sueltos */
+{const f=L.MarkerCluster.prototype._recursively;L.MarkerCluster.prototype._recursively=function(b,z,...r){return f.call(this,b,Math.floor(z),...r)}}
+const grupo=L.markerClusterGroup({animate:!quieto,maxClusterRadius:z=>z<9.5?58:z<11?48:40,disableClusteringAtZoom:12,showCoverageOnHover:false,spiderfyOnMaxZoom:false,iconCreateFunction:g=>L.divIcon({html:`<div class="gr">${g.getChildCount()}</div>`,className:'pinw',iconSize:[0,0]})}).addTo(mapa);
 /* de cerca, o si ya se ve su sitio real, las islas dibujadas se quitan */
-const verIslas=()=>{const s=mapa.getZoom()<mapa.getBoundsZoom(CONT)+1.6&&!enGal()&&mapa.getBounds().getWest()>-89.4;s?islas.addTo(mapa):islas.remove()};mapa.on('moveend',verIslas);verIslas();
-const capaRI=L.layerGroup().addTo(islas),capaR=L.layerGroup().addTo(mapa),capaS=L.layerGroup().addTo(mapa);let anillo=null;
-const ley=L.control({position:'bottomright'});ley.onAdd=()=>{const d=L.DomUtil.create('div','leyenda');d.innerHTML='<b>Según el mapa</b>'+Object.values(NIV).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')+'<span><i class="con"></i>Nota de rurales</span><small>No mide la seguridad</small>';return d};ley.addTo(mapa);
-const color=c=>nivel(c)?NIV[nivel(c)][1]:OPI.sin[1];
-/* un centro con reseñas no se pierde entre los grupos: lleva su nota encima */
-const pin=(c,d)=>{const o=nota(c),t=c.nom+': '+num(o.v)+' de 5, '+o.k+(o.k===1?' reseña':' reseñas');return L.marker([c.y,c.x+(d?CERCA:0)],{zIndexOffset:1000,riseOnHover:true,icon:L.divIcon({className:'pinw',iconSize:[0,0],html:`<div class="pin"><i></i>${num(o.v)}</div>`})}).on('add',m=>m.target.getElement()?.setAttribute('aria-label',t)).bindTooltip(`<b>${e(c.nom)}</b><br>${valoracion(c)}`,{offset:[0,-34],direction:'top'}).on('click',()=>poniendo||abrir(c.cod))};
-function pintar(l){grupo.clearLayers();grupoI.clearLayers();capaR.clearLayers();capaRI.clearLayers();const p=(c,_,__,d)=>L.circleMarker([c.y,c.x+(d?CERCA:0)],{...(d&&{pane:'islas',renderer:trazo}),radius:8,weight:2,color:'#fff',fillOpacity:1,fillColor:color(c)}).bindTooltip(`<b>${e(c.nom)}</b><br>${nivel(c)?NIV[nivel(c)][0]+' · Sin reseñas':'Sin reseñas'}`).on('click',()=>poniendo||abrir(c.cod));
-  grupo.addLayers(l.filter(c=>!nota(c)).map(p));l.filter(nota).forEach(c=>{pin(c).addTo(capaR);if(isla(c))pin(c,1).addTo(capaRI)});grupoI.addLayers(l.filter(c=>isla(c)&&!nota(c)).map(c=>p(c,0,0,1)))}
+const verIslas=()=>{const s=mapa.getZoom()<Math.min(LEJOS,mapa.getBoundsZoom(CONT)+1.6)&&!enGal()&&mapa.getBounds().getWest()>-89.4;s?islas.addTo(mapa):islas.remove()};mapa.on('moveend',verIslas);verIslas();
+const capaRI=L.layerGroup().addTo(islas),capaS=L.layerGroup().addTo(mapa),capaN=L.layerGroup().addTo(mapa),capaE=L.layerGroup().addTo(mapa);let anillo=null;
+const ley=L.control({position:'bottomright'});ley.onAdd=()=>{const d=L.DomUtil.create('div','leyenda');d.innerHTML=`<span class="cerca"><i class="cz">${CRUZ}</i>Centro o puesto de salud</span><span class="cerca"><i class="cz h">H</i>Hospital básico</span><span class="cerca"><i class="gr">8</i>Varios centros juntos</span><span><i class="con"></i>Estrellas de rurales</span><small>Las estrellas no miden la seguridad</small>`;return d};ley.addTo(mapa);
+/* cada centro es un punto fino: de lejos se ve dónde están todos, y al filtrar, cuáles quedan */
+mapa.createPane('polvo').style.zIndex=370;mapa.getPane('polvo').style.pointerEvents='none';
+const polvo=new(L.Layer.extend({l:[],onAdd(m){this.c=L.DomUtil.create('canvas','leaflet-zoom-animated',m.getPane('polvo'));m.on('moveend resize',this.d,this).on('zoomanim',this.z,this);this.d()},
+ z(x){const m=this._map;if(this.b)L.DomUtil.setTransform(this.c,m._latLngBoundsToNewLayerBounds(this.b,x.zoom,x.center).min,m.getZoomScale(x.zoom,this.e))},
+ pon(l){this.l=l;this.d()},
+ d(){const m=this._map;if(!m||m._animatingZoom)return;const t=m.getSize(),r=devicePixelRatio||1,c=this.c,g=c.getContext('2d'),R=Math.max(.75,Math.min(1.7,(m.getZoom()-4.4)*.5));this.b=m.getBounds();this.e=m.getZoom();c.width=t.x*r;c.height=t.y*r;c.style.width=t.x+'px';c.style.height=t.y+'px';L.DomUtil.setTransform(c,m.containerPointToLayerPoint([0,0]),1);
+  g.scale(r,r);g.fillStyle=getComputedStyle(m.getContainer()).getPropertyValue('--punto')||'#12609C';const T=this.tapa||[],inset=m.hasLayer(islas),p=(y,x)=>{const q=m.latLngToContainerPoint([y,x]);if(q.x<-4||q.y<-4||q.x>t.x+4||q.y>t.y+4||T.some(o=>q.x>o[0]&&q.x<o[2]&&q.y>o[1]&&q.y<o[3]))return;g.beginPath();g.arc(q.x,q.y,R,0,7);g.fill()};this.l.forEach(k=>{p(k.y,k.x);if(inset&&isla(k))p(k.y,k.x+CERCA)})}}))().addTo(mapa);
+mapa.createPane('nombres').style.zIndex=610;
+/* un centro con estrellas las lleva encima; los demás, una cruz; el hospital básico, una H */
+const dicho=c=>{const r=recom(c);return `<b>${e(c.nom)}</b><br>${valoracion(c)}${r?.v?'<br>'+OPI[r.v]:''}${alerta(c)?'<br>Provincia en estado de excepción':''}`};
+/* la marca de la plaza abierta ocupa el lugar de la suya */
+const tapado=document.head.appendChild(document.createElement('style'));
+const pin=(c,d)=>{const o=nota(c),r=recom(c),t=c.nom+', '+(o?num(o.v)+' de 5, '+cuantas(o.k):'sin opiniones');return L.marker([c.y,c.x+(d?CERCA:0)],{zIndexOffset:o?600:0,riseOnHover:true,icon:L.divIcon({className:'pinw',iconSize:[0,0],html:o?`<div data-c="${e(c.cod)}" class="pin ${opinion(c)}"><i></i>${num(o.v)}</div>`:`<div data-c="${e(c.cod)}" class="cz${c.t===5?' h':c.t===4?' p':''}">${c.t===5?'H':CRUZ}</div>`})}).on('add',m=>m.target.getElement()?.setAttribute('aria-label',t)).bindTooltip(()=>dicho(c),{offset:[0,o?-36:-12],direction:'top'}).on('click',()=>poniendo||abrir(c.cod))};
+/* nombres de las provincias, con sus centros y su promedio */
+const RP={};let Lista=[],junto=null,poniendo=false;
+PROVS.p.forEach(p=>{if(p[1]!=='g')RP[p[0]]=L.marker([p[3],p[4]],{pane:'nombres',icon:L.divIcon({className:'np',iconSize:[0,0],html:'<span></span>'})}).on('click',ev=>poniendo||elegirProv(p[0],ev)).addTo(capaN)});
+const deProv=p=>Lista.filter(c=>c.prov===p),media=l=>{let s=0,k=0;l.forEach(c=>{const o=nota(c);if(o)s+=o.v*o.k,k+=o.k});return k?{v:s/k,k}:null};
+const dichoProv=p=>{const l=deProv(p),m=media(l);return `<b>${e(p)}</b><br>${l.length?l.length+(l.length===1?' centro':' centros'):'Sin resultados aquí'}${m?`<br>★ ${num(m.v)} en ${cuantas(m.k)}`:''}`};
+function elegirProv(p,ev){if(sel)cerrarFicha();if(F.prov===p&&ev?.latlng)return mover(()=>mapa.setView(ev.latlng,Math.min(12,Math.floor(mapa.getZoom())+2),vuelo()));F.prov=p;if(vista!=='plazas')vista='plazas',marcar();vPlazas();const m=$('#mf');if(m)m.open=true;lado.scrollTop=0;encuadrar()}
+/* si dos nombres se pisan, el de la provincia con menos centros se corre un poco, se queda solo con el nombre o se guarda; los puntos no pasan por debajo de las letras */
+const CORRE=[[0,0],[0,-13],[0,13],[17,0],[-17,0],[20,14],[-20,14],[20,-14],[-20,-14],[0,24],[0,-24]];
+function acomoda(){if(!lejos()||capaE.getLayers().length){polvo.tapa=[];return}const v=junto?[]:[...document.querySelectorAll('#mapa .leaflet-marker-pane .pinw>*')].map(x=>x.getBoundingClientRect()),nm=v.length,b0=mapa.getContainer().getBoundingClientRect(),cabe=el=>{const r=el.getBoundingClientRect();return v.some(o=>r.left<o.right+2&&r.right>o.left-2&&r.top<o.bottom-1&&r.bottom>o.top+1)?null:r};
+  Object.values(RP).map(m=>[m.getElement()?.firstElementChild,m.k||0]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]).forEach(([el])=>{let r=null;el.classList.remove('oc');
+    for(const cor of[0,1]){el.classList.toggle('cor',!!cor);for(const[x,y]of CORRE){el.style.translate=x+'px '+y+'px';if(r=cabe(el))break}if(r)break}
+    r?v.push(r):el.classList.add('oc')});
+  polvo.tapa=v.slice(nm).map(r=>[r.left-b0.left,r.top-b0.top,r.right-b0.left,r.bottom-b0.top])}
+/* al pedir las mejor valoradas se ven sus estrellas desde lejos: entran de la mejor a la peor mientras no se pisen */
+function estrellas(si){capaE.clearLayers();$('#mapa').classList.toggle('conest',si);if(!si)return;const v=[],t=mapa.getSize(),m=innerWidth<760?14:34;
+  for(const c of[...Lista].sort((a,b)=>F.opi==='mala'?peso(a)-peso(b):peso(b)-peso(a))){if(v.length>=m)break;if(F.res&&alerta(c))continue;if(isla(c)&&!mapa.hasLayer(islas))continue;const q=mapa.latLngToContainerPoint([c.y,c.x+(isla(c)?CERCA:0)]);if(q.x<30||q.x>t.x-30||q.y<44||q.y>t.y-10||v.some(o=>Math.abs(o.x-q.x)<62&&Math.abs(o.y-q.y)<36))continue;v.push(q);pin(c,isla(c)).addTo(capaE)}}
+function dibuja(cambio){const l=Lista,uno=F.prov&&l.length&&l.every(c=>c.prov===F.prov)?F.prov:'',porEs=!!(F.res||F.opi&&F.opi!=='sin')&&vista==='plazas'&&!sel,j=lejos()&&!uno&&(l.length>60||porEs&&l.length>0);
+  $('#mapa').classList.toggle('lejos',lejos());$('#mapa').classList.toggle('junto',j);
+  for(const p in PRO){const x=PRO[p]._path?.classList;x?.toggle('si',p===uno);x?.toggle('no',!!uno&&p!==uno)}
+  if(cambio||j!==junto){grupo.clearLayers();capaRI.clearLayers();if(!j){grupo.addLayers(l.map(c=>pin(c)));l.filter(isla).forEach(c=>pin(c,1).addTo(capaRI))}
+   for(const p in RP){const d=deProv(p),m=j&&media(d);RP[p].k=d.length;const s=RP[p].getElement()?.firstElementChild;if(s)s.innerHTML=`<b>${e(LEMA(p))}</b>${j&&d.length?`<em>${d.length}${m?`<i></i>${num(m.v)}`:''}</em>`:''}`}}
+  junto=j;estrellas(j&&porEs);acomoda();polvo.pon(lejos()?l:[]);clearTimeout(dibuja.t);if(!j&&lejos())dibuja.t=setTimeout(()=>{acomoda();polvo.d()},320)}
+mapa.on('zoomend',()=>dibuja());mapa.on('dragend',()=>{if(capaE.getLayers().length)estrellas(true)});mapa.on('resize',()=>{acomoda();polvo.d()});document.fonts?.ready.then(()=>{acomoda();polvo.d()});
+new MutationObserver(()=>polvo.d()).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+function pintar(l){Lista=l;dibuja(true)}
 
 /* ---------- plazas ---------- */
 function filtradas(){const q=n(F.q.trim()).split(/\s+/).filter(Boolean),o=CIU[F.ciu];
-  let r=C.filter(c=>(!F.libre||libres(c).some((v,i)=>v>0&&(F.pl===''||i===+F.pl)))&&(!F.res||nota(c))&&(!F.cli||clima(c)===F.cli)&&(!F.opi||opinion(c)===F.opi)&&(!F.acc||acceso(c)===F.acc)&&(!F.bon||c.z)&&(F.pl===''||(c.pl||[])[F.pl]>0)&&(!F.prov||c.prov===F.prov)&&(!F.tipo||(F.tipo==='24'?c.h==='24':c.t===+F.tipo))&&q.every(w=>c.q.includes(w)));
-  if(F.res&&!o)r.sort((a,b)=>{const x=nota(a),y=nota(b);return y.v-x.v||y.k-x.k});else if(!o&&!q.length)r.sort((a,b)=>(F.libre?alerta(a)-alerta(b):0)||(pun(b)||0)-(pun(a)||0));
+  let r=C.filter(c=>(!F.libre||libres(c).some((v,i)=>v>0&&(F.pl===''||i===+F.pl)))&&(!F.res||nota(c)?.v>=4)&&(!F.cli||clima(c)===F.cli)&&(!F.opi||opinion(c)===F.opi)&&(!F.acc||acceso(c)===F.acc)&&(!F.bon||c.z)&&(F.pl===''||(c.pl||[])[F.pl]>0)&&(!F.prov||c.prov===F.prov)&&(!F.tipo||(F.tipo==='24'?c.h==='24':c.t===+F.tipo))&&q.every(w=>c.q.includes(w)));
+  if((F.res||F.opi&&F.opi!=='sin')&&!o)r.sort((a,b)=>alerta(a)-alerta(b)||(F.opi==='mala'?peso(a)-peso(b):peso(b)-peso(a)));else if(!o&&!q.length)r.sort((a,b)=>(F.libre?alerta(a)-alerta(b):0)||(pun(b)||0)-(pun(a)||0));
   if(o)r=r.map(c=>({c,d:km(o[0],o[1],c.y,c.x)})).filter(z=>!F.rad||z.d<=+F.rad).sort((a,b)=>a.d-b.d).map(z=>z.c);
   return r}
 const pill=c=>{const o=nota(c),k=opinion(c);return `<span class="op ${k}">${valoracion(c)}</span>`};
 const pillC=c=>{const k=clima(c);return k?`<span class="op ${k}">${CLI[k][0]} · ${c.alt.toLocaleString('es-EC')} m</span>`:''};
 const pillA=c=>{const k=acceso(c);return (k?`<span class="op ${k}">${ACC[k][0]}</span>`:'')+(c.z?`<span class="op bono">Bono ${BON[c.z]} %</span>`:'')};
 const fila=c=>{const k=de('contactos',c.cod).filter(x=>x.rol==='estuve').length,cl=clima(c);
-  return `<li><button class="fila" data-ir="${e(c.cod)}"><b>${e(c.nom)}</b><span class="nt">${estr(nota(c)?.v)}${nota(c)?`<strong>${num(nota(c).v)}</strong> ${nota(c).k===1?'1 reseña':nota(c).k+' reseñas'}`:'Sin reseñas'}</span>${plz(c)?`<span class="oferta">Cupos 2027 · ${plz(c)}</span>`:""}${libres(c).some(v=>v>0)?`<span class="oferta lib">Libres · ${libres(c).map((v,i)=>v>0?CAR[i]+" "+v:"").filter(Boolean).join(" · ")}</span>`:""}<span>${e(lugar(c))}${cl?' · '+CLI[cl][0]:''}${F.ciu?' · a '+kmt(km(CIU[F.ciu][0],CIU[F.ciu][1],c.y,c.x))+' de '+e(F.ciu):''}</span>${k||c.z||nivel(c)||acceso(c)==='dificil'||alerta(c)?'<br>':''}${nivel(c)?`<span class="tag ${nivel(c)}">${NIV[nivel(c)][0]}</span>`:''}${alerta(c)?'<span class="tag exc">Estado de excepción</span>':''}${acceso(c)==='dificil'?'<span class="tag d">Difícil acceso</span>':''}${c.z?`<span class="tag o">Bono ${BON[c.z]} %</span>`:''}${k?`<span class="tag v">${k} contacto${k>1?'s':''}</span>`:''}</button></li>`};
+  return `<li><button class="fila" data-ir="${e(c.cod)}"><b>${e(c.nom)}</b><span class="nt">${estr(nota(c)?.v)}${nota(c)?`<strong>${num(nota(c).v)}</strong> ${cuantas(nota(c).k)}${recom(c).v!=='pocas'?' · '+OPI[recom(c).v].toLowerCase():''}`:'Sin opiniones todavía'}</span>${plz(c)?`<span class="oferta">Cupos 2027 · ${plz(c)}</span>`:""}${libres(c).some(v=>v>0)?`<span class="oferta lib">Libres · ${libres(c).map((v,i)=>v>0?CAR[i]+" "+v:"").filter(Boolean).join(" · ")}</span>`:""}<span>${e(lugar(c))}${cl?' · '+CLI[cl][0]:''}${F.ciu?' · a '+kmt(km(CIU[F.ciu][0],CIU[F.ciu][1],c.y,c.x))+' de '+e(F.ciu):''}</span>${k||c.z||nivel(c)||acceso(c)==='dificil'||alerta(c)?'<br>':''}${nivel(c)?`<span class="tag ${nivel(c)}">${NIV[nivel(c)][0]}</span>`:''}${alerta(c)?'<span class="tag exc">Estado de excepción</span>':''}${acceso(c)==='dificil'?'<span class="tag d">Difícil acceso</span>':''}${c.z?`<span class="tag o">Bono ${BON[c.z]} %</span>`:''}${k?`<span class="tag v">${k} contacto${k>1?'s':''}</span>`:''}</button></li>`};
 const PROV=[...new Set(C.map(c=>c.prov))].sort((a,b)=>a.localeCompare(b,'es'));
 const mas=()=>F.opi||F.prov||F.tipo||F.ciu;
 function vPlazas(){
   panel.innerHTML=`<h1>¿Dónde te tocó la rural?</h1><p class="sub">Escribe tu plaza o toca un punto del mapa.</p>
   <input class="busca" id="q" type="search" placeholder="Nombre, cantón o unicódigo" aria-label="Buscar plaza" value="${e(F.q)}">
   <h2 class="rot">Tu carrera</h2><div class="chips carrera" role="group" aria-label="Tu carrera">${CAR.map((x,i)=>`<button class="chip" data-car="${i}" aria-pressed="${F.pl===String(i)}">${x}</button>`).join('')}</div>
-  ${hayCorte||C.some(nota)?`<div class="chips">${hayCorte?`<button class="chip" data-libre aria-pressed="${!!F.libre}"><i style="background:#12915f"></i>Con plazas libres</button>`:''}${C.some(nota)?`<button class="chip" data-res aria-pressed="${!!F.res}"><i class="e1"></i>Con reseñas</button>`:''}</div>`:''}
-  <h2 class="rot">Clima y acceso</h2><div class="desliza"><div class="chips" role="group" aria-label="Clima">${Object.entries(CLI).map(([k,[t,c]])=>`<button class="chip" data-cli="${k}" aria-pressed="${F.cli===k}"><i style="background:${c}"></i>${t}</button>`).join('')}</div>
-  <div class="chips" role="group" aria-label="Acceso y bono">${Object.entries(ACC).map(([k,[t,c]])=>`<button class="chip" data-acc="${k}" aria-pressed="${F.acc===k}"><i style="background:${c}"></i>${t}</button>`).join('')}<button class="chip" data-bon aria-pressed="${!!F.bon}"><i style="background:#e0a100"></i>Con bono geográfico</button></div></div>
-  <details id="mf"${mas()?' open':''} style="margin:0 0 4px"><summary>Más filtros</summary><div class="filtros"><select data-f="opi" aria-label="Opinión">${opt('','Opinión',F.opi)+Object.entries(OPI).map(([k,v])=>opt(k,v[0],F.opi)).join('')}</select>
+  ${hayCorte||C.some(nota)?`<div class="chips">${hayCorte?`<button class="chip" data-libre aria-pressed="${!!F.libre}">Con plazas libres</button>`:''}${C.some(nota)?`<button class="chip" data-res aria-pressed="${!!F.res}"><i class="e1"></i>Mejor valoradas</button>`:''}</div>`:''}
+  <h2 class="rot">Clima y acceso</h2><div class="desliza"><div class="chips" role="group" aria-label="Clima">${Object.entries(CLI).map(([k,[t,c]])=>`<button class="chip" data-cli="${k}" aria-pressed="${F.cli===k}">${t}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="Acceso y bono">${Object.entries(ACC).map(([k,[t,c]])=>`<button class="chip" data-acc="${k}" aria-pressed="${F.acc===k}">${t}</button>`).join('')}<button class="chip" data-bon aria-pressed="${!!F.bon}">Con bono geográfico</button></div></div>
+  <details id="mf"${mas()?' open':''} style="margin:0 0 4px"><summary>Más filtros</summary><div class="filtros"><select data-f="opi" aria-label="Opinión">${opt('','Opinión',F.opi)+Object.entries(OPI).map(([k,v])=>opt(k,v,F.opi)).join('')}</select>
   <select data-f="prov" aria-label="Provincia">${opt('','Provincia',F.prov)+PROV.map(p=>opt(p,p,F.prov)).join('')}</select>
   <select data-f="tipo" aria-label="Tipo">${opt('','Tipo',F.tipo)+opt('1','Centro tipo A',F.tipo)+opt('2','Centro tipo B',F.tipo)+opt('3','Centro tipo C',F.tipo)+opt('5','Hospital básico',F.tipo)+opt('4','Puesto de salud',F.tipo)+opt('0','Centro sin tipo indicado',F.tipo)+opt('24','Atienden 24 horas',F.tipo)}</select>
   <select data-f="ciu" aria-label="Cerca de">${opt('','Cerca de…',F.ciu)+Object.keys(CIU).map(p=>opt(p,'Cerca de '+p,F.ciu)).join('')}</select>${F.ciu?`<select data-f="rad" aria-label="Distancia">${opt('','Cualquier distancia',F.rad)+[15,30,60,100].map(k=>opt(k,'Hasta '+k+' km',F.rad)).join('')}</select>`:''}</div></details>
@@ -196,13 +248,13 @@ function vPlazas(){
 const oculto=q=>{const w=n(q.trim()).split(/\s+/).filter(Boolean),o=w.length&&TODOS.find(c=>!MUESTRA.has(c.t)&&w.every(z=>n(c.nom+' '+c.can+' '+c.cod).includes(z)));return o?`<b>${e(o.nom)}</b> (${e(o.can)}) es ${o.t===10?'una unidad anidada':o.t===9?'un centro especializado':'otro tipo de hospital'}. Este mapa muestra puestos, centros de salud y hospitales básicos.`:''};
 function resultados(){const r=filtradas(),f=F.q||F.cli||F.acc||F.bon||F.libre||F.res||mas(),t=r.reduce((s,c)=>s+(F.libre?nLib(c):F.pl===''?0:c.pl[F.pl]),0);pintar(r);
   const cab=`${r.length.toLocaleString('es-EC')} centro${r.length===1?'':'s'}${F.libre?` · ${t.toLocaleString('es-EC')} plaza${t===1?'':'s'} libre${t===1?'':'s'}${F.pl===''?'':' de '+CAR[F.pl]}`:F.pl===''?'':` · ${t.toLocaleString('es-EC')} cupos de ${CAR[F.pl]} en la oferta 2027`}`;
-  $('#res').innerHTML=!r.length?`<div class="vacio"><p>${oculto(F.q)||'No encontramos nada así. Prueba con el cantón o quita un filtro.'}</p></div>`:`<p class="cuenta">${cab}</p>${F.libre?'<div class="aviso-seg" role="note"><b>Que esté libre no quiere decir que te convenga</b><p>Algunas quedaron vacías por la inseguridad o por lo lejos que están. Antes de pedir un cambio, habla con alguien que ya estuvo ahí y pregunta por la seguridad en tu oficina técnica.</p></div>':''}`+(f?`<ul class="lista">${r.slice(0,40).map(fila).join('')}</ul>${r.length>40?'<p class="cuenta">Se muestran 40. Escribe más para afinar.</p>':''}`:`<h2 class="rot">Elige una provincia</h2><div class="provs">${PROV.map(p=>{const l=r.filter(c=>c.prov===p);return l.length?`<button data-prov="${e(p)}">${e(p)}<span>${F.pl===''?l.length:l.reduce((s,c)=>s+c.pl[F.pl],0)}</span></button>`:''}).join('')}</div>`);
+  $('#res').innerHTML=!r.length?`<div class="vacio"><p>${oculto(F.q)||'No encontramos nada así. Prueba con el cantón o quita un filtro.'}</p></div>`:`<p class="cuenta">${cab}</p>${F.libre?'<div class="aviso-seg" role="note"><b>Que esté libre no quiere decir que te convenga</b><p>Algunas quedaron vacías por la inseguridad o por lo lejos que están. Antes de pedir un cambio, habla con alguien que ya estuvo ahí y pregunta por la seguridad en tu oficina técnica.</p></div>':''}${F.res?'<p class="orden">Primero las que tienen mejor nota y más opiniones. Las de provincias en estado de excepción van al final y no se destacan en el mapa. Las estrellas no miden la seguridad: pregunta a quien ya estuvo.</p>':''}`+(f?`<ul class="lista">${r.slice(0,40).map(fila).join('')}</ul>${r.length>40?'<p class="cuenta">Se muestran 40. Escribe más para afinar.</p>':''}`:`<h2 class="rot">Elige una provincia</h2><div class="provs">${PROV.map(p=>{const l=r.filter(c=>c.prov===p);return l.length?`<button data-prov="${e(p)}">${e(p)}<span>${F.pl===''?l.length:l.reduce((s,c)=>s+c.pl[F.pl],0)}</span></button>`:''}).join('')}</div>`);
   $('#res').querySelectorAll('[data-prov]').forEach(b=>b.onclick=()=>{F.prov=b.dataset.prov;vPlazas();$('#mf').open=true;lado.scrollTop=0;encuadrar()})}
 function encuadrar(){const r=filtradas(),k=r.filter(c=>c.x>-85);if(!r.length)return;movido=false;
   /* si hay centros en el continente y en las islas, manda el continente; las islas siguen en su recuadro */
   mover(()=>r.length===C.length?enmarcar(CONT):enmarcar(L.latLngBounds((k.length?k:r).map(c=>[c.y,c.x])).pad(.08),{maxZoom:15}))}
 function comparar(){const t=P.fav.map(k=>POR.get(k)).filter(Boolean).slice(0,4),f=(a,g)=>`<tr><th scope="row">${a}</th>${t.map(c=>`<td>${g(c)}</td>`).join('')}</tr>`;
-  return `<div class="tabla"><table><thead><tr><td></td>${t.map(c=>`<th scope="col"><button class="volver" data-ir="${e(c.cod)}" style="margin:0;text-align:left">${e(c.nom)}</button></th>`).join('')}</tr></thead><tbody>${f('Nota de rurales',c=>valoracion(c))+f('Según el mapa',c=>nivel(c)?NIV[nivel(c)][0]:'Sin dato')+f('Seguridad',c=>alerta(c)?'Provincia en estado de excepción':'Pregunta a quien estuvo')+f('Clima',c=>clima(c)?CLI[clima(c)][0]:'Sin dato')+f('Acceso',c=>acceso(c)?ACC[acceso(c)][0]+'<br>'+e(porque(c)):'Sin dato')+f('Bono',c=>c.z?BON[c.z]+' %':'No consta')+f('Oferta 2027',c=>plz(c)||'Sin oferta registrada')+f('Libres',c=>hayCorte&&plz(c)?disponibilidad(c):'Sin confirmar')+f('Cantón',c=>e(c.can))+f('Horario',c=>c.h?c.h+' horas':'Sin dato')+f('Contactos',c=>de('contactos',c.cod).filter(x=>x.rol==='estuve').length)}</tbody></table></div>`}
+  return `<div class="tabla"><table><thead><tr><td></td>${t.map(c=>`<th scope="col"><button class="volver" data-ir="${e(c.cod)}" style="margin:0;text-align:left">${e(c.nom)}</button></th>`).join('')}</tr></thead><tbody>${f('Estrellas',c=>valoracion(c))+f('La recomiendan',c=>recom(c)?recom(c).p+' %<br>'+OPI[recom(c).v]:'Sin dato')+f('Según el mapa',c=>nivel(c)?NIV[nivel(c)][0]:'Sin dato')+f('Seguridad',c=>alerta(c)?'Provincia en estado de excepción':'Pregunta a quien estuvo')+f('Clima',c=>clima(c)?CLI[clima(c)][0]:'Sin dato')+f('Acceso',c=>acceso(c)?ACC[acceso(c)][0]+'<br>'+e(porque(c)):'Sin dato')+f('Bono',c=>c.z?BON[c.z]+' %':'No consta')+f('Oferta 2027',c=>plz(c)||'Sin oferta registrada')+f('Libres',c=>hayCorte&&plz(c)?disponibilidad(c):'Sin confirmar')+f('Cantón',c=>e(c.can))+f('Horario',c=>c.h?c.h+' horas':'Sin dato')+f('Contactos',c=>de('contactos',c.cod).filter(x=>x.rol==='estuve').length)}</tbody></table></div>`}
 
 /* ---------- contactos ---------- */
 const NOM={contacto:'Contacto',resena:'Reseña',dato:'Dato del centro',nuevo:'Centro nuevo',cuentan:'Lo que nadie te dice'},rev=x=>ok(x)?'':'<span class="tag e">En revisión</span>';
@@ -245,6 +297,13 @@ function enWeb(c){const I=window.INTERNET;if(!I)return'';const A=I.a[c.cod]||[],
  const una=k=>{const n=I.N[k];return`<article class="enw"><p>${e(n.x)}</p><a href="${e(n.u)}" target="_blank" rel="noopener noreferrer">${e(n.m)}, ${f(n.f)}</a>${viejo(n.f)?' <span>Es antigua: puede haber cambiado.</span>':''}</article>`};
  return`<div class="bloque enweb"><h3>En otras páginas</h3>${A.map(una).join('')}${C.length?`${A.length?`<h4>Del cantón ${e(c.can)}</h4>`:''}${C.map(una).join('')}`:''}<details><summary>De la rural en todo el país</summary><div>${I.p.map(una).join('')}</div></details></div>`}
 /* ---------- ficha de una plaza ---------- */
+/* la nota, qué tanto la recomiendan y cómo se repartieron las estrellas. De otros mapas solo se toman los números y se dice de dónde salen */
+function bNota(c){const o=nota(c);if(!o)return'<b class="nada">Sin opiniones todavía</b><span>Si ya estuviste aquí, la primera nota puede ser la tuya.</span>';
+ const v=votos(c),r=recom(c),x=OM.c[c.cod]?.reduce((a,b)=>a+b,0)||0,mx=Math.max(...v);
+ return`<div class="nota"><p class="gde">${num(o.v)}<small>de 5</small></p>${estr(o.v)}<span>${cuantas(o.k)} de rurales</span></div>
+ <ul class="rep" aria-label="Cómo se reparten las estrellas">${[5,4,3,2,1].map(i=>`<li aria-label="${i} estrellas: ${v[i-1]}"><span>${i}</span><i><u style="--p:${v[i-1]/mx}"></u></i><em>${v[i-1]}</em></li>`).join('')}</ul>
+ <div class="reco ${r.v}"><p><b>${r.v==='pocas'?'Pocas opiniones':OPI[r.v]}</b>${r.v==='pocas'?`${v[3]+v[4]} de ${o.k} le ${v[3]+v[4]===1?'puso':'pusieron'} 4 o 5 estrellas. Todavía no alcanza para sacar una conclusión.`:`${r.p} de cada 100 le pusieron 4 o 5 estrellas.`}</p></div>
+ ${x?`<p class="deotros">${x===o.k?'Son':x+' de ellas son'} estrellas que rurales pusieron en ${OM.w.map(([t,u])=>`<a href="${e(u)}" target="_blank" rel="noopener noreferrer">${e(t)}</a>`).join(' y ')}. No podemos comprobar quién puso cada una; ahí puedes leer sus comentarios.</p>`:''}`}
 let yLista=0;
 const entra=x=>panel.animate(quieto?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:180,easing:'cubic-bezier(.23,1,.32,1)'});
 /* cada ficha abierta desde la lista cuenta como una página: el botón atrás del teléfono regresa a la lista */
@@ -255,7 +314,7 @@ function abrir(cod,volar=true,paso=true){clearTimeout(vPlazas.t);clearTimeout(vP
   const vec=(k,f)=>D[k].filter(x=>x.cod!==cod&&ok(x)&&POR.has(x.cod)&&f(x)).map(x=>({x,d:dis(c,POR.get(x.cod))})).filter(z=>z.d<=30).sort((a,b)=>a.d-b.d).slice(0,2);
   const h=TODOS.filter(x=>x.t>=5&&x.t<=8&&x.cod!==c.cod).map(x=>({x,d:dis(c,x)})).sort((a,b)=>a.d-b.d)[0];
   panel.innerHTML=`<button class="volver" id="atras">${IC.atras}Volver</button><h1>${e(c.nom)}</h1><p class="sub">${e([c.par!==c.can?c.par:'',c.can,c.prov].filter(Boolean).join(', '))}</p>
-  <div class="votada">${nota(c)?`${estr(nota(c).v)}<b>${num(nota(c).v)} <small>de 5</small></b><span>${nota(c).k===1?'1 persona que estuvo aquí':nota(c).k+' personas que estuvieron aquí'}</span>`:'<b>Sin reseñas todavía</b>'}
+  <div class="votada">${bNota(c)}
    ${(y=>`<div class="vota" role="group" aria-label="Valorar esta plaza"><span>${y?'Tu nota. Toca otra estrella para cambiarla.':'Si ya hiciste tu rural aquí, toca una estrella.'}</span><div>${[1,2,3,4,5].map(i=>`<button type="button" data-form="resena:${i}"${y&&i<=+y.nota?' class="on"':''} aria-label="${i} de 5 estrellas"></button>`).join('')}</div></div>`)(D.resenas.find(x=>x.mio&&x.cod===cod))}</div>
   ${pun(c)?`<div class="punt"><h2>${NIV[nivel(c)][0]}</h2><ul>${[['Llegar',acceso(c)?ACC[acceso(c)][0].replace(/ ?acceso ?/i,''):'Sin dato',acceso(c)==='dificil'?'dura':'facil'],['Servicios cerca',...grado(c,2,['Varios','Algunos','Pocos'])],['Hospital público',...grado(c,3,['Cerca','A media distancia','Lejos'])]].map(([t,v,k])=>`<li>${t}<b class="${k}">${e(v[0].toUpperCase()+v.slice(1))}</b></li>`).join('')}</ul><small>Son datos del mapa, no la opinión de nadie. Pueden faltar servicios. <b>No mide la seguridad del sector.</b></small></div>`:''}
   <div class="aviso-seg${alerta(c)?'':' leve'}" role="note"><b>${alerta(c)?'Provincia en estado de excepción por violencia':'Pregunta por la seguridad'}</b><p>${alerta(c)?`Vigente hasta febrero de 2027 (<a href="${EXCEP.link}" target="_blank" rel="noopener">Decreto 558</a>). El riesgo cambia de un sector a otro: pregunta a quien ya estuvo cómo es llegar, moverse y vivir ahí.`:'Este mapa no mide la inseguridad. Habla con quien ya estuvo antes de viajar o de pedir la plaza.'} Si te amenazan, llama al 911 y avisa a tu oficina técnica.</p></div>
@@ -268,7 +327,7 @@ function abrir(cod,volar=true,paso=true){clearTimeout(vPlazas.t);clearTimeout(vP
   ${plz(c)?`<div class="cupos" role="group" aria-label="Cupos en la oferta 2027">${CAR.map((x,i)=>`<div class="${c.pl[i]?'':'no'}"><b>${c.pl[i]||0}</b><span>${x}</span>${c.pl[i]&&libres(c)[i]!=null?`<em class="${libres(c)[i]?'si':''}">${libres(c)[i]===0?'Llena':libres(c)[i]===1?'1 libre':libres(c)[i]+' libres'}</em>`:''}</div>`).join('')}</div><p class="cuenta">Plazas de la oferta 2027.${hayCorte?` Las libres salen de la lista oficial del ${fechaCorte}. Pregunta en tu oficina técnica si todavía se pueden pedir.`:''}</p>`:'<p class="cuenta">Este centro no consta en la oferta 2027.</p>'}
   <dl class="datos"><div><dt>Acceso</dt><dd>${e(porque(c))}<small style="font-weight:400">${rs.filter(x=>x.acc).length?`Según rurales: ${rs.filter(x=>x.acc==='dificil').length} difícil, ${rs.filter(x=>x.acc==='normal').length} normal`:'Estimado, sin contar buses ni lluvia'}</small></dd></div><div><dt>Bono geográfico</dt><dd>${c.prov==='Galápagos'?'Galápagos tiene su propia tabla':c.z?`${BON[c.z]} % más de sueldo`:'No consta en la lista'}<small style="font-weight:400">${bs.length?`Rurales que lo cobraron: ${bs.filter(x=>x.bono==='si').length} de ${bs.length}`:c.z?`Zona ${c.z}, listas oficiales de 2012 y 2014. Confirma si lo están pagando`:c.prov==='Galápagos'?'':'Pregunta en tu oficina técnica'}</small></dd></div><div><dt>Cómo llegar</dt><dd><a class="tel" href="https://www.google.com/maps/dir/?api=1&destination=${c.y},${c.x}" target="_blank" rel="noopener noreferrer">Abrir ruta</a></dd></div><div><dt>Unicódigo</dt><dd>${c.nuevo?'Sin confirmar':e(c.cod)}</dd></div><div><dt>Tipo</dt><dd>${TIPOS[c.t]}${c.t===0&&!c.nuevo?'<small style="font-weight:400">El Ministerio no indica si es A, B o C</small>':''}</dd></div><div><dt>Horario</dt><dd>${c.h?c.h+' horas':'Sin dato'}</dd></div></dl>
   ${cCuentan(cod)}
-  <div class="bloque"><h3>Reseñas</h3>${rs.length?rs.map(x=>cRes(x)).join(''):vacio('Sin reseñas todavía.')}<div class="acc"><button class="b ch" data-form="resena:">Escribir una reseña</button></div></div>
+  <div class="bloque"><h3>Reseñas</h3>${rs.length?rs.map(x=>cRes(x)).join(''):vacio('Todavía nadie escribió una reseña en Prasy.')}<div class="acc"><button class="b ch" data-form="resena:">Escribir una reseña</button>${FO.hay?`<button class="b ch" data-fo="ir:${e(cod)}">Preguntar en el foro de ${e(c.prov)}</button>`:''}</div></div>
   ${enWeb(c)}
   <details id="dl1"><summary>Cómo llegar</summary><div>${refs.map(x=>`<div class="carta"><b>Referencia:</b> ${e(x.ref)}</div>`).join('')}${c.dir?`<p style="margin:0 0 8px">${e(c.dir)}</p>`:''}<label>Salgo desde <select id="casa" style="padding:8px;border:1.5px solid #B9CAD6;border-radius:12px;background:#fff">${Object.keys(CIU).map(k=>opt(k,k,P.casa)).join('')}</select></label><p id="ruta" aria-live="polite"></p><a class="b ch" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${c.y},${c.x}">Abrir en Google Maps</a><p class="cuenta">Hospital público más cercano: <b>${e(h.x.nom)}</b> (${e(h.x.can)}), a ${kmt(h.d)} en línea recta.</p></div></details>
   <details id="dl2"><summary>Qué hay alrededor</summary><div id="alr" aria-live="polite"></div></details>
@@ -283,7 +342,7 @@ function abrir(cod,volar=true,paso=true){clearTimeout(vPlazas.t);clearTimeout(vP
   const pe=$('#pedir');if(pe)pe.onclick=()=>copiar(`¿Alguien que haya hecho la rural en ${c.nom} (${lugar(c)})? 🙋 Me toca ir y quiero hacerle unas preguntas.`,'Mensaje copiado para compartir');
   $('#dl1').ontoggle=ev=>ev.target.open&&ruta(c);$('#casa').onchange=x=>{P.casa=x.target.value;guardar();ruta(c)};
   $('#dl2').ontoggle=ev=>ev.target.open&&alrededor(c);$('#dl3').ontoggle=ev=>ev.target.open&&semana(c);
-  if(anillo)anillo.remove();anillo=L.circleMarker([c.y,c.x],{radius:14,weight:5,color:'#0A2233',fillColor:color(c),fillOpacity:1,interactive:false}).addTo(mapa);
+  if(anillo)anillo.remove();tapado.textContent=`#mapa [data-c="${CSS.escape(cod)}"]{opacity:0}`;anillo=L.marker([c.y,c.x],{interactive:false,keyboard:false,zIndexOffset:2000,icon:L.divIcon({className:'elw',iconSize:[0,0],html:`<div class="elegido"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2C12 2 3 11 3 23c0 14.500 15 24.500 19.500 34a1.700 1.700 0 0 0 3 0C30 47.500 45 37.500 45 23 45 11 36 2 24 2z"/></svg>${c.t===5?'<b>H</b>':CRUZ}</div>`})}).addTo(mapa);
   if(volar)mover(()=>mapa.setView([c.y,c.x],Math.max(mapa.getZoom(),15),vuelo()))}
 const cRes=(x,s)=>`<div class="carta"><b role="img" aria-label="${e(x.nota)} de 5">${estr(+x.nota)}</b>${x.carrera?' · '+e(x.carrera):''}<br>${[['Señal',x.senal],['Vivienda',x.viv],['Transporte',x.tra]].filter(a=>a[1]).map(([k,v])=>`<span class="tag">${k}: ${e(v)}</span>`).join('')}${x.acc?`<span class="tag">Llegar: ${x.acc==='dificil'?'difícil':'normal'}</span>`:''}${x.bono?`<span class="tag">Bono: ${x.bono==='si'?'sí':'no'}</span>`:''}${x.bueno?`<p>${e(x.bueno)}</p>`:''}${x.dificil?`<p><b>Lo difícil:</b> ${e(x.dificil)}</p>`:''}${s===1?'':quitar('resenas',x)}</div>`;
 /* ---------- lo que nadie te dice ---------- */
@@ -293,7 +352,7 @@ const premia=cod=>!admin&&!PRE.plazas.includes(cod)&&PRE.plazas.length<PRE.tope;
 const PREG=[['bus','El bus','¿Dónde se toma, a qué hora sale el último y cuánto cuesta?','Sale del parque, el último a las 17h00. Cuesta $2'],['senal','La señal','¿Qué operadora funciona dentro del centro?','Claro entra bien. Las otras, solo en la cancha'],['dormir','Dónde dormir','¿Hay cuartos y cuánto se paga al mes?','Hay cuartos cerca del parque, desde $60'],['agua','Agua y luz','¿Se van seguido? ¿A qué horas?','El agua llega en la mañana. Conviene guardar'],['comida','La comida','¿Dónde se almuerza y qué hay que llevar?','Hay un comedor de $2,50. En la noche no hay nada abierto'],['equipo','El centro','¿Qué funciona y qué suele faltar?','El ecógrafo sirve. A veces faltan guantes'],['relevo','Para quien llega','¿Qué te hubiera gustado saber el primer día?','Pide que te presenten a la partera: conoce a todos']];
 function cCuentan(cod){const l=de('cuentan',cod).sort((a,b)=>b.anio-a.anio),mia=D.cuentan.find(x=>x.cod===cod&&x.mio),dijo=(x,k)=>`<p>${e(x[k])} <small>Rural ${e(x.anio)}</small></p>`;
   return `<div class="bloque" id="cuentan"><h3>Lo que nadie te dice</h3>${l.length?`<p class="sub">Lo cuentan rurales que ya estuvieron. Confirma antes de viajar: puede haber cambiado.</p><dl class="cuentan">${PREG.map(([k,t])=>{const r=l.filter(x=>x[k]);return r.length?`<div><dt>${t}</dt><dd>${r.slice(0,2).map(x=>dijo(x,k)).join('')}${r.length>2?`<details><summary>${r.length-2} más</summary>${r.slice(2).map(x=>dijo(x,k)).join('')}</details>`:''}</dd></div>`:''}).join('')}</dl>${l.map(x=>x.mio||base!=='ok'?'':`<button class="quitar" data-rep="${e(x.id)}">Reportar lo de ${e(x.anio)}</button>`).join('')}`:vacio('El bus, la señal, dónde dormir, la comida y qué falta en el centro. Todavía nadie lo ha contado.')}${mia&&!ok(mia)?'<p class="cuenta">Lo que enviaste está en revisión.</p>':''}${PRE.plazas.includes(cod)?`<p class="premio">Contaste esta plaza y ganaste ${PRE.por} días de Prasy. ¡Gracias!</p>`:base==='ok'&&!mia&&premia(cod)?`<p class="premio">Cuéntala y gana ${PRE.por} días de Prasy Premium.</p>`:''}${base==='ok'?`<div class="acc"><button class="b ch" data-form="cuentan:">${mia?'Cambiar lo que conté':'Ya estuve ahí, quiero contar'}</button></div>`:''}</div>`}
-function cerrarFicha(){sel=null;capaS.clearLayers();if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(anillo){anillo.remove();anillo=null}ver(vista);lado.scrollTop=yLista;entra(-10)}
+function cerrarFicha(){sel=null;capaS.clearLayers();if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(anillo){anillo.remove();anillo=null;tapado.textContent=''}ver(vista);lado.scrollTop=yLista;entra(-10)}
 addEventListener('popstate',()=>{const p=new URLSearchParams(location.hash.slice(1)).get('p');if(POR.has(p))abrir(p,true,false);else if(sel)cerrarFicha()});
 async function pedir(u){const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);try{const r=await fetch(u,{signal:a.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
 const traer=(f,v)=>traer[f]??=new Promise((si,no)=>{const x=document.createElement('script');x.src=f;x.onload=()=>si(window[v]);x.onerror=()=>{traer[f]=null;no()};document.head.append(x)});
@@ -408,7 +467,6 @@ function formulario(k,v,xy){if(!sesion())return pedirCuenta(k,v);
       if(['contacto','busco','resena','cuentan'].includes(k))D[l]=D[l].filter(z=>!(z.mio&&z.cod===x.cod));D[l].unshift(x);contar();dlg.close();
       if(k==='nuevo')ver('plazas');else abrir(x.cod,sel!==x.cod);if(k==='contacto'&&conSol)cargar();aviso(k==='contacto'?'Publicado':k==='busco'?'Listo. Quien haya estado aquí podrá escribirte':k==='cuentan'&&premia(cod)&&PREG.filter(([q])=>o[q].trim()).length>=PRE.minimo?`Enviado a revisión. Al publicarse ganas ${PRE.por} días de Prasy`:'Enviado a revisión. ¡Gracias!')}
     catch(x){if(!sesion())return pedirCuenta(k,v);mal.textContent=err(x);bt.disabled=false;bt.textContent=tx}}}
-let poniendo=false;
 function ponerCentro(){if(!sesion())return pedirCuenta('nuevo');poniendo=true;$('#mapa').classList.add('poner');const b=document.createElement('div');b.className='barra';b.innerHTML='Toca el mapa donde está el centro <button>Cancelar</button>';$('#mapa').append(b);L.DomEvent.disableClickPropagation(b);
   const fuera=()=>{poniendo=false;b.remove();$('#mapa').classList.remove('poner');mapa.off('click',cl)},cl=ev=>{fuera();const c=C.map(k=>({k,d:km(k.y,k.x,ev.latlng.lat,ev.latlng.lng)})).sort((a,b)=>a.d-b.d)[0].k;formulario('nuevo','',{lat:+ev.latlng.lat.toFixed(5),lng:+ev.latlng.lng.toFixed(5),c})};
   b.querySelector('button').onclick=fuera;mapa.on('click',cl);aviso('Acerca el mapa y toca el lugar exacto')}
@@ -440,11 +498,12 @@ const gRep=()=>admin?[...G.values()].filter(g=>g.rep):[];
 function contar(){const b=$('#rev');b.hidden=!admin;b.textContent='Revisión ('+(pend().length+YO.rev.length+gRep().length)+')';const w=YO.sol.filter(x=>x.estado==='pendiente').length,nv=nuevas();document.querySelector('[data-v=contactos]').textContent='Contactos'+(w?' ('+w+')':'');document.querySelector('[data-v=mirural]').textContent='Mi rural'+(nv?' ('+nv+')':'');cuenta()}
 function repintar(){if(sel&&POR.has(sel))return abrir(sel,false);const f=document.activeElement?.id,y=lado.scrollTop;sel=null;ver(vista);lado.scrollTop=y;if(f==='q'||f==='qa'){const i=$('#'+f);i?.focus();i?.setSelectionRange(i.value.length,i.value.length)}}
 const marcar=()=>PEST.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(vista)));
-function ver(v){vista=v;marcar();({plazas:vPlazas,contactos:vContactos,mirural:vMiRural,revision:vRevision})[v]();lado.scrollTop=0}
-PEST.forEach(b=>b.onclick=()=>{sel=null;capaS.clearLayers();if(anillo){anillo.remove();anillo=null}history.replaceState(null,'',location.pathname);ver(b.dataset.v);mover(()=>enmarcar(CONT))});
+function ver(v){vista=v;marcar();({plazas:vPlazas,contactos:vContactos,mirural:vMiRural,revision:vRevision,foro:vForo})[v]();lado.scrollTop=0}
+PEST.forEach(b=>b.onclick=()=>{sel=null;FO.hilo=null;capaS.clearLayers();if(anillo){anillo.remove();anillo=null;tapado.textContent=''}history.replaceState(null,'',location.pathname);ver(b.dataset.v);mover(()=>enmarcar(CONT))});
 const ini=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
 let listo=false;contar();red();aLaApp();ver('mirural'in ini?'mirural':'plazas');if(POR.has(ini.p))abrir(ini.p);listo=true;
 /* al volver de iniciar sesión se abre lo que se estaba escribiendo */
 if(/^(contacto|resena|dato|nuevo|verificar|cuentan):\w*$/.test(ini.f||'')&&sesion()){const[k,v]=ini.f.split(':');k==='nuevo'?ponerCentro():formulario(k,v)}
+foroCarga().then(()=>{if(!FO.hay)return;const f=ini.foro||(/^foro:([\w-]+)$/.exec(ini.f||'')||[])[1];if(f)ver('foro'),foAbre(f,false);else if('foro'in ini||ini.f==='foro:'){ver('foro');if(ini.f&&sesion())foForma()}else if(sel)abrir(sel,false)});
 cargar().then(()=>{if(!sel&&POR.has(ini.p))abrir(ini.p,true,false);if('revision'in ini&&admin)ver('revision');if(/^solicitar:[\w-]+$/.test(ini.f||'')&&sesion())formulario(...ini.f.split(':'));if(/^grupo:/.test(ini.f||'')&&sesion())sel&&G.has(sel)&&!G.get(sel).oculto?$('.grupo')?.scrollIntoView({block:'center'}):formulario('grupo','')});
 

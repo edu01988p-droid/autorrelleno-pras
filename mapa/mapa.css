@@ -1,0 +1,43 @@
+/* Mapa Rural · el dibujo del mapa: país, provincias, estrellas y marcadores. De día y de noche (aquí mismo, no lo toca haz_noche) */
+#mapa{--mar:#E3ECF1;--costa:#F6F1E4;--sierra:#E7ECE3;--oriente:#D8E6DA;--islas:#E9EEDD;--lim:#fff;--orilla:#A9BFCB;--elegida:#C9DEEE;--punto:rgba(18,60,92,.34);--pap:#fff;--tx:#0A2233;--tx2:#46606F;--filo:rgba(10,34,51,.14);--cruz:#12609C;--estrella:#E59A00;--brillo:0 6px 16px -8px rgba(3,8,23,.4);background:var(--mar)}
+html.noche #mapa{--mar:#0B1720;--costa:#22323C;--sierra:#263B41;--oriente:#1E3A38;--islas:#22343A;--lim:#0F1E28;--orilla:#3E5866;--elegida:#2B5676;--punto:rgba(168,208,236,.42);--pap:#18262F;--tx:#EAF2F8;--tx2:#A9C0CF;--filo:rgba(190,215,232,.2);--cruz:#8CC8F7;--estrella:#FFC53D;--brillo:0 6px 16px -8px rgba(0,0,0,.8)}
+/* calles: en tonos suaves, para que manden los centros */
+#mapa .leaflet-tile-pane{filter:grayscale(.42) saturate(.92) brightness(1.05) contrast(.93)}
+html.noche #mapa .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.78) contrast(1.02);mix-blend-mode:screen}html.noche .leaflet-baseLocal-pane .suelo{fill:#13222C!important}
+#mapa .mar{fill:var(--mar)}#mapa .costa{stroke:var(--orilla)}#mapa .suelo{fill:var(--costa)}
+/* el país de lejos */
+.leaflet-pais-pane{transition:opacity .35s ease;filter:drop-shadow(0 10px 16px rgba(10,34,51,.13))}#mapa:not(.lejos) .leaflet-pais-pane{opacity:0}#mapa:not(.lejos) .leaflet-pais-pane path,#mapa.poner .np{pointer-events:none!important}
+html.noche .leaflet-pais-pane{filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+#mapa .pv{transition:fill .2s ease,opacity .25s ease;outline:0}#mapa .pv.c{fill:var(--costa);stroke:var(--costa)}#mapa .pv.s{fill:var(--sierra);stroke:var(--sierra)}#mapa .pv.o{fill:var(--oriente);stroke:var(--oriente)}#mapa .pv.g{fill:var(--islas)}#mapa .pv.ancho{fill:none;stroke-linejoin:round}#mapa .pv.g:not(.costa){stroke:var(--islas)}
+#mapa .lim{stroke:var(--lim);stroke-linejoin:round}#mapa .marco{fill:var(--pap);fill-opacity:.35;stroke:var(--orilla);stroke-opacity:.7}
+#mapa .pv.si{fill:var(--elegida)}@media(hover:hover) and (pointer:fine){#mapa .pv:not(.ancho,.g):hover{fill:var(--elegida)}}
+/* nombres de las provincias */
+.np{cursor:pointer}.np span{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:1px;width:max-content;max-width:120px;padding:2px 5px;border-radius:9px;text-align:center;font:640 13px/1.15 var(--letra);color:var(--tx);transition:opacity .2s ease}
+.np b{font-weight:640;letter-spacing:-.005em}.np em{display:flex;align-items:center;gap:3px;font:560 12px/1.2 var(--letra);color:var(--tx2)}
+.np em i,.leyenda i.con,.pin i{width:11px;height:11px;background:var(--estrella);-webkit-mask:var(--est) center/contain no-repeat;mask:var(--est) center/contain no-repeat}.np em i{margin-left:4px}
+.np .cor em{display:none}.np .oc{opacity:0;pointer-events:none}#mapa:not(.lejos) .np,#mapa.conest .np{display:none}#mapa:not(.junto) .np span{opacity:.62;pointer-events:none}#mapa:not(.junto) .np .cor em{display:none}.np .oc{opacity:0}
+.np:focus-visible{outline:0}.np:focus-visible span{outline:3px solid var(--azul)}@media(hover:hover){.np:hover span{background:var(--pap);box-shadow:var(--brillo)}}
+/* marcadores */
+.pinw{cursor:pointer}.pinw:focus-visible{outline:0}
+.pin,.gr,.cz{position:absolute;box-sizing:border-box;background:var(--pap);color:var(--tx);box-shadow:0 0 0 1px var(--filo),var(--brillo);transition:transform .16s var(--sale)}
+.pin{left:0;bottom:7px;transform:translateX(-50%);transform-origin:50% calc(100% + 7px);display:flex;align-items:center;gap:4px;height:27px;padding:0 9px 0 7px;border-radius:9px;font:680 14px/1 var(--letra);white-space:nowrap}
+.pin i{width:14px;height:14px}.pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-6px;width:12px;height:6px;background:var(--pap);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pin.buena{background:#0C3B5E;color:#fff}.pin.buena::after{background:#0C3B5E}.pin.buena i{background:#FFC53D}.pin.mala{color:var(--tx2)}.pin.mala i{background:#8FA3B0}
+html.noche .pin.buena{background:#E8F1F8;color:#0A2233}html.noche .pin.buena::after{background:#E8F1F8}html.noche .pin.buena i{background:#D98A00}
+.gr{transform:translate(-50%,-50%);display:grid;place-items:center;height:28px;min-width:30px;padding:0 9px;border-radius:8px;font:640 14px/1 var(--letra);box-shadow:0 0 0 1px var(--filo),3px 3px 0 0 var(--pap),3px 3px 0 1px var(--filo),0 9px 16px -7px rgba(3,8,23,.4)}
+.cz svg{width:11px;height:11px;fill:var(--cruz)}
+.cz{transform:translate(-50%,-50%);display:grid;place-items:center;width:20px;height:20px;border-radius:6px;font:700 12px/1 var(--letra);color:var(--cruz)}.cz.p{width:17px;height:17px;border-radius:5px}.cz.p svg{width:9px;height:9px}.cz.h{background:#12609C;color:#fff}html.noche .cz.h{background:#8CC8F7;color:#0A2233}
+.pinw:focus-visible>*{outline:3px solid var(--azul);outline-offset:3px}
+@media(hover:hover){.pinw:hover .pin{transform:translateX(-50%) scale(1.07)}.pinw:hover :is(.gr,.cz){transform:translate(-50%,-50%) scale(1.08)}}
+/* la plaza abierta */
+.elegido{position:absolute;width:44px;height:55px;transform:translate(-50%,-100%);filter:drop-shadow(0 6px 8px rgba(3,8,23,.38));animation:cae .42s var(--sale) both}.elegido>svg{position:absolute;inset:0;width:100%;height:100%;fill:#0C3B5E;stroke:#fff;stroke-width:2.500}.elegido>svg+svg,.elegido b{inset:11px 0 auto;margin:auto;width:20px;height:20px;fill:#fff;stroke:none;color:#fff;position:absolute;text-align:center;font:720 19px/20px var(--letra)}
+@keyframes cae{from{opacity:0;transform:translate(-50%,-128%)}}.quieto .elegido{animation:none}
+/* leyenda, botones y avisos sobre el mapa */
+.leyenda{display:grid;gap:7px;padding:13px 16px;border-radius:14px;background:var(--pap);color:var(--tx);font:540 13.5px/1.3 var(--letra);box-shadow:0 0 0 1px var(--filo),var(--brillo)}.leyenda span{display:flex;align-items:center;gap:9px}.leyenda i{position:static;flex:none;transform:none;margin:0;vertical-align:0;border-radius:6px;font-style:normal}.leyenda i.con{width:17px;height:17px;margin:0 1px;border-radius:0;box-shadow:none}.leyenda i.cz{width:19px;height:19px;display:grid}.leyenda i.gr{height:17px;min-width:17px;padding:0 4px;margin:0 1px;border-radius:5px;font-size:11px;box-shadow:0 0 0 1px var(--filo),2px 2px 0 0 var(--pap),2px 2px 0 1px var(--filo)}.leyenda small{margin:2px 0 0;color:var(--tx2);font-size:12.500px}#mapa.junto .leyenda .cerca{display:none}
+.nomgal{color:var(--tx);text-shadow:none;font-weight:640}
+#mapa :is(.leaflet-bar a,.saltos button){background:var(--pap);color:var(--tx)!important;border-color:var(--filo)!important}#mapa .leaflet-bar{box-shadow:0 0 0 1px var(--filo),var(--brillo)!important}
+html.noche #mapa .leaflet-control-attribution{background:rgba(11,23,32,.78);color:#A9C0CF}html.noche #mapa .leaflet-control-attribution a{color:#8CC8F7}
+@media(max-width:760px){.np span{font-size:10.500px;padding:2px 4px;max-width:86px}.np em{font-size:10px}.np em i{width:9px;height:9px;margin-left:2px}}
+@media(max-width:760px),(max-height:500px){.leyenda{display:none}}
+
+header.nav .der{gap:14px}header.nav .luna{margin-left:-6px}@media(max-width:760px){header.nav .der{gap:6px}}@media(max-width:430px){header.nav .marca{font-size:0;gap:0}header.nav .marca img{width:34px;height:34px}}

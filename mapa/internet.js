@@ -4,6 +4,7 @@
 window.INTERNET=(()=>{
 const M='El Mercurio',X='Expreso',P='Primicias',B='https://';
 const N={
+ zapotillo1:{m:P,f:'2021-03-04',u:B+'primicias.ec/noticias/sociedad/medicos-rurales-esperan-recibir-vacuna-nuevo-lote',x:'En una comunidad de menos de mil habitantes no había agua, y la luz y el internet fallaban. El centro no tenía dónde dormir: arrendaron en Alamor, a hora y media en moto, mitad asfalto y mitad lastre. La mayor parte del trabajo eran visitas a las casas.'},
  wampuik:{m:M,f:'2025-04-28',u:B+'elmercurio.com.ec/amazonia/2025/04/28/salud-taisha-ninos-mueren',x:'Atiende a unas 1.500 personas de cerca de 10 comunidades. Rotan dos médicos, dos enfermeras y dos odontólogos. La casa es de madera y está deteriorada, falta una camilla adecuada, la luz viene de paneles solares y no hay agua potable. Hay comunidades a 4 o 6 horas a pie.'},
  taisha1:{m:M,f:'2025-04-28',u:B+'elmercurio.com.ec/?p=1188970',x:'No hay vuelos fijos. Una avioneta suele costar entre 180 y 220 dólares, y a veces más. A Mashuim son 25 minutos por aire o de 4 a 5 días a pie. El Ministerio paga la ambulancia aérea de ida; el regreso, no.'},
  taisha2:{m:M,f:'2026-04-22',u:B+'elmercurio.com.ec/?p=1253412',x:'Se llega en avioneta. El personal vive en casas precarias, con pocos servicios básicos e insumos.'},
@@ -18,5 +19,5 @@ const N={
  covid:{m:P,f:'2020-09-18',u:B+'www.primicias.ec/noticias/sociedad/medicos-rurales-salarios-atrasos-covid/',x:'En la pandemia hubo sueldos atrasados. El bono por lugar era de 10 a 20 % y cada médico tenía 500 pacientes o más.'}};
 return{N,
  a:{'001504':['wampuik'],'001300':['marianita'],'000904':['puna'],'002836':['puna'],'000905':['puna'],'001404':['barra'],'001706':['tumbaco'],'001704':['tumbaco'],'000348':['cotopaxi']},
- c:{'Morona Santiago|Taisha':['taisha1','taisha2','wampuik']},
+ c:{'Morona Santiago|Taisha':['taisha1','taisha2','wampuik'],'Loja|Zapotillo':['zapotillo1']},
  p:['sueldo','segur','bono','covid']}})();
