@@ -17,3 +17,7 @@
 .lm-esp :is(.lm-i,.lm-p,.lm-t,.lm-s path){animation-play-state:paused}
 @keyframes lmI{from{opacity:0;transform:scale(.94)}}@keyframes lmL{from{stroke-dashoffset:1}}@keyframes lmP{from{opacity:0;transform:scale(.5)}}@keyframes lmT{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.lm-an .lm-i,.lm-an .lm-p{animation-name:lmT}.lm-an .lm-s path{animation:none}}@media print{.lm-an *{animation:none!important}}
+/* videos y fotos que llenan el ancho, y láminas sin rótulos */
+.lm-m:has(.ll){padding:0}.lm-c.ll{width:100%}.lm-c.ll .lm-i{-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}.lm-l:empty{display:none!important}.lm-m:not(:has(.lm-p)){padding-inline:22px}.lm-m:has(.ll):not(:has(.lm-p)){padding:0}
+.lm-j{position:absolute;right:14px;bottom:14px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(4,16,32,.72);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color .15s,transform .15s}.lm-j.iz{right:auto;left:14px}
+.lm-j::before{content:'';width:16px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 50%,100% 50%,0 100%);margin-left:3px}.lm-j.va::before{margin-left:0;clip-path:polygon(0 0,34% 0,34% 100%,0 100%,0 0,66% 0,100% 0,100% 100%,66% 100%,66% 0,0 0)}.lm-j:active{transform:scale(.95)}.lm-j:focus-visible{outline:3px solid #FFC53D;outline-offset:3px}@media(hover:hover){.lm-j:hover{background:#12609C}}@media print{.lm-j{display:none}}

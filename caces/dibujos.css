@@ -67,3 +67,14 @@
 .figs .f3:first-child:has(+.esq:last-child:is(.t-compara,.t-tabla2,.t-linea,.t-cadena)),.figs .esq:first-child:is(.t-compara,.t-tabla2,.t-linea,.t-cadena)+.f3:last-child{grid-column:1/-1}
 /* cuerpo, bebé y cabeza: con tanto detalle necesitan toda la fila */
 .figs>.f3:has(image[href*='/cuerpo'],image[href*='/lactante'],image[href*='/p_trige']){grid-column:1/-1}
+/* fila que contesta la pregunta */
+.d-cmp .f-s :is(th,td){background:#FFF1C9}.d-cmp .f-s th{font-weight:680;color:var(--tinta);border-radius:10px 10px 0 0}.d-cmp .f-s td:first-child{border-radius:0 0 0 10px}.d-cmp .f-s td:last-child{border-radius:0 0 10px 0}
+.esq .d-cmp .f-s :is(th,td){background:#1D4266}.esq .d-cmp .f-s th{color:#FFD466;font-weight:660}.esq .d-cmp .f-s td{border-bottom-color:transparent;font-weight:600}
+@container(max-width:430px){.esq .d-cmp.n3 .f-s{padding:12px;border-radius:12px;background:#1D4266}.esq .d-cmp.n3 .f-s th{background:none}.esq .d-cmp.n3 .f-s td{background:#28557F}}
+
+/* comparación de dos columnas: nombre y dato */
+.d-par{table-layout:fixed}.d-cmp.d-par tbody th{width:44%;padding:12px 10px;vertical-align:top;font-weight:640;color:var(--tinta);border-bottom:1px solid #D3DFE7}.d-cmp.d-par td{padding:12px 10px}.d-cmp.d-par tbody:last-child :is(th,td){border-bottom:0!important}
+.d-par .f-s th{border-radius:10px 0 0 10px!important}.d-par .f-s td{border-radius:0 10px 10px 0!important}
+.esq .d-cmp.d-par tbody th{padding:13px 12px;font-size:1rem;color:#fff;border-bottom:1px solid rgba(255,255,255,.13)}.esq .d-cmp.d-par td{padding:13px 12px;color:#D5E3EE}.esq .d-cmp.d-par thead th{font-size:.95rem;font-weight:560;color:#9DB8CC}.esq .d-cmp.d-par .f-s :is(th,td){border-bottom-color:transparent}.esq .d-cmp.d-par .f-s th{color:#FFD466}.esq .d-cmp.d-par .f-s td{color:#fff}
+@container(max-width:430px){.esq .d-cmp.d-par tbody th{width:42%;font-size:.95rem}}
+.d-oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.d-lis .d-avi::before,.esq .d-lis .d-avi::before{background:#FFC53D}.d-lis .d-avi::after,.esq .d-lis .d-avi::after{content:"!";left:0;top:2px;width:24px;height:24px;border:0;rotate:none;color:#0A2233;text-align:center;font:800 17px/25px sans-serif}.esq .d-lis .d-avi::after{width:28px;height:28px;font-size:19px;line-height:29px}
