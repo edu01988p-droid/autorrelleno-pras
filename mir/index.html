@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulador MIR, Prasy</title>
+<meta name="description" content="Practica para el examen MIR con preguntas oficiales, reloj, explicación de cada opción y repaso a tu ritmo.">
+<meta name="theme-color" content="#0B2540">
+<link rel="stylesheet" href="simulador.css">
+<script>try{const a=JSON.parse(localStorage.getItem('prasy-mir-ajustes'))||{},r=document.documentElement;r.dataset.tema=a.tema==='auto'||!a.tema?(matchMedia('(prefers-color-scheme:dark)').matches?'oscuro':'claro'):a.tema;r.dataset.color=a.color||'prasy';r.dataset.letra=a.letra||'prasy';r.dataset.cuerpo=a.cuerpo||'m'}catch{}</script>
+</head>
+<body>
+<a class="salta" href="#contenido">Ir al contenido</a>
+<header class="nav"><a class="marca" href="#inicio">Prasy <span>MIR</span></a>
+<nav aria-label="Secciones"><a href="#inicio">Practicar</a><a href="#tarjetas">Tarjetas</a><a href="#progreso">Progreso</a><a href="#ajustes">Ajustes</a></nav></header>
+<main id="contenido" tabindex="-1"></main>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<noscript>Activa JavaScript para usar el simulador.</noscript>
+<script src="datos/indice.js"></script>
+<script src="reproductor.js"></script>
+<script src="cuadros.js"></script>
+<script src="dibujos.js"></script>
+<script src="simulador.js"></script>
+</body>
+</html>
