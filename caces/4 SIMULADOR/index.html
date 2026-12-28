@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script src="../mudanza.js?v=20261226t"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador del examen del CACES · Prasy</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/prasy.svg">
+<link rel="preload" href="../fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js';(function(h,r,p,s){try{p=localStorage.getItem('prasyMov')}catch(e){}if(p=='no')h.className+=' quieto';else{h.className+=' mueve';if(r){s=document.createElement('style');s.textContent='@view-transition{navigation:auto}';document.head.appendChild(s)}}})(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<link rel="stylesheet" href="../estilo.css?v=20261224w">
+<meta name="description" content="Simulador para el examen de habilitación del CACES: preguntas del temario explicadas con dibujos, por tema, con el mismo tiempo y reparto. Empieza sin registrarte.">
+<link rel="stylesheet" href="caces.css?v=8135bdc9"><link rel="stylesheet" href="dibujos.css?v=8135bdc9"><link rel="stylesheet" href="meca.css?v=8135bdc9"><link rel="stylesheet" href="laminas.css?v=8135bdc9"><link rel="stylesheet" href="simulador.css?v=8135bdc9">
+<link rel="stylesheet" href="../premium.css?v=20261227e"><script src="../noche.js?v=20261227p"></script><link rel="stylesheet" href="oscuro.css?v=8135bdc9" media="screen">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="nav" id="nav">
+ <a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34">Prasy</a>
+ <nav id="menu" aria-label="Módulos"><a href="../app/#rural">Rural</a><a href="../app/#internado">Internado</a><a href="../app/#caces" aria-current="true">CACES</a><a href="../app/#consulta">Consulta</a><a href="../index.html#planes">Planes</a><a href="../cuenta.html">Mi cuenta</a></nav>
+ <div class="der"><a class="btn chico" href="../index.html#instalar">Instalar gratis</a><button class="menu-b" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main class="env cac" id="contenido">
+<section id="ini">
+ <div class="sc-h"><div class="sc-t"><h1>Practica para el examen del CACES</h1>
+  <div class="car" id="car" role="group" aria-label="Carrera"><button type="button" data-k="med">Medicina</button><button type="button" data-k="enf">Enfermería</button><button type="button" data-k="odo">Odontología</button></div>
+  <div class="dos"><button type="button" class="b p" id="bPra">Simulador breve de 20 preguntas</button><button type="button" class="b" id="bExa">Hacer un simulacro completo</button></div>
+  <p id="hist" hidden></p><p class="nota" data-plan="breve"></p></div>
+  <div class="sc-v" id="scV" aria-hidden="true"></div></div>
+ <div class="avisoE" id="sinred" role="alert" hidden><p>No se pudieron cargar las preguntas. Revisa tu conexión.</p><div class="dos"><button type="button" class="b p" id="bRed">Intentar otra vez</button></div></div>
+ <section class="rep" id="rep" aria-labelledby="rpT" hidden><div class="rp-t"><h2 id="rpT"></h2><p id="rpP"></p><button type="button" class="b p" id="bRep">Repasar</button></div>
+  <div class="rp-g"><ol id="rpB" aria-label="Preguntas que vuelven cada día, dos semanas"></ol><ul id="rpE" aria-label="Cómo van las que fallaste"></ul></div></section>
+ <section class="sc-r" aria-labelledby="scT"><div class="sc-rt"><h2 id="scT">Así se reparten las 100 preguntas</h2><p>Toca una parte del examen para ver sus temas y practicarla.</p></div>
+  <div class="sc-g"><div class="sc-c" id="scC" aria-hidden="true"></div><div class="sc-l" id="comps" role="group" aria-label="Partes del examen"></div><div class="sc-d" id="scD" aria-live="polite"></div></div></section>
+ <section class="es-s" id="espe" aria-labelledby="esT" hidden><div class="sc-rt"><h2 id="esT">Simulacros por especialidad</h2><p>Elige una y practica solo sus casos, con o sin reloj.</p></div><div class="es-g" id="esG"></div></section>
+ <div class="sc-2"><section class="maz"><h2>Repasa con tarjetas</h2><p id="mT"></p><ol class="esc" id="esc" aria-label="Tarjetas en cada escalón, según cuándo vuelven"></ol>
+  <div class="maz-b"><select id="mC" aria-label="Componente de las tarjetas"></select><button type="button" class="b p" id="bTar">Empezar con 10 tarjetas</button></div></section>
+ <form class="arma" id="aForm"><h2>Arma tu propio simulacro</h2><p><b id="aTot"></b> preguntas para elegir. <span id="aDes"></span></p>
+  <div class="arma-b"><label for="aIn">Tema, o vacío para mezclar todos</label><div><input type="search" id="aIn" placeholder="Por ejemplo, preeclampsia" autocomplete="off"><button type="submit" class="b p" data-prem="armar">Armar simulacro</button></div><div class="ide" id="aIde" aria-label="Temas frecuentes"></div></div></form></div>
+ <nav class="sc-m" aria-label="Más para estudiar"><a href="plan/"><img src="lam/x-ico-plan.webp" alt="" width="84" height="84" loading="lazy"><b>Plan de estudio</b><span>Qué repasar cada día hasta tu examen</span></a><a href="resumenes/"><img src="lam/x-ico-resumenes.webp" alt="" width="84" height="84" loading="lazy"><b>Resúmenes</b><span>Lo que más preguntan, tema por tema</span></a><a href="fichas/"><img src="lam/x-ico-fichas.webp" alt="" width="84" height="84" loading="lazy"><b>Fichas</b><span>Una imagen y una idea por tema</span></a></nav>
+ <div class="cua"><b id="cuT">¿Cuándo quieres ver la explicación?</b><div class="car seg" id="cu" role="group" aria-labelledby="cuT"><button type="button" data-v="m">Al responder</button><button type="button" data-v="f">Al final</button></div><p id="cuN" role="status"></p></div>
+ <p class="nota fin">Preguntas de práctica según el temario del CACES. El reparto por componente, las 100 preguntas, el tiempo y el 70 % para aprobar son los que el CACES publica para <a href="https://www.caces.gob.ec/medicina/" target="_blank" rel="noopener">Medicina</a>, <a href="https://www.caces.gob.ec/enfermeria/" target="_blank" rel="noopener">Enfermería</a> y <a href="https://www.caces.gob.ec/odontologia/" target="_blank" rel="noopener">Odontología</a>, vistos en diciembre de 2026. Si quieres ver cómo pregunta el examen, la <a href="https://www.utmachala.edu.ec/archivos/filesportal/2018/ACADEMIA/OFERTA_ACADEMICA/GUIA_METODOLOGICA_DE_ORIENTACION_MEDICINA_JULIO_2018.pdf" target="_blank" rel="noopener">guía oficial de Medicina de 2018</a> trae cuatro ejemplos resueltos en las páginas 23 a 26. Si encuentras un error, <a href="https://www.instagram.com/prasyec" target="_blank" rel="noopener">escríbenos por Instagram</a>.</p>
+</section>
+<section id="arm" hidden>
+ <button type="button" class="enl" id="aSal">Volver</button>
+ <h2 id="aT" tabindex="-1">Arma tu simulacro</h2>
+ <div class="armG"><form id="armF">
+  <fieldset><legend>Tema</legend><label class="es-f" id="aEs"><span class="solo-voz">Especialidad</span><select></select></label><label class="solo-voz" for="aB">Buscar un tema</label><input type="search" id="aB" placeholder="Busca un tema o deja vacío para todos" autocomplete="off"><div class="cmp" id="aC" role="group" aria-label="Componentes del examen"></div></fieldset>
+  <fieldset><legend>Cuáles</legend><div class="car seg" id="aQ"><button type="button" data-v="t">Todas</button><button type="button" data-v="n">Nuevas</button><button type="button" data-v="f">Falladas</button><button type="button" data-v="m">Marcadas</button></div></fieldset>
+  <div class="dosF"><fieldset><legend>Cuántas</legend><div class="car seg" id="aN"><button type="button" data-v="10">10</button><button type="button" data-v="25">25</button><button type="button" data-v="50">50</button><button type="button" data-v="100">100</button></div></fieldset><fieldset><legend>Respuestas</legend><div class="car seg" id="aR"><button type="button" data-v="f">Al final</button><button type="button" data-v="m">Al responder</button></div></fieldset></div>
+  <label class="relo"><input type="checkbox" id="aRl"><span>Con reloj</span></label>
+ </form>
+ <aside class="hoja" aria-live="polite"><p id="aX"></p><p id="aY"></p><div id="aH" aria-hidden="true"></div><button type="button" class="b p" id="aGo">Empezar</button><p class="nota" id="aE" hidden><span></span> <button type="button" class="enl" id="aSe">Seguir ese</button></p></aside></div>
+</section>
+<section id="exa" hidden>
+ <div class="barra"><button type="button" class="enl" id="bSalir">Salir</button><p id="cuenta"></p><p id="reloj" role="timer"></p></div>
+ <div class="avance"><i id="av"></i></div>
+ <div class="ex-g"><div class="preg"><p class="comp" id="pc"></p><h2 id="pt" tabindex="-1"></h2><div class="ops" id="ops" role="group" aria-labelledby="pt"></div><p class="solo-voz" id="dicho" role="status"></p></div>
+ <div class="exp" id="exp"></div><div class="ex-m"><div class="avisoE" id="avisoE" role="alert" hidden><p></p><div class="dos"><button type="button" class="b p" id="bEnt">Entregar así</button><button type="button" class="b" id="bVol">Ir a la que falta</button></div></div><div class="mapa" id="mapaP" aria-label="Ir a una pregunta"></div></div></div>
+ <div class="abajo"><button type="button" class="b" id="bAnt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg><span>Anterior</span></button><button type="button" class="b" id="bMar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4m0 1c5-3 7 2 12-1v9c-5 3-7-2-12 1"/></svg><span>Marcar para revisar</span></button><button type="button" class="b" id="bFin">Finalizar</button><button type="button" class="b p" id="bSig">Siguiente</button></div>
+</section>
+<section id="res" hidden><div class="re-h"><div class="re-a" id="re"></div><div><h2 id="rt" tabindex="-1"></h2><p class="baj" id="rf"></p><div class="dos"><button type="button" class="b p" id="bMas" hidden>Seguir con otras 10</button><button type="button" class="b" id="bFal">Practicar las que fallé</button><button type="button" class="b" id="bOtra">Volver al inicio</button></div></div></div><div class="rcomp" id="rc"></div><h3 id="rl"></h3><div id="rv"></div></section>
+<section id="tar" hidden>
+ <div class="barra"><button type="button" class="enl" id="tSal">Salir</button><p id="tCu"></p><button type="button" class="enl" id="tDes" hidden>Deshacer</button></div>
+ <div class="avance"><i id="tAv"></i></div>
+ <div class="carta" id="carta"></div>
+ <div class="dos abajo"><button type="button" class="b p" id="tVer">Ver la respuesta</button><div class="tCal" id="tCal" role="group" aria-label="¿La sabías?" hidden><button type="button" class="ma"><b>No la sabía</b><span></span></button><button type="button" class="ca"><b>Casi</b><span></span></button><button type="button" class="bi"><b>La sabía</b><span></span></button></div></div>
+</section>
+<section id="fmz" hidden><h2 id="fT" tabindex="-1"></h2><ul class="fD" id="fD"></ul><p class="baj" id="fV"></p><div class="dos"><button type="button" class="b p" id="fO"></button><button type="button" class="b" id="fI">Volver al inicio</button></div></section>
+</main>
+<footer class="pie"><div class="env"><a class="marca" href="../index.html"><img src="../img/prasy.svg" alt="" width="34" height="34" loading="lazy">Prasy</a><p>Prasy es un proyecto independiente, sin afiliación con el MSP ni con el PRAS.</p><p>Láminas de anatomía hechas con mallas de <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, adaptadas.</p><a href="../cuenta.html">Mi cuenta</a></div></footer>
+<script src="../interior.js?v=20261224w"></script>
+<script src="indice.js?v=8135bdc9"></script><script src="temas.js?v=8135bdc9"></script><script src="../premium.js?v=20261227e"></script><script src="enlace.js?v=8135bdc9"></script><script src="meca.js?v=8135bdc9"></script><script src="fisio.js?v=8135bdc9"></script><script src="laminas.js?v=8135bdc9"></script><script src="repaso.js?v=8135bdc9"></script><script src="especial.js?v=8135bdc9"></script><script src="caces.js?v=8135bdc9"></script>
+<script defer src="dibujos.js?v=8135bdc9"></script><script defer src="anatomia.js?v=8135bdc9"></script><script defer src="anatomia2.js?v=8135bdc9"></script><script defer src="cuidado.js?v=8135bdc9"></script><script defer src="diente.js?v=8135bdc9"></script><script defer src="realista.js?v=8135bdc9"></script><script defer src="cortes.js?v=8135bdc9"></script><script defer src="fotos.js?v=8135bdc9"></script>
+
+</body>
+</html>
